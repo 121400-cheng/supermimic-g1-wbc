@@ -1,0 +1,21 @@
+# Private notes & local archives (never push to GitHub)
+INTERVIEW_NOTES_PRIVATE.md
+*.zip
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Training logs & heavy raw checkpoints
+*.log
+logs/
+motions/
+
+# OS metadata
+.DS_Store
+Thumbs.db

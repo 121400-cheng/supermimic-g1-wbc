@@ -1,0 +1,160 @@
+# SuperMimic: Omnidirectional RL Whole-Body Control & Shared-Decoder Co-Training (Unitree G1)
+
+> **Single-GPU reproduction and algorithmic extension of CoRL 2026 *SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model* (`arXiv:2610.28480`) on Unitree G1 (29-DoF): implementing the unreleased §4.5 RL Velocity Interface, resolving the paper's §6 Open Question via dual-buffer shared-decoder co-adaptation (emergent zero-reference lateral crab-walking), and exporting a 50Hz deployment-ready ONNX controller.**
+
+---
+
+## 🎬 Closed-Loop Demonstrations (MuJoCo Warp + 32-Step World-Model Ghost)
+
+| **Demo A: Omnidirectional RL Velocity Control (Sec. 6 Co-Trained)**<br>*Stand → `1.2 m/s` Run → **Zero-Ref-Data `+0.35 m/s` Lateral Crab-Walk** → Spin → Stop* | **Demo B: Single-Model Acrobatic Tracking + 32-Step WM Ghost**<br>*`fallAndGetUp3` Floor Recovery → `jumps1` Dynamic Jumps & Compliant Landing* |
+| :---: | :---: |
+| ![Omnidirectional RL Velocity Control](results/gifs/omnidirectional_velocity_control.gif) | ![Acrobatic Multi-Skill Whole-Body Tracking](results/gifs/acrobatic_5skill_wm_ghost.gif) |
+| 📁 HD Video: [omnidirectional_velocity_control.mp4](results/gifs/omnidirectional_velocity_control.mp4) | 📁 HD Video: [acrobatic_5skill_wm_ghost.mp4](results/gifs/acrobatic_5skill_wm_ghost.mp4) |
+
+> **Visualizing the Differentiable World Model**: The solid robot is simulated in **MuJoCo Warp** (`200 Hz` physics / `50 Hz` control). The **translucent blue-purple ghost (`32-Step World-Model Ghost`)** is rolled out purely inside the learned neural dynamics model $f_\omega$ in closed loop with the policy for `32` steps (`0.64 s`) without simulator resets between horizons—staying tightly aligned even through floor push-ups and aerial jumps.
+
+---
+
+## 一、 核心研究贡献与工程扩展 (Highlights)
+
+1. **消费级单卡（8GB VRAM）UTD 等价缩放与多技能摊销**：
+   - 严格对齐原论文表 A.5 的 `Update-to-Data Ratio = 0.4`（`num_envs = 512, wm.batch_size = 512, replay_ratio = 32`），在单张 **RTX 5060 (8GB)** 上 39 分钟完成单个可微世界模型对 **LAFAN1 五类全身技能**（`walk1`, `run1`, `dance1`, `jumps1`, `fallAndGetUp3`，共 `16.3 min`）的联合训练。
+   - 全部 5 类技能在 1,000 帧（20s）确定性闭环测试中 **100% 存活零跌倒**，14 刚体局部平均位置误差 **`2.86 ~ 5.71 cm`**，世界模型 8 步归一化误差稳定于 **`0.0083`**（与原论文图 3c 的 `0.007 ~ 0.011` 一致）。
+2. **源码级缺陷诊断与补全未开源的 §4.5 真·RL 速度接口**：
+   - 诊断发现上游开源仓库默认 `velocity` 分支仅实现蒸馏基线（Distillation），且因**缺失 10 帧本体历史步态相位输入**与 **`±0.5 m/s` 过强指令噪声引发回归稀释（Regression Dilution）**，导致 `+0.50 m/s` 前进响应退化至 `+0.11 m/s`。
+   - 完整实现论文 **表 A.4（10 帧本体历史条件化速度编码器）+ 表 A.6（航向系解耦可微速度奖励与软跌倒终止）+ 附录 G（50%/50% 双源指令采样与潜空间条件对齐）**，全链路支持 `torch.compile` (Triton) 与 `CUDA Graphs` 静态图捕获。
+3. **实验解答原论文 §6 开放问题（Concurrent Shared-Decoder Co-Training）**：
+   - 针对原论文 §6 Limitations 中提出的开放问题（*“Whether concurrent training helps once the velocity-tracking reward also updates the decoder is untested”*），设计 **50% 五技能模仿 + 50% 全向速度 RL 双缓冲区并发协同微调（编码器 `lr=1.5e-4`，共享解码器 `lr=4e-5 ~ 5e-5`）**。
+   - 在 `walk1 + run1` **零横向移动参考数据**下，借助世界模型一阶解析梯度**自主涌现纯侧向螃蟹步态**（`+0.25 m/s` 侧移测试从冻结解码器的 `+0.010 m/s` 跃升至 **`+0.314 m/s`**），前向走/跑稳态 MAE 压至 **`< 2.6 cm/s`**，且原 5 类高动态动作保持 **100% 存活零遗忘**。
+4. **WBC 部署级架构解耦与 ONNX 实时性闭环**：
+   - 非对称特权学习：世界模型与 Critic 显式接收 33 维物理域随机化上下文 $\boldsymbol{\xi}$（地面摩擦系数、躯干质心偏移、关节编码器零偏），部署侧策略仅依赖 10 帧带噪本体观测并输出低刚度 PD 位置设定点（力矩代理）。
+   - 导出内嵌完整控制元数据与 `Term-Major -> Frame-Major` 历史重排算子的独立 ONNX 模型（`933 -> 29`），PyTorch/ONNXRuntime 最大误差 **`1.91e-6`**，CPU 单步推理耗时 **`0.47 ms`**（仅占 50 Hz / `20 ms` 控制周期预算的 **`2.35%`**）。
+
+---
+
+## 二、 实验结果与定量消融 (Quantitative Results)
+
+### 1. 可微世界模型开环多步推演误差剖析
+
+在 `walk1_subject1` 的 12 段直走与 12 段转弯片段上，从相同初始物理状态喂入完全一致的动作序列，对比 MuJoCo Warp 与世界模型 `Dynamics` 开环自回归预测的 14 刚体位置误差：
+
+| 运动片段类型 | 1 步误差 (`0.02 s`) | 8 步误差（训练窗口边界 `0.16 s`） | 32 步误差（想象视界边界 `0.64 s`） |
+| :--- | :---: | :---: | :---: |
+| **直走 (Straight)** | `0.15 cm` | `0.47 cm` | `4.67 cm` |
+| **转弯 (Turning)** | `0.13 cm` | `0.38 cm` | `3.90 cm` |
+
+![World Model Open-Loop Prediction Error](results/prediction.png)
+
+* **机理分析**：`MaxCoord` 表示预测根局部系下的 84 维刚体线速度与角速度增量，经半隐式积分与罗德里格斯旋转更新位姿并做根系重锚定，使多步自回归误差呈平滑二次累积（$O(t^2)$）而非指数发散，保证了 `H = 32` 步一阶解析梯度 BPTT 的数值稳定性。
+
+---
+
+### 2. 三阶下游速度控制消融对比（Distillation vs Frozen-Decoder RL vs Co-Trained RL）
+
+在 5 秒闭环阶跃响应测试中，统计最后 1 秒稳态实际速度均值与稳态 MAE：
+
+| 阶跃测试指令 | 1. 蒸馏基线 (Distillation) | 2. §4.5 真·RL（冻结 Decoder） | **3. §6 双接口协同微调 Decoder（Ours）** |
+| :--- | :---: | :---: | :---: |
+| **原地站立 `(0, 0, 0)`** | `+0.056 m/s` *(持续踏碎步)* | `+0.0016 m/s` *(MAE `0.002`)* | **`+0.0013 m/s`** *(MAE **`0.0013`**)* |
+| **常规前进 `+0.50 m/s`** | `+0.110 m/s` *(回归稀释)* | `+0.313 m/s` *(MAE `0.187`)* | **`+0.519 m/s`** *(MAE **`0.0230`**)* |
+| **快速奔跑 `+1.20 m/s`** | — | `+0.986 m/s` *(MAE `0.215`)* | **`+1.213 m/s`** *(MAE **`0.0254`**)* |
+| **纯左侧移 `+0.25 m/s`** *(零参考数据)* | `+0.030 m/s` *(伴随前窜)* | `+0.010 m/s` *(流形受限)* | **`+0.314 m/s`** *(MAE **`0.0641`**，涌现螃蟹步)* |
+| **原地左转 `+0.50 rad/s`** | `+0.260 rad/s` | `+0.421 rad/s` *(MAE `0.099`)* | **`+0.567 rad/s`** *(MAE **`0.0785`**)* |
+| **前进急停 `+0.50 → 0 m/s`** | `+0.040 m/s` | `+0.012 m/s` *(MAE `0.012`)* | **`-0.024 m/s`** *(MAE **`0.0235`**)* |
+
+![Three-Stage Velocity Control Ablation](results/velocity-3way-ablation.png)
+
+---
+
+### 3. 五类高动态全身动作追踪与协同微调零遗忘验证
+
+对 5 条不同接触动力学模式的 LAFAN1 动作分别执行 1,000 帧（20 秒）确定性闭环评估：
+
+| 动作片段 | 物理与控制难点 | 5 技能基座回报 / 局部误差 | **§6 协同微调后回报 / 局部误差** | 是否跌倒 |
+| :--- | :--- | :---: | :---: | :---: |
+| **`walk1_subject1`** | 行走、转身、倒退切换 | `0.9653` / `2.86 cm` | `0.9252` / `3.10 cm` | **0 跌倒** |
+| **`run1_subject5`** | 高速奔跑与急停变向 | `0.8370` / `5.21 cm` | `0.8175` / `5.11 cm` | **0 跌倒** |
+| **`dance1_subject1`** | 大幅度上肢协调与旋转 | `0.9144` / `2.93 cm` | **`0.9222`** / `3.07 cm` | **0 跌倒** |
+| **`jumps1_subject1`** | 连续腾空抛体与落地冲击 | `0.8527` / `3.33 cm` | `0.8434` / `3.71 cm` | **0 跌倒** |
+| **`fallAndGetUp3_subject1`** | **倒地翻滚、躯干/四肢撑地起身** | `0.7841` / `5.71 cm` | **`0.8077` / `5.19 cm`** | **0 跌倒** |
+
+![5-Skill Motion Tracking Preservation](results/five-skills-eval.png)
+
+![Five-Motion Training Curves](results/multi-motion-training.png)
+
+---
+
+### 4. 部署级 ONNX 导出与推理延迟基准 (`results/onnx/onnx_benchmark.json`)
+
+- **导出模型**：`results/onnx/policy_velocity_rl_g1.onnx`（`20.73 MB`，内嵌关节顺序、PD 刚度阻尼、动作缩放偏置与观测历史长度元数据）
+- **输入 / 输出维度**：`933` 维（Term-Major 10 帧本体历史 `930` 维 + 3 维速度指令 `[vx, vy, wz]`）→ `29` 维关节位置设定点 $q^{\text{sp}} = \alpha a_t + q^0$
+- **数值对齐精度**：`max |PyTorch - ONNXRuntime| = 1.91e-6`
+- **单步 CPU 推理耗时**：**`0.47 ms`**（仅占 Unitree G1 50 Hz 控制周期 `20.0 ms` 的 **`2.35%`**）
+
+---
+
+## 三、 代码结构说明 (Repository Structure)
+
+| 文件路径 | 功能说明 |
+| :--- | :--- |
+| `rl_velocity.py` | 论文 §4.5 真·RL 速度控制核心模块（表 A.4 10 帧历史条件编码器、表 A.6 可微速度追踪奖励与软跌倒终止、`RLVelocityWorldModelEnv`、`RLVelocityPolicyLearner`） |
+| `supermimic_rl_velocity_train.py` | 附录 B & G 冻结共享解码器版 RL 速度编码器训练脚本 |
+| `supermimic_joint_co_train.py` | 论文 §6 双缓冲区（50% 五技能模仿 + 50% 全向速度 RL）共享解码器协同微调脚本 |
+| `play_local.py` | 支持标准 `actor.pt` 与扩展 `actor_rl_vel.pt` 双任务热切换的 Viser 3D / Native 交互可视化脚本 |
+| `supermimic_full_benchmark.py` | 三阶速度消融评测、5 技能逐片段闭环打分及部署级 ONNX 导出与 CPU 延迟基准脚本 |
+| `record_showcase_gifs.py` | 基于 MuJoCo EGL 离屏渲染 + 32 步世界模型重影 + 实时遥测 HUD 的双场景 GIF/MP4 录制脚本 |
+| `supermimic_eval.py` | 世界模型 `1 ~ 32` 步同动作开环推演误差量化脚本 |
+| `supermimic_rl_velocity_eval.py` | §4.5 冻结解码器 RL 与蒸馏基线阶跃响应对比评测脚本 |
+| `supermimic_velocity_train.py` | 上游默认蒸馏式（Distillation）速度分支微调对照脚本 |
+
+---
+
+## 四、 环境依赖与快速复现 (Quickstart)
+
+本仓库扩展模块基于官方上游 [`HybridRobotics/supermimic`](https://github.com/HybridRobotics/supermimic) 与 [`HybridRobotics/mjlab_research`](https://github.com/HybridRobotics/mjlab_research) 构建。完成上游 `uv sync` 环境配置后，将本仓库置于工作区即可运行全部训练、评测与可视化流程：
+
+```bash
+# 1. 训练 §4.5 冻结共享解码器版 RL 速度编码器（Appendix B & G）
+uv run python supermimic_rl_velocity_train.py \
+  --checkpoint ./logs/SuperMimic-MaxCoord-G1/5skill_base \
+  --motions "./motions/multi/walk1_subject1.npz,./motions/multi/run1_subject5.npz" \
+  --output-dir ./logs/SuperMimic-MaxCoord-G1/rl_velocity_g1
+
+# 2. 运行 §6 双缓冲区共享解码器协同微调（涌现零参考数据侧向步态）
+uv run python supermimic_joint_co_train.py \
+  --rl-vel-ckpt ./logs/SuperMimic-MaxCoord-G1/rl_velocity_g1 \
+  --motion-ckpt ./logs/SuperMimic-MaxCoord-G1/5skill_base \
+  --motions "./motions/multi/*.npz" \
+  --output-dir ./logs/SuperMimic-MaxCoord-G1/joint_motion_vel_g1
+
+# 3. 执行全套定量消融评测与部署级 ONNX 导出
+uv run python supermimic_full_benchmark.py \
+  --joint-ckpt ./logs/SuperMimic-MaxCoord-G1/joint_motion_vel_g1 \
+  --base-ckpt ./logs/SuperMimic-MaxCoord-G1/5skill_base \
+  --motions "./motions/multi/*.npz" \
+  --results-dir ./results
+
+# 4. 启动 Viser 3D 实时全向遥操作与 32 步世界模型重影可视化 (http://localhost:8080)
+uv run python play_local.py SuperMimic-MaxCoord-G1 \
+  --checkpoint-dir ./logs/SuperMimic-MaxCoord-G1/joint_motion_vel_g1 \
+  --motion-file "./motions/multi/*.npz" \
+  --runner.actor-obs proprio \
+  --runner.history-length 10 \
+  --initial-task velocity \
+  --viewer viser \
+  --num-steps-rollout 32
+```
+
+---
+
+## 五、 致谢与引用 (Acknowledgements & Citation)
+
+本项目基于 Hybrid Robotics 团队开源的 [SuperMimic](https://github.com/HybridRobotics/supermimic) 框架以及 [LAFAN1 Retargeting Dataset](https://huggingface.co/datasets/lvhaidong/LAFAN1_Retargeting_Dataset) 进行复现与扩展研究：
+
+```bibtex
+@article{supermimic2026,
+  title   = {SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model},
+  journal = {arXiv preprint arXiv:2610.28480},
+  year    = {2026}
+}
+```
