@@ -109,6 +109,23 @@
 
 ---
 
+### 5. 破坏性机理微消融（H=32 BPTT 悬崖雅可比剖析与共享解码器潜流形漂移验证）
+
+为验证 *SuperMimic* 底层优化与我们 §6 协同微调方案的必要性，设计两组同初值破坏性微消融实验（`results/ablations/destructive_ablations.json`）：
+
+1. **`H = 32` 步 BPTT 悬崖梯度冲击与 `Muon + 双重裁剪` 分工机理**：
+   - 启用连续可微软跌倒终止（`soft_terminated` Sigmoid）时，跌倒边界处的生存折扣项 $\prod (1 - p_{\text{term}}) \gamma^H V_\psi(s_H)$ 会在 `32` 步反向传播中注入高达 **`27.40`** 的原始梯度范数（超出全局裁剪阈值 `1.0` 达 **`27×`**），且单权重梯度极值达 **`1.21`**（超出逐元素裁剪阈值 `0.10` 达 **`12×`**）。
+   - 隐藏层虽受 `Muon` 牛顿-舒尔茨正交化投影保护，但未参与 `Muon` 的线性输出层一旦移除 `1.0 / 0.1` 双重梯度裁剪，异常尖峰会直接冲击关节位置设定点并引发 MuJoCo 接触求解器线搜索饱和告警（`linesearch iterations limit reached`）；反之若将终止信号退化为不可导硬布尔截断（`detach`），姿态倾覆预警梯度瞬间归零，收敛回报显著受限。
+2. **解答 §6 为何“双缓冲区 + 低解码器学习率”缺一不可（潜流形漂移与灾难性遗忘）**：
+   - 若不设 50% 五技能回放锚点、直接以常规学习率（`dec_lr = 5e-4`）单跑速度 RL 放开共享解码器，仅需 **450 步（约 75 秒）** 就会发生剧烈的**潜流形漂移（Latent Manifold Drift）**：
+     - 全身 5 项技能 14 刚体追踪误差全面恶化 **`2.4× ~ 2.9×`**（`walk1`: `2.86 → 7.16 cm`, `dance1`: `2.93 → 7.24 cm`, `jumps1`: `3.33 → 9.69 cm`）；
+     - 高动态技能直接崩溃跌倒（`run1` 在第 `356` 帧摔倒，归一化回报从 `0.837` 暴跌至 **`0.210`**；`fallAndGetUp3` 在第 `457` 帧撑起失败摔倒，回报从 `0.784` 暴跌至 **`0.303`**）。
+   - 对照之下，我们的 **50% 模仿锚点 + `dec_lr = 4e-5` 差异化微调** 在解锁 `+0.314 m/s` 零参考数据螃蟹步的同时，实现了 **5/5 技能零跌倒、零遗忘**。
+
+![Destructive Micro-Ablations](results/ablations/destructive_ablations.png)
+
+---
+
 ## 三、 代码结构说明 (Repository Structure)
 
 | 文件路径 | 功能说明 |
@@ -117,6 +134,7 @@
 | `supermimic_rl_velocity_train.py` | 附录 B & G 冻结共享解码器版 RL 速度编码器训练脚本 |
 | `supermimic_joint_co_train.py` | 论文 §6 双缓冲区（50% 五技能模仿 + 50% 全向速度 RL）共享解码器协同微调脚本 |
 | `sim2sim_onnx_stress_test.py` | **零 PyTorch 纯 `mujoco + onnxruntime` 跨求解器（500Hz C-MuJoCo）四向推力冲击、黑冰打滑外推与执行器映射消融套件** |
+| `destructive_ablations.py` | **`H=32` BPTT 悬崖雅可比梯度裁剪消融与 §6 共享解码器灾难性遗忘对照实验脚本** |
 | `play_local.py` | 支持标准 `actor.pt` 与扩展 `actor_rl_vel.pt` 双任务热切换的 Viser 3D / Native 交互可视化脚本 |
 | `supermimic_full_benchmark.py` | 三阶速度消融评测、5 技能逐片段闭环打分及部署级 ONNX 导出与 CPU 延迟基准脚本 |
 | `record_showcase_gifs.py` | 基于 MuJoCo EGL 离屏渲染 + 32 步世界模型重影 + 实时遥测 HUD 的双场景 GIF/MP4 录制脚本 |
