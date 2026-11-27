@@ -84,12 +84,28 @@
 
 ---
 
-### 4. 部署级 ONNX 导出与推理延迟基准 (`results/onnx/onnx_benchmark.json`)
+### 4. 部署级 ONNX 导出与零 PyTorch 跨引擎 Sim-to-Sim 极限抗扰测试
 
-- **导出模型**：`results/onnx/policy_velocity_rl_g1.onnx`（`20.73 MB`，内嵌关节顺序、PD 刚度阻尼、动作缩放偏置与观测历史长度元数据）
+- **导出模型**：`results/onnx/policy_velocity_rl_g1.onnx`（`20.73 MB`，内嵌关节顺序、PD 刚度阻尼、动作缩放系数 $\alpha = 0.25\tau_{\max}/K_p$ 与观测历史长度元数据）
 - **输入 / 输出维度**：`933` 维（Term-Major 10 帧本体历史 `930` 维 + 3 维速度指令 `[vx, vy, wz]`）→ `29` 维关节位置设定点 $q^{\text{sp}} = \alpha a_t + q^0$
-- **数值对齐精度**：`max |PyTorch - ONNXRuntime| = 1.91e-6`
-- **单步 CPU 推理耗时**：**`0.47 ms`**（仅占 Unitree G1 50 Hz 控制周期 `20.0 ms` 的 **`2.35%`**）
+- **数值对齐与实时性**：`max |PyTorch - ONNXRuntime| = 1.91e-6`，CPU 单步推理耗时 **`0.47 ms`**（仅占 50 Hz 控制周期 `20.0 ms` 的 **`2.35%`**）
+
+#### 跨物理求解器（`200Hz` GPU MuJoCo Warp → `500Hz` CPU C-MuJoCo Newton Solver）零训练推力抗扰实测
+
+在不导入 `torch` 与训练框架的纯 `mujoco + onnxruntime` 独立闭环中（同时开启全部 4 通道实时 IMU / 编码器均匀传感器噪声），直接检验 *SuperMimic* **“训练期零随机外力推搡（Zero Push Perturbations）”** 策略的跨引擎泛化与抗冲击边界：
+
+| 测试项目 | 实测量化结果 (`results/sim2sim/sim2sim_report.json`) | 物理与控制机理结论 |
+| :--- | :--- | :--- |
+| **执行器序号映射陷阱消融** | 未做元数据重排：**`0.94 s` 剧烈倾覆（`71.3°`）**；按 ONNX `joint_names` 重排：**`100%` 稳态存活（最大倾角 `7.0°`）** | 验证了策略关节序与底层电机 XML 通道序解耦校验的工程必要性 |
+| **四向骨盆 `0.20 s` 脉冲推力极限** *(整机 `33.3 kg`)* | **前向 `+Fx`: `520 N` (`104 N·s`)** ｜ **右侧 `-Fy`: `480 N` (`96 N·s`)**<br>**左侧 `+Fy`: `400 N` (`80 N·s`)** ｜ **后向 `-Fx`: `360 N` (`72 N·s`)** | 训练期虽无随机 Push，但 §6 涌现的侧向步态原语与回放池边缘恢复分布赋予了极强的跨步卸力能力（可承受 `2.16 ~ 3.12 m/s` 瞬时速度突变） |
+| **超域黑冰极低摩擦外推** *(训练域 $\mu \in [0.30, 1.20]$)* | `μ = 0.25 / 0.18` 稳健行走；**`μ = 0.12`（低于训练下界 `2.5×`）仍 `100%` 存活（`+0.475 m/s`，倾角 `9.8°`）**；直至 `μ = 0.08` 才打滑失稳 | 10 帧本体历史隐式感知足端打滑角速率与关节跟踪残差，配合低刚度 PD 顺应性实现超域防滑 |
+
+| **Sim-to-Sim 10s 连续抗扰实录（260N 侧推跨步恢复 → `μ=0.14` 黑冰螃蟹步 → 260N 后推稳立）** |
+| :---: |
+| ![Pure ONNX Sim-to-Sim Push and Ice Stress Test](results/gifs/sim2sim_push_ice_recovery.gif) |
+| 📁 HD Video: [sim2sim_push_ice_recovery.mp4](results/gifs/sim2sim_push_ice_recovery.mp4) |
+
+![Sim-to-Sim Stress Benchmark](results/sim2sim/sim2sim_stress_benchmark.png)
 
 ---
 
@@ -100,6 +116,7 @@
 | `rl_velocity.py` | 论文 §4.5 真·RL 速度控制核心模块（表 A.4 10 帧历史条件编码器、表 A.6 可微速度追踪奖励与软跌倒终止、`RLVelocityWorldModelEnv`、`RLVelocityPolicyLearner`） |
 | `supermimic_rl_velocity_train.py` | 附录 B & G 冻结共享解码器版 RL 速度编码器训练脚本 |
 | `supermimic_joint_co_train.py` | 论文 §6 双缓冲区（50% 五技能模仿 + 50% 全向速度 RL）共享解码器协同微调脚本 |
+| `sim2sim_onnx_stress_test.py` | **零 PyTorch 纯 `mujoco + onnxruntime` 跨求解器（500Hz C-MuJoCo）四向推力冲击、黑冰打滑外推与执行器映射消融套件** |
 | `play_local.py` | 支持标准 `actor.pt` 与扩展 `actor_rl_vel.pt` 双任务热切换的 Viser 3D / Native 交互可视化脚本 |
 | `supermimic_full_benchmark.py` | 三阶速度消融评测、5 技能逐片段闭环打分及部署级 ONNX 导出与 CPU 延迟基准脚本 |
 | `record_showcase_gifs.py` | 基于 MuJoCo EGL 离屏渲染 + 32 步世界模型重影 + 实时遥测 HUD 的双场景 GIF/MP4 录制脚本 |

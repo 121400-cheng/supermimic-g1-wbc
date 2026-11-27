@@ -1,0 +1,389 @@
+{
+  "physics_engine": "Standard CPU C-MuJoCo (Newton solver, 500 Hz / dt=0.002s, 10x decimation -> 50 Hz ONNX)",
+  "pytorch_imported": false,
+  "actuator_mapping_ablation": {
+    "unmapped_direct_ctrl": {
+      "survived": false,
+      "fall_time_s": 0.94,
+      "max_tilt_deg": 71.28
+    },
+    "onnx_metadata_mapped": {
+      "survived": true,
+      "max_tilt_deg": 7.01
+    }
+  },
+  "cross_solver_omnidirectional": {
+    "Forward Walk (+0.80 m/s)": {
+      "target": 0.8,
+      "achieved": 0.8558,
+      "mae": 0.0558,
+      "survived": true
+    },
+    "Lateral Crab-Walk (+0.30 m/s)": {
+      "target": 0.3,
+      "achieved": 0.3431,
+      "mae": 0.0431,
+      "survived": true
+    },
+    "In-Place Spin (+0.60 rad/s)": {
+      "target": 0.6,
+      "achieved": 0.6454,
+      "mae": 0.0454,
+      "survived": true
+    }
+  },
+  "pelvis_impulse_push_sweep_0p2s": {
+    "Left (+Fy)": {
+      "max_survivable_force_N": 400,
+      "max_survivable_impulse_Ns": 80.0,
+      "equivalent_delta_v_ms": 2.4,
+      "peak_tilt_at_limit_deg": 28.71,
+      "sweep": {
+        "80": {
+          "survived": true,
+          "max_tilt_deg": 7.76,
+          "fall_time_s": 6.0
+        },
+        "120": {
+          "survived": true,
+          "max_tilt_deg": 12.44,
+          "fall_time_s": 6.0
+        },
+        "160": {
+          "survived": true,
+          "max_tilt_deg": 17.95,
+          "fall_time_s": 6.0
+        },
+        "200": {
+          "survived": true,
+          "max_tilt_deg": 16.31,
+          "fall_time_s": 6.0
+        },
+        "240": {
+          "survived": true,
+          "max_tilt_deg": 17.0,
+          "fall_time_s": 6.0
+        },
+        "280": {
+          "survived": true,
+          "max_tilt_deg": 18.5,
+          "fall_time_s": 6.0
+        },
+        "320": {
+          "survived": true,
+          "max_tilt_deg": 20.87,
+          "fall_time_s": 6.0
+        },
+        "360": {
+          "survived": true,
+          "max_tilt_deg": 28.21,
+          "fall_time_s": 6.0
+        },
+        "400": {
+          "survived": true,
+          "max_tilt_deg": 28.71,
+          "fall_time_s": 6.0
+        },
+        "440": {
+          "survived": false,
+          "max_tilt_deg": 57.46,
+          "fall_time_s": 2.82
+        },
+        "480": {
+          "survived": false,
+          "max_tilt_deg": 73.44,
+          "fall_time_s": 2.68
+        },
+        "520": {
+          "survived": false,
+          "max_tilt_deg": 64.78,
+          "fall_time_s": 2.62
+        },
+        "560": {
+          "survived": false,
+          "max_tilt_deg": 54.19,
+          "fall_time_s": 2.56
+        },
+        "600": {
+          "survived": false,
+          "max_tilt_deg": 49.36,
+          "fall_time_s": 2.52
+        }
+      }
+    },
+    "Right (-Fy)": {
+      "max_survivable_force_N": 480,
+      "max_survivable_impulse_Ns": 96.0,
+      "equivalent_delta_v_ms": 2.879,
+      "peak_tilt_at_limit_deg": 40.74,
+      "sweep": {
+        "80": {
+          "survived": true,
+          "max_tilt_deg": 7.22,
+          "fall_time_s": 6.0
+        },
+        "120": {
+          "survived": true,
+          "max_tilt_deg": 7.5,
+          "fall_time_s": 6.0
+        },
+        "160": {
+          "survived": true,
+          "max_tilt_deg": 7.73,
+          "fall_time_s": 6.0
+        },
+        "200": {
+          "survived": true,
+          "max_tilt_deg": 16.15,
+          "fall_time_s": 6.0
+        },
+        "240": {
+          "survived": true,
+          "max_tilt_deg": 21.06,
+          "fall_time_s": 6.0
+        },
+        "280": {
+          "survived": true,
+          "max_tilt_deg": 20.97,
+          "fall_time_s": 6.0
+        },
+        "320": {
+          "survived": true,
+          "max_tilt_deg": 22.39,
+          "fall_time_s": 6.0
+        },
+        "360": {
+          "survived": true,
+          "max_tilt_deg": 25.19,
+          "fall_time_s": 6.0
+        },
+        "400": {
+          "survived": true,
+          "max_tilt_deg": 28.54,
+          "fall_time_s": 6.0
+        },
+        "440": {
+          "survived": true,
+          "max_tilt_deg": 31.59,
+          "fall_time_s": 6.0
+        },
+        "480": {
+          "survived": true,
+          "max_tilt_deg": 40.74,
+          "fall_time_s": 6.0
+        },
+        "520": {
+          "survived": false,
+          "max_tilt_deg": 52.77,
+          "fall_time_s": 2.72
+        },
+        "560": {
+          "survived": false,
+          "max_tilt_deg": 67.12,
+          "fall_time_s": 2.6
+        },
+        "600": {
+          "survived": false,
+          "max_tilt_deg": 71.07,
+          "fall_time_s": 2.56
+        }
+      }
+    },
+    "Forward (+Fx)": {
+      "max_survivable_force_N": 520,
+      "max_survivable_impulse_Ns": 104.0,
+      "equivalent_delta_v_ms": 3.119,
+      "peak_tilt_at_limit_deg": 27.97,
+      "sweep": {
+        "80": {
+          "survived": true,
+          "max_tilt_deg": 7.98,
+          "fall_time_s": 6.0
+        },
+        "120": {
+          "survived": true,
+          "max_tilt_deg": 8.52,
+          "fall_time_s": 6.0
+        },
+        "160": {
+          "survived": true,
+          "max_tilt_deg": 8.94,
+          "fall_time_s": 6.0
+        },
+        "200": {
+          "survived": true,
+          "max_tilt_deg": 9.34,
+          "fall_time_s": 6.0
+        },
+        "240": {
+          "survived": true,
+          "max_tilt_deg": 9.83,
+          "fall_time_s": 6.0
+        },
+        "280": {
+          "survived": true,
+          "max_tilt_deg": 10.34,
+          "fall_time_s": 6.0
+        },
+        "320": {
+          "survived": true,
+          "max_tilt_deg": 10.46,
+          "fall_time_s": 6.0
+        },
+        "360": {
+          "survived": true,
+          "max_tilt_deg": 10.7,
+          "fall_time_s": 6.0
+        },
+        "400": {
+          "survived": true,
+          "max_tilt_deg": 10.92,
+          "fall_time_s": 6.0
+        },
+        "440": {
+          "survived": true,
+          "max_tilt_deg": 13.56,
+          "fall_time_s": 6.0
+        },
+        "480": {
+          "survived": true,
+          "max_tilt_deg": 14.88,
+          "fall_time_s": 6.0
+        },
+        "520": {
+          "survived": true,
+          "max_tilt_deg": 27.97,
+          "fall_time_s": 6.0
+        },
+        "560": {
+          "survived": false,
+          "max_tilt_deg": 77.62,
+          "fall_time_s": 3.2
+        },
+        "600": {
+          "survived": false,
+          "max_tilt_deg": 79.86,
+          "fall_time_s": 2.86
+        }
+      }
+    },
+    "Backward (-Fx)": {
+      "max_survivable_force_N": 360,
+      "max_survivable_impulse_Ns": 72.0,
+      "equivalent_delta_v_ms": 2.16,
+      "peak_tilt_at_limit_deg": 22.77,
+      "sweep": {
+        "80": {
+          "survived": true,
+          "max_tilt_deg": 7.75,
+          "fall_time_s": 6.0
+        },
+        "120": {
+          "survived": true,
+          "max_tilt_deg": 8.42,
+          "fall_time_s": 6.0
+        },
+        "160": {
+          "survived": true,
+          "max_tilt_deg": 9.1,
+          "fall_time_s": 6.0
+        },
+        "200": {
+          "survived": true,
+          "max_tilt_deg": 9.78,
+          "fall_time_s": 6.0
+        },
+        "240": {
+          "survived": true,
+          "max_tilt_deg": 11.79,
+          "fall_time_s": 6.0
+        },
+        "280": {
+          "survived": true,
+          "max_tilt_deg": 14.26,
+          "fall_time_s": 6.0
+        },
+        "320": {
+          "survived": true,
+          "max_tilt_deg": 17.25,
+          "fall_time_s": 6.0
+        },
+        "360": {
+          "survived": true,
+          "max_tilt_deg": 22.77,
+          "fall_time_s": 6.0
+        },
+        "400": {
+          "survived": false,
+          "max_tilt_deg": 53.5,
+          "fall_time_s": 2.84
+        },
+        "440": {
+          "survived": false,
+          "max_tilt_deg": 71.61,
+          "fall_time_s": 2.5
+        },
+        "480": {
+          "survived": false,
+          "max_tilt_deg": 72.04,
+          "fall_time_s": 2.46
+        },
+        "520": {
+          "survived": false,
+          "max_tilt_deg": 69.03,
+          "fall_time_s": 2.44
+        },
+        "560": {
+          "survived": false,
+          "max_tilt_deg": 66.72,
+          "fall_time_s": 2.42
+        },
+        "600": {
+          "survived": false,
+          "max_tilt_deg": 63.93,
+          "fall_time_s": 2.4
+        }
+      }
+    }
+  },
+  "black_ice_friction_extrapolation": {
+    "0.60": {
+      "survived": true,
+      "steady_vx": 0.605,
+      "max_tilt_deg": 7.44,
+      "fall_time_s": 6.0
+    },
+    "0.35": {
+      "survived": true,
+      "steady_vx": 0.604,
+      "max_tilt_deg": 7.44,
+      "fall_time_s": 6.0
+    },
+    "0.25": {
+      "survived": true,
+      "steady_vx": 0.615,
+      "max_tilt_deg": 7.79,
+      "fall_time_s": 6.0
+    },
+    "0.18": {
+      "survived": true,
+      "steady_vx": 0.589,
+      "max_tilt_deg": 8.08,
+      "fall_time_s": 6.0
+    },
+    "0.12": {
+      "survived": true,
+      "steady_vx": 0.475,
+      "max_tilt_deg": 9.82,
+      "fall_time_s": 6.0
+    },
+    "0.08": {
+      "survived": false,
+      "steady_vx": 0.0,
+      "max_tilt_deg": 60.24,
+      "fall_time_s": 4.18
+    }
+  },
+  "showcase_gif": "results/gifs/sim2sim_push_ice_recovery.gif",
+  "showcase_gif_mb": 6.16
+}
