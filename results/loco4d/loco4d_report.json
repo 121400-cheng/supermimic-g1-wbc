@@ -1,0 +1,132 @@
+{
+  "onnx_file": "results/onnx/policy_loco4d_g1.onnx",
+  "onnx_input_dim": 934,
+  "step_response_4d": {
+    "stand_tall_0p76": {
+      "target_cmd": [
+        0.0,
+        0.0,
+        0.0,
+        0.76
+      ],
+      "steady_vx": -0.0392,
+      "steady_vy": -0.0052,
+      "steady_h": 0.7391,
+      "height_mae_cm": 2.32
+    },
+    "squat_mid_0p60": {
+      "target_cmd": [
+        0.0,
+        0.0,
+        0.0,
+        0.6
+      ],
+      "steady_vx": -0.0012,
+      "steady_vy": 0.0147,
+      "steady_h": 0.5791,
+      "height_mae_cm": 2.0
+    },
+    "squat_deep_0p48": {
+      "target_cmd": [
+        0.0,
+        0.0,
+        0.0,
+        0.48
+      ],
+      "steady_vx": 0.0013,
+      "steady_vy": 0.0066,
+      "steady_h": 0.478,
+      "height_mae_cm": 0.21
+    },
+    "duck_walk_0p50": {
+      "target_cmd": [
+        0.5,
+        0.0,
+        0.0,
+        0.5
+      ],
+      "steady_vx": 0.502,
+      "steady_vy": 0.087,
+      "steady_h": 0.5041,
+      "height_mae_cm": 0.58
+    },
+    "crouch_crab_0p28": {
+      "target_cmd": [
+        0.0,
+        0.28,
+        0.0,
+        0.52
+      ],
+      "steady_vx": -0.0351,
+      "steady_vy": 0.3517,
+      "steady_h": 0.5016,
+      "height_mae_cm": 1.8
+    },
+    "sine_wave_walk": {
+      "target_cmd": [
+        0.45,
+        0.0,
+        0.0,
+        0.7189949493661167
+      ],
+      "steady_vx": 0.3814,
+      "steady_vy": -0.0063,
+      "steady_h": 0.7172,
+      "height_mae_cm": 2.86
+    }
+  },
+  "physical_low_gate_comparison_z1p055m": {
+    "baseline_3d_velocity": {
+      "survived": true,
+      "fall_time_s": 10.0,
+      "max_x_reached_m": 1.1,
+      "cleared_gate_x_gt_1p8m": false,
+      "beam_collision_steps": 170,
+      "min_pelvis_height_m": 0.7551,
+      "min_head_top_z_under_gate_m": 1.2408
+    },
+    "ours_4d_loco_height": {
+      "survived": true,
+      "fall_time_s": 10.0,
+      "max_x_reached_m": 2.328,
+      "cleared_gate_x_gt_1p8m": true,
+      "beam_collision_steps": 0,
+      "min_pelvis_height_m": 0.4777,
+      "min_head_top_z_under_gate_m": 0.9455
+    }
+  },
+  "five_skill_preservation": {
+    "dance1_subject1": {
+      "survived_frames": 1000,
+      "failed": false,
+      "normalized_return": 0.9416,
+      "mean_body_error_cm": 3.15
+    },
+    "fallAndGetUp3_subject1": {
+      "survived_frames": 1000,
+      "failed": false,
+      "normalized_return": 0.8029,
+      "mean_body_error_cm": 5.7
+    },
+    "jumps1_subject1": {
+      "survived_frames": 1000,
+      "failed": false,
+      "normalized_return": 0.8495,
+      "mean_body_error_cm": 3.63
+    },
+    "run1_subject5": {
+      "survived_frames": 1000,
+      "failed": false,
+      "normalized_return": 0.7695,
+      "mean_body_error_cm": 5.41
+    },
+    "walk1_subject1": {
+      "survived_frames": 1000,
+      "failed": false,
+      "normalized_return": 0.9268,
+      "mean_body_error_cm": 2.95
+    }
+  },
+  "showcase_gif": "results/gifs/loco4d_duck_walk_gate.gif",
+  "showcase_gif_mb": 4.75
+}

@@ -1,15 +1,18 @@
 # SuperMimic: Omnidirectional RL Whole-Body Control & Shared-Decoder Co-Training (Unitree G1)
 
-> **Single-GPU reproduction and algorithmic extension of CoRL 2026 *SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model* (`arXiv:2610.28480`) on Unitree G1 (29-DoF): implementing the unreleased §4.5 RL Velocity Interface, resolving the paper's §6 Open Question via dual-buffer shared-decoder co-adaptation (emergent zero-reference lateral crab-walking), and exporting a 50Hz deployment-ready ONNX controller.**
+> **Single-GPU reproduction and algorithmic extension of CoRL 2026 *SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model* (`arXiv:2610.28480`) on Unitree G1 (29-DoF): implementing the unreleased §4.5 RL Velocity Interface, resolving the paper's §6 Open Question via dual-buffer shared-decoder co-adaptation, extending to a novel 4D `[vx, vy, wz, h_pelvis]` Crouch-Locomotion WBC interface for low-clearance obstacle traversal, and validating 50Hz ONNX deployment under 520N external impulse pushes & black-ice slip.**
 
 ---
 
-## 🎬 Closed-Loop Demonstrations (MuJoCo Warp + 32-Step World-Model Ghost)
+## 🎬 Closed-Loop Demonstrations (2×2 Showcase Matrix)
 
-| **Demo A: Omnidirectional RL Velocity Control (Sec. 6 Co-Trained)**<br>*Stand → `1.2 m/s` Run → **Zero-Ref-Data `+0.35 m/s` Lateral Crab-Walk** → Spin → Stop* | **Demo B: Single-Model Acrobatic Tracking + 32-Step WM Ghost**<br>*`fallAndGetUp3` Floor Recovery → `jumps1` Dynamic Jumps & Compliant Landing* |
+| **Demo A: Omnidirectional RL Velocity (Sec. 6 Co-Trained)**<br>*Stand → `1.2 m/s` Run → **Zero-Ref `+0.35 m/s` Crab-Walk** → Spin → Stop* | **Demo B: Single-Model Acrobatic Tracking + 32-Step WM Ghost**<br>*`fallAndGetUp3` Floor Recovery → `jumps1` Dynamic Jumps & Landing* |
 | :---: | :---: |
 | ![Omnidirectional RL Velocity Control](results/gifs/omnidirectional_velocity_control.gif) | ![Acrobatic Multi-Skill Whole-Body Tracking](results/gifs/acrobatic_5skill_wm_ghost.gif) |
 | 📁 HD Video: [omnidirectional_velocity_control.mp4](results/gifs/omnidirectional_velocity_control.mp4) | 📁 HD Video: [acrobatic_5skill_wm_ghost.mp4](results/gifs/acrobatic_5skill_wm_ghost.mp4) |
+| **Demo C: 4D `[vx, vy, wz, h_pelvis]` Low-Clearance Gate Traversal**<br>*Approach `0.76m` → **`0.48m` Duck-Walk Under `1.05m` Solid Beam** → Crouch Crab-Walk* | **Demo D: Pure-ONNX 500Hz C-MuJoCo Push & Black-Ice Stress**<br>*`260 N` Lateral Pelvis Shove → `μ=0.14` Black-Ice Crab-Walk → `260 N` Rear Shove* |
+| ![4D Duck-Walk Under Low Gate](results/gifs/loco4d_duck_walk_gate.gif) | ![Pure ONNX Sim-to-Sim Push and Ice Stress Test](results/gifs/sim2sim_push_ice_recovery.gif) |
+| 📁 HD Video: [loco4d_duck_walk_gate.mp4](results/gifs/loco4d_duck_walk_gate.mp4) | 📁 HD Video: [sim2sim_push_ice_recovery.mp4](results/gifs/sim2sim_push_ice_recovery.mp4) |
 
 > **Visualizing the Differentiable World Model**: The solid robot is simulated in **MuJoCo Warp** (`200 Hz` physics / `50 Hz` control). The **translucent blue-purple ghost (`32-Step World-Model Ghost`)** is rolled out purely inside the learned neural dynamics model $f_\omega$ in closed loop with the policy for `32` steps (`0.64 s`) without simulator resets between horizons—staying tightly aligned even through floor push-ups and aerial jumps.
 
@@ -126,16 +129,34 @@
 
 ---
 
+### 6. 原论文之外的全新任务接口扩展：4D 全向速度 + 连续骨盆高度控制 `[vx, vy, wz, h_pelvis]`
+
+在论文仅有的 3D 速度控制之外，进一步验证共享运动先验架构的**零样本任务接口可扩展性**：通过外科手术式热启动（将第 4 维高度通道输入列零初始化插入已训练 3D 编码器）+ 1,500 步双缓冲协同训练（仅耗时约 **6 分钟**），构建支持 **`h_pelvis ∈ [0.46 m, 0.78 m]` 连续无级深蹲与全向移动解耦**的 4D 全身控制器（导出 `results/onnx/policy_loco4d_g1.onnx`，`934 -> 29`）：
+
+| 4D 控制模式与实体限高门测试 (`results/loco4d/loco4d_report.json`) | 目标指令 `[vx, vy, wz, h_cmd]` | 实测稳态表现与物理通关结果 |
+| :--- | :---: | :--- |
+| **原地极深蹲 (Deep Squat)** | `[0.00, 0.00, 0.00, 0.48 m]` | 实际骨盆高度 **`0.478 m`**（稳态高度误差仅 **`0.21 cm`**） |
+| **深蹲前进鸭子步 (Forward Duck-Walk)** | `[+0.50, 0.00, 0.00, 0.50 m]` | 实际前向速度 **`+0.502 m/s`**，骨盆高度 **`0.504 m`**（高度误差 **`0.58 cm`**） |
+| **深蹲横向螃蟹步 (Crouch Crab-Walk)** | `[0.00, +0.28, 0.00, 0.52 m]` | 实际横移速度 **`+0.352 m/s`**，骨盆高度 **`0.502 m`**（高度误差 **`1.80 cm`**） |
+| **行进间连续正弦起伏 (Sine Pelvis Surfing)** | `[+0.45, 0.00, 0.00, 0.48↔0.76 m]` | 边以 `+0.381 m/s` 稳定前行，边连续跟踪 `28 cm` 幅度骨盆正弦升降（MAE **`2.86 cm`**），且原 5 项高动态技能保持 **`1000/1000` 帧 0 跌倒** |
+| **`1.055 m` 实体钢梁限高门碰撞测试** *(直立头顶 `1.28 m`)* | **3D 基线 vs 4D 控制器** | **3D 基线**：头部硬撞横梁 **`170` 步** 被死死卡在门前（`max_x = 1.10 m`）；<br>**4D 控制器**：门前自主下潜至头顶 **`0.946 m`**（留出 `11 cm` 安全余量），**`0` 碰撞丝滑钻过横梁**（`max_x = 2.33 m`）并衔接深蹲螃蟹步与起立恢复！ |
+
+![4D Whole-Body Locomotion-Height Benchmark](results/loco4d/loco4d_benchmark.png)
+
+---
+
 ## 三、 代码结构说明 (Repository Structure)
 
 | 文件路径 | 功能说明 |
 | :--- | :--- |
 | `rl_velocity.py` | 论文 §4.5 真·RL 速度控制核心模块（表 A.4 10 帧历史条件编码器、表 A.6 可微速度追踪奖励与软跌倒终止、`RLVelocityWorldModelEnv`、`RLVelocityPolicyLearner`） |
+| `loco4d_wbc.py` | **全新扩展的 4D `[vx, vy, wz, h_pelvis]` 全向蹲走全身控制模块（含外科手术式 3D→4D 权重热启动、躯干防前倾深蹲奖励与 `0.26m` 软终止下界）** |
+| `supermimic_loco4d_train_and_eval.py` | **4D 全向+高度双缓冲协同训练、4D ONNX 导出及 `500Hz C-MuJoCo` 实体限高门钻杆评测录制一体化脚本** |
 | `supermimic_rl_velocity_train.py` | 附录 B & G 冻结共享解码器版 RL 速度编码器训练脚本 |
 | `supermimic_joint_co_train.py` | 论文 §6 双缓冲区（50% 五技能模仿 + 50% 全向速度 RL）共享解码器协同微调脚本 |
-| `sim2sim_onnx_stress_test.py` | **零 PyTorch 纯 `mujoco + onnxruntime` 跨求解器（500Hz C-MuJoCo）四向推力冲击、黑冰打滑外推与执行器映射消融套件** |
-| `destructive_ablations.py` | **`H=32` BPTT 悬崖雅可比梯度裁剪消融与 §6 共享解码器灾难性遗忘对照实验脚本** |
-| `play_local.py` | 支持标准 `actor.pt` 与扩展 `actor_rl_vel.pt` 双任务热切换的 Viser 3D / Native 交互可视化脚本 |
+| `sim2sim_onnx_stress_test.py` | 零 PyTorch 纯 `mujoco + onnxruntime` 跨求解器（500Hz C-MuJoCo）四向推力冲击、黑冰打滑外推与执行器映射消融套件 |
+| `destructive_ablations.py` | `H=32` BPTT 悬崖雅可比梯度裁剪消融与 §6 共享解码器灾难性遗忘对照实验脚本 |
+| `play_local.py` | 支持标准 `actor.pt`、3D `actor_rl_vel.pt` 与 **4D `actor_loco4d.pt`（含骨盆高度滑块）** 热切换的 Viser 3D / Native 交互脚本 |
 | `supermimic_full_benchmark.py` | 三阶速度消融评测、5 技能逐片段闭环打分及部署级 ONNX 导出与 CPU 延迟基准脚本 |
 | `record_showcase_gifs.py` | 基于 MuJoCo EGL 离屏渲染 + 32 步世界模型重影 + 实时遥测 HUD 的双场景 GIF/MP4 录制脚本 |
 | `supermimic_eval.py` | 世界模型 `1 ~ 32` 步同动作开环推演误差量化脚本 |
