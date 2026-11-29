@@ -1,0 +1,102 @@
+{
+  "onnx_file": "results/onnx/policy_locomanip_g1.onnx",
+  "onnx_input_dim": 948,
+  "learned_arm_ff_gain_mean": 0.3759,
+  "coupled_scenarios_500hz_c_mujoco": {
+    "Wave + Crouch Crab-Walk": {
+      "survived": true,
+      "fall_time_s": 5.0,
+      "steady_vx": -0.0417,
+      "steady_vy": 0.1836,
+      "steady_wz": 0.1045,
+      "steady_h": 0.4987,
+      "mean_arm_mae_deg": 3.25,
+      "mean_pitch_deg": -0.98
+    },
+    "Box-Carry + Duck-Walk": {
+      "survived": true,
+      "fall_time_s": 5.0,
+      "steady_vx": 0.3245,
+      "steady_vy": -0.0693,
+      "steady_wz": -0.0147,
+      "steady_h": 0.5042,
+      "mean_arm_mae_deg": 1.38,
+      "mean_pitch_deg": -4.8
+    },
+    "Wide T-Pose + Spin": {
+      "survived": true,
+      "fall_time_s": 5.0,
+      "steady_vx": 0.0322,
+      "steady_vy": -0.0403,
+      "steady_wz": 0.8052,
+      "steady_h": 0.7289,
+      "mean_arm_mae_deg": 1.32,
+      "mean_pitch_deg": 2.73
+    },
+    "Dance Arms + Walk": {
+      "survived": true,
+      "fall_time_s": 5.0,
+      "steady_vx": 0.4924,
+      "steady_vy": -0.0065,
+      "steady_wz": 0.0028,
+      "steady_h": 0.7352,
+      "mean_arm_mae_deg": 4.18,
+      "mean_pitch_deg": -2.71
+    }
+  },
+  "handheld_payload_sweep_0_to_8kg": {
+    "0.0kg": {
+      "survived": true,
+      "fall_time_s": 5.0,
+      "steady_vx": 0.2768,
+      "steady_vy": -0.0699,
+      "steady_wz": -0.0015,
+      "steady_h": 0.5037,
+      "mean_arm_mae_deg": 1.38,
+      "mean_pitch_deg": -4.4
+    },
+    "2.0kg": {
+      "survived": true,
+      "fall_time_s": 5.0,
+      "steady_vx": 0.1924,
+      "steady_vy": -0.1163,
+      "steady_wz": 0.013,
+      "steady_h": 0.495,
+      "mean_arm_mae_deg": 4.5,
+      "mean_pitch_deg": -0.47
+    },
+    "4.0kg": {
+      "survived": true,
+      "fall_time_s": 5.0,
+      "steady_vx": 0.1135,
+      "steady_vy": -0.1107,
+      "steady_wz": 0.0005,
+      "steady_h": 0.4863,
+      "mean_arm_mae_deg": 5.96,
+      "mean_pitch_deg": 1.81
+    },
+    "6.0kg": {
+      "survived": true,
+      "fall_time_s": 5.0,
+      "steady_vx": 0.0639,
+      "steady_vy": -0.1019,
+      "steady_wz": 0.003,
+      "steady_h": 0.4735,
+      "mean_arm_mae_deg": 7.17,
+      "mean_pitch_deg": 4.33
+    },
+    "8.0kg": {
+      "survived": false,
+      "fall_time_s": 2.92,
+      "steady_vx": 0.9455,
+      "steady_vy": 0.1634,
+      "steady_wz": -0.2633,
+      "steady_h": 0.5186,
+      "mean_arm_mae_deg": 11.52,
+      "mean_pitch_deg": 48.43
+    }
+  },
+  "showcase_10s_survived": true,
+  "showcase_gif": "results/gifs/locomanip_upper_lower_decoupled.gif",
+  "showcase_gif_mb": 5.09
+}

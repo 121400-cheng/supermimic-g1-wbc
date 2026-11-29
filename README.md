@@ -145,13 +145,36 @@
 
 ---
 
+### 7. 上下肢解耦全身移动操作接口扩展：18D Loco-Manipulation WBC (`4D 全向蹲走 + 14D 双臂任意目标`)
+
+面向人形机器人核心具身场景（边蹲走边搬运箱体、挥手交互、全身遥操作），将任务接口进一步从 4D 扩展至 **18D `[vx, vy, wz, h_pelvis, q_arm_14d]`**（[locomanip_wbc.py](locomanip_wbc.py)，导出独立部署模型 `results/onnx/policy_locomanip_g1.onnx`，`948 -> 29`），结合**可学习关节前馈增益 + 共享解码器动态重力/负载残差补偿**，让双腿与腰部主动补偿上肢大幅度非对称摆动及手持重物引起的质心偏移：
+
+| 500Hz C-MuJoCo 上下肢耦合与手持负重测试 (`results/locomanip/locomanip_report.json`) | 双臂 14-DoF 平均误差 (MAE) | 下半身稳态跟踪与物理极限表现 |
+| :--- | :---: | :--- |
+| **深蹲螃蟹步 (`0.52 m`) + 1.6Hz 举手挥臂** | **`3.25°`** | 骨盆稳在 `0.499 m` 横向蟹行，单臂高举快速摆动下躯干倾角仅 `-0.98°` |
+| **前伸抱箱姿态 + 深蹲鸭子步 (`0.52 m`)** | **`1.38°`** | 前向稳步推进（`+0.325 m/s`），骨盆稳在 **`0.504 m`** |
+| **双臂大展幅 T-Pose + 原地高速旋转 (`+0.80 rad/s`)** | **`1.32°`** | 实际旋转角速度 **`+0.805 rad/s`**，克服双臂平举最大转动惯量保持稳健旋转 |
+| **LAFAN1 舞蹈上肢移植 + 指令直行 (`+0.50 m/s`)** | **`4.18°`** | 下半身精准执行 **`+0.492 m/s`** 直走指令，上半身同步复现大幅度舞蹈手势 |
+| **未见手持货箱负重极限扫描 (`0 ~ 8 kg` 绑于双腕)** | **`1.38° → 7.17°`** | **`0 / 2 / 4 / 6 kg` 全程存活**并完成深蹲行走（腰髋自动产生 `-4.4° → +4.3°` 俯仰配平）；`8 kg` 精准触及 `5020` 肩关节电机 `25 N·m` 额定力矩物理上限 |
+
+| **18D 上下肢解耦实录：深蹲螃蟹步高举挥手 → 手持 `4.0 kg` 金色货箱深蹲行走 → T-Pose 原地旋转** |
+| :---: |
+| ![18D Decoupled Loco-Manipulation WBC](results/gifs/locomanip_upper_lower_decoupled.gif) |
+| 📁 HD Video: [locomanip_upper_lower_decoupled.mp4](results/gifs/locomanip_upper_lower_decoupled.mp4) |
+
+![18D Loco-Manipulation Benchmark](results/locomanip/locomanip_benchmark.png)
+
+---
+
 ## 三、 代码结构说明 (Repository Structure)
 
 | 文件路径 | 功能说明 |
 | :--- | :--- |
 | `rl_velocity.py` | 论文 §4.5 真·RL 速度控制核心模块（表 A.4 10 帧历史条件编码器、表 A.6 可微速度追踪奖励与软跌倒终止、`RLVelocityWorldModelEnv`、`RLVelocityPolicyLearner`） |
-| `loco4d_wbc.py` | **全新扩展的 4D `[vx, vy, wz, h_pelvis]` 全向蹲走全身控制模块（含外科手术式 3D→4D 权重热启动、躯干防前倾深蹲奖励与 `0.26m` 软终止下界）** |
-| `supermimic_loco4d_train_and_eval.py` | **4D 全向+高度双缓冲协同训练、4D ONNX 导出及 `500Hz C-MuJoCo` 实体限高门钻杆评测录制一体化脚本** |
+| `loco4d_wbc.py` | 全新扩展的 4D `[vx, vy, wz, h_pelvis]` 全向蹲走全身控制模块（含外科手术式 3D→4D 权重热启动、躯干防前倾深蹲奖励与 `0.26m` 软终止下界） |
+| `supermimic_loco4d_train_and_eval.py` | 4D 全向+高度双缓冲协同训练、4D ONNX 导出及 `500Hz C-MuJoCo` 实体限高门钻杆评测录制一体化脚本 |
+| `locomanip_wbc.py` | **18D `[vx, vy, wz, h_pelvis, q_arm_14d]` 上下肢解耦移动操作模块（含自适应上肢前馈增益 + 共享解码器全身质心/重力残差补偿）** |
+| `supermimic_locomanip_train_and_eval.py` | **18D 上下肢解耦双缓冲训练、18D ONNX 导出、`0~8 kg` 手持货箱负重扫描与 10s 展示动图录制脚本** |
 | `supermimic_rl_velocity_train.py` | 附录 B & G 冻结共享解码器版 RL 速度编码器训练脚本 |
 | `supermimic_joint_co_train.py` | 论文 §6 双缓冲区（50% 五技能模仿 + 50% 全向速度 RL）共享解码器协同微调脚本 |
 | `sim2sim_onnx_stress_test.py` | 零 PyTorch 纯 `mujoco + onnxruntime` 跨求解器（500Hz C-MuJoCo）四向推力冲击、黑冰打滑外推与执行器映射消融套件 |

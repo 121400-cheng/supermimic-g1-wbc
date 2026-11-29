@@ -56,9 +56,10 @@ def play_local(task_id: str, cfg: LocalPlayConfig) -> None:
   env_cfg.scene.num_envs = 1
   env_cfg.observations["actor"].enable_corruption = True
   ckpt = Path(os.path.expanduser(cfg.checkpoint_dir))
+  locomanip_ckpt = ckpt / "actor_locomanip.pt"
   loco4d_ckpt = ckpt / "actor_loco4d.pt"
   rl_vel_ckpt = ckpt / "actor_rl_vel.pt"
-  if cfg.initial_task == "velocity" or rl_vel_ckpt.exists() or loco4d_ckpt.exists():
+  if cfg.initial_task == "velocity" or rl_vel_ckpt.exists() or loco4d_ckpt.exists() or locomanip_ckpt.exists():
     env_cfg.terminations.pop("anchor_pos", None)
     env_cfg.terminations.pop("anchor_ori", None)
 
@@ -82,7 +83,26 @@ def play_local(task_id: str, cfg: LocalPlayConfig) -> None:
   wm.load_bundle(torch.load(ckpt / "world_model.pt", map_location=device))
   wm.dynamics.eval()
 
-  if loco4d_ckpt.exists():
+  if locomanip_ckpt.exists():
+    repo_dir = str(Path(__file__).resolve().parent)
+    if repo_dir not in sys.path:
+      sys.path.insert(0, repo_dir)
+    from locomanip_wbc import LocoManip18DMultiEncoderAE, make_locomanip_task_specs
+
+    print("[INFO] Detected 18D Loco-Manipulation checkpoint (actor_locomanip.pt)!")
+    obs_dim = wm.representation.proprio_obs_dim(wm.num_actions)
+    specs = make_locomanip_task_specs(wm.representation, wm.num_goals)
+    actor = LocoManip18DMultiEncoderAE(
+      obs_dim=obs_dim,
+      action_dim=wm.num_actions,
+      task_specs=specs,
+      slot_mix={"motion": 1.0, "velocity": 0.0},
+      latent_dim=cfg.runner.latent_dim,
+      motion_hidden_dims=cfg.runner.actor_hidden_dims,
+      history_length=cfg.runner.history_length,
+    ).to(device)
+    actor.load_state_dict(torch.load(locomanip_ckpt, map_location=device))
+  elif loco4d_ckpt.exists():
     repo_dir = str(Path(__file__).resolve().parent)
     if repo_dir not in sys.path:
       sys.path.insert(0, repo_dir)
