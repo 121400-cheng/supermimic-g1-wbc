@@ -164,6 +164,29 @@
 
 ![18D Loco-Manipulation Benchmark](results/locomanip/locomanip_benchmark.png)
 
+### 8. Sim-to-Real 硬件强化：精确矢状面镜像等变损失 + 二阶抑振陷波 + `0~80ms` 总线延迟 BPTT
+
+由于基础策略先验源自非对称人类动捕片段（如单向偏置的 `dance1_subject2`），未强化策略存在固有左右步态偏置（左右原地转向误差达 `0.0652 rad/s`），且在真实硬件 EtherCAT / DDS 传感器+执行器往返总线延迟超过 `50 ms` 时会激发 `25 Hz` 奈奎斯特高频力矩震颤（Chattering）并失稳摔倒。本仓库在 [`sim2real_hardening_opt2.py`](sim2real_hardening_opt2.py) 中实现了三大 Sim-to-Real 硬件强化机制并导出独立策略 [`policy_sim2real_4d_g1.onnx`](results/onnx/policy_sim2real_4d_g1.onnx)：
+1. **精确 29-DoF 矢状面镜像对合损失（$\mathcal{M}^2 = I$）**：经 MuJoCo 正运动学零误差校验（踝/腕镜像误差 `< 1e-5 m`），精确交换左右 6 腿 + 7 臂关节并对 Roll/Yaw 自由度取反，施加双缓冲策略镜像等变损失 $\|\pi(\mathcal{M}_o(o_t)) - \mathcal{M}_a(\pi(o_t))\|_2^2$；
+2. **二阶动作加加速度陷波惩罚（2nd-Order Jerk Notch）与零速锁脚**：在可微推演中引入 $\|a_t - 2a_{t-1} + a_{t-2}\|_2^2$（精确惩罚 `25 Hz` 奈奎斯特极限振荡模态，同时无损保留低频正常迈步摆腿）及零指令支撑脚零速/对称站姿奖励；
+3. **马尔可夫回放一致的多抽头随机总线延迟 BPTT**：在 `H=32` 可微世界模型推演中向动力学注入多抽头延迟动作 $a^{\text{exec}}_t = w_0 a_t + w_1 a_{t-1} + w_2 a_{t-2}$，同时将真实执行动作写入世界模型回放池以保证转移学习严格马尔可夫无偏。
+
+| 往返总线延迟 / 对称性指标 | 未强化 4D 策略 (`Before`) | **Sim-to-Real 强化策略 (`After Opt 2`)** | 物理增益与对比结论 |
+| :--- | :---: | :---: | :--- |
+| **左右转向对称偏差** ($\|\omega_z^+ + \omega_z^-\|$) | `0.0652 rad/s` | **`0.0058 rad/s`** (`+0.735` / `-0.741`) | **左右转向非对称偏差锐减 `11.2×`** |
+| **左右螃蟹步对称偏差** ($\|v_y^+ + v_y^-\|$) | `2.60 cm/s` | **`1.86 cm/s`** (`+0.295` / `-0.314`) | 消除人类动捕惯用侧步态偏置 |
+| **`48 ms` 延迟行走平均机械功率** ($\sum\|\tau\dot{q}\|$) | `172.1 W`（高频震颤） | **`66.2 W`** | **高频无效震颤发热降低 `61.5%`** |
+| **`60 ms` 往返延迟生存与功率** | ❌ **`4.20 s` 震颤摔倒 (`509.7 W`)** | ✅ **`6.0 s` 全程存活 (`69.7 W`)** | 跨越 3 拍控制周期延迟稳定边界 |
+| **`72 ms` 往返延迟生存与功率** | ❌ **`1.64 s` 剧烈发散摔倒 (`727.6 W`)** | ✅ **`6.0 s` 全程存活 (`75.3 W`)** | 彻底抑制总线延迟引发的正反馈共振 |
+| **`80 ms` 极限延迟（4 整拍）生存与功率** | ❌ **`1.90 s` 摔倒 (`775.6 W`)** | ✅ **`6.0 s` 全程存活 (`78.4 W`)** | **机械功耗降低 `89.9%`，实现 `80 ms` 零摔倒** |
+
+| **`64 ms` 往返硬件总线延迟同屏实录：左侧未强化策略震颤摔倒 vs 右侧强化策略零速稳立、稳健快走与对称深蹲蟹行** |
+| :---: |
+| ![Sim-to-Real 64ms Bus Latency Split-Screen Comparison](results/gifs/opt2_delay_symmetry_comparison.gif) |
+| 📁 HD Video: [opt2_delay_symmetry_comparison.mp4](results/gifs/opt2_delay_symmetry_comparison.mp4) |
+
+![Sim-to-Real Hardening Benchmark](results/sim2real_opt2/opt2_sim2real_benchmark.png)
+
 ---
 
 ## 三、 代码结构说明 (Repository Structure)
@@ -175,6 +198,7 @@
 | `supermimic_loco4d_train_and_eval.py` | 4D 全向+高度双缓冲协同训练、4D ONNX 导出及 `500Hz C-MuJoCo` 实体限高门钻杆评测录制一体化脚本 |
 | `locomanip_wbc.py` | **18D `[vx, vy, wz, h_pelvis, q_arm_14d]` 上下肢解耦移动操作模块（含自适应上肢前馈增益 + 共享解码器全身质心/重力残差补偿）** |
 | `supermimic_locomanip_train_and_eval.py` | **18D 上下肢解耦双缓冲训练、18D ONNX 导出、`0~8 kg` 手持货箱负重扫描与 10s 展示动图录制脚本** |
+| `sim2real_hardening_opt2.py` | **Sim-to-Real 硬件强化训练与评测一体化脚本（29-DoF 矢状面镜像等变损失、二阶抑振陷波、多抽头延迟 BPTT 及 `0~80ms` C-MuJoCo 总线延迟扫描）** |
 | `supermimic_rl_velocity_train.py` | 附录 B & G 冻结共享解码器版 RL 速度编码器训练脚本 |
 | `supermimic_joint_co_train.py` | 论文 §6 双缓冲区（50% 五技能模仿 + 50% 全向速度 RL）共享解码器协同微调脚本 |
 | `sim2sim_onnx_stress_test.py` | 零 PyTorch 纯 `mujoco + onnxruntime` 跨求解器（500Hz C-MuJoCo）四向推力冲击、黑冰打滑外推与执行器映射消融套件 |

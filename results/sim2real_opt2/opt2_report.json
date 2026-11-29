@@ -1,0 +1,212 @@
+{
+  "onnx_file": "results/onnx/policy_sim2real_4d_g1.onnx",
+  "symmetry_and_stand_audit": {
+    "before_unhardened": {
+      "policy_equivariance_l2_err": 2.6043,
+      "stand_drift_cms": 7.08,
+      "stand_power_W": 19.52,
+      "crab_left_vy": 0.259,
+      "crab_right_vy": -0.285,
+      "crab_asymmetry_cms": 2.6,
+      "spin_left_wz": 0.7052,
+      "spin_right_wz": -0.7704,
+      "spin_asymmetry_rads": 0.0652
+    },
+    "after_opt2_hardened": {
+      "policy_equivariance_l2_err": 1.7479,
+      "stand_drift_cms": 8.67,
+      "stand_power_W": 16.06,
+      "crab_left_vy": 0.2951,
+      "crab_right_vy": -0.3137,
+      "crab_asymmetry_cms": 1.86,
+      "spin_left_wz": 0.7349,
+      "spin_right_wz": -0.7407,
+      "spin_asymmetry_rads": 0.0058
+    }
+  },
+  "bus_latency_sweep_ms": {
+    "before_unhardened": {
+      "0": {
+        "survived": true,
+        "fall_time_s": 6.0,
+        "mean_mech_power_W": 85.06,
+        "chattering_action_delta_l2": 0.493,
+        "steady_vx": 0.5698,
+        "steady_vy": 0.0129,
+        "steady_wz": 0.0265,
+        "drift_speed_cms": 57.27,
+        "max_tilt_deg": 6.73
+      },
+      "12": {
+        "survived": true,
+        "fall_time_s": 6.0,
+        "mean_mech_power_W": 86.74,
+        "chattering_action_delta_l2": 0.475,
+        "steady_vx": 0.5601,
+        "steady_vy": -0.0031,
+        "steady_wz": 0.0239,
+        "drift_speed_cms": 56.53,
+        "max_tilt_deg": 8.69
+      },
+      "24": {
+        "survived": true,
+        "fall_time_s": 6.0,
+        "mean_mech_power_W": 100.05,
+        "chattering_action_delta_l2": 0.486,
+        "steady_vx": 0.6327,
+        "steady_vy": 0.0206,
+        "steady_wz": 0.0386,
+        "drift_speed_cms": 63.23,
+        "max_tilt_deg": 7.33
+      },
+      "36": {
+        "survived": true,
+        "fall_time_s": 6.0,
+        "mean_mech_power_W": 108.65,
+        "chattering_action_delta_l2": 0.522,
+        "steady_vx": 0.618,
+        "steady_vy": -0.0014,
+        "steady_wz": 0.0345,
+        "drift_speed_cms": 64.63,
+        "max_tilt_deg": 7.69
+      },
+      "48": {
+        "survived": true,
+        "fall_time_s": 6.0,
+        "mean_mech_power_W": 172.12,
+        "chattering_action_delta_l2": 0.796,
+        "steady_vx": 0.6113,
+        "steady_vy": -0.0508,
+        "steady_wz": -0.1041,
+        "drift_speed_cms": 70.48,
+        "max_tilt_deg": 16.83
+      },
+      "60": {
+        "survived": false,
+        "fall_time_s": 4.2,
+        "mean_mech_power_W": 509.71,
+        "chattering_action_delta_l2": 1.339,
+        "steady_vx": 1.0581,
+        "steady_vy": 0.1452,
+        "steady_wz": -0.1618,
+        "drift_speed_cms": 109.59,
+        "max_tilt_deg": 80.52
+      },
+      "72": {
+        "survived": false,
+        "fall_time_s": 1.64,
+        "mean_mech_power_W": 727.6,
+        "chattering_action_delta_l2": 1.258,
+        "steady_vx": 1.1632,
+        "steady_vy": -0.0808,
+        "steady_wz": 0.89,
+        "drift_speed_cms": 84.46,
+        "max_tilt_deg": 75.33
+      },
+      "80": {
+        "survived": false,
+        "fall_time_s": 1.9,
+        "mean_mech_power_W": 775.6,
+        "chattering_action_delta_l2": 1.587,
+        "steady_vx": 0.649,
+        "steady_vy": -0.5003,
+        "steady_wz": 0.4162,
+        "drift_speed_cms": 61.96,
+        "max_tilt_deg": 72.89
+      }
+    },
+    "after_opt2_hardened": {
+      "0": {
+        "survived": true,
+        "fall_time_s": 6.0,
+        "mean_mech_power_W": 65.14,
+        "chattering_action_delta_l2": 0.397,
+        "steady_vx": 0.4837,
+        "steady_vy": -0.001,
+        "steady_wz": 0.0596,
+        "drift_speed_cms": 48.72,
+        "max_tilt_deg": 8.95
+      },
+      "12": {
+        "survived": true,
+        "fall_time_s": 6.0,
+        "mean_mech_power_W": 57.57,
+        "chattering_action_delta_l2": 0.364,
+        "steady_vx": 0.49,
+        "steady_vy": -0.0304,
+        "steady_wz": 0.0345,
+        "drift_speed_cms": 47.63,
+        "max_tilt_deg": 8.26
+      },
+      "24": {
+        "survived": true,
+        "fall_time_s": 6.0,
+        "mean_mech_power_W": 64.43,
+        "chattering_action_delta_l2": 0.36,
+        "steady_vx": 0.5195,
+        "steady_vy": -0.0164,
+        "steady_wz": 0.0507,
+        "drift_speed_cms": 51.83,
+        "max_tilt_deg": 9.99
+      },
+      "36": {
+        "survived": true,
+        "fall_time_s": 6.0,
+        "mean_mech_power_W": 65.3,
+        "chattering_action_delta_l2": 0.353,
+        "steady_vx": 0.4925,
+        "steady_vy": -0.0029,
+        "steady_wz": 0.0341,
+        "drift_speed_cms": 50.77,
+        "max_tilt_deg": 9.65
+      },
+      "48": {
+        "survived": true,
+        "fall_time_s": 6.0,
+        "mean_mech_power_W": 66.16,
+        "chattering_action_delta_l2": 0.343,
+        "steady_vx": 0.5557,
+        "steady_vy": -0.001,
+        "steady_wz": 0.0261,
+        "drift_speed_cms": 52.54,
+        "max_tilt_deg": 11.14
+      },
+      "60": {
+        "survived": true,
+        "fall_time_s": 6.0,
+        "mean_mech_power_W": 69.7,
+        "chattering_action_delta_l2": 0.362,
+        "steady_vx": 0.5117,
+        "steady_vy": -0.0256,
+        "steady_wz": 0.0364,
+        "drift_speed_cms": 52.1,
+        "max_tilt_deg": 11.92
+      },
+      "72": {
+        "survived": true,
+        "fall_time_s": 6.0,
+        "mean_mech_power_W": 75.26,
+        "chattering_action_delta_l2": 0.359,
+        "steady_vx": 0.5995,
+        "steady_vy": -0.0283,
+        "steady_wz": 0.0303,
+        "drift_speed_cms": 59.43,
+        "max_tilt_deg": 12.17
+      },
+      "80": {
+        "survived": true,
+        "fall_time_s": 6.0,
+        "mean_mech_power_W": 78.38,
+        "chattering_action_delta_l2": 0.382,
+        "steady_vx": 0.5918,
+        "steady_vy": 0.014,
+        "steady_wz": 0.0173,
+        "drift_speed_cms": 61.22,
+        "max_tilt_deg": 12.05
+      }
+    }
+  },
+  "split_screen_demo_delay_ms": 64,
+  "showcase_gif": "results/gifs/opt2_delay_symmetry_comparison.gif",
+  "showcase_gif_mb": 7.46
+}
