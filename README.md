@@ -187,6 +187,27 @@
 
 ![Sim-to-Real Hardening Benchmark](results/sim2real_opt2/opt2_sim2real_benchmark.png)
 
+### 9. 纯本体盲视非平整地形：连续阶梯、高路沿碎石与陡坡自适应 WBC（零视觉 / 零雷达）
+
+平地训练的最大坐标世界模型策略在走上台阶或陡坡时面临三大结构性瓶颈：① `MaxCoordRepresentation` 第 `210` 维 `root_height` 与奖励函数均绑定世界绝对坐标 $z_{\text{world}}$，爬升至高处时绝对高度偏差会把机器人强行压跪，甚至使动力学归一化器误判“悬空失重”；② 将未观测台阶跳变混入盲视世界模型训练会引发空气与台阶反力的条件均值模糊（“果冻效应”）；③ 平地策略摆腿间隙极低（易踢撞立面绊倒）。本仓库在 [`blind_terrain_opt3.py`](blind_terrain_opt3.py) 中提出纯本体盲视地形自适应框架并导出 [`policy_blind_terrain_4d_g1.onnx`](results/onnx/policy_blind_terrain_4d_g1.onnx)：
+1. **牛顿一致局部支撑面 Z 轴重锚定与可微 Softmin 相对骨盆高度**：将采样起点按支撑脚底高程 $\hat{z}_{\text{ground}}(t_0) = \min(z_{L}, z_{R}) - 0.0383\text{ m}$ 平移对齐，并将 `H=32` BPTT 高度追踪与防摔终止全面重构为相对支撑脚高度 $h_{\text{rel}} = z_{\text{pelvis}} - \operatorname{softmin}(z_{\text{sole,L}}, z_{\text{sole,R}})$；
+2. **等效原理二维斜坡重力注入 + 真实三维阶梯/路沿受扰起点采样**：保持世界模型接触流形锐利度（`WM Loss ≈ 0.0028`），在 MuJoCo Warp 中令后半环境直接遍历三维阶梯、路沿与斜坡采集受扰 10 帧本体历史，并在 `H=32` BPTT 中按等效原理注入精确二维斜坡重力分量（俯仰坡 `±19°`、横滚坡 `±9°`）；
+3. **解耦虚拟台阶立面高抬腿势场与摆动相勾脚尖（踝背屈）防绊正则**：利用梯度截断的水平摆腿门控 $w_{\text{swing}}\text{.detach()} \cdot \operatorname{relu}(h_{\text{clear}} - \Delta z)^2$ 与摆动相踝关节背屈约束，在不损失前进速度的前提下涌现无相位时钟高抬腿清障步态（`95%` 摆腿净空由 `9.16 cm` 提升至 **`15.86 cm`**）。
+
+| `500Hz C-MuJoCo` 盲视越野测试项目 | 平地 4D 基线 (`Before`) | **盲视地形自适应 4D (`After Opt 3`)** | 物理增益与对比结论 |
+| :--- | :---: | :---: | :--- |
+| **`5 cm` 连续 6 级阶梯（上楼+高台+下楼）** | ❌ `1.33 m` 首级绊倒 | ✅ **`5.76 m` 完整上下楼通关** | **推进距离提升 `4.3×`，全程零视觉盲爬** |
+| **`9 cm` 离散高路沿碎石阵（连续 10 道）** | ❌ `1.66 m` 踢撞摔倒 | ✅ **`6.75 m` 全程跨越通关** | **跨越能力提升 `4.1×`，消除勾脚尖绊倒** |
+| **`12°` 连续长陡坡攀爬距离** | `2.80 m`（半坡停滞） | ✅ **`4.51 m`（登顶越过 `z=+0.55m` 坡顶）** | 等效原理斜坡重力自适应消除坡道后仰减速 |
+| **四段综合越野赛道（路沿→5级阶梯→`+0.30m`高台深蹲→`13°`下坡）** | ❌ **`2.58 s` 绊倒 (`1.89 m`)** | ✅ **`12.0 s` 全程通关 (`7.51 m`)** | **高台相对高度误差仅 `4.61 cm`（基线 `10.72 cm`）** |
+
+| **四段盲视越野同屏实录：6.5cm 碎石路沿 → 5 级连续阶梯 → `z=+0.30m` 高台深蹲鸭子步 → `13°` 斜坡下行** |
+| :---: |
+| ![Blind Rough-Terrain Gauntlet Split-Screen Comparison](results/gifs/opt3_blind_terrain_traversal.gif) |
+| 📁 HD Video: [opt3_blind_terrain_traversal.mp4](results/gifs/opt3_blind_terrain_traversal.mp4) |
+
+![Blind Rough-Terrain Benchmark](results/blind_terrain_opt3/opt3_blind_terrain_benchmark.png)
+
 ---
 
 ## 三、 代码结构说明 (Repository Structure)
@@ -199,6 +220,7 @@
 | `locomanip_wbc.py` | **18D `[vx, vy, wz, h_pelvis, q_arm_14d]` 上下肢解耦移动操作模块（含自适应上肢前馈增益 + 共享解码器全身质心/重力残差补偿）** |
 | `supermimic_locomanip_train_and_eval.py` | **18D 上下肢解耦双缓冲训练、18D ONNX 导出、`0~8 kg` 手持货箱负重扫描与 10s 展示动图录制脚本** |
 | `sim2real_hardening_opt2.py` | **Sim-to-Real 硬件强化训练与评测一体化脚本（29-DoF 矢状面镜像等变损失、二阶抑振陷波、多抽头延迟 BPTT 及 `0~80ms` C-MuJoCo 总线延迟扫描）** |
+| `blind_terrain_opt3.py` | **纯本体盲视非平整地形自适应训练与评测脚本（局部支撑面 Z 重锚定、等效原理二维斜坡重力 BPTT、虚拟立面高抬腿防绊及阶梯/路沿/斜坡综合赛道录制）** |
 | `supermimic_rl_velocity_train.py` | 附录 B & G 冻结共享解码器版 RL 速度编码器训练脚本 |
 | `supermimic_joint_co_train.py` | 论文 §6 双缓冲区（50% 五技能模仿 + 50% 全向速度 RL）共享解码器协同微调脚本 |
 | `sim2sim_onnx_stress_test.py` | 零 PyTorch 纯 `mujoco + onnxruntime` 跨求解器（500Hz C-MuJoCo）四向推力冲击、黑冰打滑外推与执行器映射消融套件 |
