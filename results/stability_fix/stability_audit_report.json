@@ -1,0 +1,22 @@
+{
+  "singularity_near_90deg_pitch_test": {
+    "legacy_yaw_quat_grad_norm": 27936616.0,
+    "safe_yaw_quat_grad_norm": 1.4072
+  },
+  "before_legacy_bptt": {
+    "num_dec_optimizers": 4,
+    "p95_raw_grad_norm": 137.221,
+    "max_raw_grad_norm": 260.312,
+    "median_raw_grad_norm": 43.95,
+    "mean_enc_step_x1e3": 40.999,
+    "mean_dec_cosine": 0.9256
+  },
+  "after_wbc_core_unified": {
+    "num_dec_optimizers": 2,
+    "p95_raw_grad_norm": 24.009,
+    "max_raw_grad_norm": 53.149,
+    "median_raw_grad_norm": 6.468,
+    "mean_enc_step_x1e3": 46.817,
+    "mean_dec_cosine": 0.9618
+  }
+}

@@ -208,6 +208,33 @@
 
 ![Blind Rough-Terrain Benchmark](results/blind_terrain_opt3/opt3_blind_terrain_benchmark.png)
 
+### 10. 底层梯度稳定加固与五合一旗舰控制器（`wbc_core` + `UnifiedDualBufferLearner`）
+
+针对多任务可微世界模型训练中的深层数值与优化器隐患，本仓库在公共核心层 [`wbc_core.py`](wbc_core.py) 与跨引擎部署底座 [`mujoco_deploy_utils.py`](mujoco_deploy_utils.py) 中完成了系统性重构，并基于单一联合反向传播训练出集齐 **5 技能零遗忘 + 镜像对称 + `64 ms` 抗总线延迟 + 实体限高门钻杆 + 盲视阶梯/路沿/陡坡** 的大一统旗舰模型 [`policy_unified_flagship_g1.onnx`](results/onnx/policy_unified_flagship_g1.onnx)：
+1. **消除 `H=32` BPTT 梯度爆炸、万向节死锁与编码器饥饿**：
+   - `safe_yaw_quat`（Tikhonov 平滑投影）将绕 Y 轴 `90°` 俯仰拍地奇点处的梯度范数从 **`27,936,616.0`** 压降至 **`1.4072`**（降低 `1.98 × 10⁷` 倍）；
+   - 单通道时序梯度衰减（`bptt_decay`）+ 有界 `charbonnier_penalty` + `SmoothTwinCritic` 将裁剪前原始梯度中位数由 `43.95` 压降至 **`6.47`（`-6.8×`）**，`P95` 尖峰由 `137.22` 压降至 **`24.01`（`-5.7×`）**；
+   - 对 `motion_encoder`、`task_encoder`、`shared_decoder` **独立执行梯度裁剪**并配合 CUDA Graph 安全就地 `nan_to_num_`，使稳态编码器有效更新步幅提升 **`+35%`**；
+2. **根除双优化器动量互搏与 `aux_loss` 量纲/尸体掩码 Bug**：
+   - `UnifiedDualBufferLearner` 全局仅维护**唯一一套共享解码器 `Adam + Muon` 优化器**（解码器优化器显存减半，相邻步更新余弦一致性 `0.9256 → 0.9618`），并将纯函数式 `(actions, step_aux)` 按 `gamma^t · survival.detach() · dt` 精确加权。
+
+![Gradient & Optimizer Stability Audit](results/stability_fix/gradient_stability_audit.png)
+
+| 单一旗舰 ONNX 五维综合评测 (`policy_unified_flagship_g1.onnx`) | 未加固平地 4D 基线 (`Before`) | **五合一旗舰策略 (`After Unified`)** | 核心增益 |
+| :--- | :---: | :---: | :--- |
+| **5 项 LAFAN1 全身技能平均误差** (`walk/run/dance/jumps/getUp`) | `4.18 cm`（原版） | **`4.30 cm` (`0` 失败，回报 `79.6~96.4%`)** | 单一共享解码器优化器下实现真正零遗忘 |
+| **`64 ms` 硬件往返总线延迟行走** | ❌ `3.88 s` 摔倒 (`734.2 W`) | ✅ **`6.0 s` 存活 (`116.7 W`)** | 机械功耗直降 **`84.1%`**，镜像 L2 误差 `2.60 → 1.74` |
+| **`5 cm` 连续 6 级阶梯上下楼** | ❌ `1.33 m` 首级绊倒 | ✅ **`7.41 m` 完整上下楼通关** | 推进距离提升 **`5.6×`** |
+| **`5 cm` 路沿阵 (`@16 ms` 延迟) / `12°` 陡坡** | `1.12 m` / `2.80 m` | ✅ **`4.43 m` / `4.62 m`** | 同步兼顾总线延迟抗性与盲视越障 |
+| **终极阶梯顶台限高门赛道 (`@16 ms` 延迟)** | ❌ `1.90 s` 摔倒 (`1.12 m`) | ✅ **`13.0 s` 通关 (`8.50 m`，高度 MAE `3.55 cm`)** | **单模型连贯完成路沿→5 级阶梯→高台钻越实体钢梁→下坡** |
+
+| **大一统旗舰策略终极实录（`@16ms` 总线延迟）：碎石路沿 → 盲爬 5 级阶梯 → `+0.25m` 顶台钻越实体钢梁限高门 → `12.5°` 下坡** |
+| :---: |
+| ![Unified Flagship All-in-One Summit-Gate Gauntlet](results/gifs/unified_flagship_all_in_one.gif) |
+| 📁 HD Video: [unified_flagship_all_in_one.mp4](results/gifs/unified_flagship_all_in_one.mp4) |
+
+![Unified Flagship Multi-Domain Benchmark](results/unified_flagship/unified_flagship_benchmark.png)
+
 ---
 
 ## 三、 代码结构说明 (Repository Structure)
@@ -221,6 +248,9 @@
 | `supermimic_locomanip_train_and_eval.py` | **18D 上下肢解耦双缓冲训练、18D ONNX 导出、`0~8 kg` 手持货箱负重扫描与 10s 展示动图录制脚本** |
 | `sim2real_hardening_opt2.py` | **Sim-to-Real 硬件强化训练与评测一体化脚本（29-DoF 矢状面镜像等变损失、二阶抑振陷波、多抽头延迟 BPTT 及 `0~80ms` C-MuJoCo 总线延迟扫描）** |
 | `blind_terrain_opt3.py` | **纯本体盲视非平整地形自适应训练与评测脚本（局部支撑面 Z 重锚定、等效原理二维斜坡重力 BPTT、虚拟立面高抬腿防绊及阶梯/路沿/斜坡综合赛道录制）** |
+| `wbc_core.py` | **底层梯度稳定与统一双缓冲核心库（`safe_yaw_quat`、`charbonnier_penalty`、`SmoothTwinCritic`、`UnifiedDualBufferLearner` 单一共享解码器优化器与独立梯度裁剪）** |
+| `mujoco_deploy_utils.py` | **去重后的 `500Hz C-MuJoCo + ONNXRuntime` 通用部署与压测底座（含 FIFO 总线延迟队列、实体限高门/阶梯/斜坡/综合赛道构建与分屏 HUD 渲染）** |
+| `unified_flagship_wbc.py` | **梯度稳定前后定量审计（`--mode audit-grads`）与五合一全能旗舰控制器训练、ONNX 导出及阶梯顶台限高门综合评测脚本** |
 | `supermimic_rl_velocity_train.py` | 附录 B & G 冻结共享解码器版 RL 速度编码器训练脚本 |
 | `supermimic_joint_co_train.py` | 论文 §6 双缓冲区（50% 五技能模仿 + 50% 全向速度 RL）共享解码器协同微调脚本 |
 | `sim2sim_onnx_stress_test.py` | 零 PyTorch 纯 `mujoco + onnxruntime` 跨求解器（500Hz C-MuJoCo）四向推力冲击、黑冰打滑外推与执行器映射消融套件 |

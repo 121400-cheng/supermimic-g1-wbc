@@ -38,6 +38,7 @@ class LocalPlayConfig:
   motion_file: str
   runner: SuperMimicRunnerCfg = field(default_factory=SuperMimicRunnerCfg)
   initial_task: Literal["motion", "velocity"] = "motion"
+  variant: Literal["auto", "base", "rl_vel", "loco4d", "locomanip"] = "auto"
   device: str | None = None
   num_steps_rollout: int = 32
   viewer: Literal["auto", "native", "viser"] = "viser"
@@ -83,58 +84,72 @@ def play_local(task_id: str, cfg: LocalPlayConfig) -> None:
   wm.load_bundle(torch.load(ckpt / "world_model.pt", map_location=device))
   wm.dynamics.eval()
 
-  if locomanip_ckpt.exists():
+  chosen_variant = cfg.variant
+  if chosen_variant == "auto":
+    if locomanip_ckpt.exists():
+      chosen_variant = "locomanip"
+    elif loco4d_ckpt.exists():
+      chosen_variant = "loco4d"
+    elif rl_vel_ckpt.exists():
+      chosen_variant = "rl_vel"
+    else:
+      chosen_variant = "base"
+
+  if chosen_variant == "locomanip":
     repo_dir = str(Path(__file__).resolve().parent)
     if repo_dir not in sys.path:
       sys.path.insert(0, repo_dir)
     from locomanip_wbc import LocoManip18DMultiEncoderAE, make_locomanip_task_specs
 
-    print("[INFO] Detected 18D Loco-Manipulation checkpoint (actor_locomanip.pt)!")
+    print("[INFO] Loading 18D Loco-Manipulation checkpoint (actor_locomanip.pt)!")
     obs_dim = wm.representation.proprio_obs_dim(wm.num_actions)
     specs = make_locomanip_task_specs(wm.representation, wm.num_goals)
+    init_mix = {"motion": 0.0, "velocity": 1.0} if cfg.initial_task == "velocity" else {"motion": 1.0, "velocity": 0.0}
     actor = LocoManip18DMultiEncoderAE(
       obs_dim=obs_dim,
       action_dim=wm.num_actions,
       task_specs=specs,
-      slot_mix={"motion": 1.0, "velocity": 0.0},
+      slot_mix=init_mix,
       latent_dim=cfg.runner.latent_dim,
       motion_hidden_dims=cfg.runner.actor_hidden_dims,
       history_length=cfg.runner.history_length,
     ).to(device)
     actor.load_state_dict(torch.load(locomanip_ckpt, map_location=device))
-  elif loco4d_ckpt.exists():
+  elif chosen_variant == "loco4d":
     repo_dir = str(Path(__file__).resolve().parent)
     if repo_dir not in sys.path:
       sys.path.insert(0, repo_dir)
     from loco4d_wbc import Loco4DMultiEncoderAE, make_loco4d_task_specs
 
-    print("[INFO] Detected 4D Locomotion-Height checkpoint (actor_loco4d.pt)!")
+    print("[INFO] Loading 4D / Unified Flagship checkpoint (actor_loco4d.pt)!")
     obs_dim = wm.representation.proprio_obs_dim(wm.num_actions)
     specs = make_loco4d_task_specs(wm.representation, wm.num_goals)
+    init_mix = {"motion": 0.0, "velocity": 1.0} if cfg.initial_task == "velocity" else {"motion": 1.0, "velocity": 0.0}
     actor = Loco4DMultiEncoderAE(
       obs_dim=obs_dim,
       action_dim=wm.num_actions,
       task_specs=specs,
-      slot_mix={"motion": 1.0, "velocity": 0.0},
+      slot_mix=init_mix,
       latent_dim=cfg.runner.latent_dim,
       motion_hidden_dims=cfg.runner.actor_hidden_dims,
       history_length=cfg.runner.history_length,
     ).to(device)
     actor.load_state_dict(torch.load(loco4d_ckpt, map_location=device))
-  elif rl_vel_ckpt.exists():
+  elif chosen_variant == "rl_vel":
     repo_dir = str(Path(__file__).resolve().parent)
     if repo_dir not in sys.path:
       sys.path.insert(0, repo_dir)
     from rl_velocity import RLVelocityMultiEncoderAE, make_rl_velocity_task_specs
 
-    print("[INFO] Detected RL Velocity checkpoint (actor_rl_vel.pt)!")
+    print("[INFO] Loading RL Velocity checkpoint (actor_rl_vel.pt)!")
     obs_dim = wm.representation.proprio_obs_dim(wm.num_actions)
     specs = make_rl_velocity_task_specs(wm.representation, wm.num_goals)
+    init_mix = {"motion": 0.0, "velocity": 1.0} if cfg.initial_task == "velocity" else {"motion": 1.0, "velocity": 0.0}
     actor = RLVelocityMultiEncoderAE(
       obs_dim=obs_dim,
       action_dim=wm.num_actions,
       task_specs=specs,
-      slot_mix={"motion": 1.0, "velocity": 0.0},
+      slot_mix=init_mix,
       latent_dim=cfg.runner.latent_dim,
       motion_hidden_dims=cfg.runner.actor_hidden_dims,
       history_length=cfg.runner.history_length,
