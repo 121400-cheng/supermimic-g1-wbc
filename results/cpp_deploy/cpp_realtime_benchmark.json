@@ -1,0 +1,102 @@
+{
+  "cpp_standard": "C++20",
+  "architecture": "500Hz Lock-Free PD + 50Hz Async ONNXRuntime + Watchdog E-Stop",
+  "models": [
+    {
+      "name": "unified_flagship_934",
+      "input_dim": 934,
+      "ort_version": "1.32.0",
+      "onnx_infer_latency": {
+        "count": 2000,
+        "mean_us": 954.17,
+        "p50_us": 918.61,
+        "p95_us": 1325.05,
+        "p99_us": 1557.61,
+        "max_us": 2576.69,
+        "std_us": 197.51,
+        "mean_ms": 0.9542,
+        "p99_ms": 1.5576
+      },
+      "pd_500hz_step_latency": {
+        "count": 1500,
+        "mean_us": 0.66,
+        "p50_us": 0.52,
+        "p95_us": 1.72,
+        "p99_us": 2.68,
+        "max_us": 12.95,
+        "std_us": 0.66,
+        "mean_ms": 0.0007,
+        "p99_ms": 0.0027
+      },
+      "pd_ticks": 1500,
+      "async_policy_ticks": 150,
+      "watchdog_estop_triggered": true,
+      "watchdog_trigger_ms": 62.32
+    },
+    {
+      "name": "perceptive_997",
+      "input_dim": 997,
+      "ort_version": "1.32.0",
+      "onnx_infer_latency": {
+        "count": 2000,
+        "mean_us": 921.6,
+        "p50_us": 875.92,
+        "p95_us": 1303.67,
+        "p99_us": 1554.44,
+        "max_us": 2147.11,
+        "std_us": 200.97,
+        "mean_ms": 0.9216,
+        "p99_ms": 1.5544
+      },
+      "pd_500hz_step_latency": {
+        "count": 1500,
+        "mean_us": 0.71,
+        "p50_us": 0.55,
+        "p95_us": 1.78,
+        "p99_us": 2.56,
+        "max_us": 23.71,
+        "std_us": 1.05,
+        "mean_ms": 0.0007,
+        "p99_ms": 0.0026
+      },
+      "pd_ticks": 1500,
+      "async_policy_ticks": 150,
+      "watchdog_estop_triggered": true,
+      "watchdog_trigger_ms": 62.4
+    }
+  ],
+  "python_ort_latency": {
+    "unified_flagship_934": {
+      "mean_us": 959.0,
+      "p50_us": 923.65,
+      "p95_us": 1365.82,
+      "p99_us": 1637.3,
+      "max_us": 2114.56,
+      "mean_ms": 0.959,
+      "p99_ms": 1.6373
+    },
+    "perceptive_997": {
+      "mean_us": 1002.23,
+      "p50_us": 951.64,
+      "p95_us": 1439.02,
+      "p99_us": 1732.57,
+      "max_us": 2282.76,
+      "mean_ms": 1.0022,
+      "p99_ms": 1.7326
+    }
+  },
+  "bit_parity": {
+    "unified_flagship_934": {
+      "samples": 128,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "passed": true
+    },
+    "perceptive_997": {
+      "samples": 128,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "passed": true
+    }
+  }
+}

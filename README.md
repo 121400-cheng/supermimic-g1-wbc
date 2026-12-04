@@ -235,6 +235,35 @@
 
 ![Unified Flagship Multi-Domain Benchmark](results/unified_flagship/unified_flagship_benchmark.png)
 
+### 二.11 感知高程图全身控制（`9×7` LiDAR 网格）与 C++20 `500Hz/50Hz` 实时部署管线
+
+在 `Unified Flagship` 之上进一步向“**外感知地形适应**”与“**真机级 C++20 实时控制环**”双向推进：
+
+1. **冻结主干 + 地形门控感知残差适配器（[`perceptive_wbc.py`](perceptive_wbc.py)）**：
+   - 接入与 Livox Mid-360 / 深度相机局部高程图对齐的 **`9×7 = 63` 射线偏航对齐高程网格**（前瞻 `1.10 m`、左右对称 `±0.45 m`，叠加 `±1.5 cm` 传感器噪声与 `2%` 丢点随机化），导出单输入扁平 ONNX [`policy_perceptive_g1.onnx`](results/onnx/policy_perceptive_g1.onnx)（`997 → 29`）；
+   - **100% 冻结 `5.4M` Flagship 主干**，仅在 GPU `mjlab` Warp 真实 3D 物理中训练 `~250K` 地形门控残差适配器（平地 `|h_scan| ≤ 3 cm` 时门控严格归零实现数学级零遗忘，遇台阶/断沟平滑输出潜空间与关节残差 `delta_z + 2.5*tanh(delta_act)`）；
+   - **`26 cm + 30 cm` 无底双断沟（`1.0 m` 深坑）@ `16 ms` 延迟实测**：盲控 Flagship 在 **`1.90 m`（`2.48 s`）坠沟失败**，Perceptive 高程图策略 **100% 连续跨越两道深坑推进至 `6.68 m`（`3.5×` 距离）**，同时完整保留 `64 ms` 极值延迟存活（`5.57 m`）并在 `12/15 cm` 高台阶上抬脚高度额外提升 `+2~4 cm`（注：连续多级 `15 cm` 标准大楼梯仍需端到端长程课程 PPO，冻结平地主干的 300 轮残差适配主要攻克跨沟与单级高坎）。
+
+| **Blind vs. Perceptive 无底双断沟实录（`26cm + 30cm` 深坑 @ `16ms` 延迟）：盲控 `1.90m` 坠坑 vs. 感知策略 `6.68m` 全程通关** |
+| :---: |
+| ![Blind vs Perceptive Bottomless Double-Gap Crossing](results/gifs/perceptive_15cm_stairs_gap.gif) |
+| 📁 HD Video: [perceptive_15cm_stairs_gap.mp4](results/gifs/perceptive_15cm_stairs_gap.mp4) |
+
+![Blind vs Perceptive Benchmark](results/perceptive_wbc/blind_vs_perceptive_benchmark.png)
+
+2. **C++20 `500 Hz` 无锁 PD + `50 Hz` 异步 ONNXRuntime 实时控制管线（[`cpp_deploy/`](cpp_deploy/)）**：
+   - 采用与 Unitree SDK2 `LowState / LowCmd` 对齐的 C++20 架构：[`LockFreeLatestSlot<T>`](cpp_deploy/include/lock_free_double_buffer.hpp) 无锁双缓冲实现 `500 Hz` 底层力矩环与 `50 Hz` 异步策略线程零互斥锁、零堆分配数据交换；内置 **Watchdog 心跳监控与 NaN/Inf 防护**，策略线程超时即自动锁存安全阻尼急停（`kp = 0, kd = 4.0`）；
+   - 经 [`verify_cpp_parity.py`](cpp_deploy/verify_cpp_parity.py) 在 `2,000` 次单线程推理 + `1,500` 步双线程实测 + `128` 组随机观测逐比特对齐检验：
+
+| 实时性 / 安全检验项 | `Unified Flagship (934-dim)` | `Perceptive WBC (997-dim)` | 实时预算 / 结论 |
+| :--- | :---: | :---: | :--- |
+| **50 Hz 单线程 C++20 ONNX 推理** | **`0.954 ms`**（P99 **`1.558 ms`**） | **`0.922 ms`**（P99 **`1.554 ms`**） | 对比 `20.0 ms` 周期具备 **`12.8×`** 实时余量 |
+| **500 Hz 无锁 PD 步长耗时** | **`0.66 µs`**（P99 **`2.68 µs`**） | **`0.71 µs`**（P99 **`2.56 µs`**） | 对比 `2000 µs` 周期具备 **`750×`** 余量，0 堆分配 |
+| **Python vs. C++20 数值一致性** | **`max \|Δa\| = 0.00e+00`** | **`max \|Δa\| = 0.00e+00`** | 128×29 动作浮点 **IEEE-754 逐比特一致** |
+| **Watchdog 故障注入急停响应** | **`62.3 ms`** 自动锁存 | **`62.4 ms`** 自动锁存 | 模拟线程卡死后在 `60 ms` 阈值处即时切安全阻尼 |
+
+![C++20 500Hz/50Hz Real-Time Benchmark](results/cpp_deploy/cpp_realtime_benchmark.png)
+
 ---
 
 ## 三、 代码结构说明 (Repository Structure)
@@ -251,6 +280,8 @@
 | `wbc_core.py` | **底层梯度稳定与统一双缓冲核心库（`safe_yaw_quat`、`charbonnier_penalty`、`SmoothTwinCritic`、`UnifiedDualBufferLearner` 单一共享解码器优化器与独立梯度裁剪）** |
 | `mujoco_deploy_utils.py` | **去重后的 `500Hz C-MuJoCo + ONNXRuntime` 通用部署与压测底座（含 FIFO 总线延迟队列、实体限高门/阶梯/斜坡/综合赛道构建与分屏 HUD 渲染）** |
 | `unified_flagship_wbc.py` | **梯度稳定前后定量审计（`--mode audit-grads`）与五合一全能旗舰控制器训练、ONNX 导出及阶梯顶台限高门综合评测脚本** |
+| `perceptive_wbc.py` | **感知高程图全身控制（`9×7` LiDAR 射线扫描、冻结 Flagship 主干 + 地形门控残差适配器 GPU PPO 训练、ONNX 导出与无底断沟/高台阶对比评测）** |
+| `cpp_deploy/` | **C++20 `500Hz` 无锁 PD + `50Hz` 异步 ONNXRuntime 实时部署管线（含 `LockFreeLatestSlot`、Watchdog 安全阻尼急停、`CMakeLists.txt` 与 Python 比特级对齐压测）** |
 | `supermimic_rl_velocity_train.py` | 附录 B & G 冻结共享解码器版 RL 速度编码器训练脚本 |
 | `supermimic_joint_co_train.py` | 论文 §6 双缓冲区（50% 五技能模仿 + 50% 全向速度 RL）共享解码器协同微调脚本 |
 | `sim2sim_onnx_stress_test.py` | 零 PyTorch 纯 `mujoco + onnxruntime` 跨求解器（500Hz C-MuJoCo）四向推力冲击、黑冰打滑外推与执行器映射消融套件 |

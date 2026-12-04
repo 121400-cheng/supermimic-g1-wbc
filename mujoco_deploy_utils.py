@@ -25,6 +25,49 @@ import supermimic.tasks  # noqa: F401
 
 G1_ANKLE_SOLE_OFFSET = 0.0383
 
+# Canonical 9x7 robot-centric height-scan grid matching mjlab GridPatternCfg(indexing="xy")
+SCAN_SIZE = (1.4, 0.9)
+SCAN_RES = (0.175, 0.15)
+SCAN_OFFSET = (0.40, 0.0)
+SCAN_XS = np.arange(-SCAN_SIZE[0] / 2, SCAN_SIZE[0] / 2 + SCAN_RES[0] * 0.5, SCAN_RES[0], dtype=np.float32) + SCAN_OFFSET[0]
+SCAN_YS = np.arange(-SCAN_SIZE[1] / 2, SCAN_SIZE[1] / 2 + SCAN_RES[1] * 0.5, SCAN_RES[1], dtype=np.float32) + SCAN_OFFSET[1]
+SCAN_NUM_RAYS = int(len(SCAN_XS) * len(SCAN_YS))  # 7 * 9 = 63
+_TERRAIN_GEOMGROUP = np.array([1, 0, 0, 0, 0, 0], dtype=np.uint8)  # terrain group 0 only (excludes robot visual group 2 & collision group 3)
+
+
+def compute_mujoco_height_scan(
+  model: mujoco.MjModel,
+  data: mujoco.MjData,
+  pelvis_id: int,
+  max_dist: float = 3.5,
+) -> np.ndarray:
+  """Compute yaw-aligned 9x7 egocentric terrain height scan via C-MuJoCo `mj_ray`."""
+  p_pos = data.xpos[pelvis_id]
+  q = data.qpos[3:7]
+  yaw = math.atan2(2.0 * (q[0] * q[3] + q[1] * q[2]), 1.0 - 2.0 * (q[2] ** 2 + q[3] ** 2))
+  cy, sy = math.cos(yaw), math.sin(yaw)
+
+  out = np.empty(SCAN_NUM_RAYS, dtype=np.float32)
+  ray_dir = np.array([0.0, 0.0, -1.0], dtype=np.float64)
+  geomid = np.array([-1], dtype=np.int32)
+  ray_orig = np.empty(3, dtype=np.float64)
+  ray_orig[2] = float(p_pos[2])
+
+  idx = 0
+  # Order matches torch.meshgrid(x, y, indexing="xy"): outer loop y (7), inner loop x (9)
+  for y_loc in SCAN_YS:
+    for x_loc in SCAN_XS:
+      ray_orig[0] = float(p_pos[0]) + cy * float(x_loc) - sy * float(y_loc)
+      ray_orig[1] = float(p_pos[1]) + sy * float(x_loc) + cy * float(y_loc)
+      dist = mujoco.mj_ray(model, data, ray_orig, ray_dir, _TERRAIN_GEOMGROUP, 1, -1, geomid)
+      if dist > 0.0 and dist < max_dist:
+        val = 0.72 - float(dist)
+      else:
+        val = -0.60
+      out[idx] = float(np.clip(val, -0.60, 0.50))
+      idx += 1
+  return out
+
 
 class OnnxG1DeployHarness:
   """Zero-PyTorch 500Hz C-MuJoCo + ONNXRuntime closed-loop deployment harness."""
@@ -46,7 +89,8 @@ class OnnxG1DeployHarness:
       str(self.onnx_path), providers=["CPUExecutionProvider"]
     )
     self.input_dim = int(self.sess.get_inputs()[0].shape[1])
-    self.cmd_dim = self.input_dim - 930
+    self.has_height_scan = self.input_dim == (930 + 4 + SCAN_NUM_RAYS)
+    self.cmd_dim = 4 if self.has_height_scan else (self.input_dim - 930)
 
     act_map = {mj_model.actuator(i).name.split("/")[-1]: i for i in range(mj_model.nu)}
     jnt_map = {mj_model.joint(i).name.split("/")[-1]: i for i in range(1, mj_model.njnt)}
@@ -165,9 +209,20 @@ class OnnxG1DeployHarness:
       buf_jv = np.roll(buf_jv, -1, 0); buf_jv[-1] = jv
       buf_a = np.roll(buf_a, -1, 0); buf_a[-1] = last_a
 
-      obs = np.concatenate(
-        [buf_g.reshape(-1), buf_w.reshape(-1), buf_jp.reshape(-1), buf_jv.reshape(-1), buf_a.reshape(-1), cmd_in]
-      )[None, :]
+      obs_parts = [
+        buf_g.reshape(-1),
+        buf_w.reshape(-1),
+        buf_jp.reshape(-1),
+        buf_jv.reshape(-1),
+        buf_a.reshape(-1),
+        cmd_in,
+      ]
+      if self.has_height_scan:
+        h_scan = compute_mujoco_height_scan(m, d, self.pelvis_id)
+        if rng is not None:
+          h_scan = np.clip(h_scan + rng.normal(0.0, 0.015, size=SCAN_NUM_RAYS).astype(np.float32), -0.60, 0.50)
+        obs_parts.append(h_scan)
+      obs = np.concatenate(obs_parts)[None, :]
       raw_a = self.sess.run(["actions"], {"obs": obs})[0][0].astype(np.float32)
       if step > 5:
         chatter.append(float(np.linalg.norm(raw_a - last_a)))
@@ -219,7 +274,7 @@ class OnnxG1DeployHarness:
           if len(cmd_arr) >= 4:
             h_errs_cm.append(abs(h_rel - float(cmd_arr[3])) * 100.0)
 
-      if ((h_rel < 0.27) or ((1.0 + u_z) > 0.72)) and survived:
+      if ((h_rel < 0.27) or ((1.0 + u_z) > 0.72) or (z_st < -0.35)) and survived:
         survived = False
         fall_t = round(t, 2)
         if not record_frames:
@@ -455,6 +510,156 @@ def build_deploy_scene(mode: str = "flat", param: float = 0.0) -> mujoco.MjModel
       contype=1,
       conaffinity=1,
       friction=[0.90, 0.005, 0.0001],
+    )
+  elif mode == "stairs_15cm":
+    # 5-step 15cm standard architectural staircase (+0.75m summit) + 1.2m landing + 5-step descent
+    sh = param if param > 0.0 else 0.15
+    run = 0.34
+    x0 = 1.05
+    n_st = 5
+    for i in range(n_st):
+      ht = (i + 1) * sh
+      wb.add_geom(
+        name=f"arch_up_{i}",
+        type=mujoco.mjtGeom.mjGEOM_BOX,
+        pos=[x0 + i * run + run / 2, 0.0, ht / 2],
+        size=[run / 2, 1.4, ht / 2],
+        rgba=[0.24 + 0.08 * i, 0.50, 0.78, 1.0],
+        contype=1,
+        conaffinity=1,
+        friction=[0.92, 0.005, 0.0001],
+      )
+    h_top = n_st * sh
+    x_pl = x0 + n_st * run
+    plat_w = 1.30
+    wb.add_geom(
+      name="arch_summit",
+      type=mujoco.mjtGeom.mjGEOM_BOX,
+      pos=[x_pl + plat_w / 2, 0.0, h_top / 2],
+      size=[plat_w / 2, 1.4, h_top / 2],
+      rgba=[0.84, 0.64, 0.24, 1.0],
+      contype=1,
+      conaffinity=1,
+      friction=[0.92, 0.005, 0.0001],
+    )
+    x_dn = x_pl + plat_w
+    for i in range(n_st - 1):
+      ht = (n_st - 1 - i) * sh
+      wb.add_geom(
+        name=f"arch_dn_{i}",
+        type=mujoco.mjtGeom.mjGEOM_BOX,
+        pos=[x_dn + i * run + run / 2, 0.0, ht / 2],
+        size=[run / 2, 1.4, ht / 2],
+        rgba=[0.30, 0.68 - 0.07 * i, 0.52, 1.0],
+        contype=1,
+        conaffinity=1,
+        friction=[0.92, 0.005, 0.0001],
+      )
+  elif mode == "gap_28cm":
+    # Lower ALL ground planes (including terrain body geoms) to z = -1.0m pit!
+    for g in spec.geoms:
+      if g.type == mujoco.mjtGeom.mjGEOM_PLANE:
+        g.pos[2] = -1.0
+    gap1 = param if param > 0.0 else 0.26
+    gap2 = gap1 + 0.04
+    decks = [
+      ("gap_deck_0", -1.0, 1.10, [0.35, 0.45, 0.56, 1.0]),
+      ("gap_deck_1", 1.10 + gap1, 2.50 + gap1, [0.28, 0.60, 0.72, 1.0]),
+      ("gap_deck_2", 2.50 + gap1 + gap2, 6.50 + gap1 + gap2, [0.32, 0.68, 0.48, 1.0]),
+    ]
+    for name, xa, xb, col in decks:
+      wb.add_geom(
+        name=name,
+        type=mujoco.mjtGeom.mjGEOM_BOX,
+        pos=[(xa + xb) / 2, 0.0, -0.50],
+        size=[(xb - xa) / 2, 1.5, 0.50],
+        rgba=col,
+        contype=1,
+        conaffinity=1,
+        friction=[0.92, 0.005, 0.0001],
+      )
+  elif mode == "perceptive_gauntlet":
+    # Ultimate Perceptive Gauntlet: 4-step architectural stairs -> sky-gap -> 4-step descent!
+    for g in spec.geoms:
+      if g.type == mujoco.mjtGeom.mjGEOM_PLANE:
+        g.pos[2] = -1.0
+    sh = 0.15
+    run = 0.34
+    gap = param if param > 0.0 else 0.26
+    # Start deck [-1.0, 1.05], top z = 0.0
+    wb.add_geom(
+      name="pg_start",
+      type=mujoco.mjtGeom.mjGEOM_BOX,
+      pos=[0.025, 0.0, -0.50],
+      size=[1.025, 1.4, 0.50],
+      rgba=[0.36, 0.44, 0.54, 1.0],
+      contype=1,
+      conaffinity=1,
+      friction=[0.92, 0.005, 0.0001],
+    )
+    # 4 ascending 15cm steps -> summit z = +0.60m
+    x0 = 1.05
+    for i in range(4):
+      top_z = (i + 1) * sh
+      bot_z = -1.0
+      wb.add_geom(
+        name=f"pg_up_{i}",
+        type=mujoco.mjtGeom.mjGEOM_BOX,
+        pos=[x0 + i * run + run / 2, 0.0, (top_z + bot_z) / 2],
+        size=[run / 2, 1.4, (top_z - bot_z) / 2],
+        rgba=[0.24 + 0.09 * i, 0.52, 0.78, 1.0],
+        contype=1,
+        conaffinity=1,
+        friction=[0.92, 0.005, 0.0001],
+      )
+    h_top = 4 * sh
+    x_pl1 = x0 + 4 * run
+    wb.add_geom(
+      name="pg_summit_a",
+      type=mujoco.mjtGeom.mjGEOM_BOX,
+      pos=[x_pl1 + 0.45, 0.0, (h_top - 1.0) / 2],
+      size=[0.45, 1.4, (h_top + 1.0) / 2],
+      rgba=[0.84, 0.64, 0.24, 1.0],
+      contype=1,
+      conaffinity=1,
+      friction=[0.92, 0.005, 0.0001],
+    )
+    # Sky-gap of `gap` meters at z = +0.60m (1.60m deep drop!)
+    x_pl2 = x_pl1 + 0.90 + gap
+    wb.add_geom(
+      name="pg_summit_b",
+      type=mujoco.mjtGeom.mjGEOM_BOX,
+      pos=[x_pl2 + 0.50, 0.0, (h_top - 1.0) / 2],
+      size=[0.50, 1.4, (h_top + 1.0) / 2],
+      rgba=[0.84, 0.64, 0.24, 1.0],
+      contype=1,
+      conaffinity=1,
+      friction=[0.92, 0.005, 0.0001],
+    )
+    # 4 descending 15cm steps back to z = 0.0 + finish deck
+    x_dn = x_pl2 + 1.00
+    for i in range(3):
+      top_z = (3 - i) * sh
+      wb.add_geom(
+        name=f"pg_dn_{i}",
+        type=mujoco.mjtGeom.mjGEOM_BOX,
+        pos=[x_dn + i * run + run / 2, 0.0, (top_z - 1.0) / 2],
+        size=[run / 2, 1.4, (top_z + 1.0) / 2],
+        rgba=[0.30, 0.68 - 0.08 * i, 0.52, 1.0],
+        contype=1,
+        conaffinity=1,
+        friction=[0.92, 0.005, 0.0001],
+      )
+    x_fin = x_dn + 3 * run
+    wb.add_geom(
+      name="pg_finish",
+      type=mujoco.mjtGeom.mjGEOM_BOX,
+      pos=[x_fin + 2.0, 0.0, -0.50],
+      size=[2.0, 1.4, 0.50],
+      rgba=[0.34, 0.68, 0.46, 1.0],
+      contype=1,
+      conaffinity=1,
+      friction=[0.92, 0.005, 0.0001],
     )
 
   m = spec.compile()
