@@ -264,6 +264,29 @@
 
 ![C++20 500Hz/50Hz Real-Time Benchmark](results/cpp_deploy/cpp_realtime_benchmark.png)
 
+### 二.12 零 Python 纯 C++20 闭环 Sim2Sim、在线 RMA 系统辨识与 360° 极限抗推力
+
+在实时推理之上，进一步打通“**零 Python C++20 闭环仿真 + Unitree SDK2 硬件抽象层**”、“**在线隐式物理辨识（RMA）与 360° 抗冲击图谱**”以及“**自动化测试与 CI 工程闭环**”：
+
+1. **零 Python 纯 C++20 闭环 MuJoCo + Unitree SDK2 硬件抽象层（[`cpp_deploy/`](cpp_deploy/)）**：
+   - 抽象统一 [`G1HardwareInterface`](cpp_deploy/include/hardware_interface.hpp)，同一套 C++20 `G1RealtimeController` 核心无缝对接 **500 Hz `libmujoco` 仿真后端**（[`mujoco_backend.cpp`](cpp_deploy/src/mujoco_backend.cpp)，内置 C++ `mj_ray` `9×7` 高程扫描）与 **Unitree SDK2 `LowState/LowCmd` 线协议 + CRC32 硬件适配层**（[`unitree_sdk2_adapter.hpp`](cpp_deploy/include/unitree_sdk2_adapter.hpp)）；
+   - 经 [`verify_cpp_sim2sim.py`](cpp_deploy/verify_cpp_sim2sim.py) 实测：纯 C++20 可执行程序 `g1_cpp_sim` 在 `6.0 s`（`3,000` 步 500 Hz 物理）平地闭环行走中仅耗时 **`0.546 s`（`11.0×` 实时加速）**，推进 **`4.274 m`**（对比 Python `4.27 m`，闭环轨迹偏差仅 **`4.1 mm`**），无底双断沟 C++ `mj_ray` 闭环同样以 **`9.74×` 实时加速** 稳定运行。
+
+![Zero-Python C++20 Closed-Loop Sim2Sim](results/cpp_deploy/cpp_closed_loop_sim2sim.png)
+
+2. **在线隐式系统辨识（RMA）+ 行走中突发 `+4.0 kg` 负载 + 360° 极坐标抗推力图谱（[`rma_sysid_push_recovery.py`](rma_sysid_push_recovery.py)）**：
+   - **纯本体 10 帧历史在线辨识（零力矩传感器、零视觉）**：在 500 Hz C-MuJoCo 随机化物理数据集上训练 1D-CNN `RmaSysIdEstimator`，保留集上对 **未知负载质量（`0~5.5 kg`）** 达到 **$R^2 = 0.929$（MAE `0.40 kg`）**，对 **纵向 / 横向 CoM 偏移** 达到 **$R^2 = 0.953 / 0.979$（MAE `5.8 mm / 3.0 mm`）**；
+   - **行走中突发 `+4.0 kg` 负载下坠（`t = 2.0 s`）**：引入 RMA 在线前馈高度补偿后，骨盆下陷误差 MAE 从 `1.00 cm` 降至 **`0.32 cm`（↓68.0%）**，全程 100% 稳定行走；
+   - **360°（16 方向）极限抗推力图谱（`100 ms` 躯干冲量）**：`Unified Flagship` 16 方向平均可承受 **`556.2 N`**（最弱方向 `440 N`，最强方向 `620 N`），优于基线 3D 策略（`548.8 N`）。
+
+![Online RMA System-ID & 360-Deg Polar Push Recovery](results/rma_sysid/rma_sysid_push_benchmark.png)
+
+3. **样本效率定量对照（可微世界模型 BPTT vs. 无模型 3D 课程 PPO，[`curriculum_stairs_wbc.py`](curriculum_stairs_wbc.py)）**：
+   - 在 `8` 级自动晋级 `3.5→16.5 cm` 地形上对比了无模型 3D PPO（`512` 路并行、`5.53M` 真实物理步 + DAgger 热启动）与 SuperMimic 可微世界模型 BPTT（仅 `~150K` 真实步）：在 `37×` 更多真实交互步下，无模型 PPO 仍处于收敛早期（`ep_len ≈ 56`, `max_x = 0.62 m`），直观印证了可微世界模型 BPTT 在 29-DoF 人形全身控制上的数量级样本效率优势，同时标定了从零用无模型 3D PPO 攻克连续 `15 cm` 标准大楼梯所需的算力门槛（通常需 `30M–100M+` 交互步）。
+
+4. **自动化测试、CI 与本机键鼠实时交互（[`tests/test_wbc_core.py`](tests/test_wbc_core.py)、[`.github/workflows/ci.yml`](.github/workflows/ci.yml)、[`interactive_teleop_mujoco.py`](interactive_teleop_mujoco.py)）**：
+   - 补齐 `pytest` 回归测试（7/7 通过：`safe_yaw_quat` 万向锁梯度 `< 2.0`、`clamp_norm_obs` NaN 防护、梯度裁剪与 ONNX I/O 契约）、C++20 `CTest`（无锁双缓冲 100k 并发压测 + Unitree SDK2 CRC32 与急停位校验）及 GitHub Actions 双端 CI；并提供 `WASD / Q/E / R/F / SPACE 推力` 本机 MuJoCo 交互试玩脚本。
+
 ---
 
 ## 三、 代码结构说明 (Repository Structure)
@@ -281,7 +304,11 @@
 | `mujoco_deploy_utils.py` | **去重后的 `500Hz C-MuJoCo + ONNXRuntime` 通用部署与压测底座（含 FIFO 总线延迟队列、实体限高门/阶梯/斜坡/综合赛道构建与分屏 HUD 渲染）** |
 | `unified_flagship_wbc.py` | **梯度稳定前后定量审计（`--mode audit-grads`）与五合一全能旗舰控制器训练、ONNX 导出及阶梯顶台限高门综合评测脚本** |
 | `perceptive_wbc.py` | **感知高程图全身控制（`9×7` LiDAR 射线扫描、冻结 Flagship 主干 + 地形门控残差适配器 GPU PPO 训练、ONNX 导出与无底断沟/高台阶对比评测）** |
-| `cpp_deploy/` | **C++20 `500Hz` 无锁 PD + `50Hz` 异步 ONNXRuntime 实时部署管线（含 `LockFreeLatestSlot`、Watchdog 安全阻尼急停、`CMakeLists.txt` 与 Python 比特级对齐压测）** |
+| `curriculum_stairs_wbc.py` | **8 级自动晋级课程非对称 Actor-Critic PPO（`3.5→16.5 cm` 楼梯/断沟 + DAgger 热启动，用于可微世界模型 BPTT vs. 无模型 3D PPO 样本效率对照）** |
+| `rma_sysid_push_recovery.py` | **在线隐式系统辨识（RMA 1D-CNN 负载/CoM 估计）、行走中突发 `+4.0 kg` 负载补偿与 16 方向 360° 极坐标极限抗推力图谱脚本** |
+| `interactive_teleop_mujoco.py` | **本机 500 Hz MuJoCo 键鼠实时遥操作试玩脚本（`WASD` 速度、`Q/E` 转向、`R/F` 蹲高、`SPACE` 施加 `120 N` 随机推力）** |
+| `cpp_deploy/` | **零 Python C++20 `500Hz` 无锁 PD + `50Hz` 异步 ONNXRuntime + `libmujoco` 闭环仿真与 Unitree SDK2 HAL 管线（含 `CTest` 与比特级对齐脚本）** |
+| `tests/` & `.github/workflows/ci.yml` | **Python `pytest` 回归套件（万向锁梯度、NaN 防护、ONNX 契约）与 GitHub Actions Python + C++20 双端自动化 CI** |
 | `supermimic_rl_velocity_train.py` | 附录 B & G 冻结共享解码器版 RL 速度编码器训练脚本 |
 | `supermimic_joint_co_train.py` | 论文 §6 双缓冲区（50% 五技能模仿 + 50% 全向速度 RL）共享解码器协同微调脚本 |
 | `sim2sim_onnx_stress_test.py` | 零 PyTorch 纯 `mujoco + onnxruntime` 跨求解器（500Hz C-MuJoCo）四向推力冲击、黑冰打滑外推与执行器映射消融套件 |

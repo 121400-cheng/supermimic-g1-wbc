@@ -82,8 +82,8 @@ def charbonnier_penalty(err: torch.Tensor, delta: float = 0.10) -> torch.Tensor:
 
 
 def clamp_norm_obs(obs_n: torch.Tensor, limit: float = 10.0) -> torch.Tensor:
-  """Prevent frozen empirical normalizers from emitting extreme OOD activations."""
-  return obs_n.clamp(-limit, limit)
+  """Sanitize NaN/Inf and prevent frozen empirical normalizers from emitting extreme OOD activations."""
+  return torch.nan_to_num(obs_n, nan=0.0, posinf=limit, neginf=-limit).clamp(-limit, limit)
 
 
 def sanitize_and_clip_grads_(

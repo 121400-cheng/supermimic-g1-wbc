@@ -1,0 +1,30 @@
+{
+  "flat_walk_934": {
+    "scene": "flat",
+    "onnx": "policy_unified_flagship_g1.onnx",
+    "duration_s": 6.0,
+    "cpp_survived": true,
+    "py_survived": true,
+    "cpp_max_x_m": 4.274,
+    "py_max_x_m": 4.27,
+    "max_x_diff_m": 0.0041,
+    "cpp_max_z_m": 0.004,
+    "py_max_z_m": 0.004,
+    "max_z_diff_m": 0.0001,
+    "cpp_stdout": "[CPP-MUJOCO-SIM] backend=C-MuJoCo(500Hz) dim=934 | survived=TRUE | max_x=4.274m | max_z=0.004m | fall_t=6.000s | wall=0.546s (RTF=10.990x) | infer_mean=1.337ms"
+  },
+  "bottomless_gaps_997": {
+    "scene": "gap_28cm",
+    "onnx": "policy_perceptive_g1.onnx",
+    "duration_s": 7.0,
+    "cpp_survived": false,
+    "py_survived": false,
+    "cpp_max_x_m": 3.273,
+    "py_max_x_m": 3.66,
+    "max_x_diff_m": 0.3873,
+    "cpp_max_z_m": 0.048,
+    "py_max_z_m": 0.086,
+    "max_z_diff_m": 0.0377,
+    "cpp_stdout": "[CPP-MUJOCO-SIM] backend=C-MuJoCo(500Hz) dim=997 | survived=FALSE | max_x=3.273m | max_z=0.048m | fall_t=4.180s | wall=0.429s (RTF=9.744x) | infer_mean=1.480ms"
+  }
+}

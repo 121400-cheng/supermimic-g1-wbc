@@ -1,0 +1,157 @@
+{
+  "onnx_file": "results/onnx/policy_arch_stairs_g1.onnx",
+  "stair_sweep_16ms": {
+    "stairs_8cm": {
+      "blind": {
+        "survived": false,
+        "fall_time_s": 2.2,
+        "max_x_m": 1.44,
+        "max_ground_z_m": 0.162,
+        "beam_hits": 0,
+        "mean_mech_power_W": 298.29,
+        "chattering_l2": 0.761,
+        "p95_swing_clearance_cm": 20.65,
+        "mean_h_rel_mae_cm": 3.3,
+        "steady_vx": 0.7605,
+        "steady_vy": -0.0302,
+        "steady_wz": -0.3188
+      },
+      "curriculum_ppo": {
+        "survived": false,
+        "fall_time_s": 1.02,
+        "max_x_m": 0.61,
+        "max_ground_z_m": 0.088,
+        "beam_hits": 0,
+        "mean_mech_power_W": 189.13,
+        "chattering_l2": 0.378,
+        "p95_swing_clearance_cm": 5.8,
+        "mean_h_rel_mae_cm": 12.57,
+        "steady_vx": 0.6139,
+        "steady_vy": 0.0354,
+        "steady_wz": -0.2504
+      }
+    },
+    "stairs_10cm": {
+      "blind": {
+        "survived": false,
+        "fall_time_s": 2.2,
+        "max_x_m": 1.44,
+        "max_ground_z_m": 0.161,
+        "beam_hits": 0,
+        "mean_mech_power_W": 296.68,
+        "chattering_l2": 0.765,
+        "p95_swing_clearance_cm": 20.65,
+        "mean_h_rel_mae_cm": 3.29,
+        "steady_vx": 0.7616,
+        "steady_vy": -0.0236,
+        "steady_wz": -0.2975
+      },
+      "curriculum_ppo": {
+        "survived": false,
+        "fall_time_s": 1.02,
+        "max_x_m": 0.62,
+        "max_ground_z_m": 0.091,
+        "beam_hits": 0,
+        "mean_mech_power_W": 189.39,
+        "chattering_l2": 0.376,
+        "p95_swing_clearance_cm": 6.63,
+        "mean_h_rel_mae_cm": 13.28,
+        "steady_vx": 0.6207,
+        "steady_vy": 0.0388,
+        "steady_wz": -0.2542
+      }
+    },
+    "stairs_12cm": {
+      "blind": {
+        "survived": false,
+        "fall_time_s": 2.2,
+        "max_x_m": 1.47,
+        "max_ground_z_m": 0.217,
+        "beam_hits": 0,
+        "mean_mech_power_W": 297.88,
+        "chattering_l2": 0.761,
+        "p95_swing_clearance_cm": 20.65,
+        "mean_h_rel_mae_cm": 3.38,
+        "steady_vx": 0.7968,
+        "steady_vy": -0.0346,
+        "steady_wz": -0.2308
+      },
+      "curriculum_ppo": {
+        "survived": false,
+        "fall_time_s": 1.02,
+        "max_x_m": 0.63,
+        "max_ground_z_m": 0.092,
+        "beam_hits": 0,
+        "mean_mech_power_W": 191.57,
+        "chattering_l2": 0.375,
+        "p95_swing_clearance_cm": 7.85,
+        "mean_h_rel_mae_cm": 13.96,
+        "steady_vx": 0.6275,
+        "steady_vy": 0.0437,
+        "steady_wz": -0.2483
+      }
+    },
+    "stairs_15cm": {
+      "blind": {
+        "survived": false,
+        "fall_time_s": 2.22,
+        "max_x_m": 1.44,
+        "max_ground_z_m": 0.232,
+        "beam_hits": 0,
+        "mean_mech_power_W": 966.82,
+        "chattering_l2": 1.524,
+        "p95_swing_clearance_cm": 28.32,
+        "mean_h_rel_mae_cm": 3.36,
+        "steady_vx": 0.3977,
+        "steady_vy": 0.2874,
+        "steady_wz": 1.0866
+      },
+      "curriculum_ppo": {
+        "survived": false,
+        "fall_time_s": 1.0,
+        "max_x_m": 0.62,
+        "max_ground_z_m": 0.091,
+        "beam_hits": 0,
+        "mean_mech_power_W": 50.93,
+        "chattering_l2": 0.402,
+        "p95_swing_clearance_cm": 6.33,
+        "mean_h_rel_mae_cm": 13.59,
+        "steady_vx": 0.001,
+        "steady_vy": 0.0008,
+        "steady_wz": -0.0042
+      }
+    }
+  },
+  "gap_26_30cm_16ms": {
+    "blind": {
+      "survived": false,
+      "fall_time_s": 2.24,
+      "max_x_m": 1.83,
+      "max_ground_z_m": 0.032,
+      "beam_hits": 0,
+      "mean_mech_power_W": 411.7,
+      "chattering_l2": 0.905,
+      "p95_swing_clearance_cm": 30.37,
+      "mean_h_rel_mae_cm": 4.98,
+      "steady_vx": 0.9759,
+      "steady_vy": 0.3994,
+      "steady_wz": -0.5692
+    },
+    "curriculum_ppo": {
+      "survived": false,
+      "fall_time_s": 1.1,
+      "max_x_m": 0.61,
+      "max_ground_z_m": 0.077,
+      "beam_hits": 0,
+      "mean_mech_power_W": 211.26,
+      "chattering_l2": 0.425,
+      "p95_swing_clearance_cm": 7.3,
+      "mean_h_rel_mae_cm": 12.22,
+      "steady_vx": 0.5957,
+      "steady_vy": 0.0337,
+      "steady_wz": -0.3098
+    }
+  },
+  "showcase_gif": "results/gifs/curriculum_15cm_arch_stairs.gif",
+  "showcase_gif_mb": 5.61
+}
