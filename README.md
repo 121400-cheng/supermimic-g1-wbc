@@ -281,6 +281,11 @@
 
 ![Online RMA System-ID & 360-Deg Polar Push Recovery](results/rma_sysid/rma_sysid_push_benchmark.png)
 
+| **在线 RMA 突发 `+4.0 kg` 负载自适应（左）与三连发 `452–460 N` 多向重推极限救回（右）双屏实录** |
+| :---: |
+| ![Online RMA Payload Drop & 460N Multi-Hit Push Recovery](results/gifs/rma_payload_and_500N_push.gif) |
+| 📁 HD Video: [rma_payload_and_500N_push.mp4](results/gifs/rma_payload_and_500N_push.mp4) |
+
 3. **样本效率定量对照（可微世界模型 BPTT vs. 无模型 3D 课程 PPO，[`curriculum_stairs_wbc.py`](curriculum_stairs_wbc.py)）**：
    - 在 `8` 级自动晋级 `3.5→16.5 cm` 地形上对比了无模型 3D PPO（`512` 路并行、`5.53M` 真实物理步 + DAgger 热启动）与 SuperMimic 可微世界模型 BPTT（仅 `~150K` 真实步）：在 `37×` 更多真实交互步下，无模型 PPO 仍处于收敛早期（`ep_len ≈ 56`, `max_x = 0.62 m`），直观印证了可微世界模型 BPTT 在 29-DoF 人形全身控制上的数量级样本效率优势，同时标定了从零用无模型 3D PPO 攻克连续 `15 cm` 标准大楼梯所需的算力门槛（通常需 `30M–100M+` 交互步）。
 

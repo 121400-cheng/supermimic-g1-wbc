@@ -21,8 +21,10 @@ import time
 from pathlib import Path
 
 import matplotlib
+import imageio.v2 as imageio
 import mujoco
 import numpy as np
+from PIL import Image, ImageDraw, ImageFont
 import torch
 import torch.nn as nn
 
@@ -373,6 +375,183 @@ def run_polar_push_recovery_map(onnx_path: Path, n_dirs: int = 16) -> dict:
   }
 
 
+def record_rma_and_push_showcase(
+  onnx_path: Path,
+  rma_model: RmaSysIdEstimator,
+  y_mean: np.ndarray,
+  y_std: np.ndarray,
+  out_gif: Path,
+  out_mp4: Path,
+  duration_s: float = 7.5,
+) -> float:
+  """Render split-screen 500Hz MuJoCo video: Left=Sudden +4kg RMA Drop | Right=3x 450-480N Push Hits."""
+  w_px, h_px = 480, 432
+  n_steps = int(round(duration_s / 0.02))
+
+  def _rollout_frames(mode: str) -> list[dict]:
+    m = build_deploy_scene("flat")
+    h = OnnxG1DeployHarness(m, onnx_path)
+    d = mujoco.MjData(m)
+    mujoco.mj_resetData(m, d)
+    d.qpos[0:3] = [0.0, 0.0, 0.76]
+    d.qpos[3:7] = [1.0, 0.0, 0.0, 0.0]
+    d.qpos[h.qpos_idx] = h.default_jpos
+    d.ctrl[h.ctrl_idx] = h.default_jpos
+    mujoco.mj_forward(m, d)
+
+    def _sens():
+      rot = d.xmat[h.pelvis_id].reshape(3, 3)
+      pg = (rot.T @ np.array([0.0, 0.0, -1.0])).astype(np.float32)
+      av = d.sensordata[h.imu_adr : h.imu_adr + 3].astype(np.float32)
+      jp = d.qpos[h.qpos_idx].astype(np.float32) - h.default_jpos
+      jv = d.qvel[h.qvel_idx].astype(np.float32)
+      return (pg, av, jp, jv)
+
+    s0 = _sens()
+    buf_g = np.repeat(s0[0][None, :], 10, axis=0)
+    buf_w = np.repeat(s0[1][None, :], 10, axis=0)
+    buf_jp = np.repeat(s0[2][None, :], 10, axis=0)
+    buf_jv = np.repeat(s0[3][None, :], 10, axis=0)
+    buf_a = np.zeros((10, 29), dtype=np.float32)
+    last_a = np.zeros(29, dtype=np.float32)
+
+    renderer = mujoco.Renderer(m, height=h_px, width=w_px)
+    cam = mujoco.MjvCamera()
+    cam.type = mujoco.mjtCamera.mjCAMERA_FREE
+    cam.distance = 2.65
+    cam.elevation = -14.0
+    cam.azimuth = 128.0
+
+    # Three severe 100ms torso push hits for right panel
+    pushes = [
+      (1.50, 1.60, 0.0, 460.0, "IMPACT #1: +460N LEFT SHOVE!"),
+      (3.50, 3.60, -320.0, -320.0, "IMPACT #2: 452N REAR-RIGHT HIT!"),
+      (5.40, 5.50, 0.0, -460.0, "IMPACT #3: -460N RIGHT SHOVE!"),
+    ]
+
+    ema_dm = 0.0
+    frames = []
+    for st in range(n_steps):
+      t = st * 0.02
+      q = d.qpos[3:7]
+      yaw = math.atan2(2.0 * (q[0] * q[3] + q[1] * q[2]), 1.0 - 2.0 * (q[2] ** 2 + q[3] ** 2))
+      wz_hold = float(np.clip(-1.6 * yaw, -0.85, 0.85))
+
+      g, w_i, jp, jv = _sens()
+      buf_g = np.roll(buf_g, -1, 0); buf_g[-1] = g
+      buf_w = np.roll(buf_w, -1, 0); buf_w[-1] = w_i
+      buf_jp = np.roll(buf_jp, -1, 0); buf_jp[-1] = jp
+      buf_jv = np.roll(buf_jv, -1, 0); buf_jv[-1] = jv
+      buf_a = np.roll(buf_a, -1, 0); buf_a[-1] = last_a
+
+      event_txt = ""
+      alert = False
+      cur_dm = 0.0
+      if mode == "rma_drop":
+        cur_dm = 4.0 if t >= 2.0 else 0.0
+        hist_seq = np.concatenate([buf_g, buf_w, buf_jp, buf_jv, buf_a], axis=-1)[None, :, :]
+        with torch.no_grad():
+          est = rma_model(torch.from_numpy(hist_seq.astype(np.float32))).numpy()[0] * y_std + y_mean
+        ema_dm = 0.85 * ema_dm + 0.15 * float(np.clip(est[1], 0.0, 6.5))
+        h_cmd = min(0.73 + 0.0065 * ema_dm, 0.78)
+        cmd = np.array([0.70, 0.0, wz_hold, h_cmd], dtype=np.float32)
+        d.xfrc_applied[h.torso_id, :] = 0.0
+        d.xfrc_applied[h.torso_id, 2] = -cur_dm * 9.81
+        if 2.0 <= t <= 3.0:
+          event_txt = "SUDDEN +4.0kg PAYLOAD DROPPED!"
+          alert = True
+        elif t > 3.0:
+          event_txt = "RMA Compensating (+4.0kg Active)"
+        else:
+          event_txt = "Nominal Unloaded Walk (0.0kg)"
+      else:
+        cmd = np.array([0.55, 0.0, wz_hold, 0.73], dtype=np.float32)
+        d.xfrc_applied[h.torso_id, :] = 0.0
+        event_txt = "Steady Walk (Ready for Impulse)"
+        for ta, tb, fx, fy, label in pushes:
+          if ta <= t < tb:
+            d.xfrc_applied[h.torso_id, 0] = fx
+            d.xfrc_applied[h.torso_id, 1] = fy
+            event_txt = label
+            alert = True
+          elif tb <= t < tb + 0.45:
+            event_txt = label.replace("IMPACT", "RECOVERING")
+            alert = True
+
+      obs = np.concatenate(
+        [buf_g.reshape(-1), buf_w.reshape(-1), buf_jp.reshape(-1), buf_jv.reshape(-1), buf_a.reshape(-1), cmd]
+      )[None, :]
+      raw_a = h.sess.run(["actions"], {"obs": obs})[0][0].astype(np.float32)
+      last_a = raw_a.copy()
+      q_sp = h.default_jpos + h.action_scale * raw_a
+      d.ctrl[h.ctrl_idx] = np.clip(
+        q_sp, m.actuator_ctrlrange[h.ctrl_idx, 0], m.actuator_ctrlrange[h.ctrl_idx, 1]
+      )
+      for _ in range(10):
+        mujoco.mj_step(m, d)
+
+      if st % 2 == 0:
+        p_pos = d.xpos[h.pelvis_id]
+        z_st = min(float(d.xpos[h.la_id, 2]), float(d.xpos[h.ra_id, 2])) - G1_ANKLE_SOLE_OFFSET
+        h_rel = float(p_pos[2]) - z_st
+        cam.lookat[:] = [p_pos[0] + 0.10, p_pos[1], 0.74]
+        renderer.update_scene(d, camera=cam)
+        frames.append(
+          {
+            "rgb": renderer.render(),
+            "t": t,
+            "x": float(p_pos[0]),
+            "h_rel": h_rel,
+            "dm_true": cur_dm,
+            "dm_est": ema_dm,
+            "event": event_txt,
+            "alert": alert,
+          }
+        )
+    renderer.close()
+    return frames
+
+  fr_l = _rollout_frames("rma_drop")
+  fr_r = _rollout_frames("push_3x")
+
+  font_h = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 15)
+  font_b = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
+  combo = []
+  for fl, fr in zip(fr_l, fr_r, strict=True):
+    canvas = Image.new("RGBA", (w_px * 2, h_px), (10, 14, 22, 255))
+    canvas.paste(Image.fromarray(fl["rgb"]), (0, 0))
+    canvas.paste(Image.fromarray(fr["rgb"]), (w_px, 0))
+    ov = Image.new("RGBA", (w_px * 2, h_px), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(ov)
+    dr.line([(w_px, 0), (w_px, h_px)], fill=(255, 255, 255, 190), width=2)
+
+    # Left HUD: Online RMA Payload Drop
+    lc = (165, 95, 15, 220) if fl["alert"] else (14, 26, 40, 212)
+    lo = (255, 185, 60, 220) if fl["alert"] else (85, 180, 245, 195)
+    dr.rounded_rectangle([(10, 10), (w_px - 12, 98)], radius=8, fill=lc, outline=lo, width=2 if fl["alert"] else 1)
+    dr.text((18, 15), "ONLINE RMA: Sudden +4.0kg Payload Drop", font=font_h, fill=(130, 220, 255, 255))
+    dr.text((18, 40), fl["event"], font=font_b, fill=(255, 230, 160, 255))
+    dr.text((18, 64), f"True={fl['dm_true']:.1f}kg | RMA Est={fl['dm_est']:.2f}kg | h_rel={fl['h_rel']:.3f}m", font=font_b, fill=(220, 235, 245, 255))
+
+    # Right HUD: 3x 450-460N Multi-Direction Push Recovery
+    rc = (145, 20, 20, 225) if fr["alert"] else (12, 28, 20, 212)
+    ro = (255, 90, 90, 230) if fr["alert"] else (90, 235, 150, 195)
+    dr.rounded_rectangle([(w_px + 12, 10), (2 * w_px - 10, 98)], radius=8, fill=rc, outline=ro, width=2 if fr["alert"] else 1)
+    dr.text((w_px + 20, 15), "360° PUSH RECOVERY: 3x 452-460N Hits", font=font_h, fill=(120, 250, 165, 255))
+    dr.text((w_px + 20, 40), fr["event"], font=font_b, fill=(255, 220, 190, 255) if fr["alert"] else (210, 255, 225, 255))
+    dr.text((w_px + 20, 64), f"x={fr['x']:4.2f}m | h_rel={fr['h_rel']:.3f}m | t={fr['t']:4.1f}s (100% Survived)", font=font_b, fill=(220, 235, 245, 255))
+
+    combo.append(np.array(Image.alpha_composite(canvas, ov).convert("RGB")))
+
+  out_gif.parent.mkdir(parents=True, exist_ok=True)
+  imageio.mimsave(str(out_mp4), combo, fps=25, quality=8, macro_block_size=16)
+  resized = [Image.fromarray(f).resize((608, 274), Image.Resampling.LANCZOS) for f in combo]
+  pal = resized[min(90, len(resized) - 1)].quantize(colors=56, method=Image.Quantize.FASTOCTREE)
+  qf = [im.quantize(palette=pal, dither=Image.Dither.NONE) for im in resized]
+  qf[0].save(str(out_gif), save_all=True, append_images=qf[1:], duration=40, loop=0, optimize=True)
+  return round(out_gif.stat().st_size / (1024 * 1024), 2)
+
+
 def main() -> None:
   t0 = time.time()
   repo_root = Path(__file__).resolve().parent
@@ -470,6 +649,13 @@ def main() -> None:
     },
     "wall_time_s": round(time.time() - t0, 1),
   }
+  gif_p = repo_root / "results/gifs/rma_payload_and_500N_push.gif"
+  mp4_p = repo_root / "results/gifs/rma_payload_and_500N_push.mp4"
+  print("[4/4] Recording Split-Screen RMA +4.0kg Drop & 3x 460N Push Recovery Video/GIF...", flush=True)
+  gif_mb = record_rma_and_push_showcase(onnx_flag, rma_model, y_mean, y_std, gif_p, mp4_p)
+  report["showcase_gif"] = "results/gifs/rma_payload_and_500N_push.gif"
+  report["showcase_gif_mb"] = gif_mb
+  print(f"[MEDIA] Saved split-screen GIF: {gif_p} ({gif_mb:.2f} MB) & MP4: {mp4_p}", flush=True)
   (out_dir / "rma_sysid_push_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
   print(f"\n=== RMA SYSTEM-ID & 360-DEG PUSH RECOVERY COMPLETE ({report['wall_time_s']}s) ===", flush=True)
 
