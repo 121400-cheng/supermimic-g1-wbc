@@ -37,17 +37,13 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 import torch
 import torch.nn as nn
-from tensordict import TensorDict
 
-from supermimic.learners.learner_utils import (
-  CapturedUpdate,
-  build_optimizers,
-  graph_state,
-)
-from supermimic.learners.policy_learner import gae_returns
+if TYPE_CHECKING:
+  from tensordict import TensorDict
 
 
 def scale_grad(x: torch.Tensor, alpha: float) -> torch.Tensor:
@@ -199,6 +195,8 @@ class UnifiedDualBufferLearner:
     cfg: UnifiedCoTrainCfg,
     device: str = "cuda:0",
   ):
+    from supermimic.learners.learner_utils import CapturedUpdate, build_optimizers
+
     self.base_actor = base_actor
     self.motion_fn = motion_rollout_fn
     self.task_fn = task_rollout_fn
@@ -242,6 +240,8 @@ class UnifiedDualBufferLearner:
     v_max: float,
     start: TensorDict,
   ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, list[TensorDict], TensorDict]:
+    from tensordict import TensorDict
+
     cfg = self.cfg
     dev = self.device
     dt = wm_env.representation.dt
@@ -290,6 +290,8 @@ class UnifiedDualBufferLearner:
     lam: float,
     v_max: float,
   ) -> torch.Tensor:
+    from supermimic.learners.policy_learner import gae_returns
+
     steps = torch.stack(rollout)
     with torch.no_grad():
       values = critic(steps["critic"])
@@ -329,6 +331,8 @@ class UnifiedDualBufferLearner:
     return torch.stack(losses).mean()
 
   def _update_joint(self, packed_starts: TensorDict) -> dict[str, torch.Tensor]:
+    from tensordict import TensorDict
+
     cfg = self.cfg
     dt = self.motion_wm_env.representation.dt
     m_start = TensorDict(
@@ -390,6 +394,8 @@ class UnifiedDualBufferLearner:
     }
 
   def update(self, motion_start: TensorDict, task_start: TensorDict) -> dict[str, torch.Tensor]:
+    from tensordict import TensorDict
+
     self.base_actor.train()
     self.motion_encoder.train()
     self.task_encoder.train()
@@ -412,6 +418,8 @@ class UnifiedDualBufferLearner:
     return self._captured_update(packed)
 
   def _graph_state(self) -> list[torch.Tensor]:
+    from supermimic.learners.learner_utils import graph_state
+
     modules = [
       self.base_actor,
       self.motion_wm_env.dynamics,

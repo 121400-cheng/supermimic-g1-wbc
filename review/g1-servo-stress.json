@@ -1,0 +1,497 @@
+{
+  "matrix_sha256": "e4b4acd0eb9da3fef7674364527ca8826f5fd0f2b3dea977bfea18273aa84d76",
+  "actors": [
+    "control_s1",
+    "timed_s2"
+  ],
+  "cases": [
+    "h5_x93_w34_v51_fixed",
+    "h5_x93_w34_v59_fixed",
+    "h5_x117_w34_v51_fixed",
+    "h5_x117_w34_v59_fixed",
+    "h8_x93_w34_v51_fixed",
+    "h8_x93_w34_v59_fixed",
+    "h8_x117_w34_v51_fixed",
+    "h8_x117_w34_v59_fixed",
+    "flat_v75_fixed",
+    "gap230_offset65_v80_fixed"
+  ],
+  "models": {
+    "control_s1": "fe1dba22ef3c0b487b77711b3e557949d544a17543eb65af7d7e6bf572c27bd9",
+    "timed_s2": "ea04242a620030bfbcc851b8018a4291f6a9e35d6ee0fc435f8b37fe3988e3f1"
+  },
+  "parameters": {
+    "baseline": {
+      "play_half_mrad": 0,
+      "friction_fraction": 0.0,
+      "motor_tau_ms": 0
+    },
+    "play": {
+      "play_half_mrad": 2,
+      "friction_fraction": 0.0,
+      "motor_tau_ms": 0
+    },
+    "friction": {
+      "play_half_mrad": 0,
+      "friction_fraction": 0.0025,
+      "motor_tau_ms": 0
+    },
+    "bandwidth": {
+      "play_half_mrad": 0,
+      "friction_fraction": 0.0,
+      "motor_tau_ms": 4
+    },
+    "combined": {
+      "play_half_mrad": 2,
+      "friction_fraction": 0.0025,
+      "motor_tau_ms": 4
+    }
+  },
+  "sensor_ms": 8,
+  "actuator_ms": 8,
+  "smoothing_rad_s": 0.2,
+  "assumption_only": true,
+  "sha256": {
+    "g1_cpp_sim": "1ab5d0d7a6c35e54441ab2bc8c2eb35d2b685e5b4ce96fff5544cdcaec007732",
+    "libg1_controller.so": "caa4c2cedc1358d0a84f0cad8fb25003bc99ee4a18b5f978568f446281f9c37f",
+    "servo_stress.py": "832eac5462745d6951b2769b05d68bc66d4848009987ab0d27e5b8d681629b48",
+    "summary.json": "335e640e44bc3c891e30601b54733902b58af968093349e759a32b3650e93b23",
+    "servo_stress.hpp": "80599b5cef73e154cfc2397113c79fe8cc5a0e3c16eb25ad37865245830dde56",
+    "mujoco_backend.cpp": "6891b13c3f23e30ffd76f683b7e6626e507e417bf30c9ac850a5614187f45c4a",
+    "main_cpp_sim.cpp": "836e894d5cd724dc69d97508621441929dda9d4d7c4e2e0c0c6c7553db6055e9"
+  },
+  "frozen_csv_matches": {
+    "baseline": 20,
+    "bandwidth": 12
+  },
+  "profiles": {
+    "baseline": {
+      "count": 20,
+      "passed": 13,
+      "fall": 7,
+      "stop": 0,
+      "by_actor": {
+        "control_s1": {
+          "stairs": {
+            "count": 8,
+            "passed": 5,
+            "fall": 3,
+            "stop": 0,
+            "both_first": 5,
+            "both_summit": 5
+          },
+          "flat": {
+            "count": 1,
+            "passed": 1,
+            "fall": 0,
+            "stop": 0
+          },
+          "gap": {
+            "count": 1,
+            "passed": 0,
+            "fall": 1,
+            "stop": 0,
+            "wall": 1,
+            "pit": 0,
+            "clean_pass": 0
+          }
+        },
+        "timed_s2": {
+          "stairs": {
+            "count": 8,
+            "passed": 6,
+            "fall": 2,
+            "stop": 0,
+            "both_first": 7,
+            "both_summit": 6
+          },
+          "flat": {
+            "count": 1,
+            "passed": 1,
+            "fall": 0,
+            "stop": 0
+          },
+          "gap": {
+            "count": 1,
+            "passed": 0,
+            "fall": 1,
+            "stop": 0,
+            "wall": 1,
+            "pit": 0,
+            "clean_pass": 0
+          }
+        }
+      },
+      "activation": {
+        "joint_ticks": 1643285,
+        "play_offset": 0,
+        "play_held": 0,
+        "friction_active": 0,
+        "bypass": 0,
+        "dissipation_j": 0,
+        "peak_offset_rad": 0,
+        "peak_friction_nm": 0
+      },
+      "gained": [],
+      "lost": [],
+      "new_falls": [],
+      "prevented_falls": []
+    },
+    "play": {
+      "count": 20,
+      "passed": 11,
+      "fall": 7,
+      "stop": 0,
+      "by_actor": {
+        "control_s1": {
+          "stairs": {
+            "count": 8,
+            "passed": 4,
+            "fall": 4,
+            "stop": 0,
+            "both_first": 6,
+            "both_summit": 4
+          },
+          "flat": {
+            "count": 1,
+            "passed": 1,
+            "fall": 0,
+            "stop": 0
+          },
+          "gap": {
+            "count": 1,
+            "passed": 1,
+            "fall": 0,
+            "stop": 0,
+            "wall": 1,
+            "pit": 0,
+            "clean_pass": 0
+          }
+        },
+        "timed_s2": {
+          "stairs": {
+            "count": 8,
+            "passed": 4,
+            "fall": 2,
+            "stop": 0,
+            "both_first": 6,
+            "both_summit": 5
+          },
+          "flat": {
+            "count": 1,
+            "passed": 1,
+            "fall": 0,
+            "stop": 0
+          },
+          "gap": {
+            "count": 1,
+            "passed": 0,
+            "fall": 1,
+            "stop": 0,
+            "wall": 1,
+            "pit": 0,
+            "clean_pass": 0
+          }
+        }
+      },
+      "activation": {
+        "joint_ticks": 1656045,
+        "play_offset": 1653725,
+        "play_held": 13573,
+        "friction_active": 0,
+        "bypass": 0,
+        "dissipation_j": 0,
+        "peak_offset_rad": 0.0020000000000000018,
+        "peak_friction_nm": 0
+      },
+      "gained": [
+        "control_s1/gap230_offset65_v80_fixed",
+        "timed_s2/h8_x117_w34_v59_fixed"
+      ],
+      "lost": [
+        "control_s1/h8_x117_w34_v59_fixed",
+        "timed_s2/h5_x93_w34_v51_fixed",
+        "timed_s2/h8_x93_w34_v51_fixed",
+        "timed_s2/h8_x117_w34_v51_fixed"
+      ],
+      "new_falls": [
+        "control_s1/h8_x117_w34_v59_fixed",
+        "timed_s2/h8_x117_w34_v51_fixed"
+      ],
+      "prevented_falls": [
+        "control_s1/gap230_offset65_v80_fixed",
+        "timed_s2/h8_x117_w34_v59_fixed"
+      ]
+    },
+    "friction": {
+      "count": 20,
+      "passed": 13,
+      "fall": 6,
+      "stop": 0,
+      "by_actor": {
+        "control_s1": {
+          "stairs": {
+            "count": 8,
+            "passed": 5,
+            "fall": 3,
+            "stop": 0,
+            "both_first": 5,
+            "both_summit": 5
+          },
+          "flat": {
+            "count": 1,
+            "passed": 1,
+            "fall": 0,
+            "stop": 0
+          },
+          "gap": {
+            "count": 1,
+            "passed": 0,
+            "fall": 1,
+            "stop": 0,
+            "wall": 1,
+            "pit": 0,
+            "clean_pass": 0
+          }
+        },
+        "timed_s2": {
+          "stairs": {
+            "count": 8,
+            "passed": 6,
+            "fall": 1,
+            "stop": 0,
+            "both_first": 7,
+            "both_summit": 6
+          },
+          "flat": {
+            "count": 1,
+            "passed": 1,
+            "fall": 0,
+            "stop": 0
+          },
+          "gap": {
+            "count": 1,
+            "passed": 0,
+            "fall": 1,
+            "stop": 0,
+            "wall": 1,
+            "pit": 0,
+            "clean_pass": 0
+          }
+        }
+      },
+      "activation": {
+        "joint_ticks": 1684291,
+        "play_offset": 0,
+        "play_held": 0,
+        "friction_active": 1681391,
+        "bypass": 0,
+        "dissipation_j": 453.60666264238006,
+        "peak_offset_rad": 0,
+        "peak_friction_nm": 0.34750000000000003
+      },
+      "gained": [
+        "timed_s2/h8_x117_w34_v59_fixed"
+      ],
+      "lost": [
+        "timed_s2/h5_x93_w34_v51_fixed"
+      ],
+      "new_falls": [],
+      "prevented_falls": [
+        "timed_s2/h8_x117_w34_v59_fixed"
+      ]
+    },
+    "bandwidth": {
+      "count": 20,
+      "passed": 10,
+      "fall": 8,
+      "stop": 0,
+      "by_actor": {
+        "control_s1": {
+          "stairs": {
+            "count": 8,
+            "passed": 4,
+            "fall": 4,
+            "stop": 0,
+            "both_first": 5,
+            "both_summit": 4
+          },
+          "flat": {
+            "count": 1,
+            "passed": 1,
+            "fall": 0,
+            "stop": 0
+          },
+          "gap": {
+            "count": 1,
+            "passed": 1,
+            "fall": 0,
+            "stop": 0,
+            "wall": 1,
+            "pit": 0,
+            "clean_pass": 0
+          }
+        },
+        "timed_s2": {
+          "stairs": {
+            "count": 8,
+            "passed": 3,
+            "fall": 3,
+            "stop": 0,
+            "both_first": 5,
+            "both_summit": 3
+          },
+          "flat": {
+            "count": 1,
+            "passed": 1,
+            "fall": 0,
+            "stop": 0
+          },
+          "gap": {
+            "count": 1,
+            "passed": 0,
+            "fall": 1,
+            "stop": 0,
+            "wall": 1,
+            "pit": 0,
+            "clean_pass": 0
+          }
+        }
+      },
+      "activation": {
+        "joint_ticks": 1586416,
+        "play_offset": 0,
+        "play_held": 0,
+        "friction_active": 0,
+        "bypass": 0,
+        "dissipation_j": 0,
+        "peak_offset_rad": 0,
+        "peak_friction_nm": 0
+      },
+      "gained": [
+        "control_s1/gap230_offset65_v80_fixed"
+      ],
+      "lost": [
+        "control_s1/h8_x117_w34_v59_fixed",
+        "timed_s2/h5_x93_w34_v59_fixed",
+        "timed_s2/h5_x117_w34_v51_fixed",
+        "timed_s2/h8_x93_w34_v51_fixed"
+      ],
+      "new_falls": [
+        "control_s1/h8_x117_w34_v59_fixed",
+        "timed_s2/h8_x93_w34_v51_fixed"
+      ],
+      "prevented_falls": [
+        "control_s1/gap230_offset65_v80_fixed"
+      ]
+    },
+    "combined": {
+      "count": 20,
+      "passed": 9,
+      "fall": 9,
+      "stop": 0,
+      "by_actor": {
+        "control_s1": {
+          "stairs": {
+            "count": 8,
+            "passed": 3,
+            "fall": 4,
+            "stop": 0,
+            "both_first": 5,
+            "both_summit": 3
+          },
+          "flat": {
+            "count": 1,
+            "passed": 1,
+            "fall": 0,
+            "stop": 0
+          },
+          "gap": {
+            "count": 1,
+            "passed": 1,
+            "fall": 0,
+            "stop": 0,
+            "wall": 0,
+            "pit": 0,
+            "clean_pass": 1
+          }
+        },
+        "timed_s2": {
+          "stairs": {
+            "count": 8,
+            "passed": 2,
+            "fall": 5,
+            "stop": 0,
+            "both_first": 5,
+            "both_summit": 2
+          },
+          "flat": {
+            "count": 1,
+            "passed": 1,
+            "fall": 0,
+            "stop": 0
+          },
+          "gap": {
+            "count": 1,
+            "passed": 1,
+            "fall": 0,
+            "stop": 0,
+            "wall": 1,
+            "pit": 0,
+            "clean_pass": 0
+          }
+        }
+      },
+      "activation": {
+        "joint_ticks": 1539320,
+        "play_offset": 1537000,
+        "play_held": 13123,
+        "friction_active": 1536420,
+        "bypass": 0,
+        "dissipation_j": 387.42142355502284,
+        "peak_offset_rad": 0.0020000000000000018,
+        "peak_friction_nm": 0.34750000000000003
+      },
+      "gained": [
+        "control_s1/h8_x93_w34_v59_fixed",
+        "control_s1/gap230_offset65_v80_fixed",
+        "timed_s2/gap230_offset65_v80_fixed"
+      ],
+      "lost": [
+        "control_s1/h5_x117_w34_v51_fixed",
+        "control_s1/h5_x117_w34_v59_fixed",
+        "control_s1/h8_x117_w34_v59_fixed",
+        "timed_s2/h5_x93_w34_v51_fixed",
+        "timed_s2/h5_x117_w34_v51_fixed",
+        "timed_s2/h8_x93_w34_v51_fixed",
+        "timed_s2/h8_x117_w34_v51_fixed"
+      ],
+      "new_falls": [
+        "control_s1/h5_x117_w34_v59_fixed",
+        "control_s1/h8_x117_w34_v59_fixed",
+        "timed_s2/h5_x93_w34_v51_fixed",
+        "timed_s2/h8_x93_w34_v51_fixed",
+        "timed_s2/h8_x117_w34_v51_fixed"
+      ],
+      "prevented_falls": [
+        "control_s1/h8_x93_w34_v59_fixed",
+        "control_s1/gap230_offset65_v80_fixed",
+        "timed_s2/gap230_offset65_v80_fixed"
+      ]
+    }
+  },
+  "fault_checks": {
+    "freeze": {
+      "ticks": 81,
+      "stopped": true,
+      "bypass": 29
+    },
+    "freeze-command": {
+      "ticks": 81,
+      "stopped": true,
+      "bypass": 29
+    }
+  },
+  "episodes_sha256": "9e2fcb99f76036573ba1cdae2bf5b688303b074265815ed9eac9f34881a4d325",
+  "plan_sha256": "8a7e0f326c16dad8434e401477f54a934815c1e3a381c6030430b5d5670712ea"
+}

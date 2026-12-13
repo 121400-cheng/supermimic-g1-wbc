@@ -1,0 +1,50 @@
+name: Publish verified G1 Step v1
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'releases/g1-step-v1/G1-Step.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.repository == '121400-cheng/supermimic-g1-wbc' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: Verify frozen model archive
+        working-directory: releases/g1-step-v1
+        run: |
+          set -euo pipefail
+          echo '584c0f1a3388df43c7ee5e397fd4037f7f434673bebca60a0ddfd0dc1b214b55  G1-Step.zip' | sha256sum -c -
+          sha256sum -c G1-Step.zip.sha256
+          unzip -q G1-Step.zip -d "$RUNNER_TEMP/checked"
+          (cd "$RUNNER_TEMP/checked" && sha256sum -c SHA256SUMS)
+      - name: Prepare portable demonstration
+        run: |
+          set -euo pipefail
+          cmp "$RUNNER_TEMP/checked/review/index.html" docs/replay.html
+          cmp "$RUNNER_TEMP/checked/demo/comparison.mp4" docs/media/comparison.mp4
+          cmp "$RUNNER_TEMP/checked/demo/comparison.gif" docs/media/comparison.gif
+          cp docs/replay.html "$RUNNER_TEMP/G1-Step-Replay.html"
+          (cd docs && zip -q -r "$RUNNER_TEMP/G1-Step-Showcase.zip" .)
+      - name: Publish assets once, with a tag at the reviewed commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create g1-step-v1 --target "$GITHUB_SHA" \
+            --title "G1 Step v1 · 步态预测与双沟落点修正" \
+            --notes-file releases/g1-step-v1/README.md \
+            releases/g1-step-v1/G1-Step.zip releases/g1-step-v1/G1-Step.zip.sha256 \
+            "$RUNNER_TEMP/G1-Step-Showcase.zip" "$RUNNER_TEMP/G1-Step-Replay.html"

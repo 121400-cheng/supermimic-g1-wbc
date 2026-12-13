@@ -7,47 +7,64 @@
 namespace supermimic {
 
 /**
- * @brief Wait-free SeqLock double-buffer for 500Hz <-> 50Hz real-time inter-thread exchange.
+ * Single producer, single consumer latest-value mailbox. Intermediate writes can be skipped.
  *
- * Guarantees zero mutex contention and zero dynamic memory allocation on the 500Hz
- * real-time control thread. Single-producer, single-consumer (SPSC) lock-free semantics
- * using C++20 acquire/release atomic ordering.
+ * The writer and reader each own a private slot. One acq_rel exchange transfers ownership
+ * through the middle slot. Even if the writer laps the reader, it can only overwrite an
+ * unclaimed value. The sequence travels with its payload.
  */
 template <typename T>
 class LockFreeLatestSlot {
   static_assert(std::is_trivially_copyable_v<T>, "LockFreeLatestSlot requires trivially copyable T");
+  static_assert(std::atomic<uint32_t>::is_always_lock_free && std::atomic<uint64_t>::is_always_lock_free);
 
  public:
   LockFreeLatestSlot() = default;
 
   void write(const T& value) noexcept {
-    const uint32_t next_idx = 1u - active_idx_.load(std::memory_order_relaxed);
-    buffers_[next_idx] = value;
-    active_idx_.store(next_idx, std::memory_order_release);
-    seq_.fetch_add(1u, std::memory_order_release);
+    const uint64_t seq = published_.load(std::memory_order_relaxed) + 1;
+    slots_[writer_] = {value, seq};
+    writer_ = middle_.exchange(writer_ | kUnread, std::memory_order_acq_rel) & ~kUnread;
+    published_.store(seq, std::memory_order_release);
   }
 
-  bool read(T& out, uint64_t* out_seq = nullptr) const noexcept {
-    const uint64_t s = seq_.load(std::memory_order_acquire);
-    if (s == 0u) {
-      return false;
+  // Repeated reads return the last snapshot until a new one is published.
+  bool read(T& out, uint64_t* out_seq = nullptr) noexcept {
+    if (middle_.load(std::memory_order_acquire) & kUnread) {
+      reader_ = middle_.exchange(reader_, std::memory_order_acq_rel) & ~kUnread;
     }
-    const uint32_t idx = active_idx_.load(std::memory_order_acquire);
-    out = buffers_[idx];
-    if (out_seq != nullptr) {
-      *out_seq = s;
-    }
+    const auto& slot = slots_[reader_];
+    if (!slot.seq) return false;
+    out = slot.value;
+    if (out_seq) *out_seq = slot.seq;
     return true;
   }
 
+  // For statistics only. Use read's out_seq to identify the returned snapshot.
   uint64_t sequence() const noexcept {
-    return seq_.load(std::memory_order_acquire);
+    return published_.load(std::memory_order_acquire);
+  }
+
+  // Both threads must be quiescent during reset.
+  void reset() noexcept {
+    writer_ = 0;
+    reader_ = 1;
+    middle_.store(2, std::memory_order_relaxed);
+    published_.store(0, std::memory_order_relaxed);
+    for (auto& slot : slots_) slot.seq = 0;
   }
 
  private:
-  alignas(64) T buffers_[2]{};
-  alignas(64) std::atomic<uint32_t> active_idx_{0u};
-  alignas(64) std::atomic<uint64_t> seq_{0u};
+  static constexpr uint32_t kUnread = 4;
+  struct alignas(64) Slot {
+    T value{};
+    uint64_t seq{0};
+  };
+  Slot slots_[3]{};
+  alignas(64) std::atomic<uint32_t> middle_{2};
+  alignas(64) uint32_t reader_{1};
+  alignas(64) uint32_t writer_{0};
+  std::atomic<uint64_t> published_{0};
 };
 
 }  // namespace supermimic

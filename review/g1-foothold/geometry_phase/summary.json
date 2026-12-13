@@ -1,0 +1,656 @@
+{
+  "source": "runs/g1_foothold/isolated/eval",
+  "summary_sha256": "fed9a024d5610c6dd9bb7c565121dd89bf3888fe166e6988a8a10d4617974975",
+  "matrix_sha256": "3b76a590e5bfeed8f5ea71590a2061a6e08afcc6f1b9401f0d918a19d50baaa9",
+  "script_sha256_lf": "9b17d832309d7be5fc3e93e01a5038d2ac234d5a11c4e7fc3bc202343987321d",
+  "profiles": [
+    "clean",
+    "combined",
+    "fixed"
+  ],
+  "scenes": {
+    "gap215_offset105": {
+      "sha256": "4171a0a0f2a8ff7439d747283499c10cbf90a524d5fcf82fdd76fd82768ac8a3",
+      "gaps_m": [
+        [
+          1.205,
+          1.4200000000000004
+        ],
+        [
+          2.82,
+          3.075
+        ]
+      ]
+    },
+    "gap245_offset-55": {
+      "sha256": "bf470cbb881f4dbd0f3cb5184c6c98c8e9040ecf572d0d3602b10846a0254d24",
+      "gaps_m": [
+        [
+          1.045,
+          1.2900000000000005
+        ],
+        [
+          2.69,
+          2.9750000000000005
+        ]
+      ]
+    },
+    "gap270_offset35": {
+      "sha256": "44a7f371a7596b188a495777e3dc9b3c723c2f9e5155a0ed107aa1ec65d1c9ec",
+      "gaps_m": [
+        [
+          1.1349999999999998,
+          1.4049999999999998
+        ],
+        [
+          2.805,
+          3.1150000000000007
+        ]
+      ]
+    },
+    "gap190_offset-145": {
+      "sha256": "6cbfc3c0d208b1e28d7ce695202de899d3a1bcc54742ad4b360c7c4280de9f43",
+      "gaps_m": [
+        [
+          0.9550000000000001,
+          1.145
+        ],
+        [
+          2.545,
+          2.7749999999999995
+        ]
+      ]
+    },
+    "gap207_offset75": {
+      "sha256": "dadcf9ebb7b33e5bc4a6fbd91ef806725d43014dd599c5133c79e00529c93b10",
+      "gaps_m": [
+        [
+          1.1749999999999998,
+          1.382
+        ],
+        [
+          2.782,
+          3.0290000000000004
+        ]
+      ]
+    },
+    "gap230_offset-35": {
+      "sha256": "eb384642ff9e00c025eb9cc020b11cc833f70dd4f9c94e45033bb09f3111c593",
+      "gaps_m": [
+        [
+          1.0650000000000004,
+          1.2950000000000004
+        ],
+        [
+          2.695,
+          2.965
+        ]
+      ]
+    },
+    "gap252_offset135": {
+      "sha256": "2368943d040f264cad6e71210448eaeac3f6bbb5182f55bbfc3d412f6a0ea632",
+      "gaps_m": [
+        [
+          1.2350000000000003,
+          1.487
+        ],
+        [
+          2.8869999999999996,
+          3.1789999999999994
+        ]
+      ]
+    },
+    "gap285_offset-85": {
+      "sha256": "3e62e00218d2321bbb1314610ff1d97b6f67f5199d0a51119d551288b01fef5f",
+      "gaps_m": [
+        [
+          1.0150000000000001,
+          1.2999999999999998
+        ],
+        [
+          2.7,
+          3.025000000000001
+        ]
+      ]
+    }
+  },
+  "protocol": {
+    "leads_ms": [
+      80,
+      40,
+      20,
+      2
+    ],
+    "window_ms": 80,
+    "velocity_ms": 20,
+    "sparse_max_ticks": 10,
+    "loaded_min_ticks": 30,
+    "exposure_horizon_ms": 40
+  },
+  "groups": {
+    "contact": {
+      "episodes": 48,
+      "ties": 0,
+      "wall": 44,
+      "pit": 0,
+      "passed": 23,
+      "clean_pass": 4,
+      "fall": 22,
+      "stop": 0,
+      "exposure": {
+        "low_hit": 52,
+        "low_clear": 338,
+        "low_censored": 10,
+        "other_hit": 17,
+        "other_clear": 265,
+        "other_censored": 10
+      },
+      "leads": {
+        "80": {
+          "feet": 44,
+          "inside": 22,
+          "low": 13,
+          "support": 9,
+          "other_support": 37,
+          "fast_descending": 34,
+          "forward_rising": 2,
+          "passed": 19,
+          "first_gap": 37,
+          "left": 33,
+          "changed": 11,
+          "support_on": 8,
+          "support_off": 3,
+          "median": {
+            "vx_m_s": 2.52329949,
+            "vz_m_s": -0.6185031984999998,
+            "sole_mm": 55.304191259999996,
+            "from_near_mm": -8.675568999999996,
+            "to_far_mm": 251.46964749999967,
+            "support_ticks": 0.0,
+            "mean_support_fz_N": 0.0,
+            "ankle_delta_mm": 88.32076489999996
+          },
+          "support_edges": {
+            "feet": 9,
+            "near": 1,
+            "far": 8,
+            "differs_from_ankle": 0,
+            "within_2mm": 9,
+            "median_mm": 0.761363999999709,
+            "max_mm": 1.722159999999473
+          }
+        },
+        "40": {
+          "feet": 44,
+          "inside": 32,
+          "low": 17,
+          "support": 14,
+          "other_support": 32,
+          "fast_descending": 31,
+          "forward_rising": 2,
+          "passed": 19,
+          "first_gap": 37,
+          "left": 33,
+          "changed": 16,
+          "support_on": 13,
+          "support_off": 3,
+          "median": {
+            "vx_m_s": 2.7585270399999997,
+            "vz_m_s": -1.0651251715,
+            "sole_mm": 12.61507102,
+            "from_near_mm": 97.46060100000031,
+            "to_far_mm": 133.95840800000013,
+            "support_ticks": 0.0,
+            "mean_support_fz_N": 0.0,
+            "ankle_delta_mm": 180.38839744999996
+          },
+          "support_edges": {
+            "feet": 14,
+            "near": 1,
+            "far": 13,
+            "differs_from_ankle": 2,
+            "within_2mm": 13,
+            "median_mm": 0.3656265000002712,
+            "max_mm": 2.2472910000002067
+          }
+        },
+        "20": {
+          "feet": 44,
+          "inside": 38,
+          "low": 26,
+          "support": 16,
+          "other_support": 29,
+          "fast_descending": 27,
+          "forward_rising": 2,
+          "passed": 19,
+          "first_gap": 37,
+          "left": 33,
+          "changed": 19,
+          "support_on": 15,
+          "support_off": 4,
+          "median": {
+            "vx_m_s": 2.683521099999997,
+            "vz_m_s": -1.119787672375,
+            "sole_mm": -8.171089484500001,
+            "from_near_mm": 137.1108095,
+            "to_far_mm": 117.20905150000016,
+            "support_ticks": 0.0,
+            "mean_support_fz_N": 0.0,
+            "ankle_delta_mm": 216.8186838999999
+          },
+          "support_edges": {
+            "feet": 16,
+            "near": 4,
+            "far": 12,
+            "differs_from_ankle": 0,
+            "within_2mm": 10,
+            "median_mm": 1.1432805000000101,
+            "max_mm": 109.94428729999994
+          }
+        },
+        "2": {
+          "feet": 44,
+          "inside": 36,
+          "low": 42,
+          "support": 36,
+          "other_support": 26,
+          "fast_descending": 27,
+          "forward_rising": 2,
+          "passed": 19,
+          "first_gap": 37,
+          "left": 33,
+          "changed": 41,
+          "support_on": 36,
+          "support_off": 5,
+          "median": {
+            "vx_m_s": 1.6964903474999988,
+            "vz_m_s": -0.7952852578,
+            "sole_mm": -22.189576780000003,
+            "from_near_mm": 149.5315545,
+            "to_far_mm": 113.34198450000022,
+            "support_ticks": 7.5,
+            "mean_support_fz_N": 91.52208992375,
+            "ankle_delta_mm": 248.4763544
+          },
+          "support_edges": {
+            "feet": 36,
+            "near": 13,
+            "far": 23,
+            "differs_from_ankle": 0,
+            "within_2mm": 28,
+            "median_mm": 1.2530095000001795,
+            "max_mm": 53.954469999999866
+          }
+        }
+      },
+      "phases": {
+        "sparse": {
+          "feet": 27,
+          "inside": 21,
+          "low": 25,
+          "support": 23,
+          "other_support": 19,
+          "fast_descending": 25,
+          "forward_rising": 2,
+          "passed": 14,
+          "first_gap": 22,
+          "left": 21,
+          "changed": 24,
+          "support_on": 23,
+          "support_off": 1,
+          "median": {
+            "vx_m_s": 2.175253499999996,
+            "vz_m_s": -0.9077799675000001,
+            "sole_mm": -9.273290734,
+            "from_near_mm": 166.64957299999995,
+            "to_far_mm": 118.35042699999975,
+            "support_ticks": 5.0,
+            "mean_support_fz_N": 55.031440065000005,
+            "ankle_delta_mm": 258.10322799999994
+          },
+          "support_edges": {
+            "feet": 23,
+            "near": 10,
+            "far": 13,
+            "differs_from_ankle": 0,
+            "within_2mm": 17,
+            "median_mm": 1.2594210000000938,
+            "max_mm": 46.43814539999991
+          }
+        },
+        "mixed": {
+          "feet": 8,
+          "inside": 6,
+          "low": 8,
+          "support": 6,
+          "other_support": 6,
+          "fast_descending": 2,
+          "forward_rising": 0,
+          "passed": 2,
+          "first_gap": 8,
+          "left": 6,
+          "changed": 8,
+          "support_on": 6,
+          "support_off": 2,
+          "median": {
+            "vx_m_s": 0.04209072499999911,
+            "vz_m_s": -0.5162687743,
+            "sole_mm": -53.788449545,
+            "from_near_mm": 109.90539399999977,
+            "to_far_mm": 117.0781795000001,
+            "support_ticks": 23.0,
+            "mean_support_fz_N": 170.5257748675,
+            "ankle_delta_mm": 321.70383659999993
+          },
+          "support_edges": {
+            "feet": 6,
+            "near": 2,
+            "far": 4,
+            "differs_from_ankle": 0,
+            "within_2mm": 4,
+            "median_mm": 1.6767039999999733,
+            "max_mm": 53.954469999999866
+          }
+        },
+        "loaded": {
+          "feet": 9,
+          "inside": 9,
+          "low": 9,
+          "support": 7,
+          "other_support": 1,
+          "fast_descending": 0,
+          "forward_rising": 0,
+          "passed": 3,
+          "first_gap": 7,
+          "left": 6,
+          "changed": 9,
+          "support_on": 7,
+          "support_off": 2,
+          "median": {
+            "vx_m_s": -0.7246893999999893,
+            "vz_m_s": -0.12452739399999961,
+            "sole_mm": -54.33225788,
+            "from_near_mm": 148.16720500000002,
+            "to_far_mm": 107.20429300000056,
+            "support_ticks": 38.0,
+            "mean_support_fz_N": 344.38752882250003,
+            "ankle_delta_mm": 97.50742399999979
+          },
+          "support_edges": {
+            "feet": 7,
+            "near": 1,
+            "far": 6,
+            "differs_from_ankle": 0,
+            "within_2mm": 7,
+            "median_mm": 0.28207299999971625,
+            "max_mm": 1.2465980000002652
+          }
+        }
+      }
+    },
+    "control": {
+      "episodes": 48,
+      "ties": 0,
+      "wall": 48,
+      "pit": 0,
+      "passed": 9,
+      "clean_pass": 0,
+      "fall": 31,
+      "stop": 0,
+      "exposure": {
+        "low_hit": 35,
+        "low_clear": 339,
+        "low_censored": 32,
+        "other_hit": 34,
+        "other_clear": 182,
+        "other_censored": 5
+      },
+      "leads": {
+        "80": {
+          "feet": 48,
+          "inside": 16,
+          "low": 3,
+          "support": 3,
+          "other_support": 46,
+          "fast_descending": 46,
+          "forward_rising": 0,
+          "passed": 9,
+          "first_gap": 40,
+          "left": 20,
+          "changed": 3,
+          "support_on": 3,
+          "support_off": 0,
+          "median": {
+            "vx_m_s": 2.455989652499993,
+            "vz_m_s": -0.4957181674999998,
+            "sole_mm": 75.306340175,
+            "from_near_mm": -99.31875680000013,
+            "to_far_mm": 349.31647850000024,
+            "support_ticks": 0.0,
+            "mean_support_fz_N": 0.0,
+            "ankle_delta_mm": 41.37382899999997
+          },
+          "support_edges": {
+            "feet": 3,
+            "near": 0,
+            "far": 3,
+            "differs_from_ankle": 0,
+            "within_2mm": 3,
+            "median_mm": 1.1524849999995368,
+            "max_mm": 1.2760909999995906
+          }
+        },
+        "40": {
+          "feet": 48,
+          "inside": 27,
+          "low": 8,
+          "support": 6,
+          "other_support": 42,
+          "fast_descending": 45,
+          "forward_rising": 0,
+          "passed": 9,
+          "first_gap": 40,
+          "left": 20,
+          "changed": 6,
+          "support_on": 6,
+          "support_off": 0,
+          "median": {
+            "vx_m_s": 2.892593629999998,
+            "vz_m_s": -1.1301997307499998,
+            "sole_mm": 36.157331619999994,
+            "from_near_mm": 19.236461999999733,
+            "to_far_mm": 236.86790400000024,
+            "support_ticks": 0.0,
+            "mean_support_fz_N": 0.0,
+            "ankle_delta_mm": 146.23904850000002
+          },
+          "support_edges": {
+            "feet": 6,
+            "near": 1,
+            "far": 5,
+            "differs_from_ankle": 0,
+            "within_2mm": 6,
+            "median_mm": 0.3273089999997758,
+            "max_mm": 1.306112999999609
+          }
+        },
+        "20": {
+          "feet": 48,
+          "inside": 38,
+          "low": 14,
+          "support": 10,
+          "other_support": 32,
+          "fast_descending": 42,
+          "forward_rising": 0,
+          "passed": 9,
+          "first_gap": 40,
+          "left": 20,
+          "changed": 13,
+          "support_on": 10,
+          "support_off": 3,
+          "median": {
+            "vx_m_s": 2.997141624999994,
+            "vz_m_s": -1.3282632115,
+            "sole_mm": 7.203533325,
+            "from_near_mm": 75.4171764999998,
+            "to_far_mm": 180.16706150000027,
+            "support_ticks": 0.0,
+            "mean_support_fz_N": 0.0,
+            "ankle_delta_mm": 200.45328184999988
+          },
+          "support_edges": {
+            "feet": 10,
+            "near": 4,
+            "far": 6,
+            "differs_from_ankle": 0,
+            "within_2mm": 6,
+            "median_mm": 1.4837434999998012,
+            "max_mm": 114.92246399999995
+          }
+        },
+        "2": {
+          "feet": 48,
+          "inside": 35,
+          "low": 46,
+          "support": 33,
+          "other_support": 24,
+          "fast_descending": 42,
+          "forward_rising": 0,
+          "passed": 9,
+          "first_gap": 40,
+          "left": 20,
+          "changed": 35,
+          "support_on": 33,
+          "support_off": 2,
+          "median": {
+            "vx_m_s": 2.218741725000001,
+            "vz_m_s": -1.1907292167749999,
+            "sole_mm": -11.97758922,
+            "from_near_mm": 124.5055665000001,
+            "to_far_mm": 135.3836660000003,
+            "support_ticks": 5.5,
+            "mean_support_fz_N": 56.4179224275,
+            "ankle_delta_mm": 223.53491299999996
+          },
+          "support_edges": {
+            "feet": 33,
+            "near": 12,
+            "far": 21,
+            "differs_from_ankle": 2,
+            "within_2mm": 20,
+            "median_mm": 1.2891699999997286,
+            "max_mm": 51.71966100000036
+          }
+        }
+      },
+      "phases": {
+        "sparse": {
+          "feet": 41,
+          "inside": 29,
+          "low": 39,
+          "support": 27,
+          "other_support": 23,
+          "fast_descending": 41,
+          "forward_rising": 0,
+          "passed": 8,
+          "first_gap": 35,
+          "left": 16,
+          "changed": 28,
+          "support_on": 27,
+          "support_off": 1,
+          "median": {
+            "vx_m_s": 2.6076949000000016,
+            "vz_m_s": -1.2682334816499998,
+            "sole_mm": -11.39147827,
+            "from_near_mm": 116.99189699999968,
+            "to_far_mm": 136.8832280000001,
+            "support_ticks": 4.0,
+            "mean_support_fz_N": 37.5259842175,
+            "ankle_delta_mm": 234.14351499999998
+          },
+          "support_edges": {
+            "feet": 27,
+            "near": 12,
+            "far": 15,
+            "differs_from_ankle": 1,
+            "within_2mm": 15,
+            "median_mm": 1.6691549999998667,
+            "max_mm": 51.71966100000036
+          }
+        },
+        "mixed": {
+          "feet": 4,
+          "inside": 3,
+          "low": 4,
+          "support": 3,
+          "other_support": 0,
+          "fast_descending": 1,
+          "forward_rising": 0,
+          "passed": 0,
+          "first_gap": 3,
+          "left": 2,
+          "changed": 4,
+          "support_on": 3,
+          "support_off": 1,
+          "median": {
+            "vx_m_s": 0.23886482499999584,
+            "vz_m_s": -0.6531981337499999,
+            "sole_mm": -50.417617324999995,
+            "from_near_mm": 180.54562799999997,
+            "to_far_mm": 77.95437200000022,
+            "support_ticks": 22.5,
+            "mean_support_fz_N": 153.71951596000002,
+            "ankle_delta_mm": 223.9286998
+          },
+          "support_edges": {
+            "feet": 3,
+            "near": 0,
+            "far": 3,
+            "differs_from_ankle": 0,
+            "within_2mm": 2,
+            "median_mm": 0.6287480000002343,
+            "max_mm": 48.41481999999964
+          }
+        },
+        "loaded": {
+          "feet": 3,
+          "inside": 3,
+          "low": 3,
+          "support": 3,
+          "other_support": 1,
+          "fast_descending": 0,
+          "forward_rising": 0,
+          "passed": 1,
+          "first_gap": 2,
+          "left": 2,
+          "changed": 3,
+          "support_on": 3,
+          "support_off": 0,
+          "median": {
+            "vx_m_s": -0.7318450999999948,
+            "vz_m_s": -0.08332896499999992,
+            "sole_mm": -64.64754151,
+            "from_near_mm": 121.35321600000015,
+            "to_far_mm": 123.6467840000004,
+            "support_ticks": 37.0,
+            "mean_support_fz_N": 329.65969316999997,
+            "ankle_delta_mm": 165.9689820000001
+          },
+          "support_edges": {
+            "feet": 3,
+            "near": 0,
+            "far": 3,
+            "differs_from_ankle": 1,
+            "within_2mm": 3,
+            "median_mm": 0.1967539999996326,
+            "max_mm": 0.5811859999995672
+          }
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "events.csv": "964b6bc13d3d835deb64da02fb1753c9859b4a31f3c25f14429096172bd3d1d2",
+    "trials.csv": "ad4af6a7b488b9e6b5bd92bd73c06055130b5e4e0533b29e0f1feb8195538ee4"
+  }
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G1 · 上楼策略复测</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#102432,#eef7fc);--bg:light-dark(#fff,#081624);--muted:light-dark(#415666,#aac1d2);--border:light-dark(#d6e2e8,#284456);--mark:light-dark(#086255,#60ecdc);--loss:light-dark(#904207,#ffc07b)}
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;margin:0;background:var(--bg);color:var(--ink)}
+main{max-width:1060px;margin:auto;padding:26px 4%}header,.controls,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}
+header,footer,p{color:var(--muted)}header b{font:600 15px Consolas,monospace;letter-spacing:.1em;color:var(--mark)}
+header,section{padding:12px 0 22px;border-bottom:1px solid var(--border)}footer{padding:18px 0 0}
+h1{font-size:clamp(22px,4vw,34px);line-height:1.35;margin:22px 0 8px}h2{font-size:20px;margin:10px 0}
+p{margin:8px 0}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:15px}
+td,th{text-align:right;padding:9px 6px;border-bottom:1px solid var(--border);font-weight:400;white-space:nowrap}
+th{color:var(--muted);font-weight:500}td:first-child,th:first-child{text-align:left}
+tbody tr:hover{background:color-mix(in srgb,var(--mark) 6%,transparent)}
+div.scroll{overflow:auto}label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--muted);flex:1}
+select{font:inherit;font-size:16px;min-height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:6px;padding:6px}
+.controls{margin-top:18px}.gain{color:var(--mark)}.loss{color:var(--loss)}
+#summary{margin:14px 0;font-variant-numeric:tabular-nums;font-weight:500}small{color:var(--muted)}
+@media(max-width:630px){main{padding:14px}label{flex-basis:45%}table{font-size:14px}}
+</style>
+<main>
+<header><b>SUPERMIMIC / G1</b><span>500 Hz 物理 · 50 Hz 推理 · 离线仿真</span></header>
+<h1>连续上五级台阶，哪种策略更稳？</h1>
+<p>每套策略复测 48 场。楼梯覆盖 2 种级高、2 档延迟、4 个起点和 2 档速度。通过要求双脚先后在顶部平台稳定承重，并保持站立至测试结束。</p>
+<section>
+<h2>同场复测</h2>
+<div class="scroll">
+<table aria-label="逐模型复测结果">
+<thead><tr><th>训练方案</th><th>首阶双脚承重</th><th>登顶</th><th>跌倒¹</th><th>平均横偏¹</th><th>平地</th><th>双沟</th><th>双沟无接触通过</th></tr></thead>
+<tbody id="overview"></tbody>
+</table>
+</div>
+<p><small>¹ 跌倒和平均横偏按 32 场楼梯统计。横偏先取每场最大绝对值，再取平均。S1、S2 对应种子 6719、8723。初始和上轮模型使用同一组复测工况。</small></p>
+</section>
+<section>
+<h2>逐场对照</h2>
+<div class="controls">
+<label>基准策略<select id="left"></select></label>
+<label>比较策略<select id="right"></select></label>
+<label>级高<select id="height"><option value="">全部级高</option><option value="5">5 cm</option><option value="8">8 cm</option></select></label>
+<label>传感与执行总延迟<select id="delay"><option value="">全部延迟</option><option value="0">0 ms</option><option value="16">16 ms</option></select></label>
+</div>
+<div id="summary" aria-live="polite"></div>
+<div class="scroll">
+<table aria-label="不同起点和速度的逐场配对">
+<thead><tr><th>级高</th><th>延迟</th><th>起点距首阶</th><th>指令速度</th><th>基准</th><th>比较</th><th>通过变化</th><th>最大横偏变化</th></tr></thead>
+<tbody id="cases"></tbody>
+</table>
+</div>
+</section>
+<footer>训练奖励用足踝位置近似承重，表内按 C++ 的支撑力中心复测。每种方案只有两个训练种子，尚未进行实机验证。</footer>
+</main>
+<script>
+const scores = __RESULTS__
+const get = id => document.getElementById(id)
+const label = id => {
+  const names = {initial:"初始",control:"上轮常规 64",robust:"上轮感知增强 64"}
+  if (names[id]) return names[id]
+  const [recipe,seed,longer] = id.split('_')
+  return (recipe === "control" ? "直梯对照" : "承重奖励")+" · "+seed.toUpperCase()+" · "+(longer?128:64)+" 轮"
+}
+function row(table, cells, modifiers={}) {
+  const tr = get(table).insertRow()
+  cells.forEach((value,i) => {
+    const cell=tr.insertCell()
+    cell.textContent=value
+    if (modifiers[i]) cell.className=modifiers[i]
+  })
+}
+for (const [id, data] of Object.entries(scores)) {
+  for (const target of ["left","right"]) get(target).add(new Option(label(id),id))
+  const s=data.stats
+  row("overview",[label(id),s[0]+"/32",s[1]+"/32",s[2],s[3]+" cm",s[4]+"/4",s[5]+"/12",s[6]+"/12"])
+}
+get("left").value="control_s1"
+get("right").value="ascent_s1"
+function update() {
+  get("cases").replaceChildren()
+  const base=scores[get("left").value].trials
+  const other=scores[get("right").value].trials
+  const h=get("height").value,d=get("delay").value
+  let n=0,w=0,l=0,winL=0,winR=0
+  const state=["未达标","跌倒","登顶"]
+  for(const [key,a] of Object.entries(base)) {
+    const [rise,delay,x,v]=key.split("/")
+    if ((h && h!==rise)||(d && d!==delay)) continue
+    const b=other[key]
+    n++
+    winL+=Number(a[0]===2)
+    winR+=Number(b[0]===2)
+    const diff=Number(b[0]===2)-Number(a[0]===2)
+    w+=Number(diff===1)
+    l+=Number(diff===-1)
+    const delta=((b[1]-a[1])*100).toFixed(1)
+    row("cases",[rise+" cm",delay+" ms",x+" cm",(Number(v)/100).toFixed(2)+" m/s",state[a[0]],state[b[0]],
+      diff===1?"新增通过":diff===-1?"失去通过":"不变",(delta>0?"+":"")+delta+" cm"],{6:diff===1?"gain":diff===-1?"loss":""})
+  }
+  get("summary").textContent="共 "+n+" 场　·　登顶 "+winL+" → "+winR+"　·　新增 "+w+"　·　失去 "+l
+}
+document.querySelectorAll("select").forEach(element=>element.addEventListener("change",update))
+update()
+</script>
+</html>

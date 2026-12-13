@@ -142,7 +142,7 @@ ModelBenchResult benchmark_model(const std::string& name, const std::string& onn
     const auto t0 = clock::now();
     const G1LowCmd low_cmd = ctrl.step_500hz(st, cmd, runner.is_perceptive() ? &scan : nullptr);
     const auto t1 = clock::now();
-    (void)low_cmd;
+    if (low_cmd.estop_active) throw std::runtime_error("Controller fault before stall injection");
     pd_step_us.push_back(std::chrono::duration<double, std::micro>(t1 - t0).count());
     std::this_thread::sleep_until(next_tick);
   }
@@ -156,6 +156,7 @@ ModelBenchResult benchmark_model(const std::string& name, const std::string& onn
   for (int k = 0; k < 60; ++k) {  // up to 120ms at 500Hz
     std::this_thread::sleep_for(std::chrono::milliseconds(2));
     st.dq.fill(1.0f);
+    st.timestamp_us = G1RealtimeController::now_us();
     const G1LowCmd low_cmd = ctrl.step_500hz(st, cmd, runner.is_perceptive() ? &scan : nullptr);
     if (low_cmd.estop_active && low_cmd.kp[0] == 0.0f && low_cmd.kd[0] == cfg.kd_estop) {
       res.watchdog_estop_triggered = true;
@@ -185,7 +186,7 @@ int main(int argc, char** argv) {
     return run_parity(argv[2], argv[3], argv[4]);
   }
 
-  if (argc < 3 || std::string(argv[1]) != "--bench") {
+  if (argc < 4 || std::string(argv[1]) != "--bench") {
     std::cerr << "Usage:\n"
               << "  " << argv[0] << " --bench <json_out> <name1:path1> [name2:path2 ...]\n"
               << "  " << argv[0] << " --parity <onnx_path> <in_obs.bin> <out_act.bin>\n";
@@ -222,5 +223,7 @@ int main(int argc, char** argv) {
   }
   jf << "  ]\n}\n";
   std::cout << "[SAVED] C++20 benchmark report -> " << json_out << "\n";
+  for (const auto& r : results)
+    if (!r.watchdog_estop_triggered || r.watchdog_trigger_ms > 80 || r.policy_ticks == 0) return 2;
   return 0;
 }

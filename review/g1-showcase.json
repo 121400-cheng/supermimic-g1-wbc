@@ -1,0 +1,173 @@
+{
+  "simulation_only": true,
+  "evaluation": {
+    "initial_flat": {
+      "count": 5,
+      "passed": 5,
+      "clean": 5,
+      "fall": 0,
+      "completed": 5,
+      "wall": 0,
+      "stop": 0
+    },
+    "initial_gap": {
+      "count": 25,
+      "passed": 6,
+      "clean": 1,
+      "fall": 19,
+      "completed": 6,
+      "wall": 24,
+      "stop": 0
+    },
+    "control_flat": {
+      "count": 5,
+      "passed": 5,
+      "clean": 5,
+      "fall": 0,
+      "completed": 5,
+      "wall": 0,
+      "stop": 0
+    },
+    "control_gap": {
+      "count": 25,
+      "passed": 8,
+      "clean": 2,
+      "fall": 17,
+      "completed": 8,
+      "wall": 23,
+      "stop": 0
+    },
+    "robust_flat": {
+      "count": 5,
+      "passed": 5,
+      "clean": 5,
+      "fall": 0,
+      "completed": 5,
+      "wall": 0,
+      "stop": 0
+    },
+    "robust_gap": {
+      "count": 25,
+      "passed": 6,
+      "clean": 0,
+      "fall": 16,
+      "completed": 9,
+      "wall": 25,
+      "stop": 0
+    }
+  },
+  "episodes": {
+    "flat_robust": {
+      "model": "robust",
+      "seconds": 6.0,
+      "passed": true,
+      "end_x_m": 4.43577,
+      "fell": false,
+      "first_wall_s": null,
+      "trace_sha256": "f911cee143d242e987f55526a6d9e7819caabd61139d149bddcda2b768f21f57",
+      "original_csv_sha256": "3d505891f3300fd3303786728d7057496b72dcc20251d5f1be91199e9654fcdf"
+    },
+    "gap_initial": {
+      "model": "initial",
+      "seconds": 7.0,
+      "passed": true,
+      "end_x_m": 5.52565,
+      "fell": false,
+      "first_wall_s": 3.9,
+      "trace_sha256": "9e5e6009f2ec42a31adedebaa0a54abc61a220bb90e8466bb6a6738519219e02",
+      "original_csv_sha256": "23af4956a1195e294c46387ca3aac9596a34f6302fdf3faad4075a28f46e79cb"
+    },
+    "gap_control": {
+      "model": "control",
+      "seconds": 7.0,
+      "passed": true,
+      "end_x_m": 5.37417,
+      "fell": false,
+      "first_wall_s": null,
+      "trace_sha256": "7edcf198c655ba1769a2718377dfebbf4ea4fba47be65875d820532ebdca203b",
+      "original_csv_sha256": "99ccf928163bae460ceadc3eba5c9dec05072495be09a6ee0a90b608fc7990e6"
+    },
+    "gap_robust": {
+      "model": "robust",
+      "seconds": 7.0,
+      "passed": true,
+      "end_x_m": 5.49497,
+      "fell": false,
+      "first_wall_s": 4.076,
+      "trace_sha256": "7332f9c9c4b6f6e3cd554c9f7284845d657923fbb76c14293126f7f45281834e",
+      "original_csv_sha256": "9329dc04b0aa62cfcc2a2913cae78d6bc4c5320331897712a5d31562a3b68eb9"
+    },
+    "mask_0": {
+      "model": "initial",
+      "seconds": 3.772,
+      "passed": false,
+      "end_x_m": 4.1609,
+      "fell": true,
+      "first_wall_s": 1.694,
+      "trace_sha256": "63dea989994767ea81ee64b367fd8e3822c1d848576de7e9be50f9d3f7361bd7",
+      "original_csv_sha256": "5ea71d1d8baef5b1d643506a53b0bfaa6deb7a07fb26256ccef60e065ec5a61d"
+    },
+    "mask_1": {
+      "model": "initial",
+      "seconds": 7.0,
+      "passed": true,
+      "end_x_m": 6.39431,
+      "fell": false,
+      "first_wall_s": null,
+      "trace_sha256": "cbe623715acfa71a1dd9a44dcddbca59366b4d8f094b64052f55f5ea70aa0209",
+      "original_csv_sha256": "631b6438817987896e78df486580bcaf09b70396b6eff14f9c48c0397caa45c0"
+    },
+    "stairs_robust": {
+      "model": "robust",
+      "seconds": 6.2,
+      "passed": true,
+      "end_x_m": 4.35789,
+      "fell": false,
+      "first_wall_s": null,
+      "trace_sha256": "fe7a56a1f88abe9490b29d4fbccc18762dc76454ed1f33056fe2f5fe6362b6d0",
+      "original_csv_sha256": "e9dea92b3a6b63e79f3a83f576239d50361a69fa64f87b414c27a96c45ae047e"
+    }
+  },
+  "media": {
+    "codec": "h264",
+    "fps": 25,
+    "size": [
+      1280,
+      720
+    ],
+    "frames": 950,
+    "seconds": 38.0,
+    "gifs": {
+      "stride": {
+        "frames": 60,
+        "max_frame_rgb_mae_255": 1.365
+      },
+      "stairs": {
+        "frames": 62,
+        "max_frame_rgb_mae_255": 1.72
+      },
+      "crossing": {
+        "frames": 70,
+        "max_frame_rgb_mae_255": 1.712
+      },
+      "training": {
+        "frames": 70,
+        "max_frame_rgb_mae_255": 1.987
+      },
+      "scan": {
+        "frames": 70,
+        "max_frame_rgb_mae_255": 1.903
+      }
+    }
+  },
+  "archives": {
+    "G1-Showcase.zip": {
+      "bytes": 48403616,
+      "sha256": "bfa4c49ecd2e5a64c342ef6084d713204db590db879ac8bf5cfd923cba9b7480"
+    },
+    "G1-Training-Kit.zip": {
+      "bytes": 588063459,
+      "sha256": "99a2eb9d69265a982f72a4eea15f2e04609cf497d768ef7dc68e33730fe520e3"
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "trace": "synthetic",
+  "seed": 2026,
+  "atol": 1e-05,
+  "models": [
+    {
+      "model": "policy_unified_flagship_g1.onnx",
+      "model_sha256": "c76b2f70a52445732bf9929a1bef21009559c392136edbb2cef0d1b53dd4cf64",
+      "sensor_frames_sha256": "f80447ce48f96f65a94211ec1898232370c7038d67fc6c383fddaed3b35bbcca",
+      "input_dim": 934,
+      "ort_cpp": "1.32.0",
+      "ort_python": "1.32.0",
+      "ticks": 240,
+      "policy_ticks": 24,
+      "max_sensor_age_us": 0,
+      "max_scan_age_us": null,
+      "max_abs_diff": {
+        "observation": 0.0,
+        "raw_action": 0.0,
+        "q_des": 0.0
+      },
+      "fault_latched_from_tick": {
+        "stale": 31,
+        "future": 7,
+        "backwards": 7,
+        "q": 7,
+        "dq": 7,
+        "cmd": 7
+      },
+      "passed": true
+    },
+    {
+      "model": "policy_perceptive_g1.onnx",
+      "model_sha256": "e38b8ae296cf68927bd7f41ba8e76b16b9d66babf180ea3e88ead5aa6366a1e6",
+      "sensor_frames_sha256": "70eea86f67c16cef851086c63aef16762d32f9df4d435207d1876aabb5a3169e",
+      "input_dim": 997,
+      "ort_cpp": "1.32.0",
+      "ort_python": "1.32.0",
+      "ticks": 240,
+      "policy_ticks": 24,
+      "max_sensor_age_us": 0,
+      "max_scan_age_us": 0,
+      "max_abs_diff": {
+        "observation": 0.0,
+        "raw_action": 0.0,
+        "q_des": 0.0
+      },
+      "fault_latched_from_tick": {
+        "stale": 31,
+        "future": 7,
+        "backwards": 7,
+        "q": 7,
+        "dq": 7,
+        "cmd": 7,
+        "scan": 7,
+        "stale_scan": 41
+      },
+      "passed": true
+    },
+    {
+      "model": "perceptive.onnx",
+      "model_sha256": "fe1dba22ef3c0b487b77711b3e557949d544a17543eb65af7d7e6bf572c27bd9",
+      "sensor_frames_sha256": "70eea86f67c16cef851086c63aef16762d32f9df4d435207d1876aabb5a3169e",
+      "input_dim": 997,
+      "ort_cpp": "1.32.0",
+      "ort_python": "1.32.0",
+      "ticks": 240,
+      "policy_ticks": 24,
+      "max_sensor_age_us": 0,
+      "max_scan_age_us": 0,
+      "max_abs_diff": {
+        "observation": 0.0,
+        "raw_action": 0.0,
+        "q_des": 0.0
+      },
+      "fault_latched_from_tick": {
+        "stale": 31,
+        "future": 7,
+        "backwards": 7,
+        "q": 7,
+        "dq": 7,
+        "cmd": 7,
+        "scan": 7,
+        "stale_scan": 41
+      },
+      "passed": true
+    },
+    {
+      "model": "perceptive.onnx",
+      "model_sha256": "781fd2b24e98d98cfaf33b90b18d7836492c396b5f14668a2f4eb2ee05bb75d6",
+      "sensor_frames_sha256": "70eea86f67c16cef851086c63aef16762d32f9df4d435207d1876aabb5a3169e",
+      "input_dim": 997,
+      "ort_cpp": "1.32.0",
+      "ort_python": "1.32.0",
+      "ticks": 240,
+      "policy_ticks": 24,
+      "max_sensor_age_us": 0,
+      "max_scan_age_us": 0,
+      "max_abs_diff": {
+        "observation": 0.0,
+        "raw_action": 0.0,
+        "q_des": 0.0
+      },
+      "fault_latched_from_tick": {
+        "stale": 31,
+        "future": 7,
+        "backwards": 7,
+        "q": 7,
+        "dq": 7,
+        "cmd": 7,
+        "scan": 7,
+        "stale_scan": 41
+      },
+      "passed": true
+    },
+    {
+      "model": "perceptive.onnx",
+      "model_sha256": "8207ff5eecee57cbd3479d75577687d704d5d8ec1d6905f2fdb0b613254cec1b",
+      "sensor_frames_sha256": "70eea86f67c16cef851086c63aef16762d32f9df4d435207d1876aabb5a3169e",
+      "input_dim": 997,
+      "ort_cpp": "1.32.0",
+      "ort_python": "1.32.0",
+      "ticks": 240,
+      "policy_ticks": 24,
+      "max_sensor_age_us": 0,
+      "max_scan_age_us": 0,
+      "max_abs_diff": {
+        "observation": 0.0,
+        "raw_action": 0.0,
+        "q_des": 0.0
+      },
+      "fault_latched_from_tick": {
+        "stale": 31,
+        "future": 7,
+        "backwards": 7,
+        "q": 7,
+        "dq": 7,
+        "cmd": 7,
+        "scan": 7,
+        "stale_scan": 41
+      },
+      "passed": true
+    },
+    {
+      "model": "perceptive.onnx",
+      "model_sha256": "ea04242a620030bfbcc851b8018a4291f6a9e35d6ee0fc435f8b37fe3988e3f1",
+      "sensor_frames_sha256": "70eea86f67c16cef851086c63aef16762d32f9df4d435207d1876aabb5a3169e",
+      "input_dim": 997,
+      "ort_cpp": "1.32.0",
+      "ort_python": "1.32.0",
+      "ticks": 240,
+      "policy_ticks": 24,
+      "max_sensor_age_us": 0,
+      "max_scan_age_us": 0,
+      "max_abs_diff": {
+        "observation": 0.0,
+        "raw_action": 0.0,
+        "q_des": 0.0
+      },
+      "fault_latched_from_tick": {
+        "stale": 31,
+        "future": 7,
+        "backwards": 7,
+        "q": 7,
+        "dq": 7,
+        "cmd": 7,
+        "scan": 7,
+        "stale_scan": 41
+      },
+      "passed": true
+    }
+  ]
+}

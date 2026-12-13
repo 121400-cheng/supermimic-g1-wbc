@@ -1,0 +1,19 @@
+{
+  "model_sha256": "e63cd11f91007637b3b46bd0e30d0ee56d8fbacfb943365c26d5039ec53230bd",
+  "prefix_seconds": 1,
+  "source_lock_sha256": "4814b18818c23b7c52aaca53e9ae76be36d3dea40217d050f3fb2b8cd24f6358",
+  "independent_trials": 18,
+  "target_joint_ticks": 1125142,
+  "rmse": {
+    "command": 0.05102247362742957,
+    "shifted": 0.05173219586270731,
+    "fir": 0.05277721347569471,
+    "command_adapted": 0.02192797381014606,
+    "shifted_adapted": 0.015103107489162272,
+    "fir_adapted": 0.01837293309128002,
+    "tau_model": 0.16270191590545754,
+    "tau_mean": 3.1746239610119615
+  },
+  "wins_over_adapted_command": 15,
+  "wins_over_adapted_shift": 15
+}

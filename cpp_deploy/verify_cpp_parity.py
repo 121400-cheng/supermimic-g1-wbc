@@ -1,7 +1,8 @@
-"""Verify bit-exact parity & benchmark Python vs. C++20 500Hz/50Hz ONNX Runtime deployment."""
+"""Check single-input ONNX parity and host timings. See verify_replay for temporal checks."""
 
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 import tempfile
@@ -71,21 +72,29 @@ def verify_parity(cpp_bin: Path, onnx_path: Path, n_samples: int = 128) -> dict:
   diff = np.abs(py_acts - cpp_acts)
   max_err = float(diff.max())
   mean_err = float(diff.mean())
-  assert max_err < 1e-5, f"Parity mismatch! max_abs_diff={max_err}"
+  if not max_err < 1e-5:
+    raise ValueError(f"Parity mismatch! max_abs_diff={max_err}")
   return {"samples": n_samples, "max_abs_diff": max_err, "mean_abs_diff": mean_err, "passed": True}
 
 
 def main() -> None:
   repo_root = Path(__file__).resolve().parent.parent
-  cpp_bin = Path("/tmp/g1_cpp_build/g1_realtime_bench")
-  out_dir = repo_root / "results/cpp_deploy"
-  out_dir.mkdir(parents=True, exist_ok=True)
+  parser = argparse.ArgumentParser(description=__doc__)
+  parser.add_argument("--binary", type=Path, required=True)
+  parser.add_argument("--output-dir", type=Path, required=True)
+  parser.add_argument("--models", type=Path, nargs=2, metavar=("BLIND", "PERCEPTIVE"))
+  args = parser.parse_args()
+  cpp_bin = args.binary.resolve(strict=True)
+  out_dir = args.output_dir
+  out_dir.mkdir(parents=True, exist_ok=False)
   cpp_json = out_dir / "cpp_realtime_benchmark.json"
 
   models = [
     ("unified_flagship_934", repo_root / "results/onnx/policy_unified_flagship_g1.onnx"),
     ("perceptive_997", repo_root / "results/onnx/policy_perceptive_g1.onnx"),
   ]
+  if args.models:
+    models = [(old[0], new) for old, new in zip(models, args.models, strict=True)]
 
   # Refresh C++ benchmark so both models are up-to-date
   bench_args = [str(cpp_bin), "--bench", str(cpp_json)] + [f"{n}:{p}" for n, p in models]
@@ -104,7 +113,8 @@ def main() -> None:
     )
 
   cpp_rep["python_ort_latency"] = py_bench
-  cpp_rep["bit_parity"] = parity_rep
+  cpp_rep["action_parity"] = parity_rep
+  cpp_rep["files"] = {name: path.name for name, path in models}
   cpp_json.write_text(json.dumps(cpp_rep, indent=2) + "\n", encoding="utf-8")
 
   # Render 3-panel C++20 real-time benchmark figure
@@ -150,7 +160,7 @@ def main() -> None:
   # Panel 3: Real-time safety & parity scorecard
   axes[2].axis("off")
   lines = [
-    "C++20 Production Runtime Verification",
+    "C++20 Offline Runtime Checks",
     "──────────────────────────────────────",
     f"ORT C API Version : {cpp_rep['models'][0]['ort_version']}",
     f"Blind (934) Parity: max |Δa| = {parity_rep['unified_flagship_934']['max_abs_diff']:.2e} (PASS)",
@@ -158,8 +168,8 @@ def main() -> None:
     f"Blind P99 Infer   : {cpp_p99s[0]:.2f} ms / 20.0 ms ({20.0/cpp_p99s[0]:.1f}× margin)",
     f"Perc. P99 Infer   : {cpp_p99s[1]:.2f} ms / 20.0 ms ({20.0/cpp_p99s[1]:.1f}× margin)",
     f"Watchdog E-Stop   : {cpp_rep['models'][0]['watchdog_trigger_ms']:.1f} ms (kp=0, kd=4.0)",
-    "Concurrency       : Lock-Free SPSC DoubleBuffer",
-    "Heap Alloc (500Hz): 0 bytes / tick",
+    "Concurrency       : SPSC triple buffer",
+    "Timing scope      : host process only",
   ]
   axes[2].text(
     0.04, 0.92, "\n".join(lines), va="top", ha="left", family="monospace", fontsize=9.2,

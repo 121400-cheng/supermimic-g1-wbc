@@ -1,0 +1,240 @@
+{
+  "matrix_sha256": "3b76a590e5bfeed8f5ea71590a2061a6e08afcc6f1b9401f0d918a19d50baaa9",
+  "summary_sha256": "fed9a024d5610c6dd9bb7c565121dd89bf3888fe166e6988a8a10d4617974975",
+  "fixed_cm_s": 80,
+  "gap_episodes": 96,
+  "changed_count": 0,
+  "changed": [],
+  "stats": {
+    "contact_s1": {
+      "gap": {
+        "count": 24,
+        "fixed": {
+          "passed": 14,
+          "clean_pass": 2
+        },
+        "command": {
+          "passed": 14,
+          "clean_pass": 2
+        }
+      },
+      "v77": {
+        "count": 9,
+        "fixed": {
+          "passed": 5,
+          "clean_pass": 1
+        },
+        "command": {
+          "passed": 5,
+          "clean_pass": 1
+        }
+      },
+      "v80": {
+        "count": 9,
+        "fixed": {
+          "passed": 6,
+          "clean_pass": 0
+        },
+        "command": {
+          "passed": 6,
+          "clean_pass": 0
+        }
+      },
+      "v83": {
+        "count": 6,
+        "fixed": {
+          "passed": 3,
+          "clean_pass": 1
+        },
+        "command": {
+          "passed": 3,
+          "clean_pass": 1
+        }
+      }
+    },
+    "contact_s2": {
+      "gap": {
+        "count": 24,
+        "fixed": {
+          "passed": 9,
+          "clean_pass": 2
+        },
+        "command": {
+          "passed": 9,
+          "clean_pass": 2
+        }
+      },
+      "v77": {
+        "count": 9,
+        "fixed": {
+          "passed": 3,
+          "clean_pass": 0
+        },
+        "command": {
+          "passed": 3,
+          "clean_pass": 0
+        }
+      },
+      "v80": {
+        "count": 9,
+        "fixed": {
+          "passed": 3,
+          "clean_pass": 1
+        },
+        "command": {
+          "passed": 3,
+          "clean_pass": 1
+        }
+      },
+      "v83": {
+        "count": 6,
+        "fixed": {
+          "passed": 3,
+          "clean_pass": 1
+        },
+        "command": {
+          "passed": 3,
+          "clean_pass": 1
+        }
+      }
+    },
+    "control_s1": {
+      "gap": {
+        "count": 24,
+        "fixed": {
+          "passed": 3,
+          "clean_pass": 0
+        },
+        "command": {
+          "passed": 3,
+          "clean_pass": 0
+        }
+      },
+      "v77": {
+        "count": 9,
+        "fixed": {
+          "passed": 1,
+          "clean_pass": 0
+        },
+        "command": {
+          "passed": 1,
+          "clean_pass": 0
+        }
+      },
+      "v80": {
+        "count": 9,
+        "fixed": {
+          "passed": 1,
+          "clean_pass": 0
+        },
+        "command": {
+          "passed": 1,
+          "clean_pass": 0
+        }
+      },
+      "v83": {
+        "count": 6,
+        "fixed": {
+          "passed": 1,
+          "clean_pass": 0
+        },
+        "command": {
+          "passed": 1,
+          "clean_pass": 0
+        }
+      }
+    },
+    "control_s2": {
+      "gap": {
+        "count": 24,
+        "fixed": {
+          "passed": 6,
+          "clean_pass": 0
+        },
+        "command": {
+          "passed": 6,
+          "clean_pass": 0
+        }
+      },
+      "v77": {
+        "count": 9,
+        "fixed": {
+          "passed": 3,
+          "clean_pass": 0
+        },
+        "command": {
+          "passed": 3,
+          "clean_pass": 0
+        }
+      },
+      "v80": {
+        "count": 9,
+        "fixed": {
+          "passed": 1,
+          "clean_pass": 0
+        },
+        "command": {
+          "passed": 1,
+          "clean_pass": 0
+        }
+      },
+      "v83": {
+        "count": 6,
+        "fixed": {
+          "passed": 2,
+          "clean_pass": 0
+        },
+        "command": {
+          "passed": 2,
+          "clean_pass": 0
+        }
+      }
+    }
+  },
+  "paired": {
+    "contact_s1_vs_control_s1": {
+      "fixed": {
+        "passed": {
+          "gained": 13,
+          "lost": 2
+        },
+        "clean_pass": {
+          "gained": 2,
+          "lost": 0
+        }
+      },
+      "command": {
+        "passed": {
+          "gained": 13,
+          "lost": 2
+        },
+        "clean_pass": {
+          "gained": 2,
+          "lost": 0
+        }
+      }
+    },
+    "contact_s2_vs_control_s2": {
+      "fixed": {
+        "passed": {
+          "gained": 6,
+          "lost": 3
+        },
+        "clean_pass": {
+          "gained": 2,
+          "lost": 0
+        }
+      },
+      "command": {
+        "passed": {
+          "gained": 6,
+          "lost": 3
+        },
+        "clean_pass": {
+          "gained": 2,
+          "lost": 0
+        }
+      }
+    }
+  }
+}

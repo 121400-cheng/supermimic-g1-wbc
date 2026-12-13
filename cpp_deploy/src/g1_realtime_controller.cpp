@@ -15,6 +15,12 @@ bool is_finite_arr(const float* p, int n) noexcept {
   }
   return true;
 }
+
+bool finite_state(const G1LowState& s) noexcept {
+  return is_finite_arr(s.projected_gravity.data(), 3) &&
+         is_finite_arr(s.imu_ang_vel.data(), 3) &&
+         is_finite_arr(s.q.data(), kNumJoints) && is_finite_arr(s.dq.data(), kNumJoints);
+}
 }  // namespace
 
 // ============================================================================
@@ -116,8 +122,26 @@ double OnnxPolicyRunner::infer(const float* obs_data, int obs_len, float* action
 // G1RealtimeController
 // ============================================================================
 
-G1RealtimeController::G1RealtimeController(OnnxPolicyRunner& runner, const Config& cfg)
-    : runner_(runner), cfg_(cfg) {}
+G1RealtimeController::G1RealtimeController(PolicyRunner& runner, const Config& cfg)
+    : runner_(runner), cfg_(cfg) {
+  if (runner.input_dim() != kBlindInputDim && runner.input_dim() != kPerceptiveInputDim) {
+    throw std::invalid_argument("Unsupported controller observation size");
+  }
+  if (!std::isfinite(cfg.watchdog_timeout_ms) || cfg.watchdog_timeout_ms <= 0 ||
+      !std::isfinite(cfg.scan_timeout_ms) || cfg.scan_timeout_ms <= 0 ||
+      cfg.policy_period_ms <= 0 || cfg.policy_period_ms % 2 != 0 ||
+      !std::isfinite(cfg.kd_estop) || cfg.kd_estop < 0) {
+    throw std::invalid_argument("Invalid watchdog, policy period or damping");
+  }
+  for (int j = 0; j < kNumJoints; ++j) {
+    if (!std::isfinite(cfg.default_q[j]) || !std::isfinite(cfg.action_scale[j]) ||
+        !std::isfinite(cfg.kp[j]) || !std::isfinite(cfg.kd[j]) ||
+        !std::isfinite(cfg.torque_limit[j]) || cfg.torque_limit[j] < 0 ||
+        cfg.kp[j] < 0 || cfg.kd[j] < 0) {
+      throw std::invalid_argument("Invalid controller joint configuration");
+    }
+  }
+}
 
 G1RealtimeController::~G1RealtimeController() {
   stop_policy_thread();
@@ -131,8 +155,15 @@ uint64_t G1RealtimeController::now_us() noexcept {
 }
 
 void G1RealtimeController::reset(const G1LowState& init_state) {
-  estop_active_.store(false, std::memory_order_relaxed);
+  if (running_.load()) throw std::logic_error("Stop the policy thread before reset");
+  obs_slot_.reset();
+  act_slot_.reset();
+  mode_ = Mode::Ready;
+  policy_signal_.store(0, std::memory_order_relaxed);
+  policy_ticks_.store(0, std::memory_order_relaxed);
   simulate_stall_.store(false, std::memory_order_relaxed);
+  last_step_us_ = last_scan_us_ = action_source_us_ = action_seq_ = 0;
+  last_state_us_ = init_state.timestamp_us;
   tick_500hz_ = 0;
   last_action_.fill(0.0f);
 
@@ -140,11 +171,16 @@ void G1RealtimeController::reset(const G1LowState& init_state) {
   for (int j = 0; j < kNumJoints; ++j) {
     jp_rel[j] = init_state.q[j] - cfg_.default_q[j];
   }
+  const bool valid = finite_state(init_state) && is_finite_arr(jp_rel.data(), kNumJoints);
+  estop_active_.store(!valid, std::memory_order_relaxed);
+  last_good_q_ = valid ? init_state.q : cfg_.default_q;
+  if (!valid) jp_rel.fill(0.0f);
+  const G1LowState initial = valid ? init_state : G1LowState{};
   for (int t = 0; t < kHistoryLen; ++t) {
-    hist_g_[t] = init_state.projected_gravity;
-    hist_w_[t] = init_state.imu_ang_vel;
+    hist_g_[t] = initial.projected_gravity;
+    hist_w_[t] = initial.imu_ang_vel;
     hist_jp_[t] = jp_rel;
-    hist_jv_[t] = init_state.dq;
+    hist_jv_[t] = initial.dq;
     hist_a_[t].fill(0.0f);
   }
 }
@@ -208,116 +244,208 @@ void G1RealtimeController::pack_observation(
 }
 
 void G1RealtimeController::start_policy_thread() {
-  if (running_.exchange(true)) return;
-  policy_ticks_.store(0, std::memory_order_relaxed);
-  policy_thread_ = std::thread(&G1RealtimeController::policy_thread_loop, this);
+  if (running_.load()) return;
+  if (mode_ != Mode::Ready || is_estop_active()) {
+    throw std::logic_error("Reset with a valid state before starting the policy thread");
+  }
+  running_.store(true);
+  try {
+    policy_thread_ = std::thread(&G1RealtimeController::policy_thread_loop, this);
+    mode_ = Mode::Async;
+  } catch (...) {
+    running_.store(false);
+    throw;
+  }
 }
 
 void G1RealtimeController::stop_policy_thread() {
   if (!running_.exchange(false)) return;
+  signal_policy();
   if (policy_thread_.joinable()) {
     policy_thread_.join();
   }
+  mode_ = Mode::Uninitialized;
+}
+
+bool G1RealtimeController::expired(uint64_t now, uint64_t stamp) const noexcept {
+  return stamp > now || static_cast<double>(now - stamp) > cfg_.watchdog_timeout_ms * 1000.0;
+}
+
+PolicyActionPacket G1RealtimeController::infer_policy(const PolicyObsPacket& obs, Mode mode,
+                                                       uint64_t sim_us) noexcept {
+  PolicyActionPacket result{};
+  result.source_stamp_us = obs.stamp_us;
+  try {
+    result.infer_latency_us = runner_.infer(obs.obs.data(), obs.active_dim, result.raw_action.data());
+    result.infer_done_us = mode == Mode::Async ? now_us() : sim_us;
+    result.valid = !expired(result.infer_done_us, obs.stamp_us) &&
+                   is_finite_arr(result.raw_action.data(), kNumJoints);
+  } catch (...) {
+    result.valid = false;
+  }
+  if (result.valid) {
+    policy_ticks_.fetch_add(1, std::memory_order_relaxed);
+  } else {
+    // Latch here too. A later publication must never hide a failed inference.
+    estop_active_.store(true, std::memory_order_relaxed);
+  }
+  return result;
+}
+
+void G1RealtimeController::signal_policy() noexcept {
+  policy_signal_.fetch_add(1, std::memory_order_release);
+  policy_signal_.notify_one();
 }
 
 void G1RealtimeController::policy_thread_loop() {
-  using clock = std::chrono::steady_clock;
-  const auto period = std::chrono::milliseconds(cfg_.policy_period_ms);
-  auto next_wake = clock::now();
-
-  PolicyObsPacket obs_pkt{};
-  PolicyActionPacket act_pkt{};
-
-  while (running_.load(std::memory_order_relaxed)) {
-    next_wake += period;
-
-    if (!simulate_stall_.load(std::memory_order_relaxed)) {
-      if (obs_slot_.read(obs_pkt)) {
-        try {
-          const double lat_us =
-              runner_.infer(obs_pkt.obs.data(), obs_pkt.active_dim, act_pkt.raw_action.data());
-          act_pkt.infer_done_us = now_us();
-          act_pkt.infer_latency_us = lat_us;
-          act_pkt.valid = is_finite_arr(act_pkt.raw_action.data(), kNumJoints);
-          act_slot_.write(act_pkt);
-          policy_ticks_.fetch_add(1u, std::memory_order_relaxed);
-        } catch (...) {
-          act_pkt.valid = false;
-          act_slot_.write(act_pkt);
-        }
+  // The control thread sets the policy cadence. A separate periodic sleep would add
+  // up to one full policy period of phase-dependent latency before inference.
+  uint32_t seen = 0;
+  PolicyObsPacket obs{};
+  uint64_t processed = 0;
+  for (;;) {
+    policy_signal_.wait(seen, std::memory_order_acquire);
+    seen = policy_signal_.load(std::memory_order_acquire);
+    if (!running_.load(std::memory_order_acquire)) break;
+    if (!simulate_stall_.load(std::memory_order_relaxed) && !is_estop_active()) {
+      uint64_t seq = 0;
+      if (obs_slot_.read(obs, &seq) && seq != processed) {
+        processed = seq;
+        act_slot_.write(infer_policy(obs, Mode::Async, 0));
       }
     }
-    std::this_thread::sleep_until(next_wake);
   }
 }
 
 G1LowCmd G1RealtimeController::step_500hz(
     const G1LowState& state, const Command4D& cmd,
-    const std::array<float, kHeightScanDim>* height_scan) noexcept {
-  const uint64_t t_now = now_us();
+    const std::array<float, kHeightScanDim>* height_scan,
+    std::optional<uint64_t> scan_stamp_us) noexcept {
+  return step_impl(state, cmd, height_scan, Mode::Async, 0, scan_stamp_us);
+}
 
-  // 1. Sensor NaN / Inf guard
-  bool fault = !is_finite_arr(state.projected_gravity.data(), 3) ||
-               !is_finite_arr(state.imu_ang_vel.data(), 3) ||
-               !is_finite_arr(state.q.data(), kNumJoints) ||
-               !is_finite_arr(state.dq.data(), kNumJoints);
+G1LowCmd G1RealtimeController::step_sim_500hz(
+    const G1LowState& state, const Command4D& cmd,
+    const std::array<float, kHeightScanDim>* height_scan, uint64_t sim_us,
+    std::optional<uint64_t> scan_stamp_us) noexcept {
+  if (mode_ == Mode::Ready) mode_ = Mode::Simulation;
+  return step_impl(state, cmd, height_scan, Mode::Simulation, sim_us, scan_stamp_us);
+}
 
-  // 2. Read latest policy action (lock-free) and check watchdog heartbeat
-  PolicyActionPacket latest_act{};
-  uint64_t act_seq = 0;
-  const bool has_act = act_slot_.read(latest_act, &act_seq);
+G1LowCmd G1RealtimeController::step_replay_500hz(
+    const G1LowState& state, const Command4D& cmd,
+    const std::array<float, kHeightScanDim>* height_scan, uint64_t sim_us,
+    std::optional<uint64_t> scan_stamp_us, std::span<const int> waits) noexcept {
+  if (mode_ == Mode::Ready) mode_ = Mode::Replay;
+  return step_impl(state, cmd, height_scan, Mode::Replay, sim_us, scan_stamp_us, waits);
+}
 
-  if (has_act) {
-    const double age_ms = static_cast<double>(t_now - latest_act.infer_done_us) * 1e-3;
-    if (!latest_act.valid || age_ms > cfg_.watchdog_timeout_ms) {
-      fault = true;
-    } else {
-      last_action_ = latest_act.raw_action;
+G1LowCmd G1RealtimeController::step_impl(
+    const G1LowState& state, const Command4D& cmd,
+    const std::array<float, kHeightScanDim>* height_scan, Mode mode, uint64_t sim_us,
+    std::optional<uint64_t> scan_stamp_us, std::span<const int> waits) noexcept {
+  if (mode_ != mode) return fault_command(state, false);
+  const uint64_t period = cfg_.policy_period_ms / 2;
+  const auto index = tick_500hz_ / period;
+  if (mode == Mode::Replay && (index >= waits.size() || waits[index] < 1 ||
+      static_cast<uint64_t>(waits[index]) >= period)) return fault_command(state, false);
+
+  // Sample the clock *after* reading the mailbox to avoid racing a newer completion time.
+  PolicyActionPacket pending{};
+  uint64_t pending_seq = 0;
+  const bool release = mode == Mode::Replay && tick_500hz_ % period == static_cast<uint64_t>(waits[index]);
+  const bool have_action = (mode == Mode::Async || release) && act_slot_.read(pending, &pending_seq);
+  if (release && (!have_action || pending_seq != index + 1)) return fault_command(state, false);
+  const uint64_t now = mode == Mode::Async ? now_us() : sim_us;
+  const bool state_valid = now >= last_step_us_ && state.timestamp_us >= last_state_us_ &&
+                           !expired(now, state.timestamp_us) && finite_state(state);
+  if (state_valid) last_good_q_ = state.q;
+  const bool sample = tick_500hz_ % period == 0;
+  const bool scan_ok = !runner_.is_perceptive() ||
+                       (height_scan ? is_finite_arr(height_scan->data(), kHeightScanDim) : !sample);
+  if (runner_.is_perceptive() && scan_stamp_us) {
+    const auto stamp = *scan_stamp_us;
+    if (stamp < last_scan_us_ || stamp > now ||
+        static_cast<double>(now - stamp) > cfg_.scan_timeout_ms * 1000.0) {
+      return fault_command(state, state_valid);
     }
-  } else if (tick_500hz_ > static_cast<uint64_t>(cfg_.watchdog_timeout_ms / 2.0)) {
-    // Policy failed to produce initial heartbeat within watchdog budget
-    fault = true;
+    last_scan_us_ = stamp;
+  }
+  if (is_estop_active() || !state_valid || !scan_ok ||
+      !std::isfinite(cmd.vx) || !std::isfinite(cmd.vy) ||
+      !std::isfinite(cmd.wz) || !std::isfinite(cmd.h_pelvis) ||
+      (tick_500hz_ && expired(now, last_step_us_))) {
+    return fault_command(state, state_valid);
   }
 
-  // 3. Every 10 ticks (50Hz), push history and publish fresh observation to policy thread
-  if ((tick_500hz_ % 10u) == 0u && !fault) {
+  if (!tick_500hz_) action_source_us_ = now;  // One watchdog interval for the first response.
+  last_step_us_ = now;
+  last_state_us_ = state.timestamp_us;
+  if (have_action && pending_seq != action_seq_) {
+    if (!pending.valid || expired(now, pending.infer_done_us) || expired(now, pending.source_stamp_us)) {
+      return fault_command(state, true);
+    }
+    action_source_us_ = pending.source_stamp_us;
+    action_seq_ = pending_seq;
+    last_action_ = pending.raw_action;
+  }
+  // A newly completed inference on old observations cannot extend the deadline.
+  if (expired(now, action_source_us_)) return fault_command(state, true);
+
+  // A delayed sensor FIFO can repeat a frame. Advance at the policy cadence while
+  // preserving its original timestamp for the watchdog.
+  if (sample) {
     push_history(state, last_action_);
-    PolicyObsPacket obs_pkt{};
-    obs_pkt.active_dim = runner_.input_dim();
-    obs_pkt.stamp_us = t_now;
-    pack_observation(state, cmd, height_scan, obs_pkt.obs.data());
-    obs_slot_.write(obs_pkt);
+    PolicyObsPacket obs{};
+    obs.active_dim = runner_.input_dim();
+    obs.stamp_us = state.timestamp_us;
+    pack_observation(state, cmd, height_scan, obs.obs.data());
+    if (!is_finite_arr(obs.obs.data(), obs.active_dim)) return fault_command(state, true);
+
+    if (mode == Mode::Async) {
+      obs_slot_.write(obs);
+      signal_policy();
+    } else if (!simulate_stall_.load(std::memory_order_relaxed)) {
+      const auto action = infer_policy(obs, mode, now);
+      if (!action.valid) return fault_command(state, true);
+      if (mode == Mode::Replay) {
+        // Hold the previously adopted target until this observation's measured
+        // release tick. Keep the observation timestamp for the watchdog.
+        act_slot_.write(action);
+      } else {
+        last_action_ = action.raw_action;
+        action_source_us_ = action.source_stamp_us;
+        ++action_seq_;
+      }
+    }
   }
   ++tick_500hz_;
 
-  // 4. Latch Safe Damping E-Stop on any fault
-  if (fault) {
-    estop_active_.store(true, std::memory_order_relaxed);
-  }
-  const bool estop = estop_active_.load(std::memory_order_relaxed);
-
-  // 5. Compute 500Hz joint-level PD command
   G1LowCmd out{};
-  out.estop_active = estop;
-  out.policy_seq = act_seq;
-
+  out.policy_seq = action_seq_;
   for (int j = 0; j < kNumJoints; ++j) {
-    if (estop) {
-      out.q_des[j] = state.q[j];
-      out.dq_des[j] = 0.0f;
-      out.kp[j] = 0.0f;
-      out.kd[j] = cfg_.kd_estop;
-      out.tau_ff[j] = 0.0f;
-      out.tau_total[j] = std::clamp(-cfg_.kd_estop * state.dq[j], -cfg_.torque_limit[j], cfg_.torque_limit[j]);
-    } else {
-      const float q_sp = cfg_.default_q[j] + cfg_.action_scale[j] * last_action_[j];
-      out.q_des[j] = q_sp;
-      out.dq_des[j] = 0.0f;
-      out.kp[j] = cfg_.kp[j];
-      out.kd[j] = cfg_.kd[j];
-      out.tau_ff[j] = 0.0f;
-      const float tau = cfg_.kp[j] * (q_sp - state.q[j]) - cfg_.kd[j] * state.dq[j];
-      out.tau_total[j] = std::clamp(tau, -cfg_.torque_limit[j], cfg_.torque_limit[j]);
+    const float q_sp = cfg_.default_q[j] + cfg_.action_scale[j] * last_action_[j];
+    const float tau = cfg_.kp[j] * (q_sp - state.q[j]) - cfg_.kd[j] * state.dq[j];
+    if (!std::isfinite(q_sp) || !std::isfinite(tau)) return fault_command(state, true);
+    out.q_des[j] = q_sp;
+    out.kp[j] = cfg_.kp[j];
+    out.kd[j] = cfg_.kd[j];
+    out.tau_total[j] = std::clamp(tau, -cfg_.torque_limit[j], cfg_.torque_limit[j]);
+  }
+  return out;
+}
+
+G1LowCmd G1RealtimeController::fault_command(const G1LowState& state, bool state_valid) noexcept {
+  estop_active_.store(true, std::memory_order_relaxed);
+  G1LowCmd out{};
+  out.estop_active = true;
+  out.policy_seq = action_seq_;
+  out.q_des = last_good_q_;
+  out.kd.fill(cfg_.kd_estop);
+  if (state_valid) {
+    for (int j = 0; j < kNumJoints; ++j) {
+      out.tau_total[j] = std::clamp(-cfg_.kd_estop * state.dq[j],
+                                    -cfg_.torque_limit[j], cfg_.torque_limit[j]);
     }
   }
   return out;

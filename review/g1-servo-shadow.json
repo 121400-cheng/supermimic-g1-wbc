@@ -1,0 +1,242 @@
+{
+  "index_sha256": "5c4c4be30bcd0e3b10c37031567de980110e8642345120e4b1bcf9c9cf0bbce0",
+  "source_sha256": "6314373df9894dcacba0ba5ead316d6bb5a00d84d98e9648a9a7cd1da45288c3",
+  "models_sha256": "25fd0a61643a2de3908ef4200f205c0a7f17b54a9c73db0ed6aa865a166d1e7d",
+  "cases": 20,
+  "box_columns": [
+    "command_q",
+    "delta20",
+    "excursion_from_initial"
+  ],
+  "statistics": {
+    "all": {
+      "points": 279510,
+      "counts": {
+        "outside": 192034,
+        "actuator_clipped": 245113,
+        "residual_clipped": 250370
+      },
+      "fractions": {
+        "outside": 0.6870380308396837,
+        "actuator_clipped": 0.8769382133018496,
+        "residual_clipped": 0.8957461271510858
+      },
+      "rmse": {
+        "physics_vs_sim": 0.26530113515247616,
+        "actuator_v2_vs_sim": 0.2983454061811029,
+        "residual_v2_vs_sim": 0.271922618915538,
+        "network_disagreement": 0.1937752085945089
+      }
+    },
+    "stairs": {
+      "points": 235386,
+      "counts": {
+        "outside": 163080,
+        "actuator_clipped": 206198,
+        "residual_clipped": 210275
+      },
+      "fractions": {
+        "outside": 0.6928194540032118,
+        "actuator_clipped": 0.8759994222256209,
+        "residual_clipped": 0.8933199085757012
+      },
+      "rmse": {
+        "physics_vs_sim": 0.2750282349786345,
+        "actuator_v2_vs_sim": 0.3110902628923251,
+        "residual_v2_vs_sim": 0.28193285520859096,
+        "network_disagreement": 0.2042985014738642
+      }
+    },
+    "control_s1": {
+      "points": 132342,
+      "counts": {
+        "outside": 90156,
+        "actuator_clipped": 115904,
+        "residual_clipped": 118436
+      },
+      "fractions": {
+        "outside": 0.681234982091853,
+        "actuator_clipped": 0.8757915098759276,
+        "residual_clipped": 0.8949237581417842
+      },
+      "rmse": {
+        "physics_vs_sim": 0.2354648132790473,
+        "actuator_v2_vs_sim": 0.2647145133889004,
+        "residual_v2_vs_sim": 0.24202794049562423,
+        "network_disagreement": 0.1803618363926305
+      }
+    },
+    "right_hip_pitch": {
+      "points": 46585,
+      "counts": {
+        "outside": 30163,
+        "actuator_clipped": 37605,
+        "residual_clipped": 38972
+      },
+      "fractions": {
+        "outside": 0.6474830954169797,
+        "actuator_clipped": 0.8072340882258238,
+        "residual_clipped": 0.8365782977353226
+      },
+      "rmse": {
+        "physics_vs_sim": 0.34659750952363105,
+        "actuator_v2_vs_sim": 0.4256911821261748,
+        "residual_v2_vs_sim": 0.362058510945334,
+        "network_disagreement": 0.36645883832521087
+      }
+    },
+    "right_hip_roll": {
+      "points": 46585,
+      "counts": {
+        "outside": 27751,
+        "actuator_clipped": 38805,
+        "residual_clipped": 41617
+      },
+      "fractions": {
+        "outside": 0.5957067725662767,
+        "actuator_clipped": 0.8329934528281636,
+        "residual_clipped": 0.8933562305463132
+      },
+      "rmse": {
+        "physics_vs_sim": 0.0682624201055647,
+        "actuator_v2_vs_sim": 0.13046993485164313,
+        "residual_v2_vs_sim": 0.07286679277836734,
+        "network_disagreement": 0.11579685502113396
+      }
+    },
+    "right_hip_yaw": {
+      "points": 46585,
+      "counts": {
+        "outside": 19099,
+        "actuator_clipped": 34074,
+        "residual_clipped": 34788
+      },
+      "fractions": {
+        "outside": 0.4099817537834067,
+        "actuator_clipped": 0.7314371578834389,
+        "residual_clipped": 0.7467639798218311
+      },
+      "rmse": {
+        "physics_vs_sim": 0.2289602242999393,
+        "actuator_v2_vs_sim": 0.27672919509081223,
+        "residual_v2_vs_sim": 0.24781156214106773,
+        "network_disagreement": 0.08589689615550494
+      }
+    },
+    "right_knee": {
+      "points": 46585,
+      "counts": {
+        "outside": 39063,
+        "actuator_clipped": 46443,
+        "residual_clipped": 46479
+      },
+      "fractions": {
+        "outside": 0.8385317162176666,
+        "actuator_clipped": 0.9969518085220564,
+        "residual_clipped": 0.9977245894601267
+      },
+      "rmse": {
+        "physics_vs_sim": 0.21147735046666136,
+        "actuator_v2_vs_sim": 0.24011505113798529,
+        "residual_v2_vs_sim": 0.22218753941358588,
+        "network_disagreement": 0.13425019585502873
+      }
+    },
+    "right_ankle_pitch": {
+      "points": 46585,
+      "counts": {
+        "outside": 46585,
+        "actuator_clipped": 44878,
+        "residual_clipped": 44938
+      },
+      "fractions": {
+        "outside": 1.0,
+        "actuator_clipped": 0.9633573038531716,
+        "residual_clipped": 0.9646452720832887
+      },
+      "rmse": {
+        "physics_vs_sim": 0.4307904171029887,
+        "actuator_v2_vs_sim": 0.430052414789081,
+        "residual_v2_vs_sim": 0.42569005803607807,
+        "network_disagreement": 0.22499327422218432
+      }
+    },
+    "right_ankle_roll": {
+      "points": 46585,
+      "counts": {
+        "outside": 29373,
+        "actuator_clipped": 43308,
+        "residual_clipped": 43576
+      },
+      "fractions": {
+        "outside": 0.6305248470537727,
+        "actuator_clipped": 0.9296554684984437,
+        "residual_clipped": 0.9354083932596329
+      },
+      "rmse": {
+        "physics_vs_sim": 0.12162534576665249,
+        "actuator_v2_vs_sim": 0.12901603478446233,
+        "residual_v2_vs_sim": 0.12355416106846334,
+        "network_disagreement": 0.03960595503383076
+      }
+    },
+    "flat": {
+      "points": 29952,
+      "counts": {
+        "outside": 18772,
+        "actuator_clipped": 26564,
+        "residual_clipped": 27560
+      },
+      "fractions": {
+        "outside": 0.6267361111111112,
+        "actuator_clipped": 0.8868856837606838,
+        "residual_clipped": 0.9201388888888888
+      },
+      "rmse": {
+        "physics_vs_sim": 0.20399400392975578,
+        "actuator_v2_vs_sim": 0.1809769012030874,
+        "residual_v2_vs_sim": 0.2093405112523301,
+        "network_disagreement": 0.07730263278777912
+      }
+    },
+    "gap": {
+      "points": 14172,
+      "counts": {
+        "outside": 10182,
+        "actuator_clipped": 12351,
+        "residual_clipped": 12535
+      },
+      "fractions": {
+        "outside": 0.718458933107536,
+        "actuator_clipped": 0.8715071972904318,
+        "residual_clipped": 0.8844905447360993
+      },
+      "rmse": {
+        "physics_vs_sim": 0.20951376899725876,
+        "actuator_v2_vs_sim": 0.2808933773561591,
+        "residual_v2_vs_sim": 0.2133327852791332,
+        "network_disagreement": 0.18628112604581754
+      }
+    },
+    "timed_s2": {
+      "points": 147168,
+      "counts": {
+        "outside": 101878,
+        "actuator_clipped": 129209,
+        "residual_clipped": 131934
+      },
+      "fractions": {
+        "outside": 0.6922564687975646,
+        "actuator_clipped": 0.8779693955207654,
+        "residual_clipped": 0.8964856490541422
+      },
+      "rmse": {
+        "physics_vs_sim": 0.28951773445323126,
+        "actuator_v2_vs_sim": 0.32563555942469435,
+        "residual_v2_vs_sim": 0.29624054109834425,
+        "network_disagreement": 0.20508950054301248
+      }
+    }
+  },
+  "note": "Disagreement with simulation after 1 s simulated offset calibration. No hardware error label."
+}

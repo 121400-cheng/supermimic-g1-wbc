@@ -1,0 +1,551 @@
+{
+  "code": "132e69f8e1dcc90968883eac62cc07eda9453e9b24d82d5ac93c1184f375a941",
+  "scoring": "dc01fff7cbf862a0695e92d74df1d8f6a9ee14cc8e93920b677622c1ccf8be67",
+  "model_sha256": {
+    "models": "c745b20e02ec46c727b19ab22bcea259ded1d0d18ff71b98bca44570b24cb8e4",
+    "rich": "25fd0a61643a2de3908ef4200f205c0a7f17b54a9c73db0ed6aa865a166d1e7d"
+  },
+  "trials": [
+    {
+      "joint": "right_ankle_pitch",
+      "wave": "chirp",
+      "experiment": "ankle-pitch-chirp-C-back-extended-20260408-144514",
+      "sha256": "f5c85c4c9a8a11fcbd3fa9a9bea69e236db9d558b6cf86b11358bb1a37617312"
+    },
+    {
+      "joint": "right_ankle_pitch",
+      "wave": "sine-sweep",
+      "experiment": "ankle-pitch-sine-sweep-C-back-extended-20260408-143958",
+      "sha256": "353e8f479b6ba64c5ac3b19948f6723980aed49ab11be4647a8511d485a36996"
+    },
+    {
+      "joint": "right_ankle_roll",
+      "wave": "chirp",
+      "experiment": "ankle-roll-chirp-C-back-extended-20260408-154459",
+      "sha256": "a475b3a8bab97f89a5a0bacfeded0336b3f9dbd02634fc1cb6b92a1de1242255"
+    },
+    {
+      "joint": "right_ankle_roll",
+      "wave": "sine-sweep",
+      "experiment": "ankle-roll-sine-sweep-C-back-extended-20260408-153944",
+      "sha256": "b9a247f0eeb59529a298e0f7dd19a9a47cc352cacba508cbb5dca118ae13c3ce"
+    },
+    {
+      "joint": "right_hip_pitch",
+      "wave": "sine-sweep",
+      "experiment": "hip-pitch-sine-sweep-C-back-extended-20260407-170102",
+      "sha256": "4114232f60a6d3c10904e2e1ed72e679995d05e5aee85fdc5255b9f7a8d0fb4c"
+    },
+    {
+      "joint": "right_hip_pitch",
+      "wave": "sine-sweep",
+      "experiment": "hip-pitch-sine-sweep-C-back-extended-20260407-170415",
+      "sha256": "48def572d6502543451e428f7f8f56dec8aa5dc87ee004aef367de46371fe5e5"
+    },
+    {
+      "joint": "right_hip_roll",
+      "wave": "chirp",
+      "experiment": "hip-roll-chirp-C-back-extended-20260408-103303",
+      "sha256": "62d4ac4fe2408e297e08c4e0a3adb56c1319e860007cef5ba600b0833f22a157"
+    },
+    {
+      "joint": "right_hip_roll",
+      "wave": "sine-sweep",
+      "experiment": "hip-roll-sine-sweep-C-back-extended-20260408-102729",
+      "sha256": "aeb44f2d8b8c8a1ee23c689102463549a6bac1495d05a1ee2e3a440b05d00b52"
+    },
+    {
+      "joint": "right_hip_yaw",
+      "wave": "chirp",
+      "experiment": "hip-yaw-chirp-C-back-extended-20260408-114818",
+      "sha256": "a83518efc8e1ee277822bd5391b8204c37cc2cdb5d27e5ba47bb555b7e542ff7"
+    },
+    {
+      "joint": "right_hip_yaw",
+      "wave": "sine-sweep",
+      "experiment": "hip-yaw-sine-sweep-C-back-extended-20260408-114508",
+      "sha256": "adb1baa4db317aee915f27f949541e403c2042c08a37185e7c3bc7a301f55865"
+    },
+    {
+      "joint": "right_knee",
+      "wave": "chirp",
+      "experiment": "knee-chirp-C-back-extended-20260408-131123",
+      "sha256": "2ae9c2681083e184b0db8c88e50f15b516ec9d0abe3783031ca6b8a0d5880ae9"
+    },
+    {
+      "joint": "right_knee",
+      "wave": "sine-sweep",
+      "experiment": "knee-sine-sweep-C-back-extended-20260408-130739",
+      "sha256": "8341134cbde44953056ac1f9321346f22af031f50c56b85c186e011b24b9a2ad"
+    }
+  ],
+  "arms": [
+    "fir",
+    "physics",
+    "actuator_v1",
+    "residual_v1",
+    "actuator_v2",
+    "residual_v2"
+  ],
+  "all": {
+    "samples": 1022187,
+    "trials": 12,
+    "scores": {
+      "fir": {
+        "rmse": 0.034500359467815635,
+        "p95": 0.0678622254473607,
+        "macro_rmse": 0.02996730241278263,
+        "wins": {
+          "physics": 3,
+          "actuator_v1": 3,
+          "residual_v1": 3,
+          "actuator_v2": 1,
+          "residual_v2": 0
+        }
+      },
+      "physics": {
+        "rmse": 0.02558243349928711,
+        "p95": 0.05533318899292391,
+        "macro_rmse": 0.022144394806534743,
+        "wins": {
+          "fir": 9,
+          "actuator_v1": 8,
+          "residual_v1": 4,
+          "actuator_v2": 4,
+          "residual_v2": 6
+        }
+      },
+      "actuator_v1": {
+        "rmse": 0.031310921556134685,
+        "p95": 0.06707948891136546,
+        "macro_rmse": 0.0247099567921977,
+        "wins": {
+          "fir": 9,
+          "physics": 4,
+          "residual_v1": 4,
+          "actuator_v2": 5,
+          "residual_v2": 3
+        }
+      },
+      "actuator_v1_1701": {
+        "rmse": 0.03024277826692887
+      },
+      "actuator_v1_4721": {
+        "rmse": 0.03193899980626844
+      },
+      "actuator_v1_9157": {
+        "rmse": 0.032079615923850134
+      },
+      "actuator_v2": {
+        "rmse": 0.01977414121757005,
+        "p95": 0.03666564037205599,
+        "macro_rmse": 0.01777729558853966,
+        "wins": {
+          "fir": 11,
+          "physics": 8,
+          "actuator_v1": 7,
+          "residual_v1": 8,
+          "residual_v2": 6
+        }
+      },
+      "actuator_v2_1701": {
+        "rmse": 0.020581000522664344
+      },
+      "actuator_v2_4721": {
+        "rmse": 0.0195272193135036
+      },
+      "actuator_v2_9157": {
+        "rmse": 0.02011156387159226
+      },
+      "residual_v1": {
+        "rmse": 0.025107864184990055,
+        "p95": 0.05513915398062421,
+        "macro_rmse": 0.021671603334308273,
+        "wins": {
+          "fir": 9,
+          "physics": 8,
+          "actuator_v1": 8,
+          "actuator_v2": 4,
+          "residual_v2": 6
+        }
+      },
+      "residual_v1_1701": {
+        "rmse": 0.025140226469774547
+      },
+      "residual_v1_4721": {
+        "rmse": 0.025061555622808887
+      },
+      "residual_v1_9157": {
+        "rmse": 0.025201651670970056
+      },
+      "residual_v2": {
+        "rmse": 0.02332355003211481,
+        "p95": 0.05339782400928861,
+        "macro_rmse": 0.01894425887899105,
+        "wins": {
+          "fir": 12,
+          "physics": 6,
+          "actuator_v1": 9,
+          "residual_v1": 6,
+          "actuator_v2": 6
+        }
+      },
+      "residual_v2_1701": {
+        "rmse": 0.0239187147578363
+      },
+      "residual_v2_4721": {
+        "rmse": 0.023079205275740727
+      },
+      "residual_v2_9157": {
+        "rmse": 0.023366475205094113
+      }
+    }
+  },
+  "by_wave": {
+    "sine-sweep": {
+      "samples": 549598,
+      "trials": 7,
+      "scores": {
+        "fir": {
+          "rmse": 0.04315429025493321,
+          "p95": 0.0845414821255844,
+          "macro_rmse": 0.03749307477067722,
+          "wins": {
+            "physics": 3,
+            "actuator_v1": 3,
+            "residual_v1": 3,
+            "actuator_v2": 0,
+            "residual_v2": 0
+          }
+        },
+        "physics": {
+          "rmse": 0.03305018386240226,
+          "p95": 0.06817239575409875,
+          "macro_rmse": 0.029794115514194197,
+          "wins": {
+            "fir": 4,
+            "actuator_v1": 4,
+            "residual_v1": 3,
+            "actuator_v2": 0,
+            "residual_v2": 2
+          }
+        },
+        "actuator_v1": {
+          "rmse": 0.04055110406833077,
+          "p95": 0.08150922823360171,
+          "macro_rmse": 0.03265609469036878,
+          "wins": {
+            "fir": 4,
+            "physics": 3,
+            "residual_v1": 3,
+            "actuator_v2": 1,
+            "residual_v2": 1
+          }
+        },
+        "actuator_v1_1701": {
+          "rmse": 0.03899765488233564
+        },
+        "actuator_v1_4721": {
+          "rmse": 0.04147185173340029
+        },
+        "actuator_v1_9157": {
+          "rmse": 0.04158244381931139
+        },
+        "actuator_v2": {
+          "rmse": 0.022505402230637978,
+          "p95": 0.041945491728243925,
+          "macro_rmse": 0.019793254318168068,
+          "wins": {
+            "fir": 7,
+            "physics": 7,
+            "actuator_v1": 6,
+            "residual_v1": 7,
+            "residual_v2": 5
+          }
+        },
+        "actuator_v2_1701": {
+          "rmse": 0.02373073428675991
+        },
+        "actuator_v2_4721": {
+          "rmse": 0.022321762247373023
+        },
+        "actuator_v2_9157": {
+          "rmse": 0.02245671561645106
+        },
+        "residual_v1": {
+          "rmse": 0.032546665248755643,
+          "p95": 0.06688846030128857,
+          "macro_rmse": 0.029459267039677516,
+          "wins": {
+            "fir": 4,
+            "physics": 4,
+            "actuator_v1": 4,
+            "actuator_v2": 0,
+            "residual_v2": 2
+          }
+        },
+        "residual_v1_1701": {
+          "rmse": 0.032594163313473125
+        },
+        "residual_v1_4721": {
+          "rmse": 0.03249332280172071
+        },
+        "residual_v1_9157": {
+          "rmse": 0.03263707277513296
+        },
+        "residual_v2": {
+          "rmse": 0.029103119755648704,
+          "p95": 0.06853419108157734,
+          "macro_rmse": 0.023469668212593626,
+          "wins": {
+            "fir": 7,
+            "physics": 5,
+            "actuator_v1": 6,
+            "residual_v1": 5,
+            "actuator_v2": 2
+          }
+        },
+        "residual_v2_1701": {
+          "rmse": 0.02980805254109279
+        },
+        "residual_v2_4721": {
+          "rmse": 0.02870864983641959
+        },
+        "residual_v2_9157": {
+          "rmse": 0.02913596641990859
+        }
+      }
+    },
+    "chirp": {
+      "samples": 472589,
+      "trials": 5,
+      "scores": {
+        "fir": {
+          "rmse": 0.0202175821268826,
+          "p95": 0.044145848067815276,
+          "macro_rmse": 0.019431221111730186,
+          "wins": {
+            "physics": 0,
+            "actuator_v1": 0,
+            "residual_v1": 0,
+            "actuator_v2": 1,
+            "residual_v2": 0
+          }
+        },
+        "physics": {
+          "rmse": 0.012052315501849334,
+          "p95": 0.021611842420855672,
+          "macro_rmse": 0.011434785815811515,
+          "wins": {
+            "fir": 5,
+            "actuator_v1": 4,
+            "residual_v1": 1,
+            "actuator_v2": 4,
+            "residual_v2": 4
+          }
+        },
+        "actuator_v1": {
+          "rmse": 0.01442750604453923,
+          "p95": 0.029570160009207116,
+          "macro_rmse": 0.013585363734758188,
+          "wins": {
+            "fir": 5,
+            "physics": 1,
+            "residual_v1": 1,
+            "actuator_v2": 4,
+            "residual_v2": 2
+          }
+        },
+        "actuator_v1_1701": {
+          "rmse": 0.014479450723255509
+        },
+        "actuator_v1_4721": {
+          "rmse": 0.01436137846157383
+        },
+        "actuator_v1_9157": {
+          "rmse": 0.014664184456170912
+        },
+        "actuator_v2": {
+          "rmse": 0.01602258248714488,
+          "p95": 0.03151592379809655,
+          "macro_rmse": 0.01495495336705988,
+          "wins": {
+            "fir": 4,
+            "physics": 1,
+            "actuator_v1": 1,
+            "residual_v1": 1,
+            "residual_v2": 1
+          }
+        },
+        "actuator_v2_1701": {
+          "rmse": 0.016163671385326178
+        },
+        "actuator_v2_4721": {
+          "rmse": 0.015662265524855203
+        },
+        "actuator_v2_9157": {
+          "rmse": 0.016981715084197775
+        },
+        "residual_v1": {
+          "rmse": 0.011473343649118724,
+          "p95": 0.020076140070004314,
+          "macro_rmse": 0.010768874146791342,
+          "wins": {
+            "fir": 5,
+            "physics": 4,
+            "actuator_v1": 4,
+            "actuator_v2": 4,
+            "residual_v2": 4
+          }
+        },
+        "residual_v1_1701": {
+          "rmse": 0.011469814196301333
+        },
+        "residual_v1_4721": {
+          "rmse": 0.011430101518413583
+        },
+        "residual_v1_9157": {
+          "rmse": 0.011618515460113445
+        },
+        "residual_v2": {
+          "rmse": 0.013842310430530995,
+          "p95": 0.026131772651448254,
+          "macro_rmse": 0.012608685811947453,
+          "wins": {
+            "fir": 5,
+            "physics": 1,
+            "actuator_v1": 3,
+            "residual_v1": 1,
+            "actuator_v2": 4
+          }
+        },
+        "residual_v2_1701": {
+          "rmse": 0.014287392375819243
+        },
+        "residual_v2_4721": {
+          "rmse": 0.013914256778075848
+        },
+        "residual_v2_9157": {
+          "rmse": 0.013918326666968716
+        }
+      }
+    }
+  },
+  "posthoc_hold_20ms": {
+    "samples": 1022187,
+    "trials": 12,
+    "scores": {
+      "fir": {
+        "rmse": 0.03779458415672569,
+        "p95": 0.07394002227676127,
+        "macro_rmse": 0.03336933533545246,
+        "wins": {
+          "physics": 0,
+          "actuator_v1": 3,
+          "residual_v1": 0,
+          "actuator_v2": 1,
+          "residual_v2": 0
+        }
+      },
+      "physics": {
+        "rmse": 0.02763583948851594,
+        "p95": 0.05991218754139629,
+        "macro_rmse": 0.024289325423633323,
+        "wins": {
+          "fir": 12,
+          "actuator_v1": 7,
+          "residual_v1": 3,
+          "actuator_v2": 4,
+          "residual_v2": 4
+        }
+      },
+      "actuator_v1": {
+        "rmse": 0.03353049973612703,
+        "p95": 0.07032570475254364,
+        "macro_rmse": 0.027207638308121663,
+        "wins": {
+          "fir": 9,
+          "physics": 5,
+          "residual_v1": 3,
+          "actuator_v2": 4,
+          "residual_v2": 3
+        }
+      },
+      "actuator_v1_1701": {
+        "rmse": 0.032617578683716494
+      },
+      "actuator_v1_4721": {
+        "rmse": 0.03409014303574137
+      },
+      "actuator_v1_9157": {
+        "rmse": 0.03442521262663716
+      },
+      "actuator_v2": {
+        "rmse": 0.02274636822370095,
+        "p95": 0.042610778964500176,
+        "macro_rmse": 0.020231607737680315,
+        "wins": {
+          "fir": 11,
+          "physics": 8,
+          "actuator_v1": 8,
+          "residual_v1": 8,
+          "residual_v2": 7
+        }
+      },
+      "actuator_v2_1701": {
+        "rmse": 0.023442378598190934
+      },
+      "actuator_v2_4721": {
+        "rmse": 0.022702398434307734
+      },
+      "actuator_v2_9157": {
+        "rmse": 0.022974907933557144
+      },
+      "residual_v1": {
+        "rmse": 0.026865100446577184,
+        "p95": 0.058047790210237996,
+        "macro_rmse": 0.023610014622318546,
+        "wins": {
+          "fir": 12,
+          "physics": 9,
+          "actuator_v1": 9,
+          "actuator_v2": 4,
+          "residual_v2": 5
+        }
+      },
+      "residual_v1_1701": {
+        "rmse": 0.026992864304606796
+      },
+      "residual_v1_4721": {
+        "rmse": 0.02686143807868402
+      },
+      "residual_v1_9157": {
+        "rmse": 0.026831349078518456
+      },
+      "residual_v2": {
+        "rmse": 0.0270536959527901,
+        "p95": 0.061694428361540966,
+        "macro_rmse": 0.02221991017259176,
+        "wins": {
+          "fir": 12,
+          "physics": 8,
+          "actuator_v1": 9,
+          "residual_v1": 7,
+          "actuator_v2": 5
+        }
+      },
+      "residual_v2_1701": {
+        "rmse": 0.02765172333739945
+      },
+      "residual_v2_4721": {
+        "rmse": 0.02690590863437929
+      },
+      "residual_v2_9157": {
+        "rmse": 0.026999158296216273
+      }
+    }
+  },
+  "distinct_experiments": 99,
+  "units": "source actual_q units; calibration from [0.2,1) s",
+  "scores_sha256": "f7f0e4ddb02f5c611e9b5b8541a03cb42b59f57b8d33ec9c20a699bb508399f9"
+}

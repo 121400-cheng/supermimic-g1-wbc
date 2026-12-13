@@ -1,0 +1,725 @@
+{
+  "matrix_sha256": "6437ac1f935ae3c6e70f2054273324c94a4837373f7122a8d284adf7a2e75396",
+  "reference_summary_sha256": "5bfc60829228c3a25672d5fd3414b461d76a66d510793d4670dabb3b9216cdd5",
+  "recipe": {
+    "flags": [
+      "--masked-scan",
+      "--noise",
+      "--dropout",
+      "--occluded"
+    ],
+    "policy_hz": 50,
+    "physics_hz": 500,
+    "seed": "unchanged per course",
+    "gaussian_sigma": {
+      "gravity_component_before_renormalization": 0.005,
+      "gyro_rad_s": 0.02,
+      "q_rad": 0.002,
+      "dq_rad_s": 0.05,
+      "scan_m": 0.01
+    },
+    "scan_clip_m": [
+      -0.6,
+      0.5
+    ],
+    "independent_cell_drop_probability": 0.02,
+    "block_probability_per_scan": 0.15,
+    "block_shape": [
+      3,
+      3
+    ],
+    "last_valid_hold_ms": 40,
+    "missing_default_m": 0,
+    "note": "Simulated estimator noise and scan corruption, not a hardware fit. Masking is added on stairs.",
+    "routing": "STEP contiguous opening, visible far deck and command gate at 50 Hz. Active correction is measured separately from the scan predicate."
+  },
+  "hashes": {
+    "g1_cpp_sim": "1ab5d0d7a6c35e54441ab2bc8c2eb35d2b685e5b4ce96fff5544cdcaec007732",
+    "libg1_controller.so": "caa4c2cedc1358d0a84f0cad8fb25003bc99ee4a18b5f978568f446281f9c37f",
+    "step_noise.py": "339cc3f351b7c51631525b66effb0300503e628ca184454f422b3019c3209dc4",
+    "stride_noise.py": "fba5e7ffced7dcef19a2c3070e91ea552010df7e220e6ae835fff41fef4a3ad6",
+    "check_step.py": "50986eee3ebf2bb1b7551a1a98856a7310ac59b26cba8b94c727d816b0699601",
+    "step_policy.py": "d6327630bc043a6aa6488f81de02f8a76a6b0e860481b9f19470e3ae1e5c0541"
+  },
+  "models": {
+    "base_s1": "54b3777df980fb0f2c7c3b378f673cfbd63e2fb6092a0c07a5a82de246888968",
+    "base_s2": "b4760b457bfba078f314a79a28a5f42d7133987cae436b320bb7624f00f7bc6d",
+    "lift_s1": "46014f52d03ea27d1f7875f874690bfd72af3f218f1d3701de7587e30224c60d",
+    "step_s1": "d3e96ad123a5d1a556e6639d5211ccd513f0b0d6edb83869888eb191571392db",
+    "lift_s2": "9e256a45d8707af51649f9cfafb46e0cff672b5c0d01b0c7b564864a08f7cda9",
+    "step_s2": "7599c963bb647bd08a1512ee97630889dda1c64f28331e76b00844f7eaaa63ec"
+  },
+  "gains": {
+    "lift_gain": 0.125,
+    "reach_gain": 0.065,
+    "predictors": {
+      "s1": "423a4d4cacd74b36a792a060dfa47848bace32dd65a47404c4cb6fc91b2eb804",
+      "s2": "7160c029f33c151774e36c74b523d0071ec35656037a239ce3899587432d9af3"
+    },
+    "calibration_sha256": "d5e74e6eee0eb32a78887b2ef72ecc0d5d52edd95ade27b66513126eb4089c85"
+  },
+  "stats": {
+    "base_s1": {
+      "all": {
+        "passed": {
+          "reference": 3,
+          "degraded": 3,
+          "gained": [
+            "h8_x114_w35_v56_combined"
+          ],
+          "lost": [
+            "gap212_offset148_v84_combined"
+          ]
+        },
+        "fall": {
+          "reference": 5,
+          "degraded": 5,
+          "gained": [
+            "gap212_offset148_v84_combined"
+          ],
+          "lost": [
+            "h8_x114_w35_v56_combined"
+          ]
+        },
+        "stop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "drop": {
+          "reference": 1,
+          "degraded": 2,
+          "gained": [
+            "gap212_offset148_v84_combined",
+            "gap257_offset63_v78_combined"
+          ],
+          "lost": [
+            "gap283_offset-163_v84_combined"
+          ]
+        }
+      },
+      "gap": {
+        "passed": {
+          "reference": 1,
+          "degraded": 0,
+          "gained": [],
+          "lost": [
+            "gap212_offset148_v84_combined"
+          ]
+        },
+        "fall": {
+          "reference": 4,
+          "degraded": 5,
+          "gained": [
+            "gap212_offset148_v84_combined"
+          ],
+          "lost": []
+        },
+        "wall": {
+          "reference": 5,
+          "degraded": 5,
+          "gained": [],
+          "lost": []
+        },
+        "pit": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "clean_pass": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "nongap_passed": {
+        "reference": 2,
+        "degraded": 3,
+        "gained": [
+          "h8_x114_w35_v56_combined"
+        ],
+        "lost": []
+      },
+      "gap_actions": {
+        "frames": 922,
+        "gate_frames": 710,
+        "gate_switches": 18,
+        "active_frames": 0,
+        "lift_frames": 0,
+        "reach_frames": 0,
+        "target_frames": 0
+      },
+      "nongap_actions": {
+        "frames": 1030,
+        "gate_frames": 0,
+        "gate_switches": 0,
+        "active_frames": 0,
+        "lift_frames": 0,
+        "reach_frames": 0,
+        "target_frames": 0
+      },
+      "nongap_same_csv_as_base": 3,
+      "max_onnx_error": 0.0,
+      "max_target_error_rad": 0.0,
+      "max_deployed_delta_error_rad": 0.0,
+      "max_delta_rad": 0.0,
+      "max_deployed_delta_rad": 0.0,
+      "max_step_rad": 1.2114778757095337
+    },
+    "base_s2": {
+      "all": {
+        "passed": {
+          "reference": 5,
+          "degraded": 4,
+          "gained": [
+            "gap257_offset63_v78_combined",
+            "h5_x114_w35_v56_combined"
+          ],
+          "lost": [
+            "gap193_offset-92_v76_combined",
+            "gap237_offset-9_v81_combined",
+            "h8_x114_w35_v56_combined"
+          ]
+        },
+        "fall": {
+          "reference": 2,
+          "degraded": 4,
+          "gained": [
+            "gap193_offset-92_v76_combined",
+            "gap237_offset-9_v81_combined",
+            "h8_x114_w35_v56_combined"
+          ],
+          "lost": [
+            "h5_x114_w35_v56_combined"
+          ]
+        },
+        "stop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "drop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "gap": {
+        "passed": {
+          "reference": 3,
+          "degraded": 2,
+          "gained": [
+            "gap257_offset63_v78_combined"
+          ],
+          "lost": [
+            "gap193_offset-92_v76_combined",
+            "gap237_offset-9_v81_combined"
+          ]
+        },
+        "fall": {
+          "reference": 1,
+          "degraded": 3,
+          "gained": [
+            "gap193_offset-92_v76_combined",
+            "gap237_offset-9_v81_combined"
+          ],
+          "lost": []
+        },
+        "wall": {
+          "reference": 3,
+          "degraded": 3,
+          "gained": [
+            "gap193_offset-92_v76_combined"
+          ],
+          "lost": [
+            "gap257_offset63_v78_combined"
+          ]
+        },
+        "pit": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "clean_pass": {
+          "reference": 2,
+          "degraded": 2,
+          "gained": [
+            "gap257_offset63_v78_combined"
+          ],
+          "lost": [
+            "gap193_offset-92_v76_combined"
+          ]
+        }
+      },
+      "nongap_passed": {
+        "reference": 2,
+        "degraded": 2,
+        "gained": [
+          "h5_x114_w35_v56_combined"
+        ],
+        "lost": [
+          "h8_x114_w35_v56_combined"
+        ]
+      },
+      "gap_actions": {
+        "frames": 1257,
+        "gate_frames": 812,
+        "gate_switches": 15,
+        "active_frames": 0,
+        "lift_frames": 0,
+        "reach_frames": 0,
+        "target_frames": 0
+      },
+      "nongap_actions": {
+        "frames": 808,
+        "gate_frames": 0,
+        "gate_switches": 0,
+        "active_frames": 0,
+        "lift_frames": 0,
+        "reach_frames": 0,
+        "target_frames": 0
+      },
+      "nongap_same_csv_as_base": 3,
+      "max_onnx_error": 0.0,
+      "max_target_error_rad": 0.0,
+      "max_deployed_delta_error_rad": 0.0,
+      "max_delta_rad": 0.0,
+      "max_deployed_delta_rad": 0.0,
+      "max_step_rad": 1.7018083333969116
+    },
+    "lift_s1": {
+      "all": {
+        "passed": {
+          "reference": 5,
+          "degraded": 5,
+          "gained": [
+            "h8_x114_w35_v56_combined"
+          ],
+          "lost": [
+            "gap193_offset-92_v76_combined"
+          ]
+        },
+        "fall": {
+          "reference": 3,
+          "degraded": 2,
+          "gained": [],
+          "lost": [
+            "h8_x114_w35_v56_combined"
+          ]
+        },
+        "stop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "drop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "gap": {
+        "passed": {
+          "reference": 3,
+          "degraded": 2,
+          "gained": [],
+          "lost": [
+            "gap193_offset-92_v76_combined"
+          ]
+        },
+        "fall": {
+          "reference": 2,
+          "degraded": 2,
+          "gained": [],
+          "lost": []
+        },
+        "wall": {
+          "reference": 5,
+          "degraded": 5,
+          "gained": [],
+          "lost": []
+        },
+        "pit": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "clean_pass": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "nongap_passed": {
+        "reference": 2,
+        "degraded": 3,
+        "gained": [
+          "h8_x114_w35_v56_combined"
+        ],
+        "lost": []
+      },
+      "gap_actions": {
+        "frames": 1376,
+        "gate_frames": 790,
+        "gate_switches": 17,
+        "active_frames": 218,
+        "lift_frames": 218,
+        "reach_frames": 0,
+        "target_frames": 0
+      },
+      "nongap_actions": {
+        "frames": 1030,
+        "gate_frames": 0,
+        "gate_switches": 0,
+        "active_frames": 0,
+        "lift_frames": 0,
+        "reach_frames": 0,
+        "target_frames": 0
+      },
+      "nongap_same_csv_as_base": 3,
+      "max_onnx_error": 0.0,
+      "max_target_error_rad": 1.1920928955078125e-07,
+      "max_deployed_delta_error_rad": 2.551823854446411e-07,
+      "max_delta_rad": 0.12373005598783493,
+      "max_deployed_delta_rad": 0.12373006343841553,
+      "max_step_rad": 1.2333518266677856
+    },
+    "lift_s2": {
+      "all": {
+        "passed": {
+          "reference": 5,
+          "degraded": 4,
+          "gained": [
+            "h5_x114_w35_v56_combined"
+          ],
+          "lost": [
+            "gap193_offset-92_v76_combined",
+            "h8_x114_w35_v56_combined"
+          ]
+        },
+        "fall": {
+          "reference": 2,
+          "degraded": 3,
+          "gained": [
+            "gap237_offset-9_v81_combined",
+            "h8_x114_w35_v56_combined"
+          ],
+          "lost": [
+            "h5_x114_w35_v56_combined"
+          ]
+        },
+        "stop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "drop": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "gap": {
+        "passed": {
+          "reference": 3,
+          "degraded": 2,
+          "gained": [],
+          "lost": [
+            "gap193_offset-92_v76_combined"
+          ]
+        },
+        "fall": {
+          "reference": 1,
+          "degraded": 2,
+          "gained": [
+            "gap237_offset-9_v81_combined"
+          ],
+          "lost": []
+        },
+        "wall": {
+          "reference": 5,
+          "degraded": 5,
+          "gained": [],
+          "lost": []
+        },
+        "pit": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "clean_pass": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "nongap_passed": {
+        "reference": 2,
+        "degraded": 2,
+        "gained": [
+          "h5_x114_w35_v56_combined"
+        ],
+        "lost": [
+          "h8_x114_w35_v56_combined"
+        ]
+      },
+      "gap_actions": {
+        "frames": 1386,
+        "gate_frames": 848,
+        "gate_switches": 17,
+        "active_frames": 248,
+        "lift_frames": 248,
+        "reach_frames": 0,
+        "target_frames": 0
+      },
+      "nongap_actions": {
+        "frames": 808,
+        "gate_frames": 0,
+        "gate_switches": 0,
+        "active_frames": 0,
+        "lift_frames": 0,
+        "reach_frames": 0,
+        "target_frames": 0
+      },
+      "nongap_same_csv_as_base": 3,
+      "max_onnx_error": 0.0,
+      "max_target_error_rad": 1.7881393432617188e-07,
+      "max_deployed_delta_error_rad": 2.4586915969848633e-07,
+      "max_delta_rad": 0.12494302541017532,
+      "max_deployed_delta_rad": 0.12494277954101562,
+      "max_step_rad": 1.7018083333969116
+    },
+    "step_s1": {
+      "all": {
+        "passed": {
+          "reference": 5,
+          "degraded": 4,
+          "gained": [
+            "h8_x114_w35_v56_combined"
+          ],
+          "lost": [
+            "gap193_offset-92_v76_combined",
+            "gap283_offset-163_v84_combined"
+          ]
+        },
+        "fall": {
+          "reference": 3,
+          "degraded": 3,
+          "gained": [
+            "gap193_offset-92_v76_combined"
+          ],
+          "lost": [
+            "h8_x114_w35_v56_combined"
+          ]
+        },
+        "stop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "drop": {
+          "reference": 1,
+          "degraded": 0,
+          "gained": [],
+          "lost": [
+            "gap257_offset63_v78_combined"
+          ]
+        }
+      },
+      "gap": {
+        "passed": {
+          "reference": 3,
+          "degraded": 1,
+          "gained": [],
+          "lost": [
+            "gap193_offset-92_v76_combined",
+            "gap283_offset-163_v84_combined"
+          ]
+        },
+        "fall": {
+          "reference": 2,
+          "degraded": 3,
+          "gained": [
+            "gap193_offset-92_v76_combined"
+          ],
+          "lost": []
+        },
+        "wall": {
+          "reference": 5,
+          "degraded": 5,
+          "gained": [],
+          "lost": []
+        },
+        "pit": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "clean_pass": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "nongap_passed": {
+        "reference": 2,
+        "degraded": 3,
+        "gained": [
+          "h8_x114_w35_v56_combined"
+        ],
+        "lost": []
+      },
+      "gap_actions": {
+        "frames": 1178,
+        "gate_frames": 726,
+        "gate_switches": 16,
+        "active_frames": 237,
+        "lift_frames": 228,
+        "reach_frames": 164,
+        "target_frames": 164
+      },
+      "nongap_actions": {
+        "frames": 1030,
+        "gate_frames": 0,
+        "gate_switches": 0,
+        "active_frames": 0,
+        "lift_frames": 0,
+        "reach_frames": 0,
+        "target_frames": 0
+      },
+      "nongap_same_csv_as_base": 3,
+      "max_onnx_error": 0.0,
+      "max_target_error_rad": 4.76837158203125e-07,
+      "max_deployed_delta_error_rad": 2.682209014892578e-07,
+      "max_delta_rad": 0.125,
+      "max_deployed_delta_rad": 0.125,
+      "max_step_rad": 1.54093337059021
+    },
+    "step_s2": {
+      "all": {
+        "passed": {
+          "reference": 4,
+          "degraded": 5,
+          "gained": [
+            "gap257_offset63_v78_combined",
+            "h5_x114_w35_v56_combined"
+          ],
+          "lost": [
+            "h8_x114_w35_v56_combined"
+          ]
+        },
+        "fall": {
+          "reference": 2,
+          "degraded": 2,
+          "gained": [
+            "h8_x114_w35_v56_combined"
+          ],
+          "lost": [
+            "h5_x114_w35_v56_combined"
+          ]
+        },
+        "stop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "drop": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "gap": {
+        "passed": {
+          "reference": 2,
+          "degraded": 3,
+          "gained": [
+            "gap257_offset63_v78_combined"
+          ],
+          "lost": []
+        },
+        "fall": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [],
+          "lost": []
+        },
+        "wall": {
+          "reference": 4,
+          "degraded": 4,
+          "gained": [],
+          "lost": []
+        },
+        "pit": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "clean_pass": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "nongap_passed": {
+        "reference": 2,
+        "degraded": 2,
+        "gained": [
+          "h5_x114_w35_v56_combined"
+        ],
+        "lost": [
+          "h8_x114_w35_v56_combined"
+        ]
+      },
+      "gap_actions": {
+        "frames": 1493,
+        "gate_frames": 796,
+        "gate_switches": 17,
+        "active_frames": 231,
+        "lift_frames": 222,
+        "reach_frames": 168,
+        "target_frames": 168
+      },
+      "nongap_actions": {
+        "frames": 808,
+        "gate_frames": 0,
+        "gate_switches": 0,
+        "active_frames": 0,
+        "lift_frames": 0,
+        "reach_frames": 0,
+        "target_frames": 0
+      },
+      "nongap_same_csv_as_base": 3,
+      "max_onnx_error": 0.0,
+      "max_target_error_rad": 2.384185791015625e-07,
+      "max_deployed_delta_error_rad": 2.086162567138672e-07,
+      "max_delta_rad": 0.12486551702022552,
+      "max_deployed_delta_rad": 0.12486553192138672,
+      "max_step_rad": 1.7018083333969116
+    }
+  },
+  "replay_matches": 48,
+  "ticks": 131165,
+  "summary_sha256": "a95d931b968a8bb43cc03521f6f0927280d9e94056fc1e4c38a4aceca3059bd5"
+}

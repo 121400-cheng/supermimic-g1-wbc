@@ -1,0 +1,260 @@
+{
+  "replay_sha256": "c249a7d28720877d7c1a2c0e59472024d6ee72c80694119baff1970b57bf09ae",
+  "events_sha256": "e608e8e8e812272c505f5e7f4c424d440812c1b0705400fe1cdc3aa9bdfe02e6",
+  "summary_sha256": "5bfc60829228c3a25672d5fd3414b461d76a66d510793d4670dabb3b9216cdd5",
+  "protocol": {
+    "eligibility": "Every step reach above 1e-6 rad, before integration",
+    "start": "First foot decision after inactivity or reversal of reach",
+    "margin": "Positive into chosen bank, world x, requested target only",
+    "forecast": "Ankle x error on valid 100 ms windows, after feedback",
+    "filtered": "Diagnostic only. Retain bank decision, use up to 5 past/current scans and command speed"
+  },
+  "all": {
+    "n": 672,
+    "episodes": 20,
+    "loaded": 12,
+    "valid": 646,
+    "edge_mae_mm": 48.17129732548451,
+    "filtered_mae_mm": 27.257411051480695,
+    "xf_mae_mm": 14.037523170635872,
+    "target": {
+      "outside_bank": 81,
+      "under_30mm": 180
+    },
+    "filtered": {
+      "outside_bank": 31,
+      "under_30mm": 112
+    }
+  },
+  "starts": {
+    "n": 176,
+    "episodes": 20,
+    "loaded": 11,
+    "valid": 164,
+    "edge_mae_mm": 49.893853448639135,
+    "filtered_mae_mm": 27.38213849661923,
+    "xf_mae_mm": 13.286481079933182,
+    "target": {
+      "outside_bank": 26,
+      "under_30mm": 42
+    },
+    "filtered": {
+      "outside_bank": 4,
+      "under_30mm": 28
+    }
+  },
+  "valid": {
+    "n": 646,
+    "episodes": 20,
+    "loaded": 12,
+    "valid": 646,
+    "edge_mae_mm": 47.89916250239044,
+    "filtered_mae_mm": 26.869878428958767,
+    "xf_mae_mm": 14.037523170635872,
+    "target": {
+      "outside_bank": 73,
+      "under_30mm": 164
+    },
+    "filtered": {
+      "outside_bank": 27,
+      "under_30mm": 105
+    }
+  },
+  "groups": {
+    "actor": {
+      "step_s1": {
+        "n": 293,
+        "episodes": 10,
+        "loaded": 7,
+        "valid": 274,
+        "edge_mae_mm": 48.1233193949598,
+        "filtered_mae_mm": 27.962017375179684,
+        "xf_mae_mm": 15.954517837785975,
+        "target": {
+          "outside_bank": 43,
+          "under_30mm": 95
+        },
+        "filtered": {
+          "outside_bank": 12,
+          "under_30mm": 52
+        }
+      },
+      "step_s2": {
+        "n": 379,
+        "episodes": 10,
+        "loaded": 5,
+        "valid": 372,
+        "edge_mae_mm": 48.20838844327802,
+        "filtered_mae_mm": 26.712689012314982,
+        "xf_mae_mm": 12.625543227627459,
+        "target": {
+          "outside_bank": 38,
+          "under_30mm": 85
+        },
+        "filtered": {
+          "outside_bank": 19,
+          "under_30mm": 60
+        }
+      }
+    },
+    "bank": {
+      "far": {
+        "n": 552,
+        "episodes": 20,
+        "loaded": 12,
+        "valid": 526,
+        "edge_mae_mm": 47.212163199612455,
+        "filtered_mae_mm": 28.03206329281213,
+        "xf_mae_mm": 14.623442907562959,
+        "target": {
+          "outside_bank": 67,
+          "under_30mm": 149
+        },
+        "filtered": {
+          "outside_bank": 31,
+          "under_30mm": 100
+        }
+      },
+      "near": {
+        "n": 120,
+        "episodes": 20,
+        "loaded": 0,
+        "valid": 120,
+        "edge_mae_mm": 52.583314304495936,
+        "filtered_mae_mm": 23.694010741356102,
+        "xf_mae_mm": 11.469241657105464,
+        "target": {
+          "outside_bank": 14,
+          "under_30mm": 31
+        },
+        "filtered": {
+          "outside_bank": 0,
+          "under_30mm": 12
+        }
+      }
+    },
+    "profile": {
+      "clean": {
+        "n": 359,
+        "episodes": 10,
+        "loaded": 5,
+        "valid": 339,
+        "edge_mae_mm": 48.47415651454938,
+        "filtered_mae_mm": 27.2434923030554,
+        "xf_mae_mm": 13.955030058644146,
+        "target": {
+          "outside_bank": 43,
+          "under_30mm": 99
+        },
+        "filtered": {
+          "outside_bank": 16,
+          "under_30mm": 56
+        }
+      },
+      "combined": {
+        "n": 313,
+        "episodes": 10,
+        "loaded": 7,
+        "valid": 307,
+        "edge_mae_mm": 47.82392847924078,
+        "filtered_mae_mm": 27.273375366767212,
+        "xf_mae_mm": 14.128614913193504,
+        "target": {
+          "outside_bank": 38,
+          "under_30mm": 81
+        },
+        "filtered": {
+          "outside_bank": 15,
+          "under_30mm": 56
+        }
+      }
+    },
+    "course": {
+      "gap193_offset-92": {
+        "n": 155,
+        "episodes": 4,
+        "loaded": 3,
+        "valid": 155,
+        "edge_mae_mm": 50.12432786084022,
+        "filtered_mae_mm": 27.70369885344972,
+        "xf_mae_mm": 13.311304767737237,
+        "target": {
+          "outside_bank": 19,
+          "under_30mm": 40
+        },
+        "filtered": {
+          "outside_bank": 4,
+          "under_30mm": 21
+        }
+      },
+      "gap212_offset148": {
+        "n": 118,
+        "episodes": 4,
+        "loaded": 4,
+        "valid": 118,
+        "edge_mae_mm": 48.72170432960176,
+        "filtered_mae_mm": 26.24430357324183,
+        "xf_mae_mm": 10.000779702708737,
+        "target": {
+          "outside_bank": 13,
+          "under_30mm": 30
+        },
+        "filtered": {
+          "outside_bank": 1,
+          "under_30mm": 13
+        }
+      },
+      "gap237_offset-9": {
+        "n": 132,
+        "episodes": 4,
+        "loaded": 3,
+        "valid": 126,
+        "edge_mae_mm": 48.28285055588459,
+        "filtered_mae_mm": 25.276472969250584,
+        "xf_mae_mm": 15.676816327661992,
+        "target": {
+          "outside_bank": 16,
+          "under_30mm": 35
+        },
+        "filtered": {
+          "outside_bank": 5,
+          "under_30mm": 22
+        }
+      },
+      "gap257_offset63": {
+        "n": 150,
+        "episodes": 4,
+        "loaded": 1,
+        "valid": 138,
+        "edge_mae_mm": 46.935841531922414,
+        "filtered_mae_mm": 30.6936898122747,
+        "xf_mae_mm": 16.339341171329973,
+        "target": {
+          "outside_bank": 18,
+          "under_30mm": 40
+        },
+        "filtered": {
+          "outside_bank": 15,
+          "under_30mm": 37
+        }
+      },
+      "gap283_offset-163": {
+        "n": 117,
+        "episodes": 4,
+        "loaded": 1,
+        "valid": 109,
+        "edge_mae_mm": 46.486900600318116,
+        "filtered_mae_mm": 25.517360503294892,
+        "xf_mae_mm": 14.631080599843319,
+        "target": {
+          "outside_bank": 15,
+          "under_30mm": 35
+        },
+        "filtered": {
+          "outside_bank": 6,
+          "under_30mm": 19
+        }
+      }
+    }
+  }
+}

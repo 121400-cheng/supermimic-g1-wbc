@@ -1,4 +1,4 @@
-name: CI (Python pytest + C++20 CTest)
+name: CI (CPU policy tests and C++20 controller replay)
 
 on:
   push:
@@ -17,25 +17,29 @@ jobs:
       - name: Install lightweight test dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pytest numpy onnxruntime
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install pytest numpy onnx onnxruntime
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Run Python AST syntax check
         run: |
-          python -c "import ast, glob; fs = sorted(glob.glob('*.py') + glob.glob('tests/*.py') + glob.glob('cpp_deploy/*.py')); [ast.parse(open(f, encoding='utf-8').read(), filename=f) for f in fs]; print('AST OK:', len(fs))"
+          python -m compileall -q ./*.py tests cpp_deploy tools
       - name: Run pytest regression suite
-        run: pytest -v tests/test_wbc_core.py
+        run: python -m pytest -v tests
 
   cpp20-tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install build tools & ONNXRuntime Python wheel (for libonnxruntime.so)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Linux build and simulation dependencies
         run: |
           sudo apt-get update && sudo apt-get install -y cmake ninja-build g++
-          python3 -m pip install onnxruntime
-      - name: Build C++20 real-time runtime & run CTest
+          python -m pip install numpy onnxruntime mujoco
+      - name: Build controller, simulator and replay, then run CTest
+        run: bash cpp_deploy/build_sil.sh build_cpp
+      - name: Compare both archived policies with Python and inject sensor faults
         run: |
-          ORT_DIR=$(python3 -c "import os, onnxruntime; print(os.path.join(os.path.dirname(onnxruntime.__file__), 'capi'))")
-          cmake -S cpp_deploy -B build_cpp -G Ninja -DORT_LIB_DIR="$ORT_DIR"
-          cmake --build build_cpp
-          ctest --test-dir build_cpp --output-on-failure
+          python cpp_deploy/verify_replay.py --binary build_cpp/g1_replay --models \
+            results/onnx/policy_unified_flagship_g1.onnx \
+            results/onnx/policy_perceptive_g1.onnx

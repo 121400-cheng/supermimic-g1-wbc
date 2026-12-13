@@ -317,7 +317,7 @@ class OnnxG1DeployHarness:
     return res, frames
 
 
-def build_deploy_scene(mode: str = "flat", param: float = 0.0) -> mujoco.MjModel:
+def build_deploy_scene(mode: str = "flat", param: float = 0.0, *, gap_offset: float = 0.0) -> mujoco.MjModel:
   """Unified 500Hz C-MuJoCo scene factory: `flat`, `gate`, `stairs`, `rubble`, `slope`, `unified_gauntlet`."""
   cfg = load_env_cfg("SuperMimic-MaxCoord-G1", play=True)
   spec = Scene(cfg.scene, device="cpu").spec
@@ -556,6 +556,8 @@ def build_deploy_scene(mode: str = "flat", param: float = 0.0) -> mujoco.MjModel
         friction=[0.92, 0.005, 0.0001],
       )
   elif mode == "gap_28cm":
+    if not -0.5 <= gap_offset <= 0.5:
+      raise ValueError("gap_offset must be within ±0.5 m")
     # Lower ALL ground planes (including terrain body geoms) to z = -1.0m pit!
     for g in spec.geoms:
       if g.type == mujoco.mjtGeom.mjGEOM_PLANE:
@@ -563,9 +565,9 @@ def build_deploy_scene(mode: str = "flat", param: float = 0.0) -> mujoco.MjModel
     gap1 = param if param > 0.0 else 0.26
     gap2 = gap1 + 0.04
     decks = [
-      ("gap_deck_0", -1.0, 1.10, [0.35, 0.45, 0.56, 1.0]),
-      ("gap_deck_1", 1.10 + gap1, 2.50 + gap1, [0.28, 0.60, 0.72, 1.0]),
-      ("gap_deck_2", 2.50 + gap1 + gap2, 6.50 + gap1 + gap2, [0.32, 0.68, 0.48, 1.0]),
+      ("gap_deck_0", -1.0, 1.10 + gap_offset, [0.35, 0.45, 0.56, 1.0]),
+      ("gap_deck_1", 1.10 + gap1 + gap_offset, 2.50 + gap1 + gap_offset, [0.28, 0.60, 0.72, 1.0]),
+      ("gap_deck_2", 2.50 + gap1 + gap2 + gap_offset, 6.50 + gap1 + gap2, [0.32, 0.68, 0.48, 1.0]),
     ]
     for name, xa, xb, col in decks:
       wb.add_geom(

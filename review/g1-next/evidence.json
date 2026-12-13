@@ -1,0 +1,211 @@
+{
+  "files": {
+    "fit-model.json": "e63cd11f91007637b3b46bd0e30d0ee56d8fbacfb943365c26d5039ec53230bd",
+    "fit-scores.csv": "08aa3bb99609142065fd1f1fd837c4e94e255a6f03c41880468887bf276e1ac1",
+    "transfer-summary.json": "61f8956d532fe8dfa191936d43106f7e803519b4243099d3cf4f9d0be684caff",
+    "transfer-scores.csv": "402a9b34102f815e5eda822c6a45da163e8f905838b3ecd53a7484e0947b10e4",
+    "coverage.csv": "ba442df9cd8560cd06922c619cf9fceffc5f0f700fbc2835047dcf316e587612",
+    "reproduced-pairs.csv": "1de74391c18a18c7a66f602610ace6f35ff54023d0a1f8c5060d3f86e2a34934",
+    "learned_final-scores.csv": "bed4213a30bd98f10139f153cc1e4374e45409824f89cde9a85121c8185caf3d",
+    "fixture_new-results.csv": "12880677e646fe8baf6f50ace7432bd5dab94bc80948cdf112446b2feee85a9d"
+  },
+  "stats": {
+    "flat": {
+      "pairs": 250,
+      "control": {
+        "passed": 250,
+        "clean": 250,
+        "contact": 0,
+        "fall": 0,
+        "stop": 0
+      },
+      "candidate": {
+        "passed": 250,
+        "clean": 250,
+        "contact": 0,
+        "fall": 0,
+        "stop": 0
+      },
+      "gained": 0,
+      "lost": 0
+    },
+    "gap": {
+      "pairs": 250,
+      "control": {
+        "passed": 12,
+        "clean": 6,
+        "contact": 208,
+        "fall": 150,
+        "stop": 0
+      },
+      "candidate": {
+        "passed": 103,
+        "clean": 28,
+        "contact": 213,
+        "fall": 79,
+        "stop": 0
+      },
+      "gained": 93,
+      "lost": 2
+    }
+  },
+  "models": {
+    "blind": "1b714e11efe9ce3bf1771bc5f59531aea7aa6708d43a49f33575c95403ad60cc",
+    "perceptive": "08b6d4a78da8b57ae2417b4bc85fe9ae7b522c4cc3a1ab5c818c28054d1b4ff8"
+  },
+  "initial": {
+    "g1_cpp_sim": "b82d67e13144fc461be51f4cb90861b27c4f8986db8863c78cc2e621f9e08235",
+    "libg1_controller.so": "5b7b4e33a9f237bdbc276c917215aea26a8047771b1de2c376d33a14dbdbc12d"
+  },
+  "final": {
+    "g1_cpp_sim": "b84921d563a5dc590392de4c33c45e0617205a81b54d671119d390ca1355da99",
+    "libg1_controller.so": "5b7b4e33a9f237bdbc276c917215aea26a8047771b1de2c376d33a14dbdbc12d"
+  },
+  "courses": {
+    "-1": {
+      "sha256": "13a7c0a502d7f1ed21fb11d99577a5cad7cfa43e7d707049a779ba004174bdd7",
+      "gaps": []
+    },
+    "0": {
+      "sha256": "e7264af2b6a0b3eebf89b8dbf1979f4b8ff57919c11208035a5d027ffcf8dd17",
+      "gaps": [
+        [
+          1.0099999999999998,
+          1.21
+        ],
+        [
+          2.6100000000000003,
+          2.8500000000000005
+        ]
+      ]
+    },
+    "1": {
+      "sha256": "3aab4800c8e08fcc4346d05f7605a0a95173622de9342ea9959fea3ffd329e66",
+      "gaps": [
+        [
+          1.2000000000000002,
+          1.43
+        ],
+        [
+          2.83,
+          3.0999999999999996
+        ]
+      ]
+    },
+    "2": {
+      "sha256": "9120ca5588b0c13bbcce4dc45a70d5650d2b26483c48eede1c904ba215cd3e3f",
+      "gaps": [
+        [
+          1.06,
+          1.3099999999999998
+        ],
+        [
+          2.71,
+          2.9999999999999996
+        ]
+      ]
+    },
+    "3": {
+      "sha256": "5cb95e2183ef59d192bf597cd1271361a294857869120a4f7aa709c7673ac3b7",
+      "gaps": [
+        [
+          1.1800000000000002,
+          1.4500000000000004
+        ],
+        [
+          2.8500000000000005,
+          3.1599999999999997
+        ]
+      ]
+    },
+    "4": {
+      "sha256": "b04eaed537adb69d9dbe0f67a950da033551084e6bfd6cc93bae2a490e816699",
+      "gaps": [
+        [
+          0.9900000000000002,
+          1.2799999999999998
+        ],
+        [
+          2.68,
+          3.0100000000000007
+        ]
+      ]
+    }
+  },
+  "independent_checks": {
+    "paired_log_hashes": 1000,
+    "learned_log_hashes": 90
+  },
+  "learned": {
+    "initial_flat": {
+      "count": 5,
+      "passed": 5,
+      "clean": 5,
+      "fall": 0,
+      "completed": 5,
+      "wall": 0,
+      "stop": 0
+    },
+    "initial_gap": {
+      "count": 25,
+      "passed": 6,
+      "clean": 1,
+      "fall": 19,
+      "completed": 6,
+      "wall": 24,
+      "stop": 0
+    },
+    "control_flat": {
+      "count": 5,
+      "passed": 5,
+      "clean": 5,
+      "fall": 0,
+      "completed": 5,
+      "wall": 0,
+      "stop": 0
+    },
+    "control_gap": {
+      "count": 25,
+      "passed": 8,
+      "clean": 2,
+      "fall": 17,
+      "completed": 8,
+      "wall": 23,
+      "stop": 0
+    },
+    "robust_flat": {
+      "count": 5,
+      "passed": 5,
+      "clean": 5,
+      "fall": 0,
+      "completed": 5,
+      "wall": 0,
+      "stop": 0
+    },
+    "robust_gap": {
+      "count": 25,
+      "passed": 6,
+      "clean": 0,
+      "fall": 16,
+      "completed": 9,
+      "wall": 25,
+      "stop": 0
+    }
+  },
+  "fixture": {
+    "off": {
+      "passed": 38,
+      "count": 40,
+      "worst": 0.286969573,
+      "mean": 0.105519740866
+    },
+    "fixture": {
+      "passed": 40,
+      "count": 40,
+      "worst": 0.2106154087,
+      "mean": 0.08956805597375
+    },
+    "gained": 2,
+    "lost": 0
+  }
+}

@@ -8,11 +8,10 @@
 namespace supermimic {
 
 /**
- * @brief Hardware Abstraction Layer (HAL) decoupling `G1RealtimeController` from backend.
+ * @brief Controller interface for simulation and offline tests.
  *
- * The exact same C++20 500Hz PD / 50Hz ONNX controller runs unmodified on:
- *  - `MuJoCoBackend` (zero-Python 500Hz C-MuJoCo closed-loop Sim2Sim)
- *  - `UnitreeSdk2Adapter` (Unitree G1 DDS `rt/lowstate` / `rt/lowcmd` hardware bridge)
+ * MuJoCoBackend advances a simulated robot. UnitreeSdk2Adapter is an in-memory
+ * mock. Neither backend communicates with physical hardware.
  */
 class G1HardwareInterface {
  public:

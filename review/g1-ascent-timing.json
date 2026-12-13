@@ -1,0 +1,540 @@
+{
+  "matrix_sha256": "39f0bf2952456996e620b06b1d42ba241bac368533b48c48a06644cb38c04899",
+  "hashes": {
+    "eval_ascent.py": "ae6ad27477d3f62a6e6c3286c197b71a9cf7d1764da018f6cf47acd7706c3240",
+    "stairs.py": "7f92cba633c1eec7a33f350731519dc4735ae35e6f50a1ccf87e266db373648c",
+    "run_sil.py": "c920bf4865287ef05c54b4cc33ee3475af9ee351fe7674cd2cf56868668946bd",
+    "gap_diagnostics.py": "2a2c2a3dbe340ad639153d3174cb392cbce2bd22b9f8f7b0130d107db4598a64",
+    "g1_cpp_sim": "f7f6dbaf103b1f8731f3e31bce1c5c860675a05d14dc93d59022d6b0ea84ca74",
+    "libg1_controller.so": "5b7b4e33a9f237bdbc276c917215aea26a8047771b1de2c376d33a14dbdbc12d"
+  },
+  "models": {
+    "initial": {
+      "sha256": "08b6d4a78da8b57ae2417b4bc85fe9ae7b522c4cc3a1ab5c818c28054d1b4ff8",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef"
+    },
+    "control_s1": {
+      "sha256": "e5515166a157569bb00e0fab31fed1d8a66671bff694f1456ae60b15c0fb8924",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef"
+    },
+    "ascent_s1": {
+      "sha256": "9ea6a3a5cabd8c7e9cc8fbdd2343ac86eb0d38f5313390f600b956f47da056d1",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef"
+    },
+    "control_s2": {
+      "sha256": "8144d1b0427f2538556d604c3409c3b781659dd842278cb14a3efc2cd7027a8c",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef"
+    },
+    "ascent_s2": {
+      "sha256": "8353d511d78a1667d2866520d82bb80dffb915bff85c066bd4b8ad61de107f50",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef"
+    }
+  },
+  "script_sha256": "2ac2e82c815d150c4543f4cc434e8e4bf102bbce69807b0c502786f09ea995fe",
+  "cells_sensor_actuator_ms": [
+    [
+      0,
+      0
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      8,
+      8
+    ]
+  ],
+  "all": {
+    "per_cell": 40,
+    "counts": {
+      "first_load": [
+        29,
+        27,
+        29,
+        24
+      ],
+      "both_first": [
+        20,
+        14,
+        18,
+        8
+      ],
+      "both_summit": [
+        10,
+        5,
+        5,
+        2
+      ],
+      "passed": [
+        9,
+        5,
+        5,
+        2
+      ],
+      "fall": [
+        30,
+        35,
+        35,
+        38
+      ],
+      "stop": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "paired": {
+      "both_first": {
+        "sensor_at_0": {
+          "gained": 6,
+          "lost": 12
+        },
+        "sensor_at_8": {
+          "gained": 4,
+          "lost": 14
+        },
+        "actuator_at_0": {
+          "gained": 9,
+          "lost": 11
+        },
+        "actuator_at_8": {
+          "gained": 4,
+          "lost": 10
+        },
+        "interaction_count": -4
+      },
+      "passed": {
+        "sensor_at_0": {
+          "gained": 3,
+          "lost": 7
+        },
+        "sensor_at_8": {
+          "gained": 1,
+          "lost": 4
+        },
+        "actuator_at_0": {
+          "gained": 3,
+          "lost": 7
+        },
+        "actuator_at_8": {
+          "gained": 1,
+          "lost": 4
+        },
+        "interaction_count": 1
+      }
+    }
+  },
+  "by_actor": {
+    "initial": {
+      "per_cell": 8,
+      "counts": {
+        "first_load": [
+          5,
+          5,
+          5,
+          2
+        ],
+        "both_first": [
+          4,
+          2,
+          2,
+          0
+        ],
+        "both_summit": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "passed": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "fall": [
+          6,
+          7,
+          7,
+          8
+        ],
+        "stop": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "paired": {
+        "both_first": {
+          "sensor_at_0": {
+            "gained": 0,
+            "lost": 2
+          },
+          "sensor_at_8": {
+            "gained": 0,
+            "lost": 2
+          },
+          "actuator_at_0": {
+            "gained": 0,
+            "lost": 2
+          },
+          "actuator_at_8": {
+            "gained": 0,
+            "lost": 2
+          },
+          "interaction_count": 0
+        },
+        "passed": {
+          "sensor_at_0": {
+            "gained": 1,
+            "lost": 2
+          },
+          "sensor_at_8": {
+            "gained": 0,
+            "lost": 1
+          },
+          "actuator_at_0": {
+            "gained": 1,
+            "lost": 2
+          },
+          "actuator_at_8": {
+            "gained": 0,
+            "lost": 1
+          },
+          "interaction_count": 0
+        }
+      }
+    },
+    "control_s1": {
+      "per_cell": 8,
+      "counts": {
+        "first_load": [
+          5,
+          4,
+          5,
+          4
+        ],
+        "both_first": [
+          3,
+          2,
+          4,
+          0
+        ],
+        "both_summit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "passed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fall": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "stop": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "paired": {
+        "both_first": {
+          "sensor_at_0": {
+            "gained": 2,
+            "lost": 3
+          },
+          "sensor_at_8": {
+            "gained": 0,
+            "lost": 4
+          },
+          "actuator_at_0": {
+            "gained": 3,
+            "lost": 2
+          },
+          "actuator_at_8": {
+            "gained": 0,
+            "lost": 2
+          },
+          "interaction_count": -3
+        },
+        "passed": {
+          "sensor_at_0": {
+            "gained": 0,
+            "lost": 0
+          },
+          "sensor_at_8": {
+            "gained": 0,
+            "lost": 0
+          },
+          "actuator_at_0": {
+            "gained": 0,
+            "lost": 0
+          },
+          "actuator_at_8": {
+            "gained": 0,
+            "lost": 0
+          },
+          "interaction_count": 0
+        }
+      }
+    },
+    "ascent_s1": {
+      "per_cell": 8,
+      "counts": {
+        "first_load": [
+          6,
+          6,
+          8,
+          6
+        ],
+        "both_first": [
+          6,
+          5,
+          6,
+          3
+        ],
+        "both_summit": [
+          4,
+          1,
+          2,
+          1
+        ],
+        "passed": [
+          4,
+          1,
+          2,
+          1
+        ],
+        "fall": [
+          4,
+          7,
+          6,
+          7
+        ],
+        "stop": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "paired": {
+        "both_first": {
+          "sensor_at_0": {
+            "gained": 1,
+            "lost": 2
+          },
+          "sensor_at_8": {
+            "gained": 0,
+            "lost": 3
+          },
+          "actuator_at_0": {
+            "gained": 2,
+            "lost": 2
+          },
+          "actuator_at_8": {
+            "gained": 0,
+            "lost": 2
+          },
+          "interaction_count": -2
+        },
+        "passed": {
+          "sensor_at_0": {
+            "gained": 1,
+            "lost": 4
+          },
+          "sensor_at_8": {
+            "gained": 0,
+            "lost": 1
+          },
+          "actuator_at_0": {
+            "gained": 1,
+            "lost": 3
+          },
+          "actuator_at_8": {
+            "gained": 0,
+            "lost": 0
+          },
+          "interaction_count": 2
+        }
+      }
+    },
+    "control_s2": {
+      "per_cell": 8,
+      "counts": {
+        "first_load": [
+          6,
+          6,
+          5,
+          5
+        ],
+        "both_first": [
+          4,
+          3,
+          3,
+          3
+        ],
+        "both_summit": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "passed": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "fall": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "stop": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "paired": {
+        "both_first": {
+          "sensor_at_0": {
+            "gained": 3,
+            "lost": 4
+          },
+          "sensor_at_8": {
+            "gained": 2,
+            "lost": 2
+          },
+          "actuator_at_0": {
+            "gained": 3,
+            "lost": 4
+          },
+          "actuator_at_8": {
+            "gained": 2,
+            "lost": 2
+          },
+          "interaction_count": 1
+        },
+        "passed": {
+          "sensor_at_0": {
+            "gained": 1,
+            "lost": 0
+          },
+          "sensor_at_8": {
+            "gained": 1,
+            "lost": 1
+          },
+          "actuator_at_0": {
+            "gained": 1,
+            "lost": 0
+          },
+          "actuator_at_8": {
+            "gained": 1,
+            "lost": 1
+          },
+          "interaction_count": -1
+        }
+      }
+    },
+    "ascent_s2": {
+      "per_cell": 8,
+      "counts": {
+        "first_load": [
+          7,
+          6,
+          6,
+          7
+        ],
+        "both_first": [
+          3,
+          2,
+          3,
+          2
+        ],
+        "both_summit": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "passed": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "fall": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "stop": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "paired": {
+        "both_first": {
+          "sensor_at_0": {
+            "gained": 0,
+            "lost": 1
+          },
+          "sensor_at_8": {
+            "gained": 2,
+            "lost": 3
+          },
+          "actuator_at_0": {
+            "gained": 1,
+            "lost": 1
+          },
+          "actuator_at_8": {
+            "gained": 2,
+            "lost": 2
+          },
+          "interaction_count": 0
+        },
+        "passed": {
+          "sensor_at_0": {
+            "gained": 0,
+            "lost": 1
+          },
+          "sensor_at_8": {
+            "gained": 0,
+            "lost": 1
+          },
+          "actuator_at_0": {
+            "gained": 0,
+            "lost": 2
+          },
+          "actuator_at_8": {
+            "gained": 0,
+            "lost": 2
+          },
+          "interaction_count": 0
+        }
+      }
+    }
+  }
+}

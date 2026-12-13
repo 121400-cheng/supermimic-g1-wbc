@@ -1,0 +1,500 @@
+{
+  "procedure": "First two A bursts only for fitting. B reports zero-restriction sensitivity. No C files opened.",
+  "units": "source angle units; *_rad assumes radians, not a torque measurement",
+  "relative_threshold": 0.01,
+  "source_revision": "647edd5787cd764cdc041103ad282dc59214d919",
+  "sha256_lf": {
+    "anchor_single.lock.json": "1ad02e6d579e5c5316e70d4a6cc04cd3916911bb025cbf4a00e35c2c3b2a3671",
+    "servo_identifiability.py": "5a4df7dd0ee11f9fd0795742fa6e07fe91b8ada731d61f5d9dd44525deb489d1",
+    "servo_physics.py": "8f677e35c4c67a320fd630c019f98955bb314acc2766ea2235f6d5d654bfe906",
+    "anchor_history.py": "b43edaf26ed94c151c9e6746d24209045fbd5458ac931c03aaa598cdba5d7a66",
+    "fit_anchor_g1.py": "a9ed91ea671bd2fe534b04aaaba53d7f09822ddaaf4a52db91c00911af3fc95c"
+  },
+  "versions": {
+    "scipy": "1.16.3",
+    "numpy": "2.3.5",
+    "pyarrow": "21.0.0"
+  },
+  "data_sha256": {
+    "g1-leg-single-joint-hip-pitch-multisine-pose-a-neutral-20260407-142211.parquet": "2dfc8eb1d334dd91b0cb0d3c6fe6ec2a76c01696a1568de4a52befd5a5e65d83",
+    "g1-leg-single-joint-hip-pitch-multisine-pose-b-forward-bent-20260407-151312.parquet": "4cb84b238198fa9255008084eb3dc6656b8c225f20c2b6bc06db8060da1a40d5",
+    "g1-leg-single-joint-hip-roll-multisine-pose-a-neutral-20260407-183833.parquet": "99974e92f0be253bb03ad0d72c2b823f9497682c9b930988829483c5d4a292ae",
+    "g1-leg-single-joint-hip-roll-multisine-pose-b-forward-bent-20260408-101844.parquet": "b27276e39158c05dec7770bbe696d4095c55aa30ef5bd60f7ec816aa1f1a08a0",
+    "g1-leg-single-joint-hip-yaw-multisine-pose-a-neutral-20260408-111227.parquet": "4ef6f72b8a699a975fdc0d31eecc0f54f1d6929655be8abba0338303e4c291c9",
+    "g1-leg-single-joint-hip-yaw-multisine-pose-b-forward-bent-20260408-113507.parquet": "639efd9e5cf6e7fb8a1494fde318d0b9bdcc7e48d1fa6a50abaf9eaff28281b8",
+    "g1-leg-single-joint-knee-multisine-pose-a-neutral-20260408-123810.parquet": "49ee30702bccedf6fdd131f431b3ec087ff3009f984ed088efcf143167ce7822",
+    "g1-leg-single-joint-knee-multisine-pose-b-forward-bent-20260408-125800.parquet": "e1206586b6b063ec696b8094d38be5b34cdb958c814634a30d9735f303730b7c",
+    "g1-leg-single-joint-ankle-pitch-multisine-pose-a-neutral-20260408-141008.parquet": "31eb3130e9004a037b050c11180d140232d06546010ce52d78801ea7f24d440a",
+    "g1-leg-single-joint-ankle-pitch-multisine-pose-b-forward-bent-20260408-143057.parquet": "aba313709627628f2cb56ef0fd13a847f89c464881f5894811bfefb0a7d21ba6",
+    "g1-leg-single-joint-ankle-roll-multisine-pose-a-neutral-20260408-151118.parquet": "e551fe21638232e9de07b42ca3dc61d890f76d7fa70567d71dd8ef4d38b52334",
+    "g1-leg-single-joint-ankle-roll-multisine-pose-b-forward-bent-20260408-153005.parquet": "98a4972d5ae656c02bc463b435a7b4a719ed2f0f8309b6ef127ec1e61b0e217b"
+  },
+  "joints": {
+    "right_hip_pitch": {
+      "a_samples": 29400,
+      "b_samples": 29400,
+      "full": {
+        "coefficients": {
+          "natural_hz": 2.954677587093328,
+          "damping_ratio": 0.5804048122510246,
+          "gain": 0.7434044571016467,
+          "delay_ms": 0.12151179918601394,
+          "play_rad": 1.7692320566495008e-06,
+          "friction_rad": 0.009402329530378428,
+          "bandwidth_hz": 3.4686176232603807
+        },
+        "fit_rmse": 0.007738531917456872,
+        "validation_rmse": 0.013111482955681895
+      },
+      "refits": {
+        "no_delay": {
+          "coefficients": {
+            "natural_hz": 2.955361788971149,
+            "damping_ratio": 0.5746895671891123,
+            "gain": 0.7428701072824311,
+            "delay_ms": 0.0,
+            "play_rad": 1.1356156819082332e-07,
+            "friction_rad": 0.009545960702041376,
+            "bandwidth_hz": 3.4912205497253543
+          },
+          "fit_rmse": 0.0077197328060361085,
+          "validation": {
+            "rmse": 0.013108501451654212,
+            "delta": -2.981504027683296e-06,
+            "relative": -0.00022739640037370857,
+            "within_one_pct": true
+          }
+        },
+        "no_play": {
+          "coefficients": {
+            "natural_hz": 2.9551758087550115,
+            "damping_ratio": 0.5744135661003522,
+            "gain": 0.7428092189009523,
+            "delay_ms": 4.336616539525489e-06,
+            "play_rad": 0.0,
+            "friction_rad": 0.009553784146008215,
+            "bandwidth_hz": 3.4920493269458586
+          },
+          "fit_rmse": 0.007719726031799745,
+          "validation": {
+            "rmse": 0.013108201229115261,
+            "delta": -3.281726566634058e-06,
+            "relative": -0.0002502940802140091,
+            "within_one_pct": true
+          }
+        },
+        "neither": {
+          "coefficients": {
+            "natural_hz": 2.955294804151429,
+            "damping_ratio": 0.5746452598003801,
+            "gain": 0.7428587510525974,
+            "delay_ms": 0.0,
+            "play_rad": 0.0,
+            "friction_rad": 0.009547526782159343,
+            "bandwidth_hz": 3.4913097684003613
+          },
+          "fit_rmse": 0.007719724678733535,
+          "validation": {
+            "rmse": 0.013108443478964485,
+            "delta": -3.0394767174101583e-06,
+            "relative": -0.00023181792080147526,
+            "within_one_pct": true
+          }
+        }
+      }
+    },
+    "right_hip_roll": {
+      "a_samples": 29400,
+      "b_samples": 29400,
+      "full": {
+        "coefficients": {
+          "natural_hz": 1.9044059260786987,
+          "damping_ratio": 0.4739987851762336,
+          "gain": 0.6007637584857206,
+          "delay_ms": 0.009335564416896782,
+          "play_rad": 0.0,
+          "friction_rad": 0.00528074862627161,
+          "bandwidth_hz": 2.4773642635028206
+        },
+        "fit_rmse": 0.0034573077712526878,
+        "validation_rmse": 0.010319262188052085
+      },
+      "refits": {
+        "no_delay": {
+          "coefficients": {
+            "natural_hz": 1.9101665326634498,
+            "damping_ratio": 0.46826333935618686,
+            "gain": 0.6030368008558972,
+            "delay_ms": 0.0,
+            "play_rad": 4.8877316473368954e-06,
+            "friction_rad": 0.005404923536895965,
+            "bandwidth_hz": 2.496622235009029
+          },
+          "fit_rmse": 0.0034542264994443695,
+          "validation": {
+            "rmse": 0.010279186413910166,
+            "delta": -4.00757741419195e-05,
+            "relative": -0.0038835890988718445,
+            "within_one_pct": true
+          }
+        },
+        "no_play": {
+          "coefficients": {
+            "natural_hz": 1.909997768594792,
+            "damping_ratio": 0.4701374791780666,
+            "gain": 0.6015161770630766,
+            "delay_ms": 0.03020239664665388,
+            "play_rad": 0.0,
+            "friction_rad": 0.005334449822544544,
+            "bandwidth_hz": 2.4925734495193757
+          },
+          "fit_rmse": 0.0034555250270904055,
+          "validation": {
+            "rmse": 0.010307969085533407,
+            "delta": -1.1293102518678336e-05,
+            "relative": -0.0010943711200354796,
+            "within_one_pct": true
+          }
+        },
+        "neither": {
+          "coefficients": {
+            "natural_hz": 1.9542071054511898,
+            "damping_ratio": 0.46210349296562114,
+            "gain": 0.6013173915957197,
+            "delay_ms": 0.0,
+            "play_rad": 0.0,
+            "friction_rad": 0.0057109783614239275,
+            "bandwidth_hz": 2.5669482010469955
+          },
+          "fit_rmse": 0.0034521446617660875,
+          "validation": {
+            "rmse": 0.010297279538796026,
+            "delta": -2.198264925605889e-05,
+            "relative": -0.0021302539712103625,
+            "within_one_pct": true
+          }
+        }
+      }
+    },
+    "right_hip_yaw": {
+      "a_samples": 29400,
+      "b_samples": 29400,
+      "full": {
+        "coefficients": {
+          "natural_hz": 10.305628436811205,
+          "damping_ratio": 1.0928155580058414,
+          "gain": 0.9321330656595848,
+          "delay_ms": 0.010304864814964605,
+          "play_rad": 1.025455877684166e-05,
+          "friction_rad": 0.008014791506365256,
+          "bandwidth_hz": 5.853576461331382
+        },
+        "fit_rmse": 0.0027199622257594864,
+        "validation_rmse": 0.0086922827765114
+      },
+      "refits": {
+        "no_delay": {
+          "coefficients": {
+            "natural_hz": 10.208420304705346,
+            "damping_ratio": 1.0811533753659572,
+            "gain": 0.9296990864807102,
+            "delay_ms": 0.0,
+            "play_rad": 1.0592795000600501e-09,
+            "friction_rad": 0.007970253044616491,
+            "bandwidth_hz": 5.885976212152268
+          },
+          "fit_rmse": 0.0027187229564307695,
+          "validation": {
+            "rmse": 0.008716898862385252,
+            "delta": 2.461608587385304e-05,
+            "relative": 0.0028319472003800333,
+            "within_one_pct": true
+          }
+        },
+        "no_play": {
+          "coefficients": {
+            "natural_hz": 10.209588919034045,
+            "damping_ratio": 1.081306003381168,
+            "gain": 0.9297081378579636,
+            "delay_ms": 0.0,
+            "play_rad": 0.0,
+            "friction_rad": 0.007969743360696398,
+            "bandwidth_hz": 5.885487058690505
+          },
+          "fit_rmse": 0.002718722910753013,
+          "validation": {
+            "rmse": 0.008716998625214346,
+            "delta": 2.471584870294627e-05,
+            "relative": 0.0028434243729086135,
+            "within_one_pct": true
+          }
+        },
+        "neither": {
+          "coefficients": {
+            "natural_hz": 10.209857886369846,
+            "damping_ratio": 1.0813360825707106,
+            "gain": 0.9297098627889258,
+            "delay_ms": 0.0,
+            "play_rad": 0.0,
+            "friction_rad": 0.007969810610451046,
+            "bandwidth_hz": 5.885412965214942
+          },
+          "fit_rmse": 0.0027187229102908295,
+          "validation": {
+            "rmse": 0.008717002993535991,
+            "delta": 2.472021702459165e-05,
+            "relative": 0.0028439269246269246,
+            "within_one_pct": true
+          }
+        }
+      }
+    },
+    "right_knee": {
+      "a_samples": 29400,
+      "b_samples": 29400,
+      "full": {
+        "coefficients": {
+          "natural_hz": 5.469087633821733,
+          "damping_ratio": 0.38778654345149444,
+          "gain": 0.8895152396244572,
+          "delay_ms": 0.0,
+          "play_rad": 0.0,
+          "friction_rad": 0.02000906068521875,
+          "bandwidth_hz": 7.577134060357291
+        },
+        "fit_rmse": 0.0032980401877037734,
+        "validation_rmse": 0.007889803947909228
+      },
+      "refits": {
+        "no_delay": {
+          "coefficients": {
+            "natural_hz": 5.469506386489202,
+            "damping_ratio": 0.3884619135551763,
+            "gain": 0.8897477826251001,
+            "delay_ms": 0.0,
+            "play_rad": 7.419575495008861e-10,
+            "friction_rad": 0.020004624338252376,
+            "bandwidth_hz": 7.574458435725797
+          },
+          "fit_rmse": 0.0032980353262337,
+          "validation": {
+            "rmse": 0.007886853880706245,
+            "delta": -2.9500672029825897e-06,
+            "relative": -0.0003739088097067796,
+            "within_one_pct": true
+          }
+        },
+        "no_play": {
+          "coefficients": {
+            "natural_hz": 5.469130888164299,
+            "damping_ratio": 0.3883847221717053,
+            "gain": 0.8897149901692734,
+            "delay_ms": 0.0,
+            "play_rad": 0.0,
+            "friction_rad": 0.020005266853725043,
+            "bandwidth_hz": 7.574310817185424
+          },
+          "fit_rmse": 0.0032980350980801637,
+          "validation": {
+            "rmse": 0.00788763326111136,
+            "delta": -2.1706867978678324e-06,
+            "relative": -0.0002751255686705697,
+            "within_one_pct": true
+          }
+        },
+        "neither": {
+          "coefficients": {
+            "natural_hz": 5.4689743257486,
+            "damping_ratio": 0.3883360412255866,
+            "gain": 0.8897327863188076,
+            "delay_ms": 0.0,
+            "play_rad": 0.0,
+            "friction_rad": 0.020006540452486395,
+            "bandwidth_hz": 7.574328794025307
+          },
+          "fit_rmse": 0.003298034990770922,
+          "validation": {
+            "rmse": 0.007887423202065095,
+            "delta": -2.3807458441327256e-06,
+            "relative": -0.0003017496834967129,
+            "within_one_pct": true
+          }
+        }
+      }
+    },
+    "right_ankle_pitch": {
+      "a_samples": 29400,
+      "b_samples": 29400,
+      "full": {
+        "coefficients": {
+          "natural_hz": 18.67172679813435,
+          "damping_ratio": 2.6768206770257015,
+          "gain": 1.1461414566539196,
+          "delay_ms": 1.031641635456001,
+          "play_rad": 0.00016960552626272705,
+          "friction_rad": 0.0208504393357857,
+          "bandwidth_hz": 3.613578988826584
+        },
+        "fit_rmse": 0.0026569034717064694,
+        "validation_rmse": 0.003663013422369295
+      },
+      "refits": {
+        "no_delay": {
+          "coefficients": {
+            "natural_hz": 13.396584371558626,
+            "damping_ratio": 1.5249342107557817,
+            "gain": 1.1224365733728967,
+            "delay_ms": 0.0,
+            "play_rad": 0.001436995425804521,
+            "friction_rad": 0.022159201541539046,
+            "bandwidth_hz": 4.912689082515498
+          },
+          "fit_rmse": 0.0026235527784585332,
+          "validation": {
+            "rmse": 0.0036105947655323384,
+            "delta": -5.241865683695661e-05,
+            "relative": -0.014310255189578692,
+            "within_one_pct": false
+          }
+        },
+        "no_play": {
+          "coefficients": {
+            "natural_hz": 10.148937186542668,
+            "damping_ratio": 1.1829851461954275,
+            "gain": 1.1233643595548932,
+            "delay_ms": 0.0,
+            "play_rad": 0.0,
+            "friction_rad": 0.022974240128829145,
+            "bandwidth_hz": 5.167628667362807
+          },
+          "fit_rmse": 0.0026308143297649523,
+          "validation": {
+            "rmse": 0.0036296484035677683,
+            "delta": -3.3365018801526786e-05,
+            "relative": -0.009108625864642823,
+            "within_one_pct": true
+          }
+        },
+        "neither": {
+          "coefficients": {
+            "natural_hz": 10.148933029852554,
+            "damping_ratio": 1.182928143615329,
+            "gain": 1.1233564051288387,
+            "delay_ms": 0.0,
+            "play_rad": 0.0,
+            "friction_rad": 0.022974448239661733,
+            "bandwidth_hz": 5.167965193821769
+          },
+          "fit_rmse": 0.00263081433086838,
+          "validation": {
+            "rmse": 0.0036296010467101666,
+            "delta": -3.3412375659128395e-05,
+            "relative": -0.009121554252322871,
+            "within_one_pct": true
+          }
+        }
+      }
+    },
+    "right_ankle_roll": {
+      "a_samples": 29400,
+      "b_samples": 29400,
+      "full": {
+        "coefficients": {
+          "natural_hz": 12.083370748489827,
+          "damping_ratio": 0.7776922955414578,
+          "gain": 0.9963506178064558,
+          "delay_ms": 0.00021721243816379365,
+          "play_rad": 3.2210330147341164e-08,
+          "friction_rad": 0.010022378165627415,
+          "bandwidth_hz": 10.889266277870847
+        },
+        "fit_rmse": 0.0029562748010639813,
+        "validation_rmse": 0.002981825427856737
+      },
+      "refits": {
+        "no_delay": {
+          "coefficients": {
+            "natural_hz": 12.08393814142936,
+            "damping_ratio": 0.7759054622521937,
+            "gain": 0.9964271072624915,
+            "delay_ms": 0.0,
+            "play_rad": 0.0,
+            "friction_rad": 0.010033292675190179,
+            "bandwidth_hz": 10.91942148652809
+          },
+          "fit_rmse": 0.0029562630523941105,
+          "validation": {
+            "rmse": 0.002980077504372641,
+            "delta": -1.7479234840959111e-06,
+            "relative": -0.0005861924268827085,
+            "within_one_pct": true
+          }
+        },
+        "no_play": {
+          "coefficients": {
+            "natural_hz": 12.08386094835308,
+            "damping_ratio": 0.7758103765281601,
+            "gain": 0.9964226734662454,
+            "delay_ms": 1.2151542127793922e-06,
+            "play_rad": 0.0,
+            "friction_rad": 0.0100339951591379,
+            "bandwidth_hz": 10.920930468438126
+          },
+          "fit_rmse": 0.002956263079151788,
+          "validation": {
+            "rmse": 0.002980051156967054,
+            "delta": -1.7742708896830404e-06,
+            "relative": -0.0005950284255769939,
+            "within_one_pct": true
+          }
+        },
+        "neither": {
+          "coefficients": {
+            "natural_hz": 12.083591832855792,
+            "damping_ratio": 0.7758702172891728,
+            "gain": 0.9964241684836215,
+            "delay_ms": 0.0,
+            "play_rad": 0.0,
+            "friction_rad": 0.010033562029535559,
+            "bandwidth_hz": 10.919693706015968
+          },
+          "fit_rmse": 0.0029562630453306544,
+          "validation": {
+            "rmse": 0.00298016049871962,
+            "delta": -1.664929137116817e-06,
+            "relative": -0.0005583590244964565,
+            "within_one_pct": true
+          }
+        }
+      }
+    }
+  },
+  "pooled": {
+    "full_rmse": 0.008548995007415098,
+    "b_samples": 176400,
+    "no_delay": {
+      "rmse": 0.008540087138953928,
+      "delta": -8.907868461170004e-06,
+      "relative": -0.001041978437634322,
+      "within_one_pct": true,
+      "joints_within_one_pct": 5,
+      "max_abs_relative": 0.014310255189578692
+    },
+    "no_play": {
+      "rmse": 0.008547270929530011,
+      "delta": -1.7240778850870914e-06,
+      "relative": -0.0002016702411911209,
+      "within_one_pct": true,
+      "joints_within_one_pct": 6,
+      "max_abs_relative": 0.009108625864642823
+    },
+    "neither": {
+      "rmse": 0.008545156548746512,
+      "delta": -3.83845866858655e-06,
+      "relative": -0.00044899531058998233,
+      "within_one_pct": true,
+      "joints_within_one_pct": 6,
+      "max_abs_relative": 0.009121554252322871
+    }
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "protocol": {
+    "revision": "647edd5787cd764cdc041103ad282dc59214d919",
+    "scope": "Retrospective right leg C cross-waveform verification, not independent new data",
+    "units": "source angle units",
+    "axes": [
+      "right_hip_pitch",
+      "right_hip_roll",
+      "right_hip_yaw",
+      "right_knee",
+      "right_ankle_pitch",
+      "right_ankle_roll"
+    ],
+    "lags_ms": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120,
+      130,
+      140,
+      150,
+      160,
+      170,
+      180,
+      190,
+      200
+    ],
+    "extra_delay_ms": 317,
+    "calibration_ms": [
+      200,
+      1000
+    ],
+    "ridge": [
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "shrink": [
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "rank_relative_threshold": 0.001,
+    "sha256_lf": {
+      "anchor_g1.lock.json": "77381a1952b2fbd86465efa425ccc42e81c8fe6745bc53daf223cfa2c7e813df",
+      "coupled_fir.py": "b21c7fd1d3480a0413fd00c14c4fd44b984ec089d20c30a63ac13704cbf44399",
+      "fit_anchor_g1.py": "a9ed91ea671bd2fe534b04aaaba53d7f09822ddaaf4a52db91c00911af3fc95c",
+      "anchor_history.py": "b43edaf26ed94c151c9e6746d24209045fbd5458ac931c03aaa598cdba5d7a66",
+      "fetch_anchor_g1.py": "2a5fab30a45f528eb3866724220e9511f63a413867bb63b267d7bbf8537e89db"
+    },
+    "versions": {
+      "numpy": "2.3.5",
+      "pyarrow": "21.0.0"
+    }
+  },
+  "freeze_sha256_lf": "96504bb871c70f49bfeb49db4cd3dae67550011335d3c7141636c90c127f445a",
+  "pooled": {
+    "n_values": 344910,
+    "rmse": {
+      "command": 0.034694840097234204,
+      "self": 0.01715106596270193,
+      "full": 0.017120660819894294,
+      "gated": 0.01734610702312739,
+      "delayed_frozen": 0.01930557851469511,
+      "delayed_refit": 0.017237840626599058
+    },
+    "relative_vs_self": {
+      "command": 1.0228970125054828,
+      "full": -0.0017727844364749945,
+      "gated": 0.011371949758085753,
+      "delayed_frozen": 0.12561974612415083,
+      "delayed_refit": 0.005059432695660782
+    },
+    "p95": {
+      "command": 0.07090845249999964,
+      "self": 0.035619365987529385,
+      "full": 0.03616592427367997,
+      "gated": 0.03624365657039776,
+      "delayed_frozen": 0.0413388369276398,
+      "delayed_refit": 0.03340180193088555
+    }
+  },
+  "wins": {
+    "command": {
+      "vs_self": 0,
+      "vs_full": 0,
+      "waves_vs_self": 0
+    },
+    "self": {
+      "vs_self": 0,
+      "vs_full": 16,
+      "waves_vs_self": 0
+    },
+    "full": {
+      "vs_self": 14,
+      "vs_full": 0,
+      "waves_vs_self": 1
+    },
+    "gated": {
+      "vs_self": 5,
+      "vs_full": 10,
+      "waves_vs_self": 0
+    },
+    "delayed_frozen": {
+      "vs_self": 8,
+      "vs_full": 9,
+      "waves_vs_self": 2
+    },
+    "delayed_refit": {
+      "vs_self": 15,
+      "vs_full": 19,
+      "waves_vs_self": 3
+    }
+  },
+  "waves": {
+    "independent-multisine": {
+      "n_values": 68982,
+      "rmse": {
+        "command": 0.036656336983106816,
+        "self": 0.02283822271465613,
+        "full": 0.02212935855475541,
+        "gated": 0.02297655092702393,
+        "delayed_frozen": 0.02203540440890124,
+        "delayed_refit": 0.02487928224592688
+      },
+      "relative_vs_self": {
+        "command": 0.6050433276308795,
+        "full": -0.031038499306945466,
+        "gated": 0.006056872905396027,
+        "delayed_frozen": -0.035152398493762504,
+        "delayed_refit": 0.0893703313419798
+      },
+      "p95": {
+        "command": 0.07976665924999979,
+        "self": 0.04945867107039976,
+        "full": 0.04691787441639229,
+        "gated": 0.048993268589631454,
+        "delayed_frozen": 0.04728949056707203,
+        "delayed_refit": 0.05163222620896598
+      },
+      "trace_sha256": "e6c9be21cc63fcbe1ae79dbe4dbf446ede9763ded5e297a5a3fa70ac4ab4d788"
+    },
+    "multi-freq": {
+      "n_values": 68982,
+      "rmse": {
+        "command": 0.029071710317715,
+        "self": 0.013378658800853196,
+        "full": 0.013413663677928834,
+        "gated": 0.013429313779737809,
+        "delayed_frozen": 0.012829356879876219,
+        "delayed_refit": 0.013373838289600693
+      },
+      "relative_vs_self": {
+        "command": 1.1729913850453388,
+        "full": 0.0026164713217295965,
+        "gated": 0.0037862523918603674,
+        "delayed_frozen": -0.04105807085400415,
+        "delayed_refit": -0.0003603134906314809
+      },
+      "p95": {
+        "command": 0.061318507249999946,
+        "self": 0.028184334158020734,
+        "full": 0.028175085384635364,
+        "gated": 0.028269171635169805,
+        "delayed_frozen": 0.02625311768878844,
+        "delayed_refit": 0.02773017799632225
+      },
+      "trace_sha256": "76ae0da1ee39144708dab03e5534b51a3b0a2a1ee34991abbad37770bf8b85ec"
+    },
+    "slow-wave": {
+      "n_values": 68982,
+      "rmse": {
+        "command": 0.03891242300190613,
+        "self": 0.017527934445298616,
+        "full": 0.01789958396440492,
+        "gated": 0.017910216891067737,
+        "delayed_frozen": 0.02184469359333898,
+        "delayed_refit": 0.01447479038835604
+      },
+      "relative_vs_self": {
+        "command": 1.2200233075576863,
+        "full": 0.02120326957327201,
+        "gated": 0.021809897051027427,
+        "delayed_frozen": 0.2462788277484811,
+        "delayed_refit": -0.17418732746125132
+      },
+      "p95": {
+        "command": 0.08741146999999994,
+        "self": 0.037300421206343116,
+        "full": 0.03773987976525707,
+        "gated": 0.037959282600873105,
+        "delayed_frozen": 0.0465662761828165,
+        "delayed_refit": 0.029861318049453526
+      },
+      "trace_sha256": "f3576f8aa9d8c154fc658e7c0bb2f28fa8ba7e0cb0063ec8acdd2a552e488a40"
+    },
+    "wave-chirp": {
+      "n_values": 68982,
+      "rmse": {
+        "command": 0.03627685276130694,
+        "self": 0.01765460025743063,
+        "full": 0.017666259715709943,
+        "gated": 0.017746570234050008,
+        "delayed_frozen": 0.021345942117751877,
+        "delayed_refit": 0.01700085186537322
+      },
+      "relative_vs_self": {
+        "command": 1.0548102042717398,
+        "full": 0.0006604204065401298,
+        "gated": 0.005209405779701637,
+        "delayed_frozen": 0.20908668599095592,
+        "delayed_refit": -0.03702991755830065
+      },
+      "p95": {
+        "command": 0.07519871250000078,
+        "self": 0.03496798890052376,
+        "full": 0.036010776983337836,
+        "gated": 0.036061320111757146,
+        "delayed_frozen": 0.04326778314401819,
+        "delayed_refit": 0.033266654746855674
+      },
+      "trace_sha256": "426e7e1fbe766b370354641063944371bef6890586f7b3770365123e460c36c3"
+    },
+    "wave-sine": {
+      "n_values": 68982,
+      "rmse": {
+        "command": 0.03161679229305548,
+        "self": 0.012300772091317096,
+        "full": 0.01278508556084418,
+        "gated": 0.012666971186317946,
+        "delayed_frozen": 0.016749193426519305,
+        "delayed_refit": 0.013759687159817784
+      },
+      "relative_vs_self": {
+        "command": 1.570309575556906,
+        "full": 0.039372607339742016,
+        "gated": 0.029770415408260753,
+        "delayed_frozen": 0.36163757056699497,
+        "delayed_refit": 0.11860353623903896
+      },
+      "p95": {
+        "command": 0.06103802599999986,
+        "self": 0.02377392382007065,
+        "full": 0.0253230507164243,
+        "gated": 0.02499362397448482,
+        "delayed_frozen": 0.03529828174381702,
+        "delayed_refit": 0.027416309476987363
+      },
+      "trace_sha256": "3cb143f86c87c19805a1baca2b78dc282b20fb55b0fd7b7f955437e9e69cdd34"
+    }
+  },
+  "joints": {
+    "right_hip_pitch": {
+      "n_values": 57485,
+      "rmse": {
+        "command": 0.04954839305128892,
+        "self": 0.021055792142541524,
+        "full": 0.02165397408242191,
+        "gated": 0.02183515113103665,
+        "delayed_frozen": 0.024236738057972045,
+        "delayed_refit": 0.019443429627109102
+      },
+      "relative_vs_self": {
+        "command": 1.3531953923110973,
+        "full": 0.028409377136270564,
+        "gated": 0.03701399516195325,
+        "delayed_frozen": 0.1510722509937623,
+        "delayed_refit": -0.07657572341696772
+      },
+      "p95": {
+        "command": 0.09362758249999949,
+        "self": 0.040194535740808404,
+        "full": 0.04202529284290141,
+        "gated": 0.041193878384455845,
+        "delayed_frozen": 0.04707202372387584,
+        "delayed_refit": 0.03803066916062303
+      }
+    },
+    "right_hip_roll": {
+      "n_values": 57485,
+      "rmse": {
+        "command": 0.04874359959550471,
+        "self": 0.025369856088707135,
+        "full": 0.024546038795510552,
+        "gated": 0.025299622279999805,
+        "delayed_frozen": 0.030363250338638247,
+        "delayed_refit": 0.027325121707763526
+      },
+      "relative_vs_self": {
+        "command": 0.9213195149814788,
+        "full": -0.03247228877909514,
+        "gated": -0.002768396023286601,
+        "delayed_frozen": 0.19682390914916614,
+        "delayed_refit": 0.07707042610804304
+      },
+      "p95": {
+        "command": 0.09656348250000016,
+        "self": 0.048822507936550824,
+        "full": 0.048648191061544416,
+        "gated": 0.04995191680462084,
+        "delayed_frozen": 0.058868171930352514,
+        "delayed_refit": 0.0539550396306555
+      }
+    },
+    "right_hip_yaw": {
+      "n_values": 57485,
+      "rmse": {
+        "command": 0.027447889463602385,
+        "self": 0.014601341885659688,
+        "full": 0.014609217339326996,
+        "gated": 0.015206783182729399,
+        "delayed_frozen": 0.01560214202728437,
+        "delayed_refit": 0.013974116868702136
+      },
+      "relative_vs_self": {
+        "command": 0.8798196548332031,
+        "full": 0.0005393650617169232,
+        "gated": 0.041464770964943165,
+        "delayed_frozen": 0.06854165524386424,
+        "delayed_refit": -0.0429566694533442
+      },
+      "p95": {
+        "command": 0.051419317499999846,
+        "self": 0.02919394874432156,
+        "full": 0.02762004140066931,
+        "gated": 0.03034849117614794,
+        "delayed_frozen": 0.03064306090616576,
+        "delayed_refit": 0.026862520220917695
+      }
+    },
+    "right_knee": {
+      "n_values": 57485,
+      "rmse": {
+        "command": 0.03087942549588545,
+        "self": 0.015902437346374153,
+        "full": 0.016147455769056386,
+        "gated": 0.015663393730016014,
+        "delayed_frozen": 0.016370488918892617,
+        "delayed_refit": 0.015824215670314414
+      },
+      "relative_vs_self": {
+        "command": 0.941804568903152,
+        "full": 0.015407601825144113,
+        "gated": -0.015031885436897707,
+        "delayed_frozen": 0.029432694015624206,
+        "delayed_refit": -0.004918848246716956
+      },
+      "p95": {
+        "command": 0.058676797499999996,
+        "self": 0.033441523243034274,
+        "full": 0.03336447125099533,
+        "gated": 0.03301839830241777,
+        "delayed_frozen": 0.03408280027711948,
+        "delayed_refit": 0.03196919284918943
+      }
+    },
+    "right_ankle_pitch": {
+      "n_values": 57485,
+      "rmse": {
+        "command": 0.02365182065960608,
+        "self": 0.013328472000232936,
+        "full": 0.01340376473625719,
+        "gated": 0.013328472000232936,
+        "delayed_frozen": 0.0134515061500639,
+        "delayed_refit": 0.013351472584784975
+      },
+      "relative_vs_self": {
+        "command": 0.7745335443697317,
+        "full": 0.005649014832528332,
+        "gated": 0.0,
+        "delayed_frozen": 0.009230926833084352,
+        "delayed_refit": 0.0017256730217565242
+      },
+      "p95": {
+        "command": 0.04374149900000004,
+        "self": 0.025270620151000348,
+        "full": 0.025258362854635383,
+        "gated": 0.025270620151000348,
+        "delayed_frozen": 0.025434229265137748,
+        "delayed_refit": 0.024413325337458082
+      }
+    },
+    "right_ankle_roll": {
+      "n_values": 57485,
+      "rmse": {
+        "command": 0.011183722335061498,
+        "self": 0.005851797753837937,
+        "full": 0.005785246680999482,
+        "gated": 0.005851797753837937,
+        "delayed_frozen": 0.0058756248107271775,
+        "delayed_refit": 0.005848598189028344
+      },
+      "relative_vs_self": {
+        "command": 0.9111600922514087,
+        "full": -0.011372756824141406,
+        "gated": 0.0,
+        "delayed_frozen": 0.004071749894912768,
+        "delayed_refit": -0.0005467661296897353
+      },
+      "p95": {
+        "command": 0.022650464499999984,
+        "self": 0.01117936874134685,
+        "full": 0.010978627077516592,
+        "gated": 0.01117936874134685,
+        "delayed_frozen": 0.011134702764300017,
+        "delayed_refit": 0.0111213207944542
+      }
+    }
+  },
+  "selected_cross_pairs": 11
+}

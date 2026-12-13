@@ -16,6 +16,7 @@ import torch.nn as nn
 from mjlab.utils.lab_api.math import quat_apply_inverse, yaw_quat
 from tensordict import TensorDict
 
+from loco4d_policy import encode_cmd4d
 from supermimic.models import _CudaGraphNormalization, build_mlp
 from supermimic.tasks.task_spec import (
   ContinuousGoalSpec,
@@ -24,6 +25,7 @@ from supermimic.tasks.task_spec import (
   make_motion_task,
 )
 from supermimic.utils.maxcoord_helpers import world_frame_bodies
+from wbc_core import clamp_norm_obs
 
 if TYPE_CHECKING:
   from mjlab.envs import ManagerBasedRlEnv
@@ -111,6 +113,13 @@ def make_loco4d_task_specs(
   return [motion_spec, vel4d_spec]
 
 
+class _BoundedNormalization(_CudaGraphNormalization):
+  """Keep the original state_dict keys and bound every 4D view, including mirrored inputs."""
+
+  def forward(self, x: torch.Tensor) -> torch.Tensor:
+    return clamp_norm_obs(super().forward(x))
+
+
 class Loco4DMultiEncoderAE(nn.Module):
   """Multi-encoder actor with 4D [vx, vy, wz, h_pelvis] history-conditioned encoder."""
 
@@ -142,7 +151,7 @@ class Loco4DMultiEncoderAE(nn.Module):
       "cmd_scale", torch.tensor(CMD_4D_SCALE, dtype=torch.float32), persistent=True
     )
 
-    self.obs_normalizer = _CudaGraphNormalization(obs_dim)
+    self.obs_normalizer = _BoundedNormalization(obs_dim)
     self.goal_normalizers = nn.ModuleDict(
       {ts.name: _CudaGraphNormalization(ts.goal_dim) for ts in task_specs}
     )
@@ -196,8 +205,7 @@ class Loco4DMultiEncoderAE(nn.Module):
     return ranges
 
   def encode_cmd4d(self, cmd_4d: torch.Tensor, history_flat: torch.Tensor) -> torch.Tensor:
-    cmd_n = (cmd_4d - self.cmd_offset) / self.cmd_scale
-    return torch.tanh(self.loco4d_encoder(torch.cat([cmd_n, history_flat], dim=-1)))
+    return encode_cmd4d(self, cmd_4d, history_flat)
 
   def forward(self, obs_td: TensorDict) -> torch.Tensor:
     slots = self.slot_ranges(obs_td.shape[0])

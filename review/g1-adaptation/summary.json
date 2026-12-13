@@ -1,0 +1,3612 @@
+{
+  "schema": 1,
+  "matrix_sha256": "c69dbc89e659a9d832a3c3fa2212b1c3bd867c8961cd057e85a8a7f950dda49a",
+  "audit": {
+    "actors": [
+      "base_s1",
+      "base_s2",
+      "control_s1",
+      "robust_s1",
+      "control_s2",
+      "robust_s2"
+    ],
+    "episodes": 312,
+    "ticks": 822657,
+    "native_regenerated": true,
+    "summary_sha256": "71b17fc0b9474042199c46a4698cf102ba51aad006e8722b13542dc0cd0555d1"
+  },
+  "models": {
+    "base_s1": {
+      "onnx_sha256": "8207ff5eecee57cbd3479d75577687d704d5d8ec1d6905f2fdb0b613254cec1b",
+      "passed": {
+        "clean": 7,
+        "stairs_clean": 6,
+        "main": 24,
+        "stairs": 17,
+        "stairs_5cm": 15,
+        "stairs_5cm_clean": 4,
+        "fixed": 5,
+        "stairs_fixed": 4,
+        "stairs_5cm_fixed": 4,
+        "play": 5,
+        "stairs_play": 4,
+        "stairs_5cm_play": 4,
+        "combined": 7,
+        "stairs_combined": 3,
+        "stairs_5cm_combined": 3,
+        "wait": 3,
+        "stairs_wait": 1,
+        "stairs_8cm": 2,
+        "stairs_8cm_clean": 2,
+        "stairs_8cm_fixed": 0,
+        "stairs_8cm_play": 0,
+        "stairs_8cm_combined": 0,
+        "flat_clean": 1,
+        "flat": 4,
+        "flat_fixed": 1,
+        "flat_play": 1,
+        "flat_combined": 1,
+        "flat_wait": 1,
+        "gap_clean": 0,
+        "gap": 3,
+        "gap_fixed": 0,
+        "gap_play": 0,
+        "gap_combined": 3,
+        "gap_wait": 1
+      }
+    },
+    "base_s2": {
+      "onnx_sha256": "ea04242a620030bfbcc851b8018a4291f6a9e35d6ee0fc435f8b37fe3988e3f1",
+      "passed": {
+        "clean": 7,
+        "stairs_clean": 6,
+        "main": 26,
+        "stairs": 20,
+        "stairs_5cm": 14,
+        "stairs_5cm_clean": 4,
+        "fixed": 8,
+        "stairs_fixed": 6,
+        "stairs_5cm_fixed": 4,
+        "play": 7,
+        "stairs_play": 5,
+        "stairs_5cm_play": 3,
+        "combined": 4,
+        "stairs_combined": 3,
+        "stairs_5cm_combined": 3,
+        "wait": 2,
+        "stairs_wait": 1,
+        "stairs_8cm": 6,
+        "stairs_8cm_clean": 2,
+        "stairs_8cm_fixed": 2,
+        "stairs_8cm_play": 2,
+        "stairs_8cm_combined": 0,
+        "flat_clean": 1,
+        "flat": 4,
+        "flat_fixed": 1,
+        "flat_play": 1,
+        "flat_combined": 1,
+        "flat_wait": 1,
+        "gap_clean": 0,
+        "gap": 2,
+        "gap_fixed": 1,
+        "gap_play": 1,
+        "gap_combined": 0,
+        "gap_wait": 0
+      }
+    },
+    "control_s1": {
+      "onnx_sha256": "964dfc367ad84a220ac35e3d5f9653752dec57a2ca6e59a2b6719c36ed9ea69b",
+      "passed": {
+        "clean": 8,
+        "stairs_clean": 7,
+        "main": 27,
+        "stairs": 20,
+        "stairs_5cm": 16,
+        "stairs_5cm_clean": 4,
+        "fixed": 8,
+        "stairs_fixed": 5,
+        "stairs_5cm_fixed": 4,
+        "play": 6,
+        "stairs_play": 4,
+        "stairs_5cm_play": 4,
+        "combined": 5,
+        "stairs_combined": 4,
+        "stairs_5cm_combined": 4,
+        "wait": 1,
+        "stairs_wait": 0,
+        "stairs_8cm": 4,
+        "stairs_8cm_clean": 3,
+        "stairs_8cm_fixed": 1,
+        "stairs_8cm_play": 0,
+        "stairs_8cm_combined": 0,
+        "flat_clean": 1,
+        "flat": 4,
+        "flat_fixed": 1,
+        "flat_play": 1,
+        "flat_combined": 1,
+        "flat_wait": 1,
+        "gap_clean": 0,
+        "gap": 3,
+        "gap_fixed": 2,
+        "gap_play": 1,
+        "gap_combined": 0,
+        "gap_wait": 0
+      },
+      "profile_samples": {
+        "nominal": 196608,
+        "play": 0,
+        "friction": 0,
+        "bandwidth": 0,
+        "combined": 0
+      },
+      "maxima": {
+        "play_rad": 0.0,
+        "friction_nm": 0.0,
+        "filtered_delta_nm": 0.0
+      },
+      "actor_vs_ort_max_abs": 1.0728836059570312e-06
+    },
+    "robust_s1": {
+      "onnx_sha256": "1ca1de8259b06efeaf72e9e89fd35b90ce449bc3bca0ac22d84f1115212bd725",
+      "passed": {
+        "clean": 7,
+        "stairs_clean": 4,
+        "main": 29,
+        "stairs": 22,
+        "stairs_5cm": 14,
+        "stairs_5cm_clean": 4,
+        "fixed": 9,
+        "stairs_fixed": 7,
+        "stairs_5cm_fixed": 3,
+        "play": 7,
+        "stairs_play": 6,
+        "stairs_5cm_play": 3,
+        "combined": 6,
+        "stairs_combined": 5,
+        "stairs_5cm_combined": 4,
+        "wait": 1,
+        "stairs_wait": 0,
+        "stairs_8cm": 8,
+        "stairs_8cm_clean": 0,
+        "stairs_8cm_fixed": 4,
+        "stairs_8cm_play": 3,
+        "stairs_8cm_combined": 1,
+        "flat_clean": 1,
+        "flat": 4,
+        "flat_fixed": 1,
+        "flat_play": 1,
+        "flat_combined": 1,
+        "flat_wait": 1,
+        "gap_clean": 2,
+        "gap": 3,
+        "gap_fixed": 1,
+        "gap_play": 0,
+        "gap_combined": 0,
+        "gap_wait": 0
+      },
+      "profile_samples": {
+        "nominal": 45593,
+        "play": 22756,
+        "friction": 24457,
+        "bandwidth": 24022,
+        "combined": 79780
+      },
+      "maxima": {
+        "play_rad": 0.003000020980834961,
+        "friction_nm": 0.5212500095367432,
+        "filtered_delta_nm": 95.79167175292969
+      },
+      "actor_vs_ort_max_abs": 1.0728836059570312e-06
+    },
+    "control_s2": {
+      "onnx_sha256": "eab6b05042df5e05e52cd0cfc487b7ee02fa41793b078bb21eb34ea02f236435",
+      "passed": {
+        "clean": 6,
+        "stairs_clean": 5,
+        "main": 20,
+        "stairs": 14,
+        "stairs_5cm": 11,
+        "stairs_5cm_clean": 3,
+        "fixed": 6,
+        "stairs_fixed": 4,
+        "stairs_5cm_fixed": 3,
+        "play": 5,
+        "stairs_play": 3,
+        "stairs_5cm_play": 3,
+        "combined": 3,
+        "stairs_combined": 2,
+        "stairs_5cm_combined": 2,
+        "wait": 2,
+        "stairs_wait": 1,
+        "stairs_8cm": 3,
+        "stairs_8cm_clean": 2,
+        "stairs_8cm_fixed": 1,
+        "stairs_8cm_play": 0,
+        "stairs_8cm_combined": 0,
+        "flat_clean": 1,
+        "flat": 4,
+        "flat_fixed": 1,
+        "flat_play": 1,
+        "flat_combined": 1,
+        "flat_wait": 1,
+        "gap_clean": 0,
+        "gap": 2,
+        "gap_fixed": 1,
+        "gap_play": 1,
+        "gap_combined": 0,
+        "gap_wait": 0
+      },
+      "profile_samples": {
+        "nominal": 196608,
+        "play": 0,
+        "friction": 0,
+        "bandwidth": 0,
+        "combined": 0
+      },
+      "maxima": {
+        "play_rad": 0.0,
+        "friction_nm": 0.0,
+        "filtered_delta_nm": 0.0
+      },
+      "actor_vs_ort_max_abs": 9.834766387939453e-07
+    },
+    "robust_s2": {
+      "onnx_sha256": "c8db373b561716c840b3b990094ecac4afd0b08a08bae5ceeef514b375bff314",
+      "passed": {
+        "clean": 9,
+        "stairs_clean": 8,
+        "main": 24,
+        "stairs": 18,
+        "stairs_5cm": 13,
+        "stairs_5cm_clean": 4,
+        "fixed": 5,
+        "stairs_fixed": 3,
+        "stairs_5cm_fixed": 3,
+        "play": 5,
+        "stairs_play": 4,
+        "stairs_5cm_play": 3,
+        "combined": 5,
+        "stairs_combined": 3,
+        "stairs_5cm_combined": 3,
+        "wait": 2,
+        "stairs_wait": 1,
+        "stairs_8cm": 5,
+        "stairs_8cm_clean": 4,
+        "stairs_8cm_fixed": 0,
+        "stairs_8cm_play": 1,
+        "stairs_8cm_combined": 0,
+        "flat_clean": 1,
+        "flat": 4,
+        "flat_fixed": 1,
+        "flat_play": 1,
+        "flat_combined": 1,
+        "flat_wait": 1,
+        "gap_clean": 0,
+        "gap": 2,
+        "gap_fixed": 1,
+        "gap_play": 0,
+        "gap_combined": 1,
+        "gap_wait": 0
+      },
+      "profile_samples": {
+        "nominal": 49240,
+        "play": 22877,
+        "friction": 22947,
+        "bandwidth": 29379,
+        "combined": 72165
+      },
+      "maxima": {
+        "play_rad": 0.003000020980834961,
+        "friction_nm": 0.5212500095367432,
+        "filtered_delta_nm": 90.99539947509766
+      },
+      "actor_vs_ort_max_abs": 9.5367431640625e-07
+    }
+  },
+  "matched": {
+    "clean": {
+      "n": 24,
+      "base": {
+        "passed": 14,
+        "fall": 9,
+        "stop": 0,
+        "drop": 5,
+        "outcomes": {
+          "pass": 14,
+          "between_first_and_summit": 3,
+          "wall": 6,
+          "no_bilateral_first": 1
+        }
+      },
+      "control": {
+        "passed": 14,
+        "fall": 10,
+        "stop": 0,
+        "drop": 1,
+        "outcomes": {
+          "pass": 14,
+          "no_bilateral_first": 4,
+          "wall": 6
+        }
+      },
+      "robust": {
+        "passed": 16,
+        "fall": 8,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 16,
+          "no_bilateral_first": 2,
+          "between_first_and_summit": 2,
+          "wall": 4
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 5,
+          "removed": 3,
+          "by_seed": {
+            "s1": -1,
+            "s2": 3
+          }
+        },
+        "fall": {
+          "added": 3,
+          "removed": 5,
+          "by_seed": {
+            "s1": 1,
+            "s2": -3
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 4,
+          "removed": 2,
+          "by_seed": {
+            "s1": 0,
+            "s2": 2
+          }
+        },
+        "fall": {
+          "added": 2,
+          "removed": 3,
+          "by_seed": {
+            "s1": 1,
+            "s2": -2
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 2,
+          "removed": 2,
+          "by_seed": {
+            "s1": 1,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 3,
+          "removed": 2,
+          "by_seed": {
+            "s1": 0,
+            "s2": 1
+          }
+        }
+      }
+    },
+    "stairs_clean": {
+      "n": 16,
+      "base": {
+        "passed": 12,
+        "fall": 4,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 15,
+        "both_summit": 12,
+        "outcomes": {
+          "pass": 12,
+          "between_first_and_summit": 3,
+          "no_bilateral_first": 1
+        }
+      },
+      "control": {
+        "passed": 12,
+        "fall": 4,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 12,
+        "both_summit": 12,
+        "outcomes": {
+          "pass": 12,
+          "no_bilateral_first": 4
+        }
+      },
+      "robust": {
+        "passed": 12,
+        "fall": 4,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 14,
+        "both_summit": 12,
+        "outcomes": {
+          "pass": 12,
+          "no_bilateral_first": 2,
+          "between_first_and_summit": 2
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 3,
+          "removed": 3,
+          "by_seed": {
+            "s1": -3,
+            "s2": 3
+          }
+        },
+        "fall": {
+          "added": 3,
+          "removed": 3,
+          "by_seed": {
+            "s1": 3,
+            "s2": -3
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 2,
+          "removed": 2,
+          "by_seed": {
+            "s1": -2,
+            "s2": 2
+          }
+        },
+        "fall": {
+          "added": 2,
+          "removed": 2,
+          "by_seed": {
+            "s1": 2,
+            "s2": -2
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 2,
+          "removed": 2,
+          "by_seed": {
+            "s1": 1,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 2,
+          "removed": 2,
+          "by_seed": {
+            "s1": -1,
+            "s2": 1
+          }
+        }
+      }
+    },
+    "main": {
+      "n": 96,
+      "base": {
+        "passed": 50,
+        "fall": 42,
+        "stop": 0,
+        "drop": 9,
+        "outcomes": {
+          "pass": 50,
+          "between_first_and_summit": 10,
+          "no_bilateral_first": 17,
+          "wall": 19
+        }
+      },
+      "control": {
+        "passed": 47,
+        "fall": 47,
+        "stop": 0,
+        "drop": 8,
+        "outcomes": {
+          "pass": 47,
+          "no_bilateral_first": 20,
+          "between_first_and_summit": 10,
+          "wall": 19
+        }
+      },
+      "robust": {
+        "passed": 53,
+        "fall": 41,
+        "stop": 0,
+        "drop": 4,
+        "outcomes": {
+          "pass": 53,
+          "no_bilateral_first": 11,
+          "between_first_and_summit": 12,
+          "wall": 19,
+          "after_summit": 1
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 18,
+          "removed": 12,
+          "by_seed": {
+            "s1": 2,
+            "s2": 4
+          }
+        },
+        "fall": {
+          "added": 11,
+          "removed": 17,
+          "by_seed": {
+            "s1": -2,
+            "s2": -4
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 16,
+          "removed": 13,
+          "by_seed": {
+            "s1": 5,
+            "s2": -2
+          }
+        },
+        "fall": {
+          "added": 14,
+          "removed": 15,
+          "by_seed": {
+            "s1": -3,
+            "s2": 2
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 9,
+          "removed": 12,
+          "by_seed": {
+            "s1": 3,
+            "s2": -6
+          }
+        },
+        "fall": {
+          "added": 13,
+          "removed": 8,
+          "by_seed": {
+            "s1": -1,
+            "s2": 6
+          }
+        }
+      }
+    },
+    "stairs": {
+      "n": 64,
+      "base": {
+        "passed": 37,
+        "fall": 26,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 47,
+        "both_summit": 37,
+        "outcomes": {
+          "pass": 37,
+          "between_first_and_summit": 10,
+          "no_bilateral_first": 17
+        }
+      },
+      "control": {
+        "passed": 34,
+        "fall": 28,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 44,
+        "both_summit": 34,
+        "outcomes": {
+          "pass": 34,
+          "no_bilateral_first": 20,
+          "between_first_and_summit": 10
+        }
+      },
+      "robust": {
+        "passed": 40,
+        "fall": 23,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 53,
+        "both_summit": 41,
+        "outcomes": {
+          "pass": 40,
+          "no_bilateral_first": 11,
+          "between_first_and_summit": 12,
+          "after_summit": 1
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 14,
+          "removed": 8,
+          "by_seed": {
+            "s1": 2,
+            "s2": 4
+          }
+        },
+        "fall": {
+          "added": 7,
+          "removed": 12,
+          "by_seed": {
+            "s1": -2,
+            "s2": -3
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 12,
+          "removed": 9,
+          "by_seed": {
+            "s1": 5,
+            "s2": -2
+          }
+        },
+        "fall": {
+          "added": 9,
+          "removed": 12,
+          "by_seed": {
+            "s1": -4,
+            "s2": 1
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 6,
+          "removed": 9,
+          "by_seed": {
+            "s1": 3,
+            "s2": -6
+          }
+        },
+        "fall": {
+          "added": 7,
+          "removed": 5,
+          "by_seed": {
+            "s1": -2,
+            "s2": 4
+          }
+        }
+      }
+    },
+    "stairs_5cm": {
+      "n": 32,
+      "base": {
+        "passed": 29,
+        "fall": 2,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 32,
+        "both_summit": 29,
+        "outcomes": {
+          "pass": 29,
+          "between_first_and_summit": 3
+        }
+      },
+      "control": {
+        "passed": 27,
+        "fall": 3,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 31,
+        "both_summit": 27,
+        "outcomes": {
+          "pass": 27,
+          "between_first_and_summit": 4,
+          "no_bilateral_first": 1
+        }
+      },
+      "robust": {
+        "passed": 27,
+        "fall": 4,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 30,
+        "both_summit": 28,
+        "outcomes": {
+          "pass": 27,
+          "no_bilateral_first": 2,
+          "between_first_and_summit": 2,
+          "after_summit": 1
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 4,
+          "removed": 4,
+          "by_seed": {
+            "s1": -2,
+            "s2": 2
+          }
+        },
+        "fall": {
+          "added": 3,
+          "removed": 2,
+          "by_seed": {
+            "s1": 2,
+            "s2": -1
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 2,
+          "removed": 4,
+          "by_seed": {
+            "s1": -1,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 4,
+          "removed": 2,
+          "by_seed": {
+            "s1": 2,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 3,
+          "removed": 5,
+          "by_seed": {
+            "s1": 1,
+            "s2": -3
+          }
+        },
+        "fall": {
+          "added": 3,
+          "removed": 2,
+          "by_seed": {
+            "s1": 0,
+            "s2": 1
+          }
+        }
+      }
+    },
+    "stairs_5cm_clean": {
+      "n": 8,
+      "base": {
+        "passed": 8,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 8,
+        "both_summit": 8,
+        "outcomes": {
+          "pass": 8
+        }
+      },
+      "control": {
+        "passed": 7,
+        "fall": 1,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 7,
+        "both_summit": 7,
+        "outcomes": {
+          "pass": 7,
+          "no_bilateral_first": 1
+        }
+      },
+      "robust": {
+        "passed": 8,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 8,
+        "both_summit": 8,
+        "outcomes": {
+          "pass": 8
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 1,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 1
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": 0,
+            "s2": -1
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": 0,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 1
+          }
+        }
+      }
+    },
+    "fixed": {
+      "n": 24,
+      "base": {
+        "passed": 13,
+        "fall": 10,
+        "stop": 0,
+        "drop": 1,
+        "outcomes": {
+          "pass": 13,
+          "no_bilateral_first": 5,
+          "wall": 5,
+          "between_first_and_summit": 1
+        }
+      },
+      "control": {
+        "passed": 14,
+        "fall": 10,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 14,
+          "between_first_and_summit": 3,
+          "no_bilateral_first": 4,
+          "wall": 3
+        }
+      },
+      "robust": {
+        "passed": 14,
+        "fall": 10,
+        "stop": 0,
+        "drop": 2,
+        "outcomes": {
+          "no_bilateral_first": 3,
+          "pass": 14,
+          "wall": 4,
+          "after_summit": 1,
+          "between_first_and_summit": 2
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 4,
+          "removed": 4,
+          "by_seed": {
+            "s1": 1,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 4,
+          "removed": 4,
+          "by_seed": {
+            "s1": -1,
+            "s2": 1
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 5,
+          "removed": 4,
+          "by_seed": {
+            "s1": 4,
+            "s2": -3
+          }
+        },
+        "fall": {
+          "added": 5,
+          "removed": 5,
+          "by_seed": {
+            "s1": -4,
+            "s2": 4
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 3,
+          "removed": 2,
+          "by_seed": {
+            "s1": 3,
+            "s2": -2
+          }
+        },
+        "fall": {
+          "added": 3,
+          "removed": 3,
+          "by_seed": {
+            "s1": -3,
+            "s2": 3
+          }
+        }
+      }
+    },
+    "stairs_fixed": {
+      "n": 16,
+      "base": {
+        "passed": 10,
+        "fall": 6,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 11,
+        "both_summit": 10,
+        "outcomes": {
+          "pass": 10,
+          "no_bilateral_first": 5,
+          "between_first_and_summit": 1
+        }
+      },
+      "control": {
+        "passed": 9,
+        "fall": 7,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 12,
+        "both_summit": 9,
+        "outcomes": {
+          "pass": 9,
+          "between_first_and_summit": 3,
+          "no_bilateral_first": 4
+        }
+      },
+      "robust": {
+        "passed": 10,
+        "fall": 6,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 13,
+        "both_summit": 11,
+        "outcomes": {
+          "no_bilateral_first": 3,
+          "pass": 10,
+          "after_summit": 1,
+          "between_first_and_summit": 2
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 3,
+          "removed": 2,
+          "by_seed": {
+            "s1": 2,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 2,
+          "removed": 3,
+          "by_seed": {
+            "s1": -2,
+            "s2": 1
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 4,
+          "removed": 4,
+          "by_seed": {
+            "s1": 3,
+            "s2": -3
+          }
+        },
+        "fall": {
+          "added": 4,
+          "removed": 4,
+          "by_seed": {
+            "s1": -3,
+            "s2": 3
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 1,
+          "removed": 2,
+          "by_seed": {
+            "s1": 1,
+            "s2": -2
+          }
+        },
+        "fall": {
+          "added": 2,
+          "removed": 1,
+          "by_seed": {
+            "s1": -1,
+            "s2": 2
+          }
+        }
+      }
+    },
+    "stairs_5cm_fixed": {
+      "n": 8,
+      "base": {
+        "passed": 8,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 8,
+        "both_summit": 8,
+        "outcomes": {
+          "pass": 8
+        }
+      },
+      "control": {
+        "passed": 7,
+        "fall": 1,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 8,
+        "both_summit": 7,
+        "outcomes": {
+          "pass": 7,
+          "between_first_and_summit": 1
+        }
+      },
+      "robust": {
+        "passed": 6,
+        "fall": 2,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 7,
+        "both_summit": 7,
+        "outcomes": {
+          "no_bilateral_first": 1,
+          "pass": 6,
+          "after_summit": 1
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": -1,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 0,
+          "by_seed": {
+            "s1": 1,
+            "s2": 0
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 2,
+          "by_seed": {
+            "s1": -1,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 2,
+          "removed": 0,
+          "by_seed": {
+            "s1": 1,
+            "s2": 1
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": 0,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 1
+          }
+        }
+      }
+    },
+    "play": {
+      "n": 24,
+      "base": {
+        "passed": 12,
+        "fall": 12,
+        "stop": 0,
+        "drop": 2,
+        "outcomes": {
+          "pass": 12,
+          "no_bilateral_first": 5,
+          "wall": 5,
+          "between_first_and_summit": 2
+        }
+      },
+      "control": {
+        "passed": 11,
+        "fall": 13,
+        "stop": 0,
+        "drop": 2,
+        "outcomes": {
+          "pass": 11,
+          "no_bilateral_first": 4,
+          "between_first_and_summit": 5,
+          "wall": 4
+        }
+      },
+      "robust": {
+        "passed": 12,
+        "fall": 11,
+        "stop": 0,
+        "drop": 2,
+        "outcomes": {
+          "no_bilateral_first": 2,
+          "pass": 12,
+          "between_first_and_summit": 4,
+          "wall": 6
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 5,
+          "removed": 4,
+          "by_seed": {
+            "s1": 1,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 3,
+          "removed": 5,
+          "by_seed": {
+            "s1": -1,
+            "s2": -1
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 3,
+          "removed": 3,
+          "by_seed": {
+            "s1": 2,
+            "s2": -2
+          }
+        },
+        "fall": {
+          "added": 3,
+          "removed": 4,
+          "by_seed": {
+            "s1": -2,
+            "s2": 1
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 2,
+          "removed": 3,
+          "by_seed": {
+            "s1": 1,
+            "s2": -2
+          }
+        },
+        "fall": {
+          "added": 3,
+          "removed": 2,
+          "by_seed": {
+            "s1": -1,
+            "s2": 2
+          }
+        }
+      }
+    },
+    "stairs_play": {
+      "n": 16,
+      "base": {
+        "passed": 9,
+        "fall": 7,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 11,
+        "both_summit": 9,
+        "outcomes": {
+          "pass": 9,
+          "no_bilateral_first": 5,
+          "between_first_and_summit": 2
+        }
+      },
+      "control": {
+        "passed": 7,
+        "fall": 9,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 12,
+        "both_summit": 7,
+        "outcomes": {
+          "pass": 7,
+          "no_bilateral_first": 4,
+          "between_first_and_summit": 5
+        }
+      },
+      "robust": {
+        "passed": 10,
+        "fall": 5,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 14,
+        "both_summit": 10,
+        "outcomes": {
+          "no_bilateral_first": 2,
+          "pass": 10,
+          "between_first_and_summit": 4
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 5,
+          "removed": 2,
+          "by_seed": {
+            "s1": 2,
+            "s2": 1
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 5,
+          "by_seed": {
+            "s1": -2,
+            "s2": -2
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 3,
+          "removed": 2,
+          "by_seed": {
+            "s1": 2,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 2,
+          "removed": 4,
+          "by_seed": {
+            "s1": -2,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 1,
+          "removed": 3,
+          "by_seed": {
+            "s1": 0,
+            "s2": -2
+          }
+        },
+        "fall": {
+          "added": 3,
+          "removed": 1,
+          "by_seed": {
+            "s1": 0,
+            "s2": 2
+          }
+        }
+      }
+    },
+    "stairs_5cm_play": {
+      "n": 8,
+      "base": {
+        "passed": 7,
+        "fall": 1,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 8,
+        "both_summit": 7,
+        "outcomes": {
+          "pass": 7,
+          "between_first_and_summit": 1
+        }
+      },
+      "control": {
+        "passed": 7,
+        "fall": 1,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 8,
+        "both_summit": 7,
+        "outcomes": {
+          "pass": 7,
+          "between_first_and_summit": 1
+        }
+      },
+      "robust": {
+        "passed": 6,
+        "fall": 1,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 7,
+        "both_summit": 6,
+        "outcomes": {
+          "no_bilateral_first": 1,
+          "pass": 6,
+          "between_first_and_summit": 1
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 1,
+          "removed": 2,
+          "by_seed": {
+            "s1": -1,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 1,
+          "by_seed": {
+            "s1": 1,
+            "s2": -1
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": -1,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 1,
+          "by_seed": {
+            "s1": 1,
+            "s2": -1
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 1,
+          "removed": 1,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 1,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      }
+    },
+    "combined": {
+      "n": 24,
+      "base": {
+        "passed": 11,
+        "fall": 11,
+        "stop": 0,
+        "drop": 1,
+        "outcomes": {
+          "pass": 11,
+          "between_first_and_summit": 4,
+          "no_bilateral_first": 6,
+          "wall": 3
+        }
+      },
+      "control": {
+        "passed": 8,
+        "fall": 14,
+        "stop": 0,
+        "drop": 5,
+        "outcomes": {
+          "pass": 8,
+          "no_bilateral_first": 8,
+          "wall": 6,
+          "between_first_and_summit": 2
+        }
+      },
+      "robust": {
+        "passed": 11,
+        "fall": 12,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 11,
+          "no_bilateral_first": 4,
+          "wall": 5,
+          "between_first_and_summit": 4
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 4,
+          "removed": 1,
+          "by_seed": {
+            "s1": 1,
+            "s2": 2
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 3,
+          "by_seed": {
+            "s1": -1,
+            "s2": -1
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 4,
+          "removed": 4,
+          "by_seed": {
+            "s1": -1,
+            "s2": 1
+          }
+        },
+        "fall": {
+          "added": 4,
+          "removed": 3,
+          "by_seed": {
+            "s1": 2,
+            "s2": -1
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 2,
+          "removed": 5,
+          "by_seed": {
+            "s1": -2,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 4,
+          "removed": 1,
+          "by_seed": {
+            "s1": 3,
+            "s2": 0
+          }
+        }
+      }
+    },
+    "stairs_combined": {
+      "n": 16,
+      "base": {
+        "passed": 6,
+        "fall": 9,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 10,
+        "both_summit": 6,
+        "outcomes": {
+          "pass": 6,
+          "between_first_and_summit": 4,
+          "no_bilateral_first": 6
+        }
+      },
+      "control": {
+        "passed": 6,
+        "fall": 8,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 8,
+        "both_summit": 6,
+        "outcomes": {
+          "pass": 6,
+          "no_bilateral_first": 8,
+          "between_first_and_summit": 2
+        }
+      },
+      "robust": {
+        "passed": 8,
+        "fall": 8,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 12,
+        "both_summit": 8,
+        "outcomes": {
+          "pass": 8,
+          "no_bilateral_first": 4,
+          "between_first_and_summit": 4
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 3,
+          "removed": 1,
+          "by_seed": {
+            "s1": 1,
+            "s2": 1
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 1,
+          "by_seed": {
+            "s1": -1,
+            "s2": 1
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 3,
+          "removed": 1,
+          "by_seed": {
+            "s1": 2,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 2,
+          "by_seed": {
+            "s1": -1,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 2,
+          "removed": 2,
+          "by_seed": {
+            "s1": 1,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": 0,
+            "s2": -1
+          }
+        }
+      }
+    },
+    "stairs_5cm_combined": {
+      "n": 8,
+      "base": {
+        "passed": 6,
+        "fall": 1,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 8,
+        "both_summit": 6,
+        "outcomes": {
+          "pass": 6,
+          "between_first_and_summit": 2
+        }
+      },
+      "control": {
+        "passed": 6,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 8,
+        "both_summit": 6,
+        "outcomes": {
+          "pass": 6,
+          "between_first_and_summit": 2
+        }
+      },
+      "robust": {
+        "passed": 7,
+        "fall": 1,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 8,
+        "both_summit": 7,
+        "outcomes": {
+          "pass": 7,
+          "between_first_and_summit": 1
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 2,
+          "removed": 1,
+          "by_seed": {
+            "s1": 0,
+            "s2": 1
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 1
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 2,
+          "removed": 1,
+          "by_seed": {
+            "s1": 1,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 1,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 2,
+          "removed": 2,
+          "by_seed": {
+            "s1": 1,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": 0,
+            "s2": -1
+          }
+        }
+      }
+    },
+    "wait": {
+      "n": 8,
+      "base": {
+        "passed": 5,
+        "fall": 2,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 5,
+          "no_bilateral_first": 1,
+          "between_first_and_summit": 1,
+          "wall": 1
+        }
+      },
+      "control": {
+        "passed": 3,
+        "fall": 5,
+        "stop": 0,
+        "drop": 1,
+        "outcomes": {
+          "after_summit": 1,
+          "no_bilateral_first": 2,
+          "pass": 3,
+          "wall": 2
+        }
+      },
+      "robust": {
+        "passed": 3,
+        "fall": 4,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "between_first_and_summit": 3,
+          "pass": 3,
+          "wall": 2
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": -1,
+            "s2": 0
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 2,
+          "by_seed": {
+            "s1": -2,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 2,
+          "removed": 0,
+          "by_seed": {
+            "s1": 1,
+            "s2": 1
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 2,
+          "by_seed": {
+            "s1": -2,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 3,
+          "removed": 0,
+          "by_seed": {
+            "s1": 2,
+            "s2": 1
+          }
+        }
+      }
+    },
+    "stairs_wait": {
+      "n": 4,
+      "base": {
+        "passed": 2,
+        "fall": 2,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 3,
+        "both_summit": 2,
+        "outcomes": {
+          "pass": 2,
+          "no_bilateral_first": 1,
+          "between_first_and_summit": 1
+        }
+      },
+      "control": {
+        "passed": 1,
+        "fall": 3,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 2,
+        "both_summit": 2,
+        "outcomes": {
+          "after_summit": 1,
+          "no_bilateral_first": 2,
+          "pass": 1
+        }
+      },
+      "robust": {
+        "passed": 1,
+        "fall": 2,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 4,
+        "both_summit": 1,
+        "outcomes": {
+          "between_first_and_summit": 3,
+          "pass": 1
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": -1,
+            "s2": 0
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": -1,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": -1,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 0,
+          "by_seed": {
+            "s1": 1,
+            "s2": 0
+          }
+        }
+      }
+    },
+    "stairs_8cm": {
+      "n": 32,
+      "base": {
+        "passed": 8,
+        "fall": 24,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 15,
+        "both_summit": 8,
+        "outcomes": {
+          "pass": 8,
+          "no_bilateral_first": 17,
+          "between_first_and_summit": 7
+        }
+      },
+      "control": {
+        "passed": 7,
+        "fall": 25,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 13,
+        "both_summit": 7,
+        "outcomes": {
+          "no_bilateral_first": 19,
+          "between_first_and_summit": 6,
+          "pass": 7
+        }
+      },
+      "robust": {
+        "passed": 13,
+        "fall": 19,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 23,
+        "both_summit": 13,
+        "outcomes": {
+          "no_bilateral_first": 9,
+          "pass": 13,
+          "between_first_and_summit": 10
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 10,
+          "removed": 4,
+          "by_seed": {
+            "s1": 4,
+            "s2": 2
+          }
+        },
+        "fall": {
+          "added": 4,
+          "removed": 10,
+          "by_seed": {
+            "s1": -4,
+            "s2": -2
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 10,
+          "removed": 5,
+          "by_seed": {
+            "s1": 6,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 5,
+          "removed": 10,
+          "by_seed": {
+            "s1": -6,
+            "s2": 1
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 3,
+          "removed": 4,
+          "by_seed": {
+            "s1": 2,
+            "s2": -3
+          }
+        },
+        "fall": {
+          "added": 4,
+          "removed": 3,
+          "by_seed": {
+            "s1": -2,
+            "s2": 3
+          }
+        }
+      }
+    },
+    "stairs_8cm_clean": {
+      "n": 8,
+      "base": {
+        "passed": 4,
+        "fall": 4,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 7,
+        "both_summit": 4,
+        "outcomes": {
+          "pass": 4,
+          "between_first_and_summit": 3,
+          "no_bilateral_first": 1
+        }
+      },
+      "control": {
+        "passed": 5,
+        "fall": 3,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 5,
+        "both_summit": 5,
+        "outcomes": {
+          "no_bilateral_first": 3,
+          "pass": 5
+        }
+      },
+      "robust": {
+        "passed": 4,
+        "fall": 4,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 6,
+        "both_summit": 4,
+        "outcomes": {
+          "no_bilateral_first": 2,
+          "between_first_and_summit": 2,
+          "pass": 4
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 2,
+          "removed": 3,
+          "by_seed": {
+            "s1": -3,
+            "s2": 2
+          }
+        },
+        "fall": {
+          "added": 3,
+          "removed": 2,
+          "by_seed": {
+            "s1": 3,
+            "s2": -2
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 2,
+          "removed": 2,
+          "by_seed": {
+            "s1": -2,
+            "s2": 2
+          }
+        },
+        "fall": {
+          "added": 2,
+          "removed": 2,
+          "by_seed": {
+            "s1": 2,
+            "s2": -2
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 2,
+          "removed": 1,
+          "by_seed": {
+            "s1": 1,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 2,
+          "by_seed": {
+            "s1": -1,
+            "s2": 0
+          }
+        }
+      }
+    },
+    "stairs_8cm_fixed": {
+      "n": 8,
+      "base": {
+        "passed": 2,
+        "fall": 6,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 3,
+        "both_summit": 2,
+        "outcomes": {
+          "no_bilateral_first": 5,
+          "pass": 2,
+          "between_first_and_summit": 1
+        }
+      },
+      "control": {
+        "passed": 2,
+        "fall": 6,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 4,
+        "both_summit": 2,
+        "outcomes": {
+          "between_first_and_summit": 2,
+          "no_bilateral_first": 4,
+          "pass": 2
+        }
+      },
+      "robust": {
+        "passed": 4,
+        "fall": 4,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 6,
+        "both_summit": 4,
+        "outcomes": {
+          "pass": 4,
+          "between_first_and_summit": 2,
+          "no_bilateral_first": 2
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 3,
+          "removed": 1,
+          "by_seed": {
+            "s1": 3,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 3,
+          "by_seed": {
+            "s1": -3,
+            "s2": 1
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 4,
+          "removed": 2,
+          "by_seed": {
+            "s1": 4,
+            "s2": -2
+          }
+        },
+        "fall": {
+          "added": 2,
+          "removed": 4,
+          "by_seed": {
+            "s1": -4,
+            "s2": 2
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 1,
+          "removed": 1,
+          "by_seed": {
+            "s1": 1,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 1,
+          "by_seed": {
+            "s1": -1,
+            "s2": 1
+          }
+        }
+      }
+    },
+    "stairs_8cm_play": {
+      "n": 8,
+      "base": {
+        "passed": 2,
+        "fall": 6,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 3,
+        "both_summit": 2,
+        "outcomes": {
+          "no_bilateral_first": 5,
+          "pass": 2,
+          "between_first_and_summit": 1
+        }
+      },
+      "control": {
+        "passed": 0,
+        "fall": 8,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 4,
+        "both_summit": 0,
+        "outcomes": {
+          "no_bilateral_first": 4,
+          "between_first_and_summit": 4
+        }
+      },
+      "robust": {
+        "passed": 4,
+        "fall": 4,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 7,
+        "both_summit": 4,
+        "outcomes": {
+          "between_first_and_summit": 3,
+          "pass": 4,
+          "no_bilateral_first": 1
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 4,
+          "removed": 0,
+          "by_seed": {
+            "s1": 3,
+            "s2": 1
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 4,
+          "by_seed": {
+            "s1": -3,
+            "s2": -1
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 3,
+          "removed": 1,
+          "by_seed": {
+            "s1": 3,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 3,
+          "by_seed": {
+            "s1": -3,
+            "s2": 1
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 2,
+          "by_seed": {
+            "s1": 0,
+            "s2": -2
+          }
+        },
+        "fall": {
+          "added": 2,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 2
+          }
+        }
+      }
+    },
+    "stairs_8cm_combined": {
+      "n": 8,
+      "base": {
+        "passed": 0,
+        "fall": 8,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 2,
+        "both_summit": 0,
+        "outcomes": {
+          "between_first_and_summit": 2,
+          "no_bilateral_first": 6
+        }
+      },
+      "control": {
+        "passed": 0,
+        "fall": 8,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 0,
+        "both_summit": 0,
+        "outcomes": {
+          "no_bilateral_first": 8
+        }
+      },
+      "robust": {
+        "passed": 1,
+        "fall": 7,
+        "stop": 0,
+        "drop": 0,
+        "both_first": 4,
+        "both_summit": 1,
+        "outcomes": {
+          "no_bilateral_first": 4,
+          "pass": 1,
+          "between_first_and_summit": 3
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 1,
+          "removed": 0,
+          "by_seed": {
+            "s1": 1,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": -1,
+            "s2": 0
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 1,
+          "removed": 0,
+          "by_seed": {
+            "s1": 1,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": -1,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      }
+    },
+    "flat_clean": {
+      "n": 2,
+      "base": {
+        "passed": 2,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 2
+        }
+      },
+      "control": {
+        "passed": 2,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 2
+        }
+      },
+      "robust": {
+        "passed": 2,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 2
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      }
+    },
+    "flat": {
+      "n": 8,
+      "base": {
+        "passed": 8,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 8
+        }
+      },
+      "control": {
+        "passed": 8,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 8
+        }
+      },
+      "robust": {
+        "passed": 8,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 8
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      }
+    },
+    "flat_fixed": {
+      "n": 2,
+      "base": {
+        "passed": 2,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 2
+        }
+      },
+      "control": {
+        "passed": 2,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 2
+        }
+      },
+      "robust": {
+        "passed": 2,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 2
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      }
+    },
+    "flat_play": {
+      "n": 2,
+      "base": {
+        "passed": 2,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 2
+        }
+      },
+      "control": {
+        "passed": 2,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 2
+        }
+      },
+      "robust": {
+        "passed": 2,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 2
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      }
+    },
+    "flat_combined": {
+      "n": 2,
+      "base": {
+        "passed": 2,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 2
+        }
+      },
+      "control": {
+        "passed": 2,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 2
+        }
+      },
+      "robust": {
+        "passed": 2,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 2
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      }
+    },
+    "flat_wait": {
+      "n": 2,
+      "base": {
+        "passed": 2,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 2
+        }
+      },
+      "control": {
+        "passed": 2,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 2
+        }
+      },
+      "robust": {
+        "passed": 2,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "outcomes": {
+          "pass": 2
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      }
+    },
+    "gap_clean": {
+      "n": 6,
+      "base": {
+        "passed": 0,
+        "fall": 5,
+        "stop": 0,
+        "drop": 5,
+        "wall": 6,
+        "pit": 0,
+        "clean_pass": 0,
+        "outcomes": {
+          "wall": 6
+        }
+      },
+      "control": {
+        "passed": 0,
+        "fall": 6,
+        "stop": 0,
+        "drop": 1,
+        "wall": 6,
+        "pit": 0,
+        "clean_pass": 0,
+        "outcomes": {
+          "wall": 6
+        }
+      },
+      "robust": {
+        "passed": 2,
+        "fall": 4,
+        "stop": 0,
+        "drop": 0,
+        "wall": 6,
+        "pit": 0,
+        "clean_pass": 0,
+        "outcomes": {
+          "pass": 2,
+          "wall": 4
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 2,
+          "removed": 0,
+          "by_seed": {
+            "s1": 2,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 2,
+          "by_seed": {
+            "s1": -2,
+            "s2": 0
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 2,
+          "removed": 0,
+          "by_seed": {
+            "s1": 2,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": -1,
+            "s2": 0
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 0,
+          "by_seed": {
+            "s1": 1,
+            "s2": 0
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      }
+    },
+    "gap": {
+      "n": 24,
+      "base": {
+        "passed": 5,
+        "fall": 16,
+        "stop": 0,
+        "drop": 9,
+        "wall": 22,
+        "pit": 0,
+        "clean_pass": 2,
+        "outcomes": {
+          "wall": 19,
+          "pass": 5
+        }
+      },
+      "control": {
+        "passed": 5,
+        "fall": 19,
+        "stop": 0,
+        "drop": 8,
+        "wall": 24,
+        "pit": 0,
+        "clean_pass": 0,
+        "outcomes": {
+          "wall": 19,
+          "pass": 5
+        }
+      },
+      "robust": {
+        "passed": 5,
+        "fall": 18,
+        "stop": 0,
+        "drop": 4,
+        "wall": 24,
+        "pit": 0,
+        "clean_pass": 0,
+        "outcomes": {
+          "pass": 5,
+          "wall": 19
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 4,
+          "removed": 4,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 4,
+          "removed": 5,
+          "by_seed": {
+            "s1": 0,
+            "s2": -1
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 4,
+          "removed": 4,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 5,
+          "removed": 3,
+          "by_seed": {
+            "s1": 1,
+            "s2": 1
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 2,
+          "by_seed": {
+            "s1": -2,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 3,
+          "removed": 3,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 6,
+          "removed": 3,
+          "by_seed": {
+            "s1": 1,
+            "s2": 2
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 2,
+          "by_seed": {
+            "s1": -2,
+            "s2": 0
+          }
+        }
+      }
+    },
+    "gap_fixed": {
+      "n": 6,
+      "base": {
+        "passed": 1,
+        "fall": 4,
+        "stop": 0,
+        "drop": 1,
+        "wall": 6,
+        "pit": 0,
+        "clean_pass": 0,
+        "outcomes": {
+          "wall": 5,
+          "pass": 1
+        }
+      },
+      "control": {
+        "passed": 3,
+        "fall": 3,
+        "stop": 0,
+        "drop": 0,
+        "wall": 6,
+        "pit": 0,
+        "clean_pass": 0,
+        "outcomes": {
+          "wall": 3,
+          "pass": 3
+        }
+      },
+      "robust": {
+        "passed": 2,
+        "fall": 4,
+        "stop": 0,
+        "drop": 2,
+        "wall": 6,
+        "pit": 0,
+        "clean_pass": 0,
+        "outcomes": {
+          "pass": 2,
+          "wall": 4
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 1,
+          "removed": 2,
+          "by_seed": {
+            "s1": -1,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 2,
+          "removed": 1,
+          "by_seed": {
+            "s1": 1,
+            "s2": 0
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 1,
+          "removed": 0,
+          "by_seed": {
+            "s1": 1,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 1,
+          "by_seed": {
+            "s1": -1,
+            "s2": 1
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 2,
+          "removed": 0,
+          "by_seed": {
+            "s1": 2,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 2,
+          "by_seed": {
+            "s1": -2,
+            "s2": 1
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      }
+    },
+    "gap_play": {
+      "n": 6,
+      "base": {
+        "passed": 1,
+        "fall": 5,
+        "stop": 0,
+        "drop": 2,
+        "wall": 6,
+        "pit": 0,
+        "clean_pass": 0,
+        "outcomes": {
+          "wall": 5,
+          "pass": 1
+        }
+      },
+      "control": {
+        "passed": 2,
+        "fall": 4,
+        "stop": 0,
+        "drop": 2,
+        "wall": 6,
+        "pit": 0,
+        "clean_pass": 0,
+        "outcomes": {
+          "wall": 4,
+          "pass": 2
+        }
+      },
+      "robust": {
+        "passed": 0,
+        "fall": 6,
+        "stop": 0,
+        "drop": 2,
+        "wall": 6,
+        "pit": 0,
+        "clean_pass": 0,
+        "outcomes": {
+          "wall": 6
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 0,
+          "removed": 2,
+          "by_seed": {
+            "s1": -1,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 2,
+          "removed": 0,
+          "by_seed": {
+            "s1": 1,
+            "s2": 1
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": 0,
+            "s2": -1
+          }
+        },
+        "fall": {
+          "added": 1,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 1
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 1,
+          "removed": 0,
+          "by_seed": {
+            "s1": 1,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": -1,
+            "s2": 0
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      }
+    },
+    "gap_combined": {
+      "n": 6,
+      "base": {
+        "passed": 3,
+        "fall": 2,
+        "stop": 0,
+        "drop": 1,
+        "wall": 4,
+        "pit": 0,
+        "clean_pass": 2,
+        "outcomes": {
+          "pass": 3,
+          "wall": 3
+        }
+      },
+      "control": {
+        "passed": 0,
+        "fall": 6,
+        "stop": 0,
+        "drop": 5,
+        "wall": 6,
+        "pit": 0,
+        "clean_pass": 0,
+        "outcomes": {
+          "wall": 6
+        }
+      },
+      "robust": {
+        "passed": 1,
+        "fall": 4,
+        "stop": 0,
+        "drop": 0,
+        "wall": 6,
+        "pit": 0,
+        "clean_pass": 0,
+        "outcomes": {
+          "wall": 5,
+          "pass": 1
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 1,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 1
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 2,
+          "by_seed": {
+            "s1": 0,
+            "s2": -2
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 1,
+          "removed": 3,
+          "by_seed": {
+            "s1": -3,
+            "s2": 1
+          }
+        },
+        "fall": {
+          "added": 3,
+          "removed": 1,
+          "by_seed": {
+            "s1": 3,
+            "s2": -1
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 2,
+          "by_seed": {
+            "s1": -2,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 3,
+          "by_seed": {
+            "s1": -3,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 4,
+          "removed": 0,
+          "by_seed": {
+            "s1": 3,
+            "s2": 1
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 2,
+          "by_seed": {
+            "s1": -2,
+            "s2": 0
+          }
+        }
+      }
+    },
+    "gap_wait": {
+      "n": 2,
+      "base": {
+        "passed": 1,
+        "fall": 0,
+        "stop": 0,
+        "drop": 0,
+        "wall": 2,
+        "pit": 0,
+        "clean_pass": 0,
+        "outcomes": {
+          "pass": 1,
+          "wall": 1
+        }
+      },
+      "control": {
+        "passed": 0,
+        "fall": 2,
+        "stop": 0,
+        "drop": 1,
+        "wall": 2,
+        "pit": 0,
+        "clean_pass": 0,
+        "outcomes": {
+          "wall": 2
+        }
+      },
+      "robust": {
+        "passed": 0,
+        "fall": 2,
+        "stop": 0,
+        "drop": 0,
+        "wall": 2,
+        "pit": 0,
+        "clean_pass": 0,
+        "outcomes": {
+          "wall": 2
+        }
+      },
+      "robust_vs_control": {
+        "passed": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "robust_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": -1,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 2,
+          "removed": 0,
+          "by_seed": {
+            "s1": 1,
+            "s2": 1
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      },
+      "control_vs_base": {
+        "passed": {
+          "added": 0,
+          "removed": 1,
+          "by_seed": {
+            "s1": -1,
+            "s2": 0
+          }
+        },
+        "fall": {
+          "added": 2,
+          "removed": 0,
+          "by_seed": {
+            "s1": 1,
+            "s2": 1
+          }
+        },
+        "clean_pass": {
+          "added": 0,
+          "removed": 0,
+          "by_seed": {
+            "s1": 0,
+            "s2": 0
+          }
+        }
+      }
+    }
+  },
+  "sources": {
+    "perceptive_wbc.py": "9fae0daff1dd73adc282fe20f2b1ec9151e11dbcb2d565cb2ef54757fb0deae3",
+    "deployment_timing.py": "be0eefbd7811dbc4fa28258566a6cbe85d2f0c0e59da944b6cd7ba5adc583af2",
+    "servo_training.py": "ec08305fad7acfa33ebf5ffe65102c1b2f3bd79d5377a0385ad7a1944cc4f484",
+    "tools/train_adaptation.sh": "89db29cfec3963e546146a27ea7c5e2de82dba3056495b15c28b458b336bc355",
+    "tools/check_servo_training.py": "b81e0d0a188da6326dd37b986fb44df6732671055e71814c60afb2a2809be265",
+    "tools/eval_adaptation.py": "0a841f84e8618ab0ec2442b1dc8c91e2ae9810efdf5d023cbd758232877bfcbb",
+    "tools/recheck_adaptation.py": "7199e79bae2d290631b9c620b1191ecabfe5f699b736b361dc5bdea1ebd30f24",
+    "tools/report_adaptation.py": "dd9f4ca748fa04a2a7dcb752c43173ae39ada2ce7059d246071d8caecbc3df6b"
+  }
+}

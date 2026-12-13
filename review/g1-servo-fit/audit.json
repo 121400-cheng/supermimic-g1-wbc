@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "passed": true,
+  "recordings": 39,
+  "joint_trials": 114,
+  "samples": 1727076,
+  "dev_records": 12,
+  "unique_experiments": 51,
+  "calibration_ms": [
+    200,
+    1000
+  ],
+  "seeds": [
+    1701,
+    4721,
+    9157
+  ],
+  "multisine_ms": [
+    [
+      64200,
+      94000
+    ],
+    [
+      96200,
+      126000
+    ]
+  ],
+  "other_score_start_ms": 1000,
+  "method": "Frozen predict, independent windows, legacy FIR, RMSE, quantiles and paired counts",
+  "groups": {
+    "multisine": {
+      "samples": 178800,
+      "joint_trials": 6
+    },
+    "step": {
+      "samples": 98994,
+      "joint_trials": 6
+    },
+    "slow-ramp": {
+      "samples": 39558,
+      "joint_trials": 6
+    },
+    "varying-amp": {
+      "samples": 374994,
+      "joint_trials": 6
+    },
+    "multi": {
+      "samples": 1034730,
+      "joint_trials": 90
+    }
+  },
+  "checked_csv_values": 1392,
+  "max_csv_abs_error": 0.0,
+  "tolerance": 1e-10,
+  "locks": {
+    "anchor_single.lock.json": "1ad02e6d579e5c5316e70d4a6cc04cd3916911bb025cbf4a00e35c2c3b2a3671",
+    "anchor_g1.lock.json": "77381a1952b2fbd86465efa425ccc42e81c8fe6745bc53daf223cfa2c7e813df",
+    "servo_holdout.lock.json": "623b6f0d2922bd376f3c97d0e4a0ccdc1eced4e5db81b197274cad98b8950422"
+  },
+  "fit_code": {
+    "identify_servos.py": "82d554c494335304133be0900407d76ed3ea6b2ba9c63e081a78d4baecd4deb8",
+    "servo_physics.py": "8f677e35c4c67a320fd630c019f98955bb314acc2766ea2235f6d5d654bfe906",
+    "servo_network.py": "6ca8f3da4ba6dd9cb21ae66d4655b087b08d04c7fd27ea9ae4d8a8bea2e1360f",
+    "anchor_history.py": "b43edaf26ed94c151c9e6746d24209045fbd5458ac931c03aaa598cdba5d7a66",
+    "fit_anchor_g1.py": "a9ed91ea671bd2fe534b04aaaba53d7f09822ddaaf4a52db91c00911af3fc95c",
+    "servo_holdout.py": "feba4c211090951b1d6660cec27eef0a5da24843a305d47c2f849ae2492ff22b",
+    "fetch_anchor_g1.py": "2a5fab30a45f528eb3866724220e9511f63a413867bb63b267d7bbf8537e89db"
+  },
+  "coefficients": {
+    "right_hip_pitch": "488b8f09e80ce1a6359490c8728e0ff1841bd10254148d37f60e52e0874d0272",
+    "right_hip_roll": "895a63c913c0c32855e1fdd4c373310b9ae02d032de14aac503411d354b45d28",
+    "right_hip_yaw": "d681765c5e87680fc048170535d7b3e7512b8009decc84b54b85f5377390792d",
+    "right_knee": "55b1c2b2ad61dbcfbbdd148014a80f611de3b8815fbd445123b87c213b3f18d4",
+    "right_ankle_pitch": "eb4fa6209caa1fbfa0343ba34c5403e6771e82528d16a6c7a71b0338314a7c00",
+    "right_ankle_roll": "cad6cff2e97d9bd8e19142620c7d513e1cfc9d141d616143eff96bb165054b26"
+  },
+  "manifest_sha256": "c745b20e02ec46c727b19ab22bcea259ded1d0d18ff71b98bca44570b24cb8e4",
+  "summary_sha256": "8779eab223ea07ac364ecc1ac0adf9e63a47dee01a2b350d1978d5e29cf257cb",
+  "legacy_coefficients_sha256": "6d87cce7135a3bb5e30df71f7fa3e87c9fdf71ee347febc5bde150b7fb1151ea",
+  "scores_sha256": "2421881048635b82f499d61661a956153ab01edb5da9e842bdb345ec4b30d6c2",
+  "trials_sha256": "57a338015b7bab5847069cd9e64a9ceb0ecd96d69db089d221919de41f1825fe",
+  "evaluator_sha256": "dc01fff7cbf862a0695e92d74df1d8f6a9ee14cc8e93920b677622c1ccf8be67",
+  "checker_sha256": "aee74997d26a35b802d834f1e8d3becc1034d5cfd715c7c4c8da8e4add2349d3"
+}

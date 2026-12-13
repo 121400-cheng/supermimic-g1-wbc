@@ -1,0 +1,1849 @@
+{
+  "recipe": {
+    "flags": [
+      "--masked-scan",
+      "--noise",
+      "--dropout",
+      "--occluded"
+    ],
+    "policy_hz": 50,
+    "physics_hz": 500,
+    "seed": "unchanged per course",
+    "gaussian_sigma": {
+      "gravity_component_before_renormalization": 0.005,
+      "gyro_rad_s": 0.02,
+      "q_rad": 0.002,
+      "dq_rad_s": 0.05,
+      "scan_m": 0.01
+    },
+    "scan_clip_m": [
+      -0.6,
+      0.5
+    ],
+    "independent_cell_drop_probability": 0.02,
+    "block_probability_per_scan": 0.15,
+    "block_shape": [
+      3,
+      3
+    ],
+    "last_valid_hold_ms": 40,
+    "missing_default_m": 0,
+    "note": "Simulated estimator noise and scan corruption, not a hardware fit. Masking is added on stairs.",
+    "routing": "gap_route on the 63 recorded cells at policy ticks. Predicate only for default and specialist."
+  },
+  "matrix_sha256": "8a8b9a81f497a8e9390db079e9ff1a9ea3b25a2a0b1227047d5e0a091c0a6a96",
+  "reference_summary_sha256": "09918cd30861ac45798ba71548ef8d4ed64f04b70b280383a9d2d323c13e9f96",
+  "hashes": {
+    "stride_noise.py": "fba5e7ffced7dcef19a2c3070e91ea552010df7e220e6ae835fff41fef4a3ad6",
+    "loco4d_policy.py": "e27031044b7221ab82f06679b54e4cd17bb56532cb2b0fa7d91e1bbb3abf8451",
+    "g1_cpp_sim": "1ab5d0d7a6c35e54441ab2bc8c2eb35d2b685e5b4ce96fff5544cdcaec007732",
+    "libg1_controller.so": "caa4c2cedc1358d0a84f0cad8fb25003bc99ee4a18b5f978568f446281f9c37f"
+  },
+  "models": {
+    "default_s1": "54b3777df980fb0f2c7c3b378f673cfbd63e2fb6092a0c07a5a82de246888968",
+    "default_s2": "b4760b457bfba078f314a79a28a5f42d7133987cae436b320bb7624f00f7bc6d",
+    "specialist_s1": "5833ad90459feab201a14c3ebf807b619321192eb2853208cad6803531094611",
+    "specialist_s2": "85e81427ffda462d4dfcb7ecee718a739bca6c3ecabc1267716a564b3e99ec11",
+    "route_s1": "76edb4174f30fb9826485bc0452091ab906a15f26e5716f58025d3be9cb429db",
+    "route_s2": "c4ca0bc9f31d4718a695845ee8e2a8ea743ce76c44f6377868e54a58fe8a3de8",
+    "plan_s1": "0632a68ad13d2a15b151079adc79b08297ba66307c688b3fc703b66c2be8c7df",
+    "plan_s2": "8e061914ee78579c1b680679ecfd81e2fda89f1a4320afee1765dd3c9c5debb3"
+  },
+  "torch": "2.15.0+cu132",
+  "stats": {
+    "default_s1": {
+      "all": {
+        "count": 7,
+        "passed": {
+          "reference": 2,
+          "degraded": 5,
+          "gained": [
+            "gap198_offset42_v79_combined",
+            "gap224_offset-128_v82_combined",
+            "gap261_offset93_v79_combined"
+          ],
+          "lost": []
+        },
+        "fall": {
+          "reference": 4,
+          "degraded": 2,
+          "gained": [],
+          "lost": [
+            "gap198_offset42_v79_combined",
+            "gap224_offset-128_v82_combined"
+          ]
+        },
+        "stop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "drop": {
+          "reference": 1,
+          "degraded": 0,
+          "gained": [],
+          "lost": [
+            "gap224_offset-128_v82_combined"
+          ]
+        }
+      },
+      "gap": {
+        "count": 4,
+        "passed": {
+          "reference": 0,
+          "degraded": 3,
+          "gained": [
+            "gap198_offset42_v79_combined",
+            "gap224_offset-128_v82_combined",
+            "gap261_offset93_v79_combined"
+          ],
+          "lost": []
+        },
+        "clean_pass": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "wall": {
+          "reference": 4,
+          "degraded": 4,
+          "gained": [],
+          "lost": []
+        },
+        "pit": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 3,
+          "degraded": 1,
+          "gained": [],
+          "lost": [
+            "gap198_offset42_v79_combined",
+            "gap224_offset-128_v82_combined"
+          ]
+        }
+      },
+      "non_gap": {
+        "count": 3,
+        "passed": {
+          "reference": 2,
+          "degraded": 2,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "non_gap_csv": {
+        "reference_vs_default": 3,
+        "degraded_vs_default": 3,
+        "degraded_vs_reference": 0
+      },
+      "route": {
+        "routed": false,
+        "gap_frames": 1148,
+        "gap_selected": 768,
+        "gap_switches": 7,
+        "non_gap_frames": 752,
+        "non_gap_triggers": 0,
+        "non_gap_trigger_cases": []
+      }
+    },
+    "default_s2": {
+      "all": {
+        "count": 7,
+        "passed": {
+          "reference": 3,
+          "degraded": 3,
+          "gained": [
+            "gap261_offset93_v79_combined"
+          ],
+          "lost": [
+            "gap198_offset42_v79_combined"
+          ]
+        },
+        "fall": {
+          "reference": 4,
+          "degraded": 3,
+          "gained": [],
+          "lost": [
+            "gap261_offset93_v79_combined"
+          ]
+        },
+        "stop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "drop": {
+          "reference": 2,
+          "degraded": 1,
+          "gained": [],
+          "lost": [
+            "gap261_offset93_v79_combined"
+          ]
+        }
+      },
+      "gap": {
+        "count": 4,
+        "passed": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [
+            "gap261_offset93_v79_combined"
+          ],
+          "lost": [
+            "gap198_offset42_v79_combined"
+          ]
+        },
+        "clean_pass": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "wall": {
+          "reference": 4,
+          "degraded": 4,
+          "gained": [],
+          "lost": []
+        },
+        "pit": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 3,
+          "degraded": 2,
+          "gained": [],
+          "lost": [
+            "gap261_offset93_v79_combined"
+          ]
+        }
+      },
+      "non_gap": {
+        "count": 3,
+        "passed": {
+          "reference": 2,
+          "degraded": 2,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "non_gap_csv": {
+        "reference_vs_default": 3,
+        "degraded_vs_default": 3,
+        "degraded_vs_reference": 0
+      },
+      "route": {
+        "routed": false,
+        "gap_frames": 901,
+        "gap_selected": 611,
+        "gap_switches": 5,
+        "non_gap_frames": 753,
+        "non_gap_triggers": 0,
+        "non_gap_trigger_cases": []
+      }
+    },
+    "plan_s1": {
+      "all": {
+        "count": 7,
+        "passed": {
+          "reference": 3,
+          "degraded": 3,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 4,
+          "degraded": 2,
+          "gained": [],
+          "lost": [
+            "gap261_offset93_v79_combined",
+            "gap279_offset-12_v82_combined"
+          ]
+        },
+        "stop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "drop": {
+          "reference": 2,
+          "degraded": 0,
+          "gained": [],
+          "lost": [
+            "gap261_offset93_v79_combined",
+            "gap279_offset-12_v82_combined"
+          ]
+        }
+      },
+      "gap": {
+        "count": 4,
+        "passed": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [],
+          "lost": []
+        },
+        "clean_pass": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "wall": {
+          "reference": 4,
+          "degraded": 4,
+          "gained": [],
+          "lost": []
+        },
+        "pit": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 3,
+          "degraded": 1,
+          "gained": [],
+          "lost": [
+            "gap261_offset93_v79_combined",
+            "gap279_offset-12_v82_combined"
+          ]
+        }
+      },
+      "non_gap": {
+        "count": 3,
+        "passed": {
+          "reference": 2,
+          "degraded": 2,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "non_gap_csv": {
+        "reference_vs_default": 3,
+        "degraded_vs_default": 3,
+        "degraded_vs_reference": 0
+      },
+      "route": {
+        "routed": true,
+        "gap_frames": 1182,
+        "gap_selected": 785,
+        "gap_switches": 15,
+        "non_gap_frames": 752,
+        "non_gap_triggers": 0,
+        "non_gap_trigger_cases": []
+      }
+    },
+    "plan_s2": {
+      "all": {
+        "count": 7,
+        "passed": {
+          "reference": 3,
+          "degraded": 3,
+          "gained": [
+            "gap261_offset93_v79_combined"
+          ],
+          "lost": [
+            "gap198_offset42_v79_combined"
+          ]
+        },
+        "fall": {
+          "reference": 3,
+          "degraded": 4,
+          "gained": [
+            "gap198_offset42_v79_combined",
+            "gap224_offset-128_v82_combined"
+          ],
+          "lost": [
+            "gap261_offset93_v79_combined"
+          ]
+        },
+        "stop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "drop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "gap": {
+        "count": 4,
+        "passed": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [
+            "gap261_offset93_v79_combined"
+          ],
+          "lost": [
+            "gap198_offset42_v79_combined"
+          ]
+        },
+        "clean_pass": {
+          "reference": 0,
+          "degraded": 1,
+          "gained": [
+            "gap261_offset93_v79_combined"
+          ],
+          "lost": []
+        },
+        "wall": {
+          "reference": 4,
+          "degraded": 3,
+          "gained": [],
+          "lost": [
+            "gap261_offset93_v79_combined"
+          ]
+        },
+        "pit": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 2,
+          "degraded": 3,
+          "gained": [
+            "gap198_offset42_v79_combined",
+            "gap224_offset-128_v82_combined"
+          ],
+          "lost": [
+            "gap261_offset93_v79_combined"
+          ]
+        }
+      },
+      "non_gap": {
+        "count": 3,
+        "passed": {
+          "reference": 2,
+          "degraded": 2,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "non_gap_csv": {
+        "reference_vs_default": 3,
+        "degraded_vs_default": 3,
+        "degraded_vs_reference": 0
+      },
+      "route": {
+        "routed": true,
+        "gap_frames": 843,
+        "gap_selected": 701,
+        "gap_switches": 5,
+        "non_gap_frames": 753,
+        "non_gap_triggers": 0,
+        "non_gap_trigger_cases": []
+      }
+    },
+    "route_s1": {
+      "all": {
+        "count": 7,
+        "passed": {
+          "reference": 3,
+          "degraded": 3,
+          "gained": [
+            "gap261_offset93_v79_combined"
+          ],
+          "lost": [
+            "gap198_offset42_v79_combined"
+          ]
+        },
+        "fall": {
+          "reference": 4,
+          "degraded": 4,
+          "gained": [
+            "gap198_offset42_v79_combined"
+          ],
+          "lost": [
+            "gap261_offset93_v79_combined"
+          ]
+        },
+        "stop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "drop": {
+          "reference": 0,
+          "degraded": 1,
+          "gained": [
+            "gap279_offset-12_v82_combined"
+          ],
+          "lost": []
+        }
+      },
+      "gap": {
+        "count": 4,
+        "passed": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [
+            "gap261_offset93_v79_combined"
+          ],
+          "lost": [
+            "gap198_offset42_v79_combined"
+          ]
+        },
+        "clean_pass": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "wall": {
+          "reference": 4,
+          "degraded": 4,
+          "gained": [],
+          "lost": []
+        },
+        "pit": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 3,
+          "degraded": 3,
+          "gained": [
+            "gap198_offset42_v79_combined"
+          ],
+          "lost": [
+            "gap261_offset93_v79_combined"
+          ]
+        }
+      },
+      "non_gap": {
+        "count": 3,
+        "passed": {
+          "reference": 2,
+          "degraded": 2,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "non_gap_csv": {
+        "reference_vs_default": 3,
+        "degraded_vs_default": 3,
+        "degraded_vs_reference": 0
+      },
+      "route": {
+        "routed": true,
+        "gap_frames": 801,
+        "gap_selected": 631,
+        "gap_switches": 6,
+        "non_gap_frames": 752,
+        "non_gap_triggers": 0,
+        "non_gap_trigger_cases": []
+      }
+    },
+    "route_s2": {
+      "all": {
+        "count": 7,
+        "passed": {
+          "reference": 3,
+          "degraded": 3,
+          "gained": [
+            "gap261_offset93_v79_combined"
+          ],
+          "lost": [
+            "gap198_offset42_v79_combined"
+          ]
+        },
+        "fall": {
+          "reference": 4,
+          "degraded": 4,
+          "gained": [
+            "gap198_offset42_v79_combined"
+          ],
+          "lost": [
+            "gap261_offset93_v79_combined"
+          ]
+        },
+        "stop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "drop": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "gap": {
+        "count": 4,
+        "passed": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [
+            "gap261_offset93_v79_combined"
+          ],
+          "lost": [
+            "gap198_offset42_v79_combined"
+          ]
+        },
+        "clean_pass": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "wall": {
+          "reference": 4,
+          "degraded": 4,
+          "gained": [],
+          "lost": []
+        },
+        "pit": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 3,
+          "degraded": 3,
+          "gained": [
+            "gap198_offset42_v79_combined"
+          ],
+          "lost": [
+            "gap261_offset93_v79_combined"
+          ]
+        }
+      },
+      "non_gap": {
+        "count": 3,
+        "passed": {
+          "reference": 2,
+          "degraded": 2,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "non_gap_csv": {
+        "reference_vs_default": 3,
+        "degraded_vs_default": 3,
+        "degraded_vs_reference": 0
+      },
+      "route": {
+        "routed": true,
+        "gap_frames": 675,
+        "gap_selected": 519,
+        "gap_switches": 11,
+        "non_gap_frames": 753,
+        "non_gap_triggers": 0,
+        "non_gap_trigger_cases": []
+      }
+    },
+    "specialist_s1": {
+      "all": {
+        "count": 7,
+        "passed": {
+          "reference": 4,
+          "degraded": 4,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 3,
+          "degraded": 2,
+          "gained": [],
+          "lost": [
+            "gap261_offset93_v79_combined"
+          ]
+        },
+        "stop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "drop": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [
+            "gap279_offset-12_v82_combined"
+          ],
+          "lost": [
+            "gap261_offset93_v79_combined"
+          ]
+        }
+      },
+      "gap": {
+        "count": 4,
+        "passed": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [],
+          "lost": []
+        },
+        "clean_pass": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "wall": {
+          "reference": 4,
+          "degraded": 4,
+          "gained": [],
+          "lost": []
+        },
+        "pit": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 3,
+          "degraded": 2,
+          "gained": [],
+          "lost": [
+            "gap261_offset93_v79_combined"
+          ]
+        }
+      },
+      "non_gap": {
+        "count": 3,
+        "passed": {
+          "reference": 3,
+          "degraded": 3,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "non_gap_csv": {
+        "reference_vs_default": 0,
+        "degraded_vs_default": 0,
+        "degraded_vs_reference": 0
+      },
+      "route": {
+        "routed": false,
+        "gap_frames": 1034,
+        "gap_selected": 754,
+        "gap_switches": 5,
+        "non_gap_frames": 950,
+        "non_gap_triggers": 0,
+        "non_gap_trigger_cases": []
+      }
+    },
+    "specialist_s2": {
+      "all": {
+        "count": 7,
+        "passed": {
+          "reference": 3,
+          "degraded": 3,
+          "gained": [
+            "gap261_offset93_v79_combined"
+          ],
+          "lost": [
+            "gap198_offset42_v79_combined"
+          ]
+        },
+        "fall": {
+          "reference": 4,
+          "degraded": 3,
+          "gained": [],
+          "lost": [
+            "gap261_offset93_v79_combined"
+          ]
+        },
+        "stop": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "drop": {
+          "reference": 2,
+          "degraded": 1,
+          "gained": [],
+          "lost": [
+            "gap261_offset93_v79_combined"
+          ]
+        }
+      },
+      "gap": {
+        "count": 4,
+        "passed": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [
+            "gap261_offset93_v79_combined"
+          ],
+          "lost": [
+            "gap198_offset42_v79_combined"
+          ]
+        },
+        "clean_pass": {
+          "reference": 1,
+          "degraded": 0,
+          "gained": [],
+          "lost": [
+            "gap198_offset42_v79_combined"
+          ]
+        },
+        "wall": {
+          "reference": 3,
+          "degraded": 4,
+          "gained": [
+            "gap198_offset42_v79_combined"
+          ],
+          "lost": []
+        },
+        "pit": {
+          "reference": 0,
+          "degraded": 0,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 3,
+          "degraded": 2,
+          "gained": [],
+          "lost": [
+            "gap261_offset93_v79_combined"
+          ]
+        }
+      },
+      "non_gap": {
+        "count": 3,
+        "passed": {
+          "reference": 2,
+          "degraded": 2,
+          "gained": [],
+          "lost": []
+        },
+        "fall": {
+          "reference": 1,
+          "degraded": 1,
+          "gained": [],
+          "lost": []
+        }
+      },
+      "non_gap_csv": {
+        "reference_vs_default": 0,
+        "degraded_vs_default": 0,
+        "degraded_vs_reference": 0
+      },
+      "route": {
+        "routed": false,
+        "gap_frames": 893,
+        "gap_selected": 618,
+        "gap_switches": 6,
+        "non_gap_frames": 768,
+        "non_gap_triggers": 0,
+        "non_gap_trigger_cases": []
+      }
+    }
+  },
+  "replay_matches": 56,
+  "ticks": 137011,
+  "summary_sha256": "ecfa2878ed909855a65c49d20e3e958b5592b5e5637359c0980b314674ceb7f7",
+  "decisions": [
+    {
+      "actor": "default_s1",
+      "case": "gap198_offset42_v79_combined",
+      "scene": "gap",
+      "frames": 350,
+      "selected_frames": 210,
+      "fraction": 0.6,
+      "switches": 4,
+      "selected_runs_start_length": [
+        [
+          10,
+          99
+        ],
+        [
+          111,
+          111
+        ]
+      ],
+      "longest_selected_frames": 111,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "default_s1",
+      "case": "gap224_offset-128_v82_combined",
+      "scene": "gap",
+      "frames": 350,
+      "selected_frames": 213,
+      "fraction": 0.6085714285714285,
+      "switches": 1,
+      "selected_runs_start_length": [
+        [
+          0,
+          213
+        ]
+      ],
+      "longest_selected_frames": 213,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "default_s1",
+      "case": "gap261_offset93_v79_combined",
+      "scene": "gap",
+      "frames": 350,
+      "selected_frames": 247,
+      "fraction": 0.7057142857142857,
+      "switches": 2,
+      "selected_runs_start_length": [
+        [
+          15,
+          247
+        ]
+      ],
+      "longest_selected_frames": 247,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "default_s1",
+      "case": "gap279_offset-12_v82_combined",
+      "scene": "gap",
+      "frames": 98,
+      "selected_frames": 98,
+      "fraction": 1.0,
+      "switches": 0,
+      "selected_runs_start_length": [
+        [
+          0,
+          98
+        ]
+      ],
+      "longest_selected_frames": 98,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "default_s1",
+      "case": "h5_x103_w31_v58_combined",
+      "scene": "stairs",
+      "frames": 325,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "default_s1",
+      "case": "h8_x103_w31_v58_combined",
+      "scene": "stairs",
+      "frames": 127,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "default_s1",
+      "case": "flat_vary_v68_combined",
+      "scene": "flat",
+      "frames": 300,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "default_s2",
+      "case": "gap198_offset42_v79_combined",
+      "scene": "gap",
+      "frames": 350,
+      "selected_frames": 195,
+      "fraction": 0.5571428571428572,
+      "switches": 2,
+      "selected_runs_start_length": [
+        [
+          10,
+          195
+        ]
+      ],
+      "longest_selected_frames": 195,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "default_s2",
+      "case": "gap224_offset-128_v82_combined",
+      "scene": "gap",
+      "frames": 99,
+      "selected_frames": 94,
+      "fraction": 0.9494949494949495,
+      "switches": 1,
+      "selected_runs_start_length": [
+        [
+          0,
+          94
+        ]
+      ],
+      "longest_selected_frames": 94,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "default_s2",
+      "case": "gap261_offset93_v79_combined",
+      "scene": "gap",
+      "frames": 350,
+      "selected_frames": 220,
+      "fraction": 0.6285714285714286,
+      "switches": 2,
+      "selected_runs_start_length": [
+        [
+          15,
+          220
+        ]
+      ],
+      "longest_selected_frames": 220,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "default_s2",
+      "case": "gap279_offset-12_v82_combined",
+      "scene": "gap",
+      "frames": 102,
+      "selected_frames": 102,
+      "fraction": 1.0,
+      "switches": 0,
+      "selected_runs_start_length": [
+        [
+          0,
+          102
+        ]
+      ],
+      "longest_selected_frames": 102,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "default_s2",
+      "case": "h5_x103_w31_v58_combined",
+      "scene": "stairs",
+      "frames": 325,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "default_s2",
+      "case": "h8_x103_w31_v58_combined",
+      "scene": "stairs",
+      "frames": 128,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "default_s2",
+      "case": "flat_vary_v68_combined",
+      "scene": "flat",
+      "frames": 300,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "plan_s1",
+      "case": "gap198_offset42_v79_combined",
+      "scene": "gap",
+      "frames": 132,
+      "selected_frames": 115,
+      "fraction": 0.8712121212121212,
+      "switches": 4,
+      "selected_runs_start_length": [
+        [
+          10,
+          109
+        ],
+        [
+          123,
+          6
+        ]
+      ],
+      "longest_selected_frames": 109,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "plan_s1",
+      "case": "gap224_offset-128_v82_combined",
+      "scene": "gap",
+      "frames": 350,
+      "selected_frames": 211,
+      "fraction": 0.6028571428571429,
+      "switches": 3,
+      "selected_runs_start_length": [
+        [
+          0,
+          105
+        ],
+        [
+          106,
+          106
+        ]
+      ],
+      "longest_selected_frames": 106,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "plan_s1",
+      "case": "gap261_offset93_v79_combined",
+      "scene": "gap",
+      "frames": 350,
+      "selected_frames": 274,
+      "fraction": 0.7828571428571428,
+      "switches": 4,
+      "selected_runs_start_length": [
+        [
+          15,
+          116
+        ],
+        [
+          133,
+          158
+        ]
+      ],
+      "longest_selected_frames": 158,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "plan_s1",
+      "case": "gap279_offset-12_v82_combined",
+      "scene": "gap",
+      "frames": 350,
+      "selected_frames": 185,
+      "fraction": 0.5285714285714286,
+      "switches": 4,
+      "selected_runs_start_length": [
+        [
+          0,
+          104
+        ],
+        [
+          105,
+          62
+        ],
+        [
+          331,
+          19
+        ]
+      ],
+      "longest_selected_frames": 104,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "plan_s1",
+      "case": "h5_x103_w31_v58_combined",
+      "scene": "stairs",
+      "frames": 325,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "plan_s1",
+      "case": "h8_x103_w31_v58_combined",
+      "scene": "stairs",
+      "frames": 127,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "plan_s1",
+      "case": "flat_vary_v68_combined",
+      "scene": "flat",
+      "frames": 300,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "plan_s2",
+      "case": "gap198_offset42_v79_combined",
+      "scene": "gap",
+      "frames": 206,
+      "selected_frames": 194,
+      "fraction": 0.941747572815534,
+      "switches": 3,
+      "selected_runs_start_length": [
+        [
+          10,
+          103
+        ],
+        [
+          115,
+          91
+        ]
+      ],
+      "longest_selected_frames": 103,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "plan_s2",
+      "case": "gap224_offset-128_v82_combined",
+      "scene": "gap",
+      "frames": 187,
+      "selected_frames": 187,
+      "fraction": 1.0,
+      "switches": 0,
+      "selected_runs_start_length": [
+        [
+          0,
+          187
+        ]
+      ],
+      "longest_selected_frames": 187,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "plan_s2",
+      "case": "gap261_offset93_v79_combined",
+      "scene": "gap",
+      "frames": 350,
+      "selected_frames": 220,
+      "fraction": 0.6285714285714286,
+      "switches": 2,
+      "selected_runs_start_length": [
+        [
+          15,
+          220
+        ]
+      ],
+      "longest_selected_frames": 220,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "plan_s2",
+      "case": "gap279_offset-12_v82_combined",
+      "scene": "gap",
+      "frames": 100,
+      "selected_frames": 100,
+      "fraction": 1.0,
+      "switches": 0,
+      "selected_runs_start_length": [
+        [
+          0,
+          100
+        ]
+      ],
+      "longest_selected_frames": 100,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "plan_s2",
+      "case": "h5_x103_w31_v58_combined",
+      "scene": "stairs",
+      "frames": 325,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "plan_s2",
+      "case": "h8_x103_w31_v58_combined",
+      "scene": "stairs",
+      "frames": 128,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "plan_s2",
+      "case": "flat_vary_v68_combined",
+      "scene": "flat",
+      "frames": 300,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "route_s1",
+      "case": "gap198_offset42_v79_combined",
+      "scene": "gap",
+      "frames": 116,
+      "selected_frames": 105,
+      "fraction": 0.9051724137931034,
+      "switches": 3,
+      "selected_runs_start_length": [
+        [
+          10,
+          96
+        ],
+        [
+          107,
+          9
+        ]
+      ],
+      "longest_selected_frames": 96,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "route_s1",
+      "case": "gap224_offset-128_v82_combined",
+      "scene": "gap",
+      "frames": 220,
+      "selected_frames": 191,
+      "fraction": 0.8681818181818182,
+      "switches": 1,
+      "selected_runs_start_length": [
+        [
+          0,
+          191
+        ]
+      ],
+      "longest_selected_frames": 191,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "route_s1",
+      "case": "gap261_offset93_v79_combined",
+      "scene": "gap",
+      "frames": 350,
+      "selected_frames": 220,
+      "fraction": 0.6285714285714286,
+      "switches": 2,
+      "selected_runs_start_length": [
+        [
+          15,
+          220
+        ]
+      ],
+      "longest_selected_frames": 220,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "route_s1",
+      "case": "gap279_offset-12_v82_combined",
+      "scene": "gap",
+      "frames": 115,
+      "selected_frames": 115,
+      "fraction": 1.0,
+      "switches": 0,
+      "selected_runs_start_length": [
+        [
+          0,
+          115
+        ]
+      ],
+      "longest_selected_frames": 115,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "route_s1",
+      "case": "h5_x103_w31_v58_combined",
+      "scene": "stairs",
+      "frames": 325,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "route_s1",
+      "case": "h8_x103_w31_v58_combined",
+      "scene": "stairs",
+      "frames": 127,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "route_s1",
+      "case": "flat_vary_v68_combined",
+      "scene": "flat",
+      "frames": 300,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "route_s2",
+      "case": "gap198_offset42_v79_combined",
+      "scene": "gap",
+      "frames": 132,
+      "selected_frames": 111,
+      "fraction": 0.8409090909090909,
+      "switches": 9,
+      "selected_runs_start_length": [
+        [
+          10,
+          92
+        ],
+        [
+          104,
+          1
+        ],
+        [
+          108,
+          1
+        ],
+        [
+          114,
+          2
+        ],
+        [
+          117,
+          15
+        ]
+      ],
+      "longest_selected_frames": 92,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "route_s2",
+      "case": "gap224_offset-128_v82_combined",
+      "scene": "gap",
+      "frames": 92,
+      "selected_frames": 92,
+      "fraction": 1.0,
+      "switches": 0,
+      "selected_runs_start_length": [
+        [
+          0,
+          92
+        ]
+      ],
+      "longest_selected_frames": 92,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "route_s2",
+      "case": "gap261_offset93_v79_combined",
+      "scene": "gap",
+      "frames": 350,
+      "selected_frames": 215,
+      "fraction": 0.6142857142857143,
+      "switches": 2,
+      "selected_runs_start_length": [
+        [
+          15,
+          215
+        ]
+      ],
+      "longest_selected_frames": 215,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "route_s2",
+      "case": "gap279_offset-12_v82_combined",
+      "scene": "gap",
+      "frames": 101,
+      "selected_frames": 101,
+      "fraction": 1.0,
+      "switches": 0,
+      "selected_runs_start_length": [
+        [
+          0,
+          101
+        ]
+      ],
+      "longest_selected_frames": 101,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "route_s2",
+      "case": "h5_x103_w31_v58_combined",
+      "scene": "stairs",
+      "frames": 325,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "route_s2",
+      "case": "h8_x103_w31_v58_combined",
+      "scene": "stairs",
+      "frames": 128,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "route_s2",
+      "case": "flat_vary_v68_combined",
+      "scene": "flat",
+      "frames": 300,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": true
+    },
+    {
+      "actor": "specialist_s1",
+      "case": "gap198_offset42_v79_combined",
+      "scene": "gap",
+      "frames": 350,
+      "selected_frames": 220,
+      "fraction": 0.6285714285714286,
+      "switches": 2,
+      "selected_runs_start_length": [
+        [
+          10,
+          220
+        ]
+      ],
+      "longest_selected_frames": 220,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "specialist_s1",
+      "case": "gap224_offset-128_v82_combined",
+      "scene": "gap",
+      "frames": 219,
+      "selected_frames": 191,
+      "fraction": 0.8721461187214612,
+      "switches": 1,
+      "selected_runs_start_length": [
+        [
+          0,
+          191
+        ]
+      ],
+      "longest_selected_frames": 191,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "specialist_s1",
+      "case": "gap261_offset93_v79_combined",
+      "scene": "gap",
+      "frames": 350,
+      "selected_frames": 228,
+      "fraction": 0.6514285714285715,
+      "switches": 2,
+      "selected_runs_start_length": [
+        [
+          15,
+          228
+        ]
+      ],
+      "longest_selected_frames": 228,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "specialist_s1",
+      "case": "gap279_offset-12_v82_combined",
+      "scene": "gap",
+      "frames": 115,
+      "selected_frames": 115,
+      "fraction": 1.0,
+      "switches": 0,
+      "selected_runs_start_length": [
+        [
+          0,
+          115
+        ]
+      ],
+      "longest_selected_frames": 115,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "specialist_s1",
+      "case": "h5_x103_w31_v58_combined",
+      "scene": "stairs",
+      "frames": 325,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "specialist_s1",
+      "case": "h8_x103_w31_v58_combined",
+      "scene": "stairs",
+      "frames": 325,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "specialist_s1",
+      "case": "flat_vary_v68_combined",
+      "scene": "flat",
+      "frames": 300,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "specialist_s2",
+      "case": "gap198_offset42_v79_combined",
+      "scene": "gap",
+      "frames": 350,
+      "selected_frames": 209,
+      "fraction": 0.5971428571428572,
+      "switches": 4,
+      "selected_runs_start_length": [
+        [
+          10,
+          103
+        ],
+        [
+          117,
+          106
+        ]
+      ],
+      "longest_selected_frames": 106,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "specialist_s2",
+      "case": "gap224_offset-128_v82_combined",
+      "scene": "gap",
+      "frames": 92,
+      "selected_frames": 92,
+      "fraction": 1.0,
+      "switches": 0,
+      "selected_runs_start_length": [
+        [
+          0,
+          92
+        ]
+      ],
+      "longest_selected_frames": 92,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "specialist_s2",
+      "case": "gap261_offset93_v79_combined",
+      "scene": "gap",
+      "frames": 350,
+      "selected_frames": 216,
+      "fraction": 0.6171428571428571,
+      "switches": 2,
+      "selected_runs_start_length": [
+        [
+          15,
+          216
+        ]
+      ],
+      "longest_selected_frames": 216,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "specialist_s2",
+      "case": "gap279_offset-12_v82_combined",
+      "scene": "gap",
+      "frames": 101,
+      "selected_frames": 101,
+      "fraction": 1.0,
+      "switches": 0,
+      "selected_runs_start_length": [
+        [
+          0,
+          101
+        ]
+      ],
+      "longest_selected_frames": 101,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "specialist_s2",
+      "case": "h5_x103_w31_v58_combined",
+      "scene": "stairs",
+      "frames": 325,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "specialist_s2",
+      "case": "h8_x103_w31_v58_combined",
+      "scene": "stairs",
+      "frames": 143,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    },
+    {
+      "actor": "specialist_s2",
+      "case": "flat_vary_v68_combined",
+      "scene": "flat",
+      "frames": 300,
+      "selected_frames": 0,
+      "fraction": 0.0,
+      "switches": 0,
+      "selected_runs_start_length": [],
+      "longest_selected_frames": 0,
+      "non_gap_trigger_frames": 0,
+      "routed": false
+    }
+  ]
+}

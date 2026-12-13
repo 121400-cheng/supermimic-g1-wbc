@@ -1,0 +1,77 @@
+{
+  "scope": "simulation_only",
+  "promote": false,
+  "checks": {
+    "action_match": true,
+    "inactive": true,
+    "bounded": true
+  },
+  "arms": {
+    "lift": {
+      "retention": {
+        "noise_s1": true,
+        "noise_s2": true,
+        "regression": true,
+        "holdout": true
+      },
+      "performance": {
+        "lift_vs_base_regression": {
+          "passes_not_lower": false,
+          "falls_not_higher": true,
+          "clean_passes": false
+        },
+        "lift_vs_base_holdout": {
+          "passes_not_lower": true,
+          "falls_not_higher": true,
+          "clean_passes": false
+        }
+      },
+      "retained": true,
+      "improved": false
+    },
+    "step": {
+      "retention": {
+        "noise_s1": true,
+        "noise_s2": true,
+        "regression": true,
+        "holdout": true
+      },
+      "performance": {
+        "step_vs_base_regression": {
+          "passes_not_lower": true,
+          "falls_not_higher": true,
+          "clean_passes": false
+        },
+        "step_vs_lift_regression": {
+          "passes_not_lower": true,
+          "falls_not_higher": true,
+          "clean_passes": true
+        },
+        "step_vs_base_holdout": {
+          "passes_not_lower": true,
+          "falls_not_higher": true,
+          "clean_passes": false
+        },
+        "step_vs_lift_holdout": {
+          "passes_not_lower": false,
+          "falls_not_higher": false,
+          "clean_passes": true
+        }
+      },
+      "retained": true,
+      "improved": false
+    }
+  },
+  "recommendation": "retain_reference",
+  "summary_sha256": "5bfc60829228c3a25672d5fd3414b461d76a66d510793d4670dabb3b9216cdd5",
+  "audit_sha256": "5f26301b76067dc231bc6f9ffe3dc78c988bc8ac48593a080ef25e5c7d5962b3",
+  "sha256": {
+    "scores.csv": "e4fe68b01b171a5a66226db9cc241f33e00ef1142bc33a3d9009d7fd28171c9d",
+    "summary.json": "f5559ba1d62d33b59838976caf97c29eb215a45fc7a48ceea5757584fd7339c1",
+    "fit.json": "b4da655550ab607261d1dcdcaa4a574c93f94e55afbb776fce9e85fee7fe52b0",
+    "calibration.json": "d5e74e6eee0eb32a78887b2ef72ecc0d5d52edd95ade27b66513126eb4089c85",
+    "noise.json": "252ce7f3912a64661db9fd20937d348140a03f17096017e8b3b1cbd92eb4e011",
+    "replay.json": "c249a7d28720877d7c1a2c0e59472024d6ee72c80694119baff1970b57bf09ae",
+    "targets.json": "7cab915e7bef6f256ac0d85cec355c23ef01b87c961ce434153b02aa6047348a"
+  }
+}

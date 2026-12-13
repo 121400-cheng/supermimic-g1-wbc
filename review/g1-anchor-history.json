@@ -1,0 +1,239 @@
+{
+  "revision": "647edd5787cd764cdc041103ad282dc59214d919",
+  "units": "source numeric units, not independently calibrated",
+  "script_sha256_lf": "b43edaf26ed94c151c9e6746d24209045fbd5458ac931c03aaa598cdba5d7a66",
+  "coefficients_sha256": "6d87cce7135a3bb5e30df71f7fa3e87c9fdf71ee347febc5bde150b7fb1151ea",
+  "single_lock_sha256": "4814b18818c23b7c52aaca53e9ae76be36d3dea40217d050f3fb2b8cd24f6358",
+  "previous_model_sha256": "e63cd11f91007637b3b46bd0e30d0ee56d8fbacfb943365c26d5039ec53230bd",
+  "selection": "A fit, B validation, C test. First-second calibration uses only complete histories.",
+  "observed_peaks_hz": [
+    [
+      0.3,
+      0.7,
+      1.3,
+      2.1,
+      3.7
+    ],
+    [
+      0.5,
+      1.1,
+      1.9,
+      3.3,
+      4.7
+    ]
+  ],
+  "windows_ms_half_open": {
+    "fit": [
+      [
+        1000,
+        30000
+      ],
+      [
+        32200,
+        62000
+      ]
+    ],
+    "test": [
+      [
+        64200,
+        94000
+      ],
+      [
+        96200,
+        126000
+      ]
+    ]
+  },
+  "all_18_previous": {
+    "samples": 1125142,
+    "rmse": 0.015103107489162274
+  },
+  "test": {
+    "samples": 178800,
+    "rmse": {
+      "previous": 0.013150789012256747,
+      "tuned_shift": 0.01307659449690033,
+      "history": 0.009475443002568086
+    },
+    "p95_absolute": {
+      "previous": 0.025926147750000003,
+      "tuned_shift": 0.025371928000000016,
+      "history": 0.018448373806238868
+    },
+    "wins_over_previous": 6,
+    "wins_over_tuned_shift": 6
+  },
+  "joints": {
+    "right_hip_pitch": {
+      "previous_ms": 60,
+      "tuned_ms": 90,
+      "penalty": 1.0,
+      "samples": 29800,
+      "tap_l1": 1.0107949660295192,
+      "rmse": {
+        "previous": 0.0158775515659907,
+        "tuned_shift": 0.015509088139017505,
+        "history": 0.0100650531650249
+      },
+      "hold_20ms_rmse": {
+        "previous": 0.015600309579936555,
+        "tuned_shift": 0.01581015385140281,
+        "history": 0.00997569912241543
+      }
+    },
+    "right_hip_roll": {
+      "previous_ms": 70,
+      "tuned_ms": 110,
+      "penalty": 0.0001,
+      "samples": 29800,
+      "tap_l1": 15.683415237982985,
+      "rmse": {
+        "previous": 0.01762616441197818,
+        "tuned_shift": 0.017476450645463056,
+        "history": 0.014171454958121105
+      },
+      "hold_20ms_rmse": {
+        "previous": 0.017469299547135407,
+        "tuned_shift": 0.017622702721277635,
+        "history": 0.01764701550241467
+      }
+    },
+    "right_hip_yaw": {
+      "previous_ms": 50,
+      "tuned_ms": 80,
+      "penalty": 10.0,
+      "samples": 29800,
+      "tap_l1": 1.0060876462966548,
+      "rmse": {
+        "previous": 0.008555929543501928,
+        "tuned_shift": 0.011841827625826874,
+        "history": 0.006706279315030282
+      },
+      "hold_20ms_rmse": {
+        "previous": 0.009093077063359612,
+        "tuned_shift": 0.013807607121198542,
+        "history": 0.007427286661452452
+      }
+    },
+    "right_knee": {
+      "previous_ms": 40,
+      "tuned_ms": 70,
+      "penalty": 10.0,
+      "samples": 29800,
+      "tap_l1": 1.0003332699058942,
+      "rmse": {
+        "previous": 0.014392001920352344,
+        "tuned_shift": 0.013181757290578579,
+        "history": 0.009498589780877635
+      },
+      "hold_20ms_rmse": {
+        "previous": 0.013697276571528187,
+        "tuned_shift": 0.013551656513651034,
+        "history": 0.009126110683178217
+      }
+    },
+    "right_ankle_pitch": {
+      "previous_ms": 80,
+      "tuned_ms": 70,
+      "penalty": 0.0001,
+      "samples": 29800,
+      "tap_l1": 7.009682337955722,
+      "rmse": {
+        "previous": 0.012367561023127008,
+        "tuned_shift": 0.0111555911538804,
+        "history": 0.00867348338229096
+      },
+      "hold_20ms_rmse": {
+        "previous": 0.013868218554031586,
+        "tuned_shift": 0.012429515955525133,
+        "history": 0.009842676566194856
+      }
+    },
+    "right_ankle_roll": {
+      "previous_ms": 30,
+      "tuned_ms": 30,
+      "penalty": 10.0,
+      "samples": 29800,
+      "tap_l1": 1.0034356846234465,
+      "rmse": {
+        "previous": 0.006449106835137092,
+        "tuned_shift": 0.006449106835137092,
+        "history": 0.005112923397156721
+      },
+      "hold_20ms_rmse": {
+        "previous": 0.006998377008797775,
+        "tuned_shift": 0.006998377008797775,
+        "history": 0.006125479026889939
+      }
+    }
+  },
+  "whole_c_secondary": {
+    "samples": 375042,
+    "rmse": {
+      "previous": 0.013415230793092195,
+      "tuned_shift": 0.013101372139153055,
+      "history": 0.00889273180128929
+    },
+    "p95_absolute": {
+      "previous": 0.026487773875000002,
+      "tuned_shift": 0.02553811499999997,
+      "history": 0.017451272658024083
+    },
+    "wins_over_previous": 6,
+    "wins_over_tuned_shift": 6
+  },
+  "extra_history_delay_ms": {
+    "0": {
+      "previous": 0.013150789012256747,
+      "tuned_shift": 0.01307659449690033,
+      "history": 0.009475443002568086
+    },
+    "2": {
+      "previous": 0.013137742917207814,
+      "tuned_shift": 0.013240931790961915,
+      "history": 0.009500240248981927
+    },
+    "4": {
+      "previous": 0.01314896043372515,
+      "tuned_shift": 0.013364058322193334,
+      "history": 0.009538838764530601
+    },
+    "8": {
+      "previous": 0.01322091714765999,
+      "tuned_shift": 0.013647783110767229,
+      "history": 0.009665700240385176
+    },
+    "16": {
+      "previous": 0.013539116979449619,
+      "tuned_shift": 0.014345997048795252,
+      "history": 0.010079116067212773
+    },
+    "32": {
+      "previous": 0.014758621252344227,
+      "tuned_shift": 0.01607426106290646,
+      "history": 0.011408238024854994
+    }
+  },
+  "command_hold_ms_posthoc": {
+    "4": {
+      "previous": 0.013133712724482407,
+      "tuned_shift": 0.013178764315498496,
+      "history": 0.009549627949184897
+    },
+    "10": {
+      "previous": 0.013154810059356615,
+      "tuned_shift": 0.01337048091961895,
+      "history": 0.009579642377392011
+    },
+    "20": {
+      "previous": 0.013292543575467365,
+      "tuned_shift": 0.013773695778129832,
+      "history": 0.010675376556762315
+    },
+    "40": {
+      "previous": 0.01391216840628795,
+      "tuned_shift": 0.014809606992795685,
+      "history": 0.013294489876011837
+    }
+  }
+}

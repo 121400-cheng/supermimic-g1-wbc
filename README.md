@@ -1,5 +1,46 @@
 # SuperMimic: Omnidirectional RL Whole-Body Control & Shared-Decoder Co-Training (Unitree G1)
 
+## G1 Step · 步态预测与落点修正
+
+[**下载展示页**](https://github.com/121400-cheng/supermimic-g1-wbc/releases/download/g1-step-v1/G1-Step-Showcase.zip) · [90 场交互复盘](https://github.com/121400-cheng/supermimic-g1-wbc/releases/download/g1-step-v1/G1-Step-Replay.html) · [六模型与训练断点](https://github.com/121400-cheng/supermimic-g1-wbc/releases/tag/g1-step-v1) · [工程报告](cpp_deploy/STEP.md) · [试验明细](review/g1-step/scores.csv)
+
+[![G1 双沟三组闭环对照，第一段消除擦壁，第二段落点组跌倒](docs/media/comparison.gif)](docs/media/comparison.mp4)
+
+**新路线中，抬脚提高了通过率，也增加了擦壁。** 对照使用同一批路线、速度、传感设置和种子。每种策略有两个种子，共进行 330 场原生闭环复测，另有 48 场感知退化试验。以下三行只统计五条新双沟路线，每条各跑两种链路和两个种子。
+
+| 策略 | 通过 | 其中无碰通过 | 跌倒 |
+|---|---:|---:|---:|
+| 原策略 | 9/20 | **6/20** | 10/20 |
+| 相位抬脚 | **15/20** | 0/20 | **3/20** |
+| 抬脚与落点修正 | 11/20 | 2/20 | 7/20 |
+
+100 ms 后承重判断在新双沟有效窗口内达到 **95.82%**。两种候选各有 42 场非沟试验，轨迹与对应原策略逐场一致。双沟无碰表现仍未达标，保留原默认策略。以上为软件在环结果，尚无目标 G1 实机验证。
+
+**观看与使用**　展示包解压后打开 `index.html`。从 GitHub Desktop 克隆后也可直接打开 `docs/index.html`。支持选择种子、运动路线、感知扰动并定位首次触壁。
+
+[16 秒视频](docs/media/comparison.mp4) · [早期 38 秒演示](docs/media/g1.mp4) · [模型包 LFS 备份](releases/g1-step-v1/G1-Step.zip) · [SHA-256](releases/g1-step-v1/G1-Step.zip.sha256) · [噪声压力试验](review/g1-step/noise.json) · [验收结论](review/g1-step/decision.json)
+
+<details>
+<summary>查看前期训练、系统辨识与部署验证</summary>
+
+> **G1 跨沟分支与多任务保持**　[四次训练、530 场配对评估和 56 场传感器压力试验](cpp_deploy/STRIDE.md) · [逐场记录](review/g1-stride/scores.csv) · [分支核验](review/g1-stride/switches.json) · [验收结论](review/g1-stride/decision.json)。训练后 42 场平地和楼梯轨迹均与基础对照一致。旧双沟无碰通过从基础对照的 6/48 降到 0/48，保留原部署策略。本机 `runs/g1_stride/` 包含六模型归档和三列对照视频。
+
+> **G1 双沟落脚与扫描对齐**　[八组训练与 390 场配对复核](cpp_deploy/FOOTHOLD.md) · [首触壁时序](cpp_deploy/FOOTHOLD_PHASE.md) · [逐场成绩](review/g1-foothold/scores.csv) · [扫描核验](review/g1-foothold/parity.json)。在修正地形上，额外落脚奖励将双沟通过从 9/48 提到 23/48，其中 4 场无碰，8 cm 楼梯通过从 7/12 降到 3/12。保留默认策略。八模型包和正反例视频在本机 `runs/g1_foothold/`。
+
+> **G1 执行器扰动训练**　[四组 PPO 训练与 312 场复核](cpp_deploy/ADAPTATION.md) · [公开台架六轴联动辨识](cpp_deploy/COUPLED.md) · [逐场成绩](review/g1-adaptation/scores.csv) · [双沟触壁定位](review/g1-adaptation/wall.csv)。扰动训练将 8 cm 直梯通过数从等预算对照的 7/32 提至 13/32，双沟仍有触壁。离线模型包和对照视频保存在本机 `runs/g1_adaptation/`。原默认策略不变。
+
+> **G1 系统辨识与执行器迁移**　[99 份台架记录、物理模型与两轮网络对照](cpp_deploy/SERVO_LAB.md) · [扫频实测曲线](review/g1-servo-transfer/comparison.png) · [C++ 执行器压力测试](cpp_deploy/SERVO_STRESS.md)。离线响应模型和 CSV 预测入口已归档，行走控制器仍使用原策略。
+
+> **G1 仿真与部署时序对齐**　[2 ms 训练、物理对照与实测等待回放](cpp_deploy/ALIGNMENT.md) · [360 场原始日志复核](review/g1-alignment/scores.csv) · [96 组同工况对照](review/g1-waits/pairs.csv)。本机 `runs/g1_alignment/demo/` 有同一策略同步通过和延迟跌倒的对比视频。保留原默认策略，尚无目标 G1 实机验证。
+
+> **五级直梯专项训练**　[双种子训练、时延分解与复现](cpp_deploy/ASCENT.md) · [逐场交互对照](review/g1-ascent/index.html) · [公开台架数据独立校正](cpp_deploy/ANCHOR_HISTORY.md)。离线页面可在本地打开，训练权重保存在 `runs/g1_ascent/`，原默认策略未更换。
+
+> **G1 训练成果展示**　[38 秒仿真视频、五段 GIF 和三套策略的离线使用说明](cpp_deploy/SHOWCASE.md) · [台阶专项](cpp_deploy/STAIRS.md) · [SDK2 内存闭环复核](cpp_deploy/SDK2_LOOP.md)。在生成展示包的本机打开 `runs/g1_showcase/demo/index.html`，即可按章节播放。
+
+> **没有真机时的部署验证**　早期验证见 [公开 G1 真机数据拟合、千场仿真、短训练与 SDK2 离线验证](cpp_deploy/NEXT.md)。另有[第二轮控制对照](cpp_deploy/PROGRESS.md)和[软件在环手册](cpp_deploy/VALIDATION.md)。第三方台架数据与目标机器的标定需分开看。双沟和上楼仍有失败，保留默认模型及 `results/` 历史产物。尚未进行实机部署。
+
+</details>
+
 > **Single-GPU reproduction and algorithmic extension of CoRL 2026 *SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model* (`arXiv:2610.28480`) on Unitree G1 (29-DoF): implementing the unreleased §4.5 RL Velocity Interface, resolving the paper's §6 Open Question via dual-buffer shared-decoder co-adaptation, extending to a novel 4D `[vx, vy, wz, h_pelvis]` Crouch-Locomotion WBC interface for low-clearance obstacle traversal, and validating 50Hz ONNX deployment under 520N external impulse pushes & black-ice slip.**
 
 ---
@@ -237,14 +278,14 @@
 
 ### 二.11 感知高程图全身控制（`9×7` LiDAR 网格）与 C++20 `500Hz/50Hz` 实时部署管线
 
-在 `Unified Flagship` 之上进一步向“**外感知地形适应**”与“**真机级 C++20 实时控制环**”双向推进：
+本节的图片和数据来自旧版模型与旧评测。当前 934 / 997 两个模型的对齐方法、适用范围和失败案例见 [G1 软件在环验证](cpp_deploy/VALIDATION.md)。
 
 1. **冻结主干 + 地形门控感知残差适配器（[`perceptive_wbc.py`](perceptive_wbc.py)）**：
-   - 接入与 Livox Mid-360 / 深度相机局部高程图对齐的 **`9×7 = 63` 射线偏航对齐高程网格**（前瞻 `1.10 m`、左右对称 `±0.45 m`，叠加 `±1.5 cm` 传感器噪声与 `2%` 丢点随机化），导出单输入扁平 ONNX [`policy_perceptive_g1.onnx`](results/onnx/policy_perceptive_g1.onnx)（`997 → 29`）；
-   - **100% 冻结 `5.4M` Flagship 主干**，仅在 GPU `mjlab` Warp 真实 3D 物理中训练 `~250K` 地形门控残差适配器（平地 `|h_scan| ≤ 3 cm` 时门控严格归零实现数学级零遗忘，遇台阶/断沟平滑输出潜空间与关节残差 `delta_z + 2.5*tanh(delta_act)`）；
-   - **`26 cm + 30 cm` 无底双断沟（`1.0 m` 深坑）@ `16 ms` 延迟实测**：盲控 Flagship 在 **`1.90 m`（`2.48 s`）坠沟失败**，Perceptive 高程图策略 **100% 连续跨越两道深坑推进至 `6.68 m`（`3.5×` 距离）**，同时完整保留 `64 ms` 极值延迟存活（`5.57 m`）并在 `12/15 cm` 高台阶上抬脚高度额外提升 `+2~4 cm`（注：连续多级 `15 cm` 标准大楼梯仍需端到端长程课程 PPO，冻结平地主干的 300 轮残差适配主要攻克跨沟与单级高坎）。
+   - 使用偏航对齐的 9 × 7 垂直射线生成仿真高程图，前向最远 1.10 m，横向 ±0.45 m。旧训练加入标准差 1.5 cm 的高斯噪声与 2% 丢点。尚未接入真实激光雷达或深度相机。
+   - 冻结主干，训练 103,229 参数的残差网络。全部扫描绝对高度不超过 3 cm 时残差门控为零。旧版 [997 维导出](results/onnx/policy_perceptive_g1.onnx) 漏掉基础潜变量的 `tanh`，即便残差为零也可能与盲控动作不同。当前训练和导出共用 [前向代码](loco4d_policy.py)。
+   - 旧 Python 双沟案例使用 26 cm 与 30 cm 宽、1 m 深的沟。一次 16 ms 总线延迟试验中，盲控最远 1.90 m，旧感知模型最远 6.68 m。延迟只覆盖本体和目标指令，扫描与航向使用即时仿真信息。该个例不能推算通关概率。
 
-| **Blind vs. Perceptive 无底双断沟实录（`26cm + 30cm` 深坑 @ `16ms` 延迟）：盲控 `1.90m` 坠坑 vs. 感知策略 `6.68m` 全程通关** |
+| **历史双沟演示（旧版模型与 Python 评测）** |
 | :---: |
 | ![Blind vs Perceptive Bottomless Double-Gap Crossing](results/gifs/perceptive_15cm_stairs_gap.gif) |
 | 📁 HD Video: [perceptive_15cm_stairs_gap.mp4](results/gifs/perceptive_15cm_stairs_gap.mp4) |
@@ -252,25 +293,25 @@
 ![Blind vs Perceptive Benchmark](results/perceptive_wbc/blind_vs_perceptive_benchmark.png)
 
 2. **C++20 `500 Hz` 无锁 PD + `50 Hz` 异步 ONNXRuntime 实时控制管线（[`cpp_deploy/`](cpp_deploy/)）**：
-   - 采用与 Unitree SDK2 `LowState / LowCmd` 对齐的 C++20 架构：[`LockFreeLatestSlot<T>`](cpp_deploy/include/lock_free_double_buffer.hpp) 无锁双缓冲实现 `500 Hz` 底层力矩环与 `50 Hz` 异步策略线程零互斥锁、零堆分配数据交换；内置 **Watchdog 心跳监控与 NaN/Inf 防护**，策略线程超时即自动锁存安全阻尼急停（`kp = 0, kd = 4.0`）；
-   - 经 [`verify_cpp_parity.py`](cpp_deploy/verify_cpp_parity.py) 在 `2,000` 次单线程推理 + `1,500` 步双线程实测 + `128` 组随机观测逐比特对齐检验：
+   - [共享控制器](cpp_deploy/src/g1_realtime_controller.cpp) 通过[三槽单写单读交换](cpp_deploy/include/lock_free_double_buffer.hpp)与策略线程传递观测和动作。虚拟时钟与异步模式共用观测历史、参考位置计算、过期检查和故障锁存。阻尼切换仅做软件验证。
+   - 下表是[旧版主机基准](results/cpp_deploy/cpp_realtime_benchmark.json)。当前可运行[单帧推理对照](cpp_deploy/verify_cpp_parity.py)和[多帧控制器回放](cpp_deploy/verify_replay.py)。
 
 | 实时性 / 安全检验项 | `Unified Flagship (934-dim)` | `Perceptive WBC (997-dim)` | 实时预算 / 结论 |
 | :--- | :---: | :---: | :--- |
 | **50 Hz 单线程 C++20 ONNX 推理** | **`0.954 ms`**（P99 **`1.558 ms`**） | **`0.922 ms`**（P99 **`1.554 ms`**） | 对比 `20.0 ms` 周期具备 **`12.8×`** 实时余量 |
 | **500 Hz 无锁 PD 步长耗时** | **`0.66 µs`**（P99 **`2.68 µs`**） | **`0.71 µs`**（P99 **`2.56 µs`**） | 对比 `2000 µs` 周期具备 **`750×`** 余量，0 堆分配 |
-| **Python vs. C++20 数值一致性** | **`max \|Δa\| = 0.00e+00`** | **`max \|Δa\| = 0.00e+00`** | 128×29 动作浮点 **IEEE-754 逐比特一致** |
+| **Python vs. C++20 数值一致性** | **`max \|Δa\| = 0.00e+00`** | **`max \|Δa\| = 0.00e+00`** | 128 组预先打包的随机输入 |
 | **Watchdog 故障注入急停响应** | **`62.3 ms`** 自动锁存 | **`62.4 ms`** 自动锁存 | 模拟线程卡死后在 `60 ms` 阈值处即时切安全阻尼 |
 
 ![C++20 500Hz/50Hz Real-Time Benchmark](results/cpp_deploy/cpp_realtime_benchmark.png)
 
 ### 二.12 零 Python 纯 C++20 闭环 Sim2Sim、在线 RMA 系统辨识与 360° 极限抗推力
 
-在实时推理之上，进一步打通“**零 Python C++20 闭环仿真 + Unitree SDK2 硬件抽象层**”、“**在线隐式物理辨识（RMA）与 360° 抗冲击图谱**”以及“**自动化测试与 CI 工程闭环**”：
+下列实验分别验证本地仿真、在线辨识与自动化测试，均未连接 G1 硬件。
 
-1. **零 Python 纯 C++20 闭环 MuJoCo + Unitree SDK2 硬件抽象层（[`cpp_deploy/`](cpp_deploy/)）**：
-   - 抽象统一 [`G1HardwareInterface`](cpp_deploy/include/hardware_interface.hpp)，同一套 C++20 `G1RealtimeController` 核心无缝对接 **500 Hz `libmujoco` 仿真后端**（[`mujoco_backend.cpp`](cpp_deploy/src/mujoco_backend.cpp)，内置 C++ `mj_ray` `9×7` 高程扫描）与 **Unitree SDK2 `LowState/LowCmd` 线协议 + CRC32 硬件适配层**（[`unitree_sdk2_adapter.hpp`](cpp_deploy/include/unitree_sdk2_adapter.hpp)）；
-   - 经 [`verify_cpp_sim2sim.py`](cpp_deploy/verify_cpp_sim2sim.py) 实测：纯 C++20 可执行程序 `g1_cpp_sim` 在 `6.0 s`（`3,000` 步 500 Hz 物理）平地闭环行走中仅耗时 **`0.546 s`（`11.0×` 实时加速）**，推进 **`4.274 m`**（对比 Python `4.27 m`，闭环轨迹偏差仅 **`4.1 mm`**），无底双断沟 C++ `mj_ray` 闭环同样以 **`9.74×` 实时加速** 稳定运行。
+1. **C++20 闭环 MuJoCo 与离线接口（[`cpp_deploy/`](cpp_deploy/)）**
+   - [MuJoCo 后端](cpp_deploy/src/mujoco_backend.cpp) 通过 [HAL](cpp_deploy/include/hardware_interface.hpp) 接收位置、速度、增益和前馈力矩。[SDK2 模拟适配器](cpp_deploy/include/unitree_sdk2_adapter.hpp) 仅供内存测试，未实现 DDS 收发或验证官方线协议。
+   - 旧版平地试验记录了 C++ 最远 4.274 m 和 Python 最远 4.27 m。后者已按厘米取整，两者差值无法表示轨迹误差。[闭环统计脚本](cpp_deploy/verify_cpp_sim2sim.py) 保留历史航向真值辅助，当前验收使用 [独立软件在环矩阵](cpp_deploy/run_sil.py)。
 
 ![Zero-Python C++20 Closed-Loop Sim2Sim](results/cpp_deploy/cpp_closed_loop_sim2sim.png)
 
@@ -290,7 +331,7 @@
    - 在 `8` 级自动晋级 `3.5→16.5 cm` 地形上对比了无模型 3D PPO（`512` 路并行、`5.53M` 真实物理步 + DAgger 热启动）与 SuperMimic 可微世界模型 BPTT（仅 `~150K` 真实步）：在 `37×` 更多真实交互步下，无模型 PPO 仍处于收敛早期（`ep_len ≈ 56`, `max_x = 0.62 m`），直观印证了可微世界模型 BPTT 在 29-DoF 人形全身控制上的数量级样本效率优势，同时标定了从零用无模型 3D PPO 攻克连续 `15 cm` 标准大楼梯所需的算力门槛（通常需 `30M–100M+` 交互步）。
 
 4. **自动化测试、CI 与本机键鼠实时交互（[`tests/test_wbc_core.py`](tests/test_wbc_core.py)、[`.github/workflows/ci.yml`](.github/workflows/ci.yml)、[`interactive_teleop_mujoco.py`](interactive_teleop_mujoco.py)）**：
-   - 补齐 `pytest` 回归测试（7/7 通过：`safe_yaw_quat` 万向锁梯度 `< 2.0`、`clamp_norm_obs` NaN 防护、梯度裁剪与 ONNX I/O 契约）、C++20 `CTest`（无锁双缓冲 100k 并发压测 + Unitree SDK2 CRC32 与急停位校验）及 GitHub Actions 双端 CI；并提供 `WASD / Q/E / R/F / SPACE 推力` 本机 MuJoCo 交互试玩脚本。
+   - CI 运行 Python 回归、C++20 `CTest` 和两份存档 ONNX 的跨语言回放。真实任务场景闭环需要安装上游训练环境，在本机单独运行。原有键鼠脚本仍可供本地 MuJoCo 交互试玩。
 
 ---
 
@@ -312,7 +353,7 @@
 | `curriculum_stairs_wbc.py` | **8 级自动晋级课程非对称 Actor-Critic PPO（`3.5→16.5 cm` 楼梯/断沟 + DAgger 热启动，用于可微世界模型 BPTT vs. 无模型 3D PPO 样本效率对照）** |
 | `rma_sysid_push_recovery.py` | **在线隐式系统辨识（RMA 1D-CNN 负载/CoM 估计）、行走中突发 `+4.0 kg` 负载补偿与 16 方向 360° 极坐标极限抗推力图谱脚本** |
 | `interactive_teleop_mujoco.py` | **本机 500 Hz MuJoCo 键鼠实时遥操作试玩脚本（`WASD` 速度、`Q/E` 转向、`R/F` 蹲高、`SPACE` 施加 `120 N` 随机推力）** |
-| `cpp_deploy/` | **零 Python C++20 `500Hz` 无锁 PD + `50Hz` 异步 ONNXRuntime + `libmujoco` 闭环仿真与 Unitree SDK2 HAL 管线（含 `CTest` 与比特级对齐脚本）** |
+| `cpp_deploy/` | C++20 共享控制器、异步推理、MuJoCo 闭环、离线 SDK2 模拟与轨迹回放，见[验证手册](cpp_deploy/VALIDATION.md) |
 | `tests/` & `.github/workflows/ci.yml` | **Python `pytest` 回归套件（万向锁梯度、NaN 防护、ONNX 契约）与 GitHub Actions Python + C++20 双端自动化 CI** |
 | `supermimic_rl_velocity_train.py` | 附录 B & G 冻结共享解码器版 RL 速度编码器训练脚本 |
 | `supermimic_joint_co_train.py` | 论文 §6 双缓冲区（50% 五技能模仿 + 50% 全向速度 RL）共享解码器协同微调脚本 |

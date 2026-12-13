@@ -1,0 +1,471 @@
+{
+  "schema": 1,
+  "units": "microseconds unless noted",
+  "scope": "WSL host scheduling, no hardware",
+  "analysis_script_sha256": "988c094bf1d50531f578ea53ea257826deec6233afbe939f0414e9cd1d0da1b4",
+  "manifest_sha256": "dafc930fdc76a61fd5490348a9adb1e1ec67c2df015e9c5b2af39185995f3803",
+  "provenance": {
+    "actor": "ascent_s1_long",
+    "cpus": [
+      12,
+      14
+    ],
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "matrix_sha256": "39f0bf2952456996e620b06b1d42ba241bac368533b48c48a06644cb38c04899",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13400F",
+    "hashes": {
+      "perceptive.onnx": "9d6b3c413e8be68adbde1e3d44288913da0e5ba8e5172e1c88d44206f5f8807b",
+      "flat.mjb": "13a7c0a502d7f1ed21fb11d99577a5cad7cfa43e7d707049a779ba004174bdd7",
+      "meta.txt": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+      "g1_cpp_sim": "f7f6dbaf103b1f8731f3e31bce1c5c860675a05d14dc93d59022d6b0ea84ca74",
+      "libg1_controller.so": "5b7b4e33a9f237bdbc276c917215aea26a8047771b1de2c376d33a14dbdbc12d",
+      "mujoco_backend.cpp.o": "23e971c30f0260b9d765ddae225b6b3de6e91bad3a8d712d81e2063a51210be1",
+      "libmujoco.so.4.0.1": "0863b0c75c57512842e23f5ff6fd2d5f08b6451f17988edaaf7530a3a6e7cad1",
+      "libonnxruntime.so.1": "6c1585d1bbf45b0712ea4a21b705c5fcb4ba04ff2e30f1fbf81a49faf658638f",
+      "host_timing.cpp": "75081191b8eea7013c817d985b60393a0a7e1561fd6798af69885a9b65c688d2",
+      "host_timing.py": "ca4365f76c20a089f4f7cb5e4025f10580b01ac590f158b83aa6f26947835ab8",
+      "observer": "e8dc7865f05ce72d98c23a37227a51457519441407f50450ee65b09cb227a992"
+    },
+    "ort": "1.32.0",
+    "mujoco": "4.0.1"
+  },
+  "profiles": {
+    "clean": {
+      "virtual_native": {
+        "episodes": [
+          {
+            "ticks": 3000,
+            "first_tick": 0,
+            "unique_actions": 300,
+            "fall": false,
+            "stop": false
+          }
+        ],
+        "wake_late": {
+          "n": 3000,
+          "max": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "gt_2000": 0,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "source_to_first_rx": {
+          "n": 300,
+          "max": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "gt_2000": 0,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "age_at_rx_including_held": {
+          "n": 3000,
+          "max": 18000.0,
+          "p50": 8000.0,
+          "p95": 18000.0,
+          "p99": 18000.0,
+          "gt_2000": 2400,
+          "gt_20000": 0,
+          "gt_60000": 0
+        }
+      },
+      "virtual_max_xy_error_m": 4.998998992533643e-10,
+      "async_native": {
+        "episodes": [
+          {
+            "ticks": 3000,
+            "first_tick": 1,
+            "unique_actions": 300,
+            "fall": false,
+            "stop": false
+          },
+          {
+            "ticks": 3000,
+            "first_tick": 2,
+            "unique_actions": 300,
+            "fall": false,
+            "stop": false
+          }
+        ],
+        "wake_late": {
+          "n": 6000,
+          "max": 3476.0,
+          "p50": 89.0,
+          "p95": 146.0,
+          "p99": 309.0,
+          "gt_2000": 8,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "source_to_first_rx": {
+          "n": 600,
+          "max": 12050.0,
+          "p50": 2028.0,
+          "p95": 5995.0,
+          "p99": 8008.0,
+          "gt_2000": 475,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "age_at_rx_including_held": {
+          "n": 5997,
+          "max": 30020.0,
+          "p50": 12001.0,
+          "p95": 20075.0,
+          "p99": 22069.0,
+          "gt_2000": 5872,
+          "gt_20000": 777,
+          "gt_60000": 0
+        }
+      },
+      "async_observer": {
+        "episodes": [
+          {
+            "ticks": 3000,
+            "calls": 300,
+            "control_updates": 300,
+            "unique_applied": 300,
+            "unapplied_calls": 0,
+            "first_tick": 1,
+            "fall": false,
+            "stop": false
+          },
+          {
+            "ticks": 3000,
+            "calls": 300,
+            "control_updates": 300,
+            "unique_applied": 300,
+            "unapplied_calls": 0,
+            "first_tick": 2,
+            "fall": false,
+            "stop": false
+          }
+        ],
+        "ort_idle_50hz": {
+          "n": 600,
+          "max": 12031.078,
+          "p50": 1579.64,
+          "p95": 5318.076,
+          "p99": 8821.246,
+          "gt_2000": 182,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "ort_with_physics": {
+          "n": 600,
+          "max": 13342.292,
+          "p50": 1533.92,
+          "p95": 3279.125,
+          "p99": 6915.825,
+          "gt_2000": 152,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "wake_late": {
+          "n": 6000,
+          "max": 20789.0,
+          "p50": 90.0,
+          "p95": 161.0,
+          "p99": 855.0,
+          "gt_2000": 38,
+          "gt_20000": 1,
+          "gt_60000": 0
+        },
+        "tick_work": {
+          "n": 6000,
+          "max": 20737.0,
+          "p50": 141.0,
+          "p95": 321.0,
+          "p99": 982.0,
+          "gt_2000": 22,
+          "gt_20000": 1,
+          "gt_60000": 0
+        },
+        "policy_tick_to_ort_entry": {
+          "n": 600,
+          "max": 3507.0,
+          "p50": 65.0,
+          "p95": 213.0,
+          "p99": 377.0,
+          "gt_2000": 2,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "ort_return_to_first_write": {
+          "n": 600,
+          "max": 4635.0,
+          "p50": 636.0,
+          "p95": 1781.0,
+          "p99": 1946.0,
+          "gt_2000": 2,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "source_to_first_write": {
+          "n": 600,
+          "max": 13973.0,
+          "p50": 2018.0,
+          "p95": 4097.0,
+          "p99": 8066.0,
+          "gt_2000": 474,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "age_at_write_including_held": {
+          "n": 5997,
+          "max": 35997.0,
+          "p50": 11999.0,
+          "p95": 20080.0,
+          "p99": 23952.0,
+          "gt_2000": 5871,
+          "gt_20000": 754,
+          "gt_60000": 0
+        },
+        "ticks_to_adoption": {
+          "1": 452,
+          "2": 122,
+          "3": 16,
+          "4": 3,
+          "5": 2,
+          "6": 2,
+          "7": 2,
+          "9": 1
+        },
+        "ticks_to_motor_write": {
+          "1": 452,
+          "2": 122,
+          "3": 16,
+          "4": 3,
+          "5": 2,
+          "6": 2,
+          "7": 2,
+          "9": 1
+        }
+      }
+    },
+    "delay": {
+      "virtual_native": {
+        "episodes": [
+          {
+            "ticks": 3000,
+            "first_tick": 4,
+            "unique_actions": 300,
+            "fall": false,
+            "stop": false
+          }
+        ],
+        "wake_late": {
+          "n": 3000,
+          "max": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "gt_2000": 0,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "source_to_first_rx": {
+          "n": 300,
+          "max": 16000.0,
+          "p50": 16000.0,
+          "p95": 16000.0,
+          "p99": 16000.0,
+          "gt_2000": 300,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "age_at_rx_including_held": {
+          "n": 2996,
+          "max": 34000.0,
+          "p50": 24000.0,
+          "p95": 34000.0,
+          "p99": 34000.0,
+          "gt_2000": 2996,
+          "gt_20000": 2092,
+          "gt_60000": 0
+        }
+      },
+      "virtual_max_xy_error_m": 4.995999169921106e-10,
+      "async_native": {
+        "episodes": [
+          {
+            "ticks": 3000,
+            "first_tick": 5,
+            "unique_actions": 300,
+            "fall": false,
+            "stop": false
+          },
+          {
+            "ticks": 3000,
+            "first_tick": 7,
+            "unique_actions": 300,
+            "fall": false,
+            "stop": false
+          }
+        ],
+        "wake_late": {
+          "n": 6000,
+          "max": 3673.0,
+          "p50": 93.0,
+          "p95": 218.0,
+          "p99": 506.0,
+          "gt_2000": 8,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "source_to_first_rx": {
+          "n": 600,
+          "max": 28201.0,
+          "p50": 18022.0,
+          "p95": 22120.0,
+          "p99": 27957.0,
+          "gt_2000": 600,
+          "gt_20000": 113,
+          "gt_60000": 0
+        },
+        "age_at_rx_including_held": {
+          "n": 5988,
+          "max": 46021.0,
+          "p50": 28036.0,
+          "p95": 36133.0,
+          "p99": 40032.0,
+          "gt_2000": 5988,
+          "gt_20000": 5303,
+          "gt_60000": 0
+        }
+      },
+      "async_observer": {
+        "episodes": [
+          {
+            "ticks": 3000,
+            "calls": 300,
+            "control_updates": 300,
+            "unique_applied": 300,
+            "unapplied_calls": 0,
+            "first_tick": 5,
+            "fall": false,
+            "stop": false
+          },
+          {
+            "ticks": 3000,
+            "calls": 300,
+            "control_updates": 300,
+            "unique_applied": 300,
+            "unapplied_calls": 0,
+            "first_tick": 5,
+            "fall": false,
+            "stop": false
+          }
+        ],
+        "ort_idle_50hz": {
+          "n": 600,
+          "max": 11675.157,
+          "p50": 1437.527,
+          "p95": 5065.957,
+          "p99": 8663.273,
+          "gt_2000": 113,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "ort_with_physics": {
+          "n": 600,
+          "max": 11094.715,
+          "p50": 1410.764,
+          "p95": 5468.518,
+          "p99": 10006.238,
+          "gt_2000": 126,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "wake_late": {
+          "n": 6000,
+          "max": 1980.0,
+          "p50": 87.0,
+          "p95": 192.0,
+          "p99": 413.0,
+          "gt_2000": 0,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "tick_work": {
+          "n": 6000,
+          "max": 3563.0,
+          "p50": 134.0,
+          "p95": 572.0,
+          "p99": 1453.0,
+          "gt_2000": 22,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "policy_tick_to_ort_entry": {
+          "n": 600,
+          "max": 662.0,
+          "p50": 63.0,
+          "p95": 214.0,
+          "p99": 423.0,
+          "gt_2000": 0,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "ort_return_to_first_write": {
+          "n": 600,
+          "max": 10346.0,
+          "p50": 8621.0,
+          "p95": 9729.0,
+          "p99": 9974.0,
+          "gt_2000": 600,
+          "gt_20000": 0,
+          "gt_60000": 0
+        },
+        "source_to_first_write": {
+          "n": 600,
+          "max": 28155.0,
+          "p50": 18012.0,
+          "p95": 22030.0,
+          "p99": 28013.0,
+          "gt_2000": 600,
+          "gt_20000": 102,
+          "gt_60000": 0
+        },
+        "age_at_write_including_held": {
+          "n": 5990,
+          "max": 46077.0,
+          "p50": 28034.0,
+          "p95": 36063.0,
+          "p99": 40015.0,
+          "gt_2000": 5990,
+          "gt_20000": 5303,
+          "gt_60000": 0
+        },
+        "ticks_to_adoption": {
+          "1": 463,
+          "2": 78,
+          "3": 33,
+          "4": 15,
+          "5": 4,
+          "6": 7
+        },
+        "ticks_to_motor_write": {
+          "5": 463,
+          "6": 78,
+          "7": 33,
+          "8": 15,
+          "9": 4,
+          "10": 7
+        }
+      }
+    }
+  },
+  "synthetic_fault": {
+    "injected_wait_us": 75000,
+    "inference_seq": 6,
+    "stop_tick": 70,
+    "age_of_action_5_before_step_us": 59996.0,
+    "age_of_action_5_after_step_us": 60011.0,
+    "stall_elapsed_at_stop_us": 39961.0,
+    "damping_verified": true
+  }
+}

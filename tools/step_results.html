@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双沟落脚复盘 · SuperMimic G1</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#f6f6f2,#151918);--ink:light-dark(#142924,#eff6f3);--muted:light-dark(#52655f,#a3b4af);--rule:light-dark(#ccd5d0,#3c4e48);--bank:light-dark(#dce5e0,#283c35);--l:light-dark(#006b60,#63d3be);--r:light-dark(#4c50b5,#b1b2ff);--wall:light-dark(#a53f09,#ffab7e)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1020px;margin:auto;padding:2.4rem clamp(14px,5vw,54px)}
+header,.row,.controls,.rail,.legend{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+header{align-items:end}h1,h2,p{margin:0}h1{font-size:clamp(1.8rem,4.3vw,2.6rem);letter-spacing:-.04em}h2{font-size:1.06rem;font-weight:600}
+small,.sub,footer,.legend,details{font-size:.87rem;color:var(--muted)}.cap{font-size:.78rem;letter-spacing:.15em;color:var(--l);font-weight:600}
+.controls{margin:1.35rem 0 .85rem;display:grid;grid-template-columns:1.1fr 1fr .65fr;gap:.8rem}
+label{display:grid;gap:.3rem;font-size:.84rem;color:var(--muted)}
+select,button{background:var(--paper);color:var(--ink);border:1px solid var(--rule);font:inherit;border-radius:7px;padding:.55rem .8rem;min-height:44px;max-width:100%}
+select{font-size:1rem}button{cursor:pointer}button:hover{border-color:var(--l)}
+.rail{gap:.7rem;padding:1.1rem 0 .3rem}.rail label{flex:1;min-width:140px}.rail output{min-width:5.6rem;font-size:1.16rem;font-weight:600;text-align:right}
+input{width:100%;accent-color:var(--l);margin:0;cursor:ew-resize}
+.legend{justify-content:flex-start;gap:.8rem;margin:.3rem 0 .65rem}.left,.ok{color:var(--l)}.right{color:var(--r)}.warn{color:var(--wall)}
+article{padding:.85rem 0 .55rem;border-top:1px solid var(--rule)}article .row{gap:.2rem 1rem}.status{font-weight:600}
+canvas{display:block;width:100%;height:93px}footer{margin:1rem 0;border-top:1px solid var(--rule);padding-top:1rem}
+summary{cursor:pointer;color:var(--ink);padding:.45rem 0}details p{max-width:55em}
+@media(max-width:620px){main{padding-top:1rem}.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:1/-1}.rail label{order:4;flex-basis:100%}.rail{justify-content:start}.rail output{margin-left:auto}header,.legend{gap:.4rem .8rem}article .row .sub{flex-basis:100%}}
+</style></head>
+<body><main id="step-review">
+<header><div><div class="cap">SUPERMIMIC　/　G1　·　SIL</div><h1>双沟落脚复盘</h1></div>
+<p class="sub">5 条新路线　·　两个种子　·　90 场仿真</p></header>
+<div class="controls">
+<label>双沟宽度（mm）<select id="course"></select></label>
+<label>感知与执行链路<select id="profile"><option value="clean">标准</option><option value="combined">延迟与执行器扰动</option><option value="noise">叠加噪声与遮挡</option></select></label>
+<label>训练种子<select id="seed"><option value="s1">S1</option><option value="s2" selected>S2</option></select></label>
+</div>
+<p id="context" class="sub" aria-live="polite"></p>
+<div class="rail"><button type="button" id="play">播放</button><label>同步时间<input id="clock" type="range" min="1" max="350" value="213" step="1"></label>
+<output id="time" for="clock"></output><button type="button" id="jump">首次触壁</button></div>
+<div class="legend"><span class="left">● 左脚</span><span class="right">◆ 右脚</span><span class="warn">▲ 首次触壁位置</span><span>轨迹保留最近 400 ms</span></div>
+<section id="tracks" aria-label="三种策略的脚位记录"></section>
+<footer>每行上方显示整场结果，图下显示当前帧。横轴为前进距离，纵向放大展示足底高度。<details><summary>数据口径和局限</summary>
+<p>足部标记取踝关节的水平位置与脚底高度代理，按 20 ms 抽样，触壁时长按 2 ms 原始记录累计。三角标记取首次触壁时相应踝关节的横坐标。提前结束的轨迹保留末帧。纵向超出显示范围时标记停在画面边缘。无碰通过需要完成全程、满足速度与位移要求，双脚均无触壁和触底。</p>
+<p>延迟与执行器扰动包含传感和执行各 8 ms 延迟、回差、摩擦和力矩滞后。噪声与遮挡在此基础上加入估计噪声、测距缺测和局部遮挡。全部数据来自软件在环，尚无目标机器人实测。</p>
+</details></footer>
+</main>
+<script>
+(()=>{
+const data=/*DATA*/null;
+const root=document.getElementById('step-review'), by=id=>root.querySelector('#'+id);
+const course=by('course'), profile=by('profile'), seed=by('seed'), clock=by('clock');
+const sets=Object.keys(data.courses);
+for (const [i,k] of sets.entries()){
+ const g=data.courses[k].gaps; course.add(new Option('路线 '+(i+1)+'　'+g.map(a=>a[1]-a[0]).join('  /  '),k));
+}
+course.value=sets[3];
+const arms=['base','lift','step'], titles=['原策略','相位抬脚','抬脚与落点修正'];
+const parts=arms.map((a,k)=>{
+ const block=document.createElement('article');
+ block.innerHTML='<div class="row"><h2>'+titles[k]+'</h2><div class="status"></div><div class="sub"></div></div><canvas role="img"></canvas><p class="sub"></p>';
+ by('tracks').append(block);
+ return {title:titles[k],status:block.querySelector('.status'),total:block.querySelector('.sub'),canvas:block.querySelector('canvas'),foot:block.querySelector('p')};
+});
+let active=[], gaps=[], first=null, playing=false, start=0, frameId=0;
+function draw(item,r,idx){
+ const el=item.canvas,dpr=window.devicePixelRatio||1,w=el.clientWidth,h=el.clientHeight;
+ el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);
+ const ctx=el.getContext('2d');ctx.scale(dpr,dpr);
+ const color=name=>{el.style.color='var(--'+name+')';return getComputedStyle(el).color};
+ const x=mm=>8+(mm+400)*(w-16)/6900,y=mm=>Math.min(79,Math.max(9,59-mm*.30));
+ const [a,b,c,d]=r.mm[idx];
+ ctx.fillStyle=color('bank');
+ for(const [i,j] of [[-400,gaps[0][0]],[gaps[0][1],gaps[1][0]],[gaps[1][1],6500]])ctx.fillRect(x(i),59,x(j)-x(i),10);
+ ctx.fillStyle=color('muted');ctx.font='12px system-ui';ctx.textAlign='center';
+ for(let i=0;i<=6;i+=w<440?2:1)ctx.fillText(i+' m',x(i*1000),86);
+ for(let j=0;j<2;j++){
+  ctx.lineWidth=2;ctx.strokeStyle=ctx.fillStyle=color(j?'r':'l');ctx.beginPath();
+  for(let t=Math.max(0,idx-20);t<=idx;t++)ctx.lineTo(x(r.mm[t][j*2]),y(r.mm[t][j*2+1]));
+  ctx.stroke();ctx.beginPath();const px=x(j?c:a),py=y(j?d:b);
+  if(j){ctx.moveTo(px,py-6);ctx.lineTo(px+6,py);ctx.lineTo(px,py+6);ctx.lineTo(px-6,py);ctx.closePath()}else ctx.arc(px,py,5,0,Math.PI*2);
+  ctx.fill();
+ }
+ if(r.first!==null && idx>=Math.ceil(r.first/20)-1){
+  for(const hit of r.impact){
+   const px=x(hit);
+   ctx.fillStyle=color('wall');ctx.beginPath();ctx.moveTo(px,61);ctx.lineTo(px-5,71);ctx.lineTo(px+5,71);ctx.fill();
+  }
+ }
+ const ended=Number(clock.value)*20>=r.ticks*2;
+ item.foot.textContent=(ended?'已结束　':'')+'足底高度　左 '+b+' / 右 '+d+' mm　·　累计触壁 '+r.wall[idx]+' ms';
+ el.setAttribute('aria-label',item.title+'，左脚前进 '+a+' 毫米，右脚前进 '+c+' 毫米，'+item.foot.textContent);
+}
+function render(){
+ const i=Number(clock.value)-1;
+ by('time').textContent=((i+1)*.02).toFixed(2)+' s';
+ active.forEach((r,j)=>draw(parts[j],r,Math.min(i,r.mm.length-1)));
+}
+function pause(){playing=false;cancelAnimationFrame(frameId);by('play').textContent='播放'}
+function refresh(){
+ pause();
+ const rec=data.courses[course.value];gaps=rec.gaps;
+ by('context').textContent='指令速度 '+rec.speed+' cm/s　·　第一沟起点 '+(gaps[0][0]/1000).toFixed(3)+' m　·　平台长 1.40 m';
+ active=arms.map(a=>data.runs[[course.value,profile.value,a+'_'+seed.value].join('|')]);
+ first=Math.min(...active.map(r=>r.first??Infinity));by('jump').disabled=!Number.isFinite(first);
+ for(const [i,r] of active.entries()){
+  const item=parts[i];
+  item.status.textContent=r.clean?'无碰通过':r.passed?'碰撞后通过':r.fall?'跌倒':r.stop?'停止':'未达标';
+  item.status.className='status '+(r.clean?'ok':r.passed?'warn':'');
+  item.total.textContent='终点 '+r.end.toFixed(2)+' m　·　触壁 '+r.wall.at(-1)+' ms　·　'+(r.ticks*.002).toFixed(2)+' s';
+ }
+ render();
+}
+function play(t){
+ if(!playing)return;
+ clock.value=String(Math.min(350,1+Math.floor((t-start)/20)));render();
+ if(Number(clock.value)>=350)pause();else frameId=requestAnimationFrame(play);
+}
+by('play').onclick=()=>{if(playing){pause();return}if(clock.value==='350')clock.value='1';playing=true;start=performance.now()-(Number(clock.value)-1)*20;by('play').textContent='暂停';frameId=requestAnimationFrame(play)};
+by('jump').onclick=()=>{pause();clock.value=String(Math.ceil(first/20));render()};
+for(const pick of [course,profile,seed])pick.onchange=refresh;
+clock.oninput=()=>{pause();render()};
+refresh();
+new ResizeObserver(render).observe(by('tracks'));matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+})();
+</script></body></html>

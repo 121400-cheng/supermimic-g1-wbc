@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "physics_hz": 500,
+  "environments": 65,
+  "partial_resets": 17,
+  "delays_ms": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "training_codes": 64,
+  "sil_probe": [
+    2.0,
+    0.0025,
+    4.0
+  ],
+  "sources": {
+    "cpp_deploy/tests/servo_replay.cpp": "b9ba1dcb8dd42ac873b816bd878bd14114c72f737a942cbe96cb923b87a412aa",
+    "cpp_deploy/include/drive_stress.hpp": "144f18ec56ea95b52b462157fbff816171c111ba634e8f18687693b4874483f6",
+    "cpp_deploy/include/servo_stress.hpp": "80599b5cef73e154cfc2397113c79fe8cc5a0e3c16eb25ad37865245830dde56",
+    "servo_training.py": "ec08305fad7acfa33ebf5ffe65102c1b2f3bd79d5377a0385ad7a1944cc4f484",
+    "deployment_timing.py": "be0eefbd7811dbc4fa28258566a6cbe85d2f0c0e59da944b6cd7ba5adc583af2"
+  },
+  "joint_ticks": 113100,
+  "saturated": 22729,
+  "max_abs_error": {
+    "reference_rad": 9.346008322808075e-08,
+    "motor_nm": 3.857860475875441e-05,
+    "passive_nm": 5.3019578505342224e-08
+  }
+}

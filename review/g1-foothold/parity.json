@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "sources": {
+    "ascent_training.py": "299abf495d0ef0aa73c4b7fd6469a35eb8a0d88d05fa7b47c237c57bd5fbf8cd",
+    "perceptive_wbc.py": "b1d1cbc0f53d849981eada896065f28dfed32bc4bec34d5158c590ee69c2fdaf",
+    "foothold_training.py": "71dac5ba0478a7339ef29f73e6423d000a6e9a5a3222b35d718b1c8a0c0e12ce",
+    "tools/check_foothold.py": "5951ca2ca5f4a8e6261ecf35b6c40460921f9dc3b690a33d533fbf0ae161b3ad"
+  },
+  "legacy": {
+    "probe_rays": 1008,
+    "over_gap": 112,
+    "missing": 112,
+    "gap_retained": 0
+  },
+  "study": {
+    "probe_rays": 1008,
+    "over_gap": 112,
+    "missing": 0,
+    "gap_retained": 112,
+    "history": {
+      "samples": 5760,
+      "positive_slots": 128376
+    },
+    "cpp_replay": [
+      {
+        "width_m": 0.18,
+        "model": "1ca1de8259b06efeaf72e9e89fd35b90ce449bc3bca0ac22d84f1115212bd725",
+        "csv": "37b38c4565c2e79b6e0978223e18114502c3c51a17704caa07d01794e9fc9289",
+        "pose": "d25b417162ef90093d2aaba2a0a3e3284a6a470306c1660054fa044427ae4d5d",
+        "trace": "3f38b7a169e60934c072f6c4510a3473ddb0aa02026e51beb19b2655a8bac0c9",
+        "frames": 350,
+        "rays": 22050,
+        "missing": 0,
+        "max_error_m": 1.1734664440155029e-07,
+        "above_1mm": 0,
+        "deep_rays": 1920,
+        "contacts": {
+          "poses": 1167,
+          "wall_feet": 129,
+          "loaded_feet": 870,
+          "max_error": {
+            "wall": 0.0,
+            "normal_n": 4.263256414560601e-14,
+            "support_m": 1.7763568394002505e-15
+          }
+        }
+      },
+      {
+        "width_m": 0.26,
+        "model": "1ca1de8259b06efeaf72e9e89fd35b90ce449bc3bca0ac22d84f1115212bd725",
+        "csv": "72c4005b17d93146e8118d55565d79014850701bfffa168974182ccc77dae56e",
+        "pose": "8449c57abc51c20a617e7113df5dca3ff4a9c19d1a79180d354f30a16e9a8dec",
+        "trace": "9f94df3de154ac8b88e746520e1a3ab4c9aba7bc29f993f21174353f402bcd8d",
+        "frames": 139,
+        "rays": 8757,
+        "missing": 7,
+        "max_error_m": 1.0799999237060547,
+        "above_1mm": 19,
+        "deep_rays": 1363,
+        "contacts": {
+          "poses": 462,
+          "wall_feet": 120,
+          "loaded_feet": 254,
+          "max_error": {
+            "wall": 0.0,
+            "normal_n": 2.842170943040401e-14,
+            "support_m": 3.3306690738754696e-16
+          }
+        }
+      }
+    ]
+  },
+  "isolated": {
+    "probe_rays": 1008,
+    "over_gap": 112,
+    "missing": 0,
+    "gap_retained": 112,
+    "history": {
+      "samples": 5760,
+      "positive_slots": 128373
+    },
+    "cpp_replay": [
+      {
+        "width_m": 0.18,
+        "model": "1ca1de8259b06efeaf72e9e89fd35b90ce449bc3bca0ac22d84f1115212bd725",
+        "csv": "37b38c4565c2e79b6e0978223e18114502c3c51a17704caa07d01794e9fc9289",
+        "pose": "d25b417162ef90093d2aaba2a0a3e3284a6a470306c1660054fa044427ae4d5d",
+        "trace": "3f38b7a169e60934c072f6c4510a3473ddb0aa02026e51beb19b2655a8bac0c9",
+        "frames": 350,
+        "rays": 22050,
+        "missing": 0,
+        "max_error_m": 1.1734664440155029e-07,
+        "above_1mm": 0,
+        "deep_rays": 1920,
+        "contacts": {
+          "poses": 1167,
+          "wall_feet": 129,
+          "loaded_feet": 870,
+          "max_error": {
+            "wall": 0.0,
+            "normal_n": 5.684341886080802e-14,
+            "support_m": 2.6645352591003757e-15
+          }
+        }
+      },
+      {
+        "width_m": 0.26,
+        "model": "1ca1de8259b06efeaf72e9e89fd35b90ce449bc3bca0ac22d84f1115212bd725",
+        "csv": "72c4005b17d93146e8118d55565d79014850701bfffa168974182ccc77dae56e",
+        "pose": "8449c57abc51c20a617e7113df5dca3ff4a9c19d1a79180d354f30a16e9a8dec",
+        "trace": "9f94df3de154ac8b88e746520e1a3ab4c9aba7bc29f993f21174353f402bcd8d",
+        "frames": 139,
+        "rays": 8757,
+        "missing": 0,
+        "max_error_m": 1.1734664440155029e-07,
+        "above_1mm": 0,
+        "deep_rays": 1363,
+        "contacts": {
+          "poses": 462,
+          "wall_feet": 120,
+          "loaded_feet": 254,
+          "max_error": {
+            "wall": 0.0,
+            "normal_n": 5.684341886080802e-14,
+            "support_m": 4.440892098500626e-16
+          }
+        }
+      }
+    ]
+  }
+}

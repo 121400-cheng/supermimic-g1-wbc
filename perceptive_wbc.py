@@ -1,25 +1,21 @@
-"""Perceptive Height-Scan Whole-Body Controller for Unitree G1 (15cm Architectural Stairs & Gaps).
+"""Perceptive height-scan whole-body controller for Unitree G1 in simulation.
 
-Upgrades the blind `Unified Flagship` controller with a yaw-aligned `9x7 = 63` ray
-egocentric terrain elevation scan (matching Livox Mid-360 / depth-camera local height maps):
-- Residual architecture (`PerceptiveResidualLoco4DActor`): warm-starts `obs_normalizer`,
-  `velocity` encoder, and `decoder` from `unified_flagship_g1`, adding a zero-initialized
-  `scan_encoder` (`63 + 4 -> 256 -> 128 -> latent_dim`) so iteration 0 starts with a
-  working locomotion gait and zero catastrophic forgetting on flat ground.
-- Real 3D physics GPU PPO in `mjlab` Warp (`512` parallel envs) across mixed terrains:
-  15% flat, 30% ascending 8-16cm stairs, 20% descending 8-16cm stairs, 35% 16-32cm
-  bottomless stepping-stone gaps, with realistic LiDAR noise (`+/-1.5cm` + 2% dropout),
-  `0-32ms` bus-latency DR, sagittal mirror symmetry regularization on `(hist, cmd, h_scan)`,
-  and flat-ground behavior anchoring.
-- Exports a single flat-input ONNX (`obs: [1, 997]` -> `actions: [1, 29]`) compatible with
-  both `OnnxG1DeployHarness` and the C++20 500Hz/50Hz real-time deployment runtime.
+The frozen Flagship policy supplies a bounded 4D-command latent. Two zero-initialized
+heads predict latent and action residuals from 63 simulated heights, four commands
+and the most recent 93 proprioceptive values. PPO and the 997-to-29 ONNX adapter
+share their deterministic forward in loco4d_policy.py.
+
+The terrain generator requests 10% flat ground, 50% ascending stairs, 20% descending
+stairs and 20% stepping stones. Training adds Gaussian scan noise (1.5 cm standard
+deviation), 2% point dropout and 0, 20 or 40 ms of action delay.
+New training scans only terrain. Use --legacy-scan-groups for the old training mask.
 """
 
 from __future__ import annotations
 
 import argparse
 import copy
-import glob
+import hashlib
 import json
 import math
 import os
@@ -34,8 +30,9 @@ import numpy as np
 import torch
 import torch.nn as nn
 from mjlab.envs import ManagerBasedRlEnv
+from mjlab.managers.event_manager import EventTermCfg
 from mjlab.rl.exporter_utils import attach_metadata_to_onnx, get_base_metadata
-from mjlab.sensor import GridPatternCfg, ObjRef, RayCastSensorCfg
+from mjlab.sensor import ContactMatch, ContactSensorCfg, GridPatternCfg, ObjRef, RayCastSensorCfg
 from mjlab.tasks.registry import load_env_cfg
 from mjlab.utils.lab_api.math import quat_apply_inverse
 
@@ -43,6 +40,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 import supermimic.tasks  # noqa: F401
+from loco4d_policy import (PerceptiveDeployOnnx, add_fallback, compute_terrain_gate,
+                           load_perceptive_state, perceptive_mean_action)
 from loco4d_wbc import Loco4DMultiEncoderAE, make_loco4d_task_specs
 from mujoco_deploy_utils import (
   G1_ANKLE_SOLE_OFFSET,
@@ -54,6 +53,12 @@ from mujoco_deploy_utils import (
   build_deploy_scene,
   save_split_screen_gif,
 )
+from rollout_boundary import advance_history, compute_gae, delayed_action
+from perception_training import CausalScan, FootSupport, valid_rays
+import ascent_training as ascent
+import foothold_training as footholds
+import deployment_timing
+from ppo_checkpoint import load_checkpoint, save_checkpoint
 from sim2real_hardening_opt2 import (
   CMD4D_MIRROR_SIGN,
   MIRROR_PERM_29,
@@ -64,7 +69,6 @@ from sim2real_hardening_opt2 import (
 from wbc_core import (
   SmoothTwinCritic,
   charbonnier_penalty,
-  clamp_norm_obs,
   safe_yaw_quat,
   sanitize_and_clip_grads_,
 )
@@ -90,12 +94,6 @@ def distances_to_height_scan(distances: torch.Tensor, max_dist: float = 3.5) -> 
   return h.clamp(-0.60, 0.50)
 
 
-def compute_terrain_gate(h_scan: torch.Tensor) -> torch.Tensor:
-  """Smooth gate in [0, 1]: strictly 0 on flat ground (|h| <= 3cm), 1 on stairs/gaps (|h| >= 7cm)."""
-  max_dev = h_scan.abs().amax(dim=-1, keepdim=True)
-  return ((max_dev - 0.03) / 0.04).clamp(0.0, 1.0)
-
-
 class PerceptiveResidualLoco4DActor(nn.Module):
   """Frozen Flagship 4D backbone + terrain-gated residual height-scan adapter (latent + action)."""
 
@@ -105,7 +103,7 @@ class PerceptiveResidualLoco4DActor(nn.Module):
     self.scan_dim = scan_dim
     self.latent_dim = int(base_actor.latent_dim)
 
-    # Compact ~250K-param perceptive adapter conditioned on [h_scan(63), cmd_4d(4), curr_proprio(93)]
+    # The default trunk and two heads contain 103,229 parameters.
     self.scan_trunk = nn.Sequential(
       nn.Linear(scan_dim + 4 + 93, 256),
       nn.LayerNorm(256),
@@ -133,17 +131,7 @@ class PerceptiveResidualLoco4DActor(nn.Module):
   def mean_action(
     self, hist: torch.Tensor, cmd_4d: torch.Tensor, h_scan: torch.Tensor
   ) -> torch.Tensor:
-    b = self.base
-    hist_n = clamp_norm_obs(b.obs_normalizer(hist))
-    hist_flat = hist_n.flatten(start_dim=1)
-    curr_n = hist_n[:, -1, :]  # [B, 93] latest normalized proprioception
-
-    z_base = b.encode_cmd4d(cmd_4d, hist_flat)
-    gate = compute_terrain_gate(h_scan)
-    feat = self.scan_trunk(torch.cat([h_scan, cmd_4d, curr_n], dim=-1))
-    delta_z = gate * self.delta_z_head(feat)
-    delta_act = gate * (2.5 * torch.tanh(self.delta_act_head(feat)))
-    return b.decoder(torch.cat([z_base + delta_z, hist_flat], dim=-1)) + delta_act
+    return perceptive_mean_action(self.base, self, hist, cmd_4d, h_scan)
 
   def act_dist(
     self, hist: torch.Tensor, cmd_4d: torch.Tensor, h_scan: torch.Tensor
@@ -163,63 +151,66 @@ class PerceptiveResidualLoco4DActor(nn.Module):
     return ((act_from_m - act_target) ** 2).mean()
 
 
-class PerceptiveDeployOnnx(nn.Module):
-  """Flat-input ONNX graph: cat([term_major_history(930), cmd_4d(4), h_scan(63)]) -> actions(29)."""
+def _reset_upright(env: ManagerBasedRlEnv, env_ids: torch.Tensor, straight: bool = False) -> None:
+  """Place reset rows upright before mjlab refreshes sensors and observation history."""
+  if env_ids.numel() == 0:
+    return
+  robot = env.scene["robot"]
+  terr = env.scene.terrain
+  k = env_ids.numel()
+  rows = torch.randint(0, terr.terrain_origins.shape[0], (k,), device=env.device)
+  cols = terr.terrain_types[env_ids]
+  terr.terrain_levels[env_ids] = rows
+  origins = terr.terrain_origins[rows, cols]
+  env.scene.env_origins[env_ids] = origins
 
-  def __init__(self, actor: PerceptiveResidualLoco4DActor, term_widths: list[int]):
-    super().__init__()
-    self.obs_normalizer = copy.deepcopy(actor.base.obs_normalizer)
-    self.loco4d_encoder = copy.deepcopy(actor.base.loco4d_encoder)
-    self.scan_trunk = copy.deepcopy(actor.scan_trunk)
-    self.delta_z_head = copy.deepcopy(actor.delta_z_head)
-    self.delta_act_head = copy.deepcopy(actor.delta_act_head)
-    self.decoder = copy.deepcopy(actor.base.decoder)
-    self.register_buffer("cmd_offset", actor.base.cmd_offset.clone())
-    self.register_buffer("cmd_scale", actor.base.cmd_scale.clone())
-    self.term_widths = list(term_widths)
-    self.history_len = 10
-    self.obs_dim = sum(self.term_widths)
-    self.hist_flat_dim = self.history_len * self.obs_dim
-
-  def forward(self, obs: torch.Tensor) -> torch.Tensor:
-    bsz = obs.shape[0]
-    hist_tm = obs[:, : self.hist_flat_dim]
-    cmd_4d = obs[:, self.hist_flat_dim : self.hist_flat_dim + 4]
-    h_scan = obs[:, self.hist_flat_dim + 4 : self.hist_flat_dim + 4 + SCAN_NUM_RAYS]
-
-    chunks = []
-    off = 0
-    for w in self.term_widths:
-      span = self.history_len * w
-      chunks.append(hist_tm[:, off : off + span].view(bsz, self.history_len, w))
-      off += span
-    hist = torch.cat(chunks, dim=-1)  # [B, 10, 93]
-
-    hist_n = clamp_norm_obs(self.obs_normalizer(hist))
-    hist_flat = hist_n.flatten(start_dim=1)
-    curr_n = hist_n[:, -1, :]
-
-    cmd_n = (cmd_4d - self.cmd_offset) / self.cmd_scale
-    z_base = self.loco4d_encoder(torch.cat([cmd_n, hist_flat], dim=-1))
-    gate = compute_terrain_gate(h_scan)
-    feat = self.scan_trunk(torch.cat([h_scan, cmd_4d, curr_n], dim=-1))
-    delta_z = gate * self.delta_z_head(feat)
-    delta_act = gate * (2.5 * torch.tanh(self.delta_act_head(feat)))
-    return self.decoder(torch.cat([z_base + delta_z, hist_flat], dim=-1)) + delta_act
+  root = robot.data.default_root_state[env_ids].clone()
+  root[:, :2] = origins[:, :2] + (torch.rand(k, 2, device=env.device) - 0.5) * 0.30
+  root[:, 2] = origins[:, 2] + 0.765
+  yaw = (torch.rand(k, device=env.device) * 2.0 - 1.0) * math.pi
+  if straight:
+    root[:, 0] = origins[:, 0] + torch.empty(k, device=env.device).uniform_(-.24, .24)
+    root[:, 1] = origins[:, 1] + torch.empty(k, device=env.device).uniform_(-.04, .04)
+    root[:, 2] = origins[:, 2] + .76
+    yaw.mul_(.015)
+  root[:, 3] = torch.cos(0.5 * yaw)
+  root[:, 4:6] = 0.0
+  root[:, 6] = torch.sin(0.5 * yaw)
+  root[:, 7:] = 0.0
+  robot.write_root_state_to_sim(root, env_ids=env_ids)
+  robot.write_joint_state_to_sim(
+    robot.data.default_joint_pos[env_ids].clone(),
+    torch.zeros_like(robot.data.default_joint_vel[env_ids]),
+    env_ids=env_ids,
+  )
 
 
-def create_perceptive_terrain_env(motions_glob: str, num_envs: int, device: str) -> ManagerBasedRlEnv:
+def create_perceptive_terrain_env(
+  motions_glob: str, num_envs: int, device: str, *, legacy_scan_groups: bool = False,
+  foot_contacts: bool = False, seed: int | None = None, balanced_tiles: bool = False,
+  strict_solver: bool = False, straight: bool = False, transport: str | None = None,
+  foothold: bool = False, isolate_decks: bool = False,
+) -> ManagerBasedRlEnv:
   """Build GPU `mjlab` Warp environment with 15cm stairs, 32cm gaps & 9x7 RayCastSensor."""
-  npzs = sorted(glob.glob(motions_glob))
-  if not npzs:
-    npzs = sorted(glob.glob("../motions/multi/*.npz"))
-  assert npzs, f"No motion npz files found for pattern {motions_glob}"
-
+  del motions_glob  # Kept for compatibility with previous launch scripts.
   cfg = load_env_cfg("SuperMimic-MaxCoord-G1")
-  cfg.commands["motion"].motion_file = npzs[0]
+  if not hasattr(cfg, "auto_reset"):
+    raise RuntimeError("Perceptive PPO requires mjlab with manual environment reset support.")
+  # A tracking MotionCommand writes simulated qpos/qvel whenever its clip wraps.
+  # Free locomotion supplies its own commands, critic features and rewards.
+  cfg.commands = {}
+  cfg.observations = {"actor": cfg.observations["actor"]}
+  cfg.rewards = {}
+  cfg.events["perceptive_upright"] = EventTermCfg(func=_reset_upright, mode="reset", params={"straight":straight})
+  cfg.auto_reset = False
+  if strict_solver:
+    cfg.sim.mujoco.iterations = max(cfg.sim.mujoco.iterations, 24)
+    cfg.sim.mujoco.ls_iterations = max(cfg.sim.mujoco.ls_iterations, 40)
+  if seed is not None:
+    cfg.seed = seed
   cfg.scene.num_envs = num_envs
   cfg.episode_length_s = 16.0
-  # Disable motion-tracking terminations so robot can walk freely across stairs & gaps
+  # Evaluate falls from refreshed post-step kinematics before manually resetting.
   cfg.terminations = {"time_out": cfg.terminations["time_out"]}
 
   cfg.scene.terrain = mt.TerrainEntityCfg(
@@ -229,7 +220,8 @@ def create_perceptive_terrain_env(motions_glob: str, num_envs: int, device: str)
       border_width=2.0,
       num_rows=4,
       num_cols=5,
-      curriculum=False,
+      seed=seed,
+      curriculum=balanced_tiles,
       sub_terrains={
         "flat": mt.BoxFlatTerrainCfg(proportion=0.10),
         "stairs_up": mt.BoxInvertedPyramidStairsTerrainCfg(
@@ -261,6 +253,20 @@ def create_perceptive_terrain_env(motions_glob: str, num_envs: int, device: str)
     ),
   )
 
+  if straight:
+    cfg.sim.mujoco.timestep = .002
+    cfg.decimation = 10
+    cfg.episode_length_s = 7.0
+    boxes = footholds.isolated_boxes if isolate_decks else footholds.course_boxes
+    cfg.scene.terrain = (ascent.terrain(seed, boxes=boxes, weights=footholds.WEIGHTS, isolate_decks=isolate_decks)
+                         if foothold else ascent.terrain(seed))
+  if transport:
+    # The C++ SIL scene integrates a torque command using MuJoCo Euler.
+    # The training actuator is still mjlab's position servo.
+    cfg.sim.mujoco.integrator = "euler"
+    cfg.sim.mujoco.iterations = 100
+    cfg.sim.mujoco.ls_iterations = 50
+    deployment_timing.configure_transport(cfg, transport)
   scan_cfg = RayCastSensorCfg(
     name="height_scan",
     frame=ObjRef(type="body", name="pelvis", entity="robot"),
@@ -268,9 +274,23 @@ def create_perceptive_terrain_env(motions_glob: str, num_envs: int, device: str)
     ray_alignment="yaw",
     max_distance=4.0,
     exclude_parent_body=True,
-    include_geom_groups=(0, 2),
+    # The deployed rays see terrain (0). Group 2 includes the robot's own visual meshes.
+    include_geom_groups=(0, 2) if legacy_scan_groups else (0,),
   )
   cfg.scene.sensors = tuple(cfg.scene.sensors) + (scan_cfg,)
+  if foot_contacts:
+    cfg.scene.sensors += (ContactSensorCfg(
+      name="foot_load",
+      primary=ContactMatch(
+        mode="subtree", pattern=r"^(left_ankle_roll_link|right_ankle_roll_link)$", entity="robot",
+      ),
+      secondary=ContactMatch(mode="body", pattern="terrain"),
+      fields=("found", "force"), reduce="netforce", num_slots=1,
+    ),)
+  if foothold:
+    if not (straight and foot_contacts and transport == "tick"):
+      raise ValueError("Foothold training requires 500 Hz straight courses with contact sensors")
+    cfg.scene.sensors += (footholds.sensor_config(),)
   return ManagerBasedRlEnv(cfg=cfg, device=device)
 
 
@@ -440,6 +460,17 @@ def compute_perceptive_reward_and_done(
   return rew, terminated
 
 
+def _critic_obs(robot, obs93, cmd_4d, h_scan, la_idx, ra_idx):
+  """Same 165 input features at rollout, timeout and rollout-end bootstraps."""
+  bp = robot.data.body_link_pos_w
+  root_z = robot.data.root_link_pos_w[:, 2]
+  z_sl = bp[:, la_idx, 2] - G1_ANKLE_SOLE_OFFSET - root_z
+  z_sr = bp[:, ra_idx, 2] - G1_ANKLE_SOLE_OFFSET - root_z
+  return torch.cat(
+    [obs93, robot.data.root_link_lin_vel_w, cmd_4d, h_scan, z_sl[:, None], z_sr[:, None]], dim=-1
+  )
+
+
 def build_base_flagship_actor(ckpt_dir: Path, device: str) -> Loco4DMultiEncoderAE:
   """Reconstruct `Loco4DMultiEncoderAE` matching `unified_flagship_g1` checkpoint."""
   from supermimic.tasks.task_spec import TaskSpec
@@ -465,7 +496,40 @@ def build_base_flagship_actor(ckpt_dir: Path, device: str) -> Loco4DMultiEncoder
 def run_train(args) -> None:
   """Train Perceptive Height-Scan WBC via real-3D-physics GPU PPO in `mjlab`."""
   os.environ["WANDB_MODE"] = "disabled"
-  torch.manual_seed(42)
+  seed = getattr(args, "seed", 42)
+  robust = getattr(args, "robust_perception", False)
+  init = getattr(args, "init_perceptive", None)
+  save_every = getattr(args, "save_every", 0)
+  variant = getattr(args, "ascent", None)
+  transport = getattr(args, "transport", None)
+  servo = getattr(args, "servo", None)
+  foothold = getattr(args, "foothold", None)
+  isolate_decks = getattr(args, "isolate_decks", False)
+  fallback = getattr(args, "stride_fallback", None)
+  monitor_only = getattr(args, "stride_monitor_only", False)
+  if monitor_only and not fallback:
+    raise ValueError("--stride-monitor-only requires --stride-fallback")
+  if fallback and (not isolate_decks or foothold != "contact"):
+    raise ValueError("--stride-fallback requires --foothold contact --isolate-decks")
+  if isolate_decks and not foothold:
+    raise ValueError("--isolate-decks requires --foothold")
+  if foothold and servo != "randomized":
+    raise ValueError("--foothold requires --servo randomized")
+  if servo and transport != "tick":
+    raise ValueError("--servo requires --transport tick")
+  if transport and variant != "support":
+    raise ValueError("The paired transport experiment requires --ascent support")
+  straight = variant is not None
+  resume = getattr(args, "resume", None)
+  checkpoint = getattr(args, "checkpoint", False) or bool(resume) or straight
+  if straight and (not init or args.legacy_scan_groups or robust):
+    raise ValueError("Straight courses require --init-perceptive, terrain-only scans and the common noise recipe")
+  if args.iters < 1 or save_every < 0 or args.ppo_epochs < 1 or args.num_envs * args.rollout_steps < 4:
+    raise ValueError("Invalid PPO training budget")
+  out_dir = args.output_dir.expanduser().resolve()
+  if (robust or init or save_every or checkpoint) and out_dir.exists() and any(out_dir.iterdir()):
+    raise FileExistsError(f"Use a new directory for training outputs: {out_dir}")
+  torch.manual_seed(seed)
   device = "cuda:0"
 
   warm_ckpt = args.warmstart_ckpt.expanduser().resolve()
@@ -476,58 +540,95 @@ def run_train(args) -> None:
     p.requires_grad_(False)
 
   actor = PerceptiveResidualLoco4DActor(base_actor, scan_dim=SCAN_NUM_RAYS).to(device)
-  # 100% FREEZE the 5.4M-param Unified Flagship backbone — train ONLY the 250K gated perceptive adapter!
+  if init:
+    init = init.expanduser().resolve()
+    actor.load_state_dict(torch.load(init / "actor_perceptive.pt", map_location=device, weights_only=True))
+  if fallback:
+    reference = fallback.expanduser().resolve() / "actor_perceptive.pt"
+    add_fallback(actor, torch.load(reference, map_location=device, weights_only=True))
+  teacher = (copy.deepcopy(actor).eval().requires_grad_(False)
+             if (robust or foothold) and init and not fallback else None)
+  # Freeze the backbone. Only the residual adapter and exploration variance are trained.
   actor.base.eval()
   for p in actor.base.parameters():
     p.requires_grad_(False)
 
-  env = create_perceptive_terrain_env(args.motions, args.num_envs, device)
+  env = create_perceptive_terrain_env(
+    args.motions, args.num_envs, device, legacy_scan_groups=args.legacy_scan_groups,
+    foot_contacts=robust or straight, seed=seed, balanced_tiles=getattr(args, "terrain_columns", False),
+    strict_solver=straight, straight=straight, transport=transport, foothold=bool(foothold),
+    isolate_decks=isolate_decks,
+  )
   # Silence Warp constraint-overflow stdout spam
   try:
     env.sim.wp_model.opt.warn_overflow = 0
   except Exception:
     pass
   robot = env.scene["robot"]
-  terr = env.scene.terrain
-  t_origins = terr.terrain_origins
   scan_sensor = env.scene["height_scan"]
+  link = env.action_manager.get_term(env.action_manager.active_terms[0]) if transport else None
+  if servo:
+    from servo_training import ServoBank
+    link.servo = ServoBank(env.sim.mj_model, env.sim.data, link.offset, servo, seed)
+  training_scan = {
+    "legacy_scan_groups": args.legacy_scan_groups,
+    "include_geom_groups": list(scan_sensor.cfg.include_geom_groups),
+    "exclude_parent_body": scan_sensor.cfg.exclude_parent_body,
+    "ray_alignment": scan_sensor.cfg.ray_alignment,
+    "auto_reset": env.cfg.auto_reset,
+    "motion_tracking": False,
+    "episode_length_s": env.cfg.episode_length_s,
+    "timeout_bootstrap": "terminal_observation",
+    "reward_scan": "post_step",
+    "seed": seed, "robust_perception": robust,
+    "ascent": variant, "physics_hz": round(1/env.cfg.sim.mujoco.timestep),
+    "control_hz": round(1/env.step_dt),
+    "solver_iterations": env.cfg.sim.mujoco.iterations, "line_search_iterations": env.cfg.sim.mujoco.ls_iterations,
+    "terrain_columns": getattr(args, "terrain_columns", False),
+    "init_perceptive": str(init) if init else None,
+    "num_envs": args.num_envs, "rollout_steps": args.rollout_steps, "ppo_epochs": args.ppo_epochs,
+    "scan_lr": args.scan_lr, "iters": args.iters,
+    "initial_actor_sha256": hashlib.sha256(
+      ((init / "actor_perceptive.pt") if init else (warm_ckpt / "actor_loco4d.pt")).read_bytes()
+    ).hexdigest(),
+  }
+  if straight:
+    training_scan.update(terrain_columns=True, rise_m=list(ascent.RISES), tread_m=list(ascent.TREADS),
+                         course_weights=list(ascent.WEIGHTS), vx=[.44,.76], height=.73,
+                         action_delay_ms=[0,20], scan_delay_ms=[0,20,40], ascent_recipe=1)
+    if training_scan["physics_hz"] != 500 or training_scan["control_hz"] != 50:
+      raise ValueError("Unexpected physics or policy frequency")
+    if transport:
+      training_scan.update(transport=transport, heading="imu_500hz", timing_recipe=2,
+                           integrator=env.cfg.sim.mujoco.integrator,
+                           sensor_delay_ms=[0] if transport=="step" else list(range(0,13,2)),
+                           action_delay_ms=[0,20] if transport=="step" else list(range(0,13,2)))
+  if init:
+    training_scan["initial_critic_sha256"] = hashlib.sha256((init/"critic_perceptive.pt").read_bytes()).hexdigest()
+  if servo:
+    training_scan.update(servo=servo, servo_recipe=1)
+  if foothold:
+    training_scan.update(foothold=foothold, foothold_recipe=1, course_weights=list(footholds.WEIGHTS),
+                         gap_width_m=list(footholds.WIDTHS), gap_vx=list(footholds.GAP_VX),
+                         pit_depth_m=1., patch_slots=footholds.SLOTS, retention=4.)
+    if isolate_decks:
+      training_scan.update(foothold_recipe=2, isolate_decks=True)
+    if fallback:
+      training_scan.update(stride_recipe=1, fallback_sha256=hashlib.sha256(reference.read_bytes()).hexdigest(),
+                           retention=0.0)
+      if monitor_only:
+        training_scan["stride_monitor_only"] = True
+  print(f"[INFO] Training height scan {json.dumps(training_scan)}", flush=True)
   body_names = list(robot.body_names)
   la_idx = body_names.index("left_ankle_roll_link")
   ra_idx = body_names.index("right_ankle_roll_link")
   torso_idx = body_names.index("torso_link")
 
-  def _reset_upright(env_ids: torch.Tensor) -> None:
-    """Spawn robots cleanly upright on terrain origins (not upside-down LAFAN1 dance frames)."""
-    if env_ids.numel() == 0:
-      return
-    k = env_ids.numel()
-    rows = torch.randint(0, t_origins.shape[0], (k,), device=device)
-    cols = terr.terrain_types[env_ids]
-    terr.terrain_levels[env_ids] = rows
-    origins = t_origins[rows, cols]
-    env.scene.env_origins[env_ids] = origins
-
-    def_r = robot.data.default_root_state[env_ids].clone()
-    def_r[:, 0:2] = origins[:, 0:2] + (torch.rand(k, 2, device=device) - 0.5) * 0.30
-    def_r[:, 2] = origins[:, 2] + 0.765
-    yaw_r = (torch.rand(k, device=device) * 2.0 - 1.0) * math.pi
-    def_r[:, 3] = torch.cos(0.5 * yaw_r)
-    def_r[:, 4:6] = 0.0
-    def_r[:, 6] = torch.sin(0.5 * yaw_r)
-    def_r[:, 7:] = 0.0
-    robot.write_root_state_to_sim(def_r, env_ids=env_ids)
-    robot.write_joint_state_to_sim(
-      robot.data.default_joint_pos[env_ids].clone(),
-      torch.zeros_like(robot.data.default_joint_vel[env_ids]),
-      env_ids=env_ids,
-    )
-    env.sim.forward()
-    env.sim.sense()
-    env.observation_manager.compute(update_history=True)
-
   # Privileged critic obs: actor_obs(93) + base_lin_vel(3) + cmd_4d(4) + h_scan(63) + foot_dz(2) = 165
   critic_dim = 93 + 3 + 4 + SCAN_NUM_RAYS + 2
   critic = SmoothTwinCritic(critic_dim, hidden_dims=(512, 256)).to(device)
+  if init:
+    critic.load_state_dict(torch.load(init / "critic_perceptive.pt", map_location=device, weights_only=True))
 
   # Train ONLY the compact gated perceptive adapter + exploration std (zero forgetting of Flagship!)
   adapter_params = [
@@ -539,37 +640,59 @@ def run_train(args) -> None:
   actor_opt = torch.optim.AdamW(adapter_params, lr=args.scan_lr, weight_decay=1e-4, betas=(0.9, 0.99))
   critic_opt = torch.optim.AdamW(critic.parameters(), lr=5e-4, betas=(0.9, 0.99), weight_decay=1e-4)
 
-  out_dir = args.output_dir.expanduser().resolve()
   out_dir.mkdir(parents=True, exist_ok=True)
 
   n_envs = args.num_envs
   rollout_steps = args.rollout_steps
-  env.reset()
-  _reset_upright(torch.arange(n_envs, device=device))
-  obs_dict = env.observation_manager.compute()
+  obs_dict, _ = env.reset()
   curr_obs93 = obs_dict["actor"].clone()
   curr_obs93[:, -29:] = 0.0
   hist_buf = curr_obs93.unsqueeze(1).repeat(1, 10, 1)  # [N, 10, 93]
 
-  cmd_4d = sample_perceptive_commands(n_envs, device)
+  command_sampler = ascent.straight_commands if straight else sample_perceptive_commands
+  if foothold:
+    columns = env.scene.terrain.terrain_types
+    gap_progress = footholds.GapSupport(columns, foothold)
+    if fallback:
+      from stride_training import StrideTargets
+      stride = StrideTargets(gap_progress)
+    patches = env.scene["foot_patches"]
+    if patches.primary_names != ["left_ankle_roll_link", "right_ankle_roll_link"]:
+      raise RuntimeError("Foot patch sensor order mismatch")
+  cmd_4d = footholds.commands(columns) if foothold else command_sampler(n_envs, device)
   cmd_timer = torch.randint(100, 220, (n_envs,), device=device)
 
   # Bus latency DR: 0, 1, or 2 control steps (0..40ms) per env
-  delay_steps = torch.randint(0, 3, (n_envs,), device=device)
+  delay_limit = 2 if straight else 3
+  delay_steps = torch.randint(0, delay_limit, (n_envs,), device=device) if link is None else None
   act_p1 = torch.zeros((n_envs, 29), device=device)
   act_p2 = torch.zeros((n_envs, 29), device=device)
-
-  env_origins_z = env.scene.env_origins[:, 2].clone()
+  if robust or straight:
+    causal = CausalScan(n_envs, device)
+    causal.reset(torch.arange(n_envs, device=device))
+    support = FootSupport(n_envs, device)
+    foot_load = env.scene["foot_load"]
+    if foot_load.primary_names != ["left_ankle_roll_link", "right_ankle_roll_link"]:
+      raise RuntimeError("Foot contact order mismatch")
+    feet = [la_idx, ra_idx]
+    if straight:
+      terr = env.scene.terrain
+      stair_progress = ascent.AscentSupport(terr.terrain_types, device)
+      training_scan["environments_per_course"] = torch.bincount(terr.terrain_types.long(), minlength=5).tolist()
 
   # Pre-allocate rollout storage on GPU
   buf_hist = torch.zeros((rollout_steps, n_envs, 10, 93), device=device)
   buf_cmd = torch.zeros((rollout_steps, n_envs, 4), device=device)
   buf_scan = torch.zeros((rollout_steps, n_envs, SCAN_NUM_RAYS), device=device)
+  if teacher is not None:
+    buf_teacher = torch.zeros((rollout_steps, n_envs, 29), device=device)
   buf_cobs = torch.zeros((rollout_steps, n_envs, critic_dim), device=device)
   buf_act = torch.zeros((rollout_steps, n_envs, 29), device=device)
   buf_logp = torch.zeros((rollout_steps, n_envs), device=device)
   buf_rew = torch.zeros((rollout_steps, n_envs), device=device)
-  buf_done = torch.zeros((rollout_steps, n_envs), device=device)
+  buf_term = torch.zeros_like(buf_rew, dtype=torch.bool)
+  buf_trunc = torch.zeros_like(buf_term)
+  buf_timeout_value = torch.zeros_like(buf_rew)
   buf_val = torch.zeros((rollout_steps, n_envs), device=device)
 
   print(
@@ -585,24 +708,37 @@ def run_train(args) -> None:
   recent_ep_ret: list[float] = []
   recent_ep_len: list[float] = []
 
-  for it in range(args.iters):
+  state = dict(actor=actor, critic=critic, actor_opt=actor_opt, critic_opt=critic_opt,
+               config={k:v for k,v in training_scan.items() if k not in ("iters","init_perceptive")})
+  first_update = load_checkpoint(resume, **state) if resume else 0
+  if first_update >= args.iters:
+    raise ValueError("--iters is the target cumulative update, and must exceed the saved update")
+  if checkpoint:
+    training_scan.update(start_update=first_update,
+                         resume_sha256=hashlib.sha256(resume.read_bytes()).hexdigest() if resume else None)
+    (out_dir/"training_scan.json").write_text(json.dumps(training_scan, indent=2)+"\n", encoding="utf-8")
+  for it in range(first_update, args.iters):
     actor.eval()
     critic.eval()
     with torch.no_grad():
+      buf_timeout_value.zero_()
+      contact_counts = torch.zeros(4, device=device)
+      stair_counts = torch.zeros(4, device=device)
       for t in range(rollout_steps):
         h_scan_clean = distances_to_height_scan(scan_sensor.data.distances)
-        # Mid-360 / depth camera noise DR: +/-1.5cm Gaussian + 2% dropout
-        noise = torch.randn_like(h_scan_clean) * 0.015
-        drop = torch.rand_like(h_scan_clean) < 0.02
-        h_scan_noisy = torch.where(drop, torch.full_like(h_scan_clean, -0.60), h_scan_clean + noise).clamp(-0.60, 0.50)
+        if robust or straight:
+          valid = valid_rays(scan_sensor.data.distances)
+          h_scan_clean = torch.where(valid, h_scan_clean, 0.0)
+          h_scan_noisy = (causal.corrupt(h_scan_clean, valid, dropout=.02, occlusion=.02)
+                          if straight else causal.corrupt(h_scan_clean, valid))
+          if teacher is not None:
+            buf_teacher[t] = teacher.mean_action(hist_buf, cmd_4d, h_scan_noisy if foothold else h_scan_clean)
+        else:
+          noise = torch.randn_like(h_scan_clean) * 0.015
+          drop = torch.rand_like(h_scan_clean) < 0.02
+          h_scan_noisy = torch.where(drop, -0.60, h_scan_clean + noise).clamp(-0.60, 0.50)
 
-        body_pos = robot.data.body_link_pos_w
-        z_sl = (body_pos[:, la_idx, 2] - G1_ANKLE_SOLE_OFFSET) - robot.data.root_link_pos_w[:, 2]
-        z_sr = (body_pos[:, ra_idx, 2] - G1_ANKLE_SOLE_OFFSET) - robot.data.root_link_pos_w[:, 2]
-        c_obs = torch.cat(
-          [curr_obs93, robot.data.root_link_lin_vel_w, cmd_4d, h_scan_clean, z_sl.unsqueeze(-1), z_sr.unsqueeze(-1)],
-          dim=-1,
-        )
+        c_obs = _critic_obs(robot, curr_obs93, cmd_4d, h_scan_clean, la_idx, ra_idx)
 
         mean, std = actor.act_dist(hist_buf, cmd_4d, h_scan_noisy)
         dist = torch.distributions.Normal(mean, std)
@@ -618,89 +754,109 @@ def run_train(args) -> None:
         buf_logp[t] = logp
         buf_val[t] = val
 
-        # Apply per-env bus latency (0, 20ms, or 40ms)
-        exec_act = torch.where(
-          (delay_steps == 0).unsqueeze(-1),
-          pol_act,
-          torch.where((delay_steps == 1).unsqueeze(-1), act_p1, act_p2),
+        exec_act = pol_act if link is not None else delayed_action(pol_act, act_p1, act_p2, delay_steps)
+        if fallback:
+          before = robot.data.body_link_pos_w[:, feet] - env.scene.env_origins[:, None, :]
+        next_obs_dict, _, env_term, env_trunc, _ = env.step(exec_act)
+        # With auto_reset=False these all describe the same post-action state.
+        post_scan = distances_to_height_scan(scan_sensor.data.distances)
+        if robust or straight:
+          post_scan = torch.where(valid_rays(scan_sensor.data.distances), post_scan, 0.0)
+        rew, fell = compute_perceptive_reward_and_done(
+          robot, post_scan, cmd_4d, pol_act, act_p1, act_p2,
+          la_idx, ra_idx, torso_idx, env.scene.env_origins[:, 2],
         )
-
-        next_obs_dict, _, env_term, env_trunc, extras = env.step(exec_act)
-        env_dones = env_term.bool() | env_trunc.bool()
-        rew, my_term = compute_perceptive_reward_and_done(
-          robot, h_scan_clean, cmd_4d, pol_act, act_p1, act_p2, la_idx, ra_idx, torso_idx, env_origins_z
-        )
-        trunc = env_trunc.bool()
-        done_mask = my_term | trunc | env_dones
-
+        if robust or straight:
+          penalty, events = support.observe(
+            foot_load.data.force, robot.data.body_link_lin_vel_w[:, feet], robot.data.body_link_pos_w[:, feet, 2],
+          )
+          rew -= penalty
+          contact_counts += torch.stack([
+            events[k].sum() for k in ("touchdown", "unstable_touchdown", "side", "missed")
+          ])
+          if straight:
+            relative = robot.data.root_link_pos_w - env.scene.env_origins
+            foot_pos = robot.data.body_link_pos_w[:, feet] - env.scene.env_origins[:, None, :]
+            fell |= (relative[:, 1].abs() >= .9) | (relative[:, 0] < -.9)
+            if foothold:
+              sole_z = foot_pos[..., 2] - G1_ANKLE_SOLE_OFFSET
+              fell |= gap_progress.gap & (sole_z.amin(1) < -.35)
+              frames = patches.take()
+              rew += gap_progress.observe(
+                frames, env.scene.env_origins, terr.terrain_levels,
+                foot_pos[..., 0], sole_z, fell, h_scan_clean,
+              )
+              if fallback:
+                stride_bonus = stride.observe(frames, env.scene.env_origins, terr.terrain_levels,
+                                              before[..., 0], before[..., 2] - G1_ANKLE_SOLE_OFFSET,
+                                              foot_pos[..., 0], sole_z, fell, h_scan_noisy)
+                if not monitor_only:
+                  rew += stride_bonus
+            # End well before the boundary with the next course.
+            env_trunc = env_trunc | (relative[:, 0] > 5.4)
+            extra, counts = stair_progress.observe(
+              foot_pos[..., 0], foot_pos[..., 2] - G1_ANKLE_SOLE_OFFSET, events["loaded"],
+              terr.terrain_levels, relative[:, 1], fell,
+            )
+            stair_counts += counts
+            if variant == "support":
+              rew += extra
         buf_rew[t] = rew
-        buf_done[t] = my_term.float()  # bootstrap on timeout, zero on fall!
+        buf_term[t] = fell | env_term.bool()
+        buf_trunc[t] = env_trunc.bool()
+        done_mask = buf_term[t] | buf_trunc[t]
+        d_ids = done_mask.nonzero(as_tuple=False).flatten()
 
+        next_obs93 = next_obs_dict["actor"].clone()
+        if link is not None:
+          next_heading = link.feedback(next_obs93)
         ep_rets += rew
         ep_lens += 1.0
-        if done_mask.any():
-          d_ids = done_mask.nonzero(as_tuple=False).squeeze(-1)
+        cmd_timer -= 1
+        if d_ids.numel():
+          # Bootstrap only pure timeouts from the actual terminal state and
+          # outgoing command. The critic sees the issued, undelayed action.
+          timeout_ids = (buf_trunc[t] & ~buf_term[t]).nonzero(as_tuple=False).flatten()
+          if timeout_ids.numel():
+            next_obs93[timeout_ids, -29:] = pol_act[timeout_ids]
+            terminal = _critic_obs(robot, next_obs93, cmd_4d, post_scan, la_idx, ra_idx)
+            buf_timeout_value[t, timeout_ids] = critic(terminal[timeout_ids]).squeeze(-1)
+
           recent_ep_ret.extend(ep_rets[d_ids].tolist())
           recent_ep_len.extend(ep_lens[d_ids].tolist())
           ep_rets[d_ids] = 0.0
           ep_lens[d_ids] = 0.0
 
-          # Reset fallen/timed-out envs cleanly upright on terrain origins!
-          need_reset = my_term & ~env_dones
-          if need_reset.any():
-            env._reset_idx(need_reset.nonzero(as_tuple=False).squeeze(-1))
-          _reset_upright(d_ids)
-          next_obs_dict = env.observation_manager.compute()
+          reset_obs, _ = env.reset(env_ids=d_ids)
+          if robust or straight:
+            causal.reset(d_ids)
+            support.reset(d_ids)
+            if straight:
+              stair_progress.reset(d_ids)
+              if foothold:
+                gap_progress.reset(d_ids)
+                if fallback:
+                  stride.reset(d_ids)
+          next_obs93[d_ids] = reset_obs["actor"][d_ids]
+          if link is None:
+            delay_steps[d_ids] = torch.randint(0, delay_limit, (len(d_ids),), device=device)
 
-          # Resample commands, bus latency & history on reset
-          cmd_4d[d_ids] = sample_perceptive_commands(len(d_ids), device)
-          cmd_timer[d_ids] = torch.randint(100, 220, (len(d_ids),), device=device)
-          delay_steps[d_ids] = torch.randint(0, 3, (len(d_ids),), device=device)
-          act_p1[d_ids] = 0.0
-          act_p2[d_ids] = 0.0
-          env_origins_z[d_ids] = env.scene.env_origins[d_ids, 2]
-
-        act_p2 = act_p1.clone()
-        act_p1 = pol_act.clone()
-
-        curr_obs93 = next_obs_dict["actor"].clone()
-        curr_obs93[:, -29:] = act_p1
-        hist_buf = torch.roll(hist_buf, shifts=-1, dims=1)
-        hist_buf[:, -1] = curr_obs93
-        if done_mask.any():
-          d_ids = done_mask.nonzero(as_tuple=False).squeeze(-1)
-          curr_obs93[d_ids, -29:] = 0.0
-          hist_buf[d_ids] = curr_obs93[d_ids].unsqueeze(1).repeat(1, 10, 1)
-
-        cmd_timer -= 1
-        need_cmd = cmd_timer <= 0
-        if need_cmd.any():
-          c_ids = need_cmd.nonzero(as_tuple=False).squeeze(-1)
-          cmd_4d[c_ids] = sample_perceptive_commands(len(c_ids), device)
+        hist_buf, act_p1, act_p2 = advance_history(hist_buf, next_obs93, pol_act, act_p1, d_ids)
+        curr_obs93 = hist_buf[:, -1]
+        if link is not None:
+          cmd_4d[:, 2] = next_heading
+        c_ids = d_ids if straight else ((cmd_timer <= 0) | done_mask).nonzero(as_tuple=False).flatten()
+        if c_ids.numel():
+          cmd_4d[c_ids] = (footholds.commands(columns[c_ids]) if foothold
+                           else command_sampler(len(c_ids), device))
           cmd_timer[c_ids] = torch.randint(100, 220, (len(c_ids),), device=device)
 
-      # Bootstrap value for GAE
       h_scan_last = distances_to_height_scan(scan_sensor.data.distances)
-      bp = robot.data.body_link_pos_w
-      z_sl = (bp[:, la_idx, 2] - G1_ANKLE_SOLE_OFFSET) - robot.data.root_link_pos_w[:, 2]
-      z_sr = (bp[:, ra_idx, 2] - G1_ANKLE_SOLE_OFFSET) - robot.data.root_link_pos_w[:, 2]
-      last_cobs = torch.cat(
-        [curr_obs93, robot.data.root_link_lin_vel_w, cmd_4d, h_scan_last, z_sl.unsqueeze(-1), z_sr.unsqueeze(-1)],
-        dim=-1,
-      )
+      if robust or straight:
+        h_scan_last = torch.where(valid_rays(scan_sensor.data.distances), h_scan_last, 0.0)
+      last_cobs = _critic_obs(robot, curr_obs93, cmd_4d, h_scan_last, la_idx, ra_idx)
       last_val = critic(last_cobs).squeeze(-1)
-
-      # Compute GAE
-      adv = torch.zeros_like(buf_rew)
-      gae = torch.zeros(n_envs, device=device)
-      gamma, lam = 0.99, 0.95
-      for t in reversed(range(rollout_steps)):
-        next_v = last_val if t == rollout_steps - 1 else buf_val[t + 1]
-        non_term = 1.0 - buf_done[t]
-        delta = buf_rew[t] + gamma * next_v * non_term - buf_val[t]
-        gae = delta + gamma * lam * non_term * gae
-        adv[t] = gae
-      ret = adv + buf_val
+      adv, ret = compute_gae(buf_rew, buf_val, last_val, buf_term, buf_trunc, buf_timeout_value)
       adv = (adv - adv.mean()) / (adv.std() + 1e-6)
 
     # PPO Minibatch Update
@@ -751,7 +907,7 @@ def run_train(args) -> None:
         is_flat = (s_mb.abs().amax(dim=-1) < 0.04).float()
         if is_flat.sum() > 8.0:
           with torch.no_grad():
-            hf_flat = clamp_norm_obs(frozen_flagship.obs_normalizer(h_mb)).flatten(start_dim=1)
+            hf_flat = frozen_flagship.obs_normalizer(h_mb).flatten(start_dim=1)
             z_ref = frozen_flagship.encode_cmd4d(c_mb, hf_flat)
             a_ref = frozen_flagship.decoder(torch.cat([z_ref, hf_flat], dim=-1))
           anchor_l = (((mean - a_ref) ** 2).mean(dim=-1) * is_flat).sum() / (is_flat.sum() + 1e-6)
@@ -759,6 +915,15 @@ def run_train(args) -> None:
           anchor_l = torch.zeros((), device=device)
 
         total_pi_loss = pi_loss - 0.002 * entropy + 0.35 * sym_l + 0.12 * anchor_l
+        if teacher is not None:
+          # Preserve the initial response outside gaps. Privileged course IDs
+          # only weight the training loss and never enter the actor.
+          deviation = (mean - buf_teacher.view(-1, 29)[idx]).square()
+          if foothold:
+            keep = ~gap_progress.gap[idx % n_envs]
+            total_pi_loss += 4.0 * (deviation.mean(-1)*keep).sum()/keep.sum().clamp_min(1)
+          else:
+            total_pi_loss += 4.0 * deviation.mean()
 
         actor_opt.zero_grad(set_to_none=True)
         total_pi_loss.backward()
@@ -780,6 +945,21 @@ def run_train(args) -> None:
         sym_losses.append(float(sym_l.item()))
         kls.append(float((old_lp - new_lp).mean().item()))
 
+    if robust or init or save_every or checkpoint:
+      record = {
+        "update": it + 1, "reward": buf_rew.mean().item(), "terminated": buf_term.sum().item(),
+        "truncated": buf_trunc.sum().item(), "vf": float(np.mean(v_losses)), "kl": float(np.mean(kls)),
+      }
+      if robust or straight:
+        record.update(zip(("touchdown", "unstable_touchdown", "side", "missed"), contact_counts.tolist()))
+      if straight:
+        record.update(zip(("new_foot_load", "both_first", "both_summit", "swing_samples"), stair_counts.tolist()))
+        if foothold:
+          record.update(gap_progress.flush())
+          if fallback:
+            record.update(stride.flush())
+      with (out_dir / "updates.jsonl").open("a", encoding="utf-8") as log:
+        log.write(json.dumps(record, allow_nan=False) + "\n")
     if it % 20 == 0 or it == args.iters - 1:
       dt_w = time.time() - t_log
       t_log = time.time()
@@ -794,9 +974,25 @@ def run_train(args) -> None:
         flush=True,
       )
 
+    if save_every and (it + 1) % save_every == 0 and it + 1 < args.iters:
+      torch.save(actor.state_dict(), out_dir / f"actor_{it + 1:04d}.pt")
+    if checkpoint and (it+1 == args.iters or (save_every and (it+1) % save_every == 0)):
+      save_checkpoint(out_dir/"trainer.pt", update=it+1, **state)
     if (it > 0 and it % 150 == 0) or it == args.iters - 1:
       torch.save(actor.state_dict(), out_dir / "actor_perceptive.pt")
       torch.save(critic.state_dict(), out_dir / "critic_perceptive.pt")
+      (out_dir / "training_scan.json").write_text(json.dumps(training_scan, indent=2) + "\n", encoding="utf-8")
+      if link is not None:
+        timing = dict(policy_samples=link.samples, physics_ticks=10*link.samples,
+                      first_step_observation_max_error=link.max_state_error, cell_ms=2,
+                      sample_counts_by_sensor_and_action=link.histogram.reshape(7,11).tolist())
+        (out_dir/"timing.json").write_text(json.dumps(timing, indent=2)+"\n", encoding="utf-8")
+        if link.servo is not None:
+          (out_dir/"servo.json").write_text(json.dumps(link.servo.report(), allow_nan=False, indent=2)+"\n", encoding="utf-8")
+        if foothold:
+          (out_dir/"foothold.json").write_text(json.dumps(gap_progress.report(), allow_nan=False, indent=2)+"\n", encoding="utf-8")
+          if fallback:
+            (out_dir/"stride.json").write_text(json.dumps(stride.report(), allow_nan=False, indent=2)+"\n", encoding="utf-8")
       print(f"[SAVE] Perceptive Height-Scan checkpoint at iter {it} -> {out_dir}", flush=True)
 
   print(f"[DONE] Perceptive training finished in {(time.time() - t_start) / 60.0:.1f} min.", flush=True)
@@ -807,12 +1003,12 @@ def export_perceptive_onnx(ckpt_dir: Path, warm_ckpt: Path, onnx_path: Path, dev
   """Export `PerceptiveDeployOnnx` (`[1, 997] -> [1, 29]`) with mjlab metadata."""
   base_actor = build_base_flagship_actor(warm_ckpt, device)
   actor = PerceptiveResidualLoco4DActor(base_actor, scan_dim=SCAN_NUM_RAYS).to(device)
-  actor.load_state_dict(torch.load(ckpt_dir / "actor_perceptive.pt", map_location=device), strict=True)
+  load_perceptive_state(actor, torch.load(ckpt_dir / "actor_perceptive.pt", map_location=device, weights_only=True))
   actor.eval()
 
   term_widths = [3, 3, 29, 29, 29]
   deploy_mod = PerceptiveDeployOnnx(actor, term_widths).to(device).eval()
-  dummy = torch.zeros((1, 930 + 4 + SCAN_NUM_RAYS), dtype=torch.float32, device=device)
+  dummy = torch.zeros((1, deploy_mod.input_size), dtype=torch.float32, device=device)
   onnx_path.parent.mkdir(parents=True, exist_ok=True)
 
   torch.onnx.export(
@@ -833,6 +1029,7 @@ def export_perceptive_onnx(ckpt_dir: Path, warm_ckpt: Path, onnx_path: Path, dev
   if ref_onnx.exists():
     ref_proto = onnx.load(str(ref_onnx))
     meta = {p.key: p.value for p in ref_proto.metadata_props}
+    meta["run_path"] = "supermimic_perceptive_4d_wbc"
     meta["height_scan_rays"] = str(SCAN_NUM_RAYS)
     meta["height_scan_grid"] = f"{SCAN_NY}x{SCAN_NX}"
     attach_metadata_to_onnx(str(onnx_path), meta)
@@ -1002,7 +1199,10 @@ def main() -> None:
     type=Path,
     default=Path("logs/SuperMimic-MaxCoord-G1/unified_flagship_g1"),
   )
-  parser.add_argument("--motions", type=str, default="../motions/multi/*.npz")
+  parser.add_argument(
+    "--motions", type=str, default="../motions/multi/*.npz",
+    help="Accepted for compatibility. Perceptive PPO no longer plays reference motion clips.",
+  )
   parser.add_argument(
     "--output-dir",
     type=Path,
@@ -1013,8 +1213,36 @@ def main() -> None:
   parser.add_argument("--ppo-epochs", type=int, default=4)
   parser.add_argument("--num-envs", type=int, default=512)
   parser.add_argument("--scan-lr", type=float, default=4.0e-4)
+  parser.add_argument("--seed", type=int, default=42)
+  parser.add_argument("--save-every", type=int, default=0, help="Also save numbered actor candidates.")
+  parser.add_argument("--init-perceptive", type=Path, help="Initialize actor and critic weights from this directory.")
+  parser.add_argument("--ascent", choices=("course", "support"),
+                      help="Straight 500 Hz courses with identical sampling, optionally reward stable stair support.")
+  parser.add_argument("--transport", choices=("step","tick"),
+                      help="500 Hz IMU heading, with coarse action delay or substep state and action delays.")
+  parser.add_argument("--servo", choices=("nominal", "randomized"),
+                      help="Add 500 Hz servo telemetry and optional episode-wise perturbations to tick training.")
+  parser.add_argument("--foothold", choices=("control", "contact"),
+                      help="Train on matched decks with measured substep foot contacts and optional landing rewards.")
+  parser.add_argument("--isolate-decks", action="store_true",
+                      help="Use spaced courses, full-width SIL decks and a continuous pit floor.")
+  parser.add_argument("--stride-fallback", type=Path,
+                      help="Freeze this non-gap adapter, train the gap branch with near-edge supervision.")
+  parser.add_argument("--stride-monitor-only", action="store_true",
+                      help="Measure stride bonuses but exclude them from returns in the matched ablation.")
+  parser.add_argument("--checkpoint", action="store_true", help="Keep trainer.pt including optimizer and RNG states.")
+  parser.add_argument("--resume", type=Path, help="Restore trainer.pt into a fresh run. Simulator episodes start anew.")
+  parser.add_argument("--robust-perception", action="store_true",
+                      help="Use causal scan impairments and terrain contact penalties during PPO.")
+  parser.add_argument("--terrain-columns", action="store_true", help="Generate one column per terrain type.")
+  parser.add_argument(
+    "--legacy-scan-groups", action="store_true",
+    help="Train with terrain and robot visual meshes (groups 0, 2). Default is terrain only (group 0).",
+  )
   parser.add_argument("--base-lr", type=float, default=8.0e-5)
   args = parser.parse_args()
+  if args.legacy_scan_groups and args.mode != "train":
+    parser.error("--legacy-scan-groups is only available with --mode train")
 
   if args.mode == "train":
     run_train(args)

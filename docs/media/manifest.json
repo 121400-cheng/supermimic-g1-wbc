@@ -1,0 +1,1162 @@
+{
+  "episodes": [
+    {
+      "case": "gap193_offset-92_v76_combined",
+      "scene": "gap",
+      "course": "gap193_offset-92",
+      "speed_cm_s": 76,
+      "duration_s": 7,
+      "profile": "combined",
+      "seed": 98801,
+      "flags": [
+        "--seed",
+        "98801",
+        "--sensor-ms",
+        "8",
+        "--actuator-ms",
+        "8",
+        "--scan-ms",
+        "0",
+        "--scan-period-ms",
+        "20",
+        "--imu-heading",
+        "--motor-tau-ms",
+        "4",
+        "--jitter-ms",
+        "0",
+        "--source-timeout-ms",
+        "120",
+        "--send-timeout-ms",
+        "60",
+        "--play-mrad",
+        "2",
+        "--passive-friction-fraction",
+        "0.0025",
+        "--feedback",
+        "--masked-scan"
+      ],
+      "split": "holdout",
+      "width_mm": 193,
+      "offset_mm": -92,
+      "passed": true,
+      "completed": true,
+      "fall": false,
+      "stop": false,
+      "stop_at_ms": null,
+      "ticks": 3500,
+      "sim_s": 7.0,
+      "end_x_m": 5.075206882,
+      "max_lateral_m": 0.2026345681,
+      "end_yaw_rad": 0.01875998471,
+      "mean_vx_after_1s": 0.7551972202572667,
+      "both_ankles_past_gap_last_s": true,
+      "peak_torque_request_over_limit": 0.8871526398,
+      "saturated_joint_fraction": 0.0,
+      "last_policy_seq": 350,
+      "max_sensor_age_us": 8000,
+      "max_action_age_us": 26000,
+      "max_scan_age_us": 18000,
+      "max_applied_age_us": 34000,
+      "late_by_period_ticks": null,
+      "p99_late_us": null,
+      "wall": false,
+      "pit": false,
+      "no_contact": true,
+      "clean_pass": true,
+      "wall_feet": [],
+      "pit_feet": [],
+      "drop": false,
+      "timing": {
+        "first_effect_tick": 4,
+        "applied_ms": {
+          "p95": 34.0,
+          "max": 34.0
+        }
+      },
+      "actor": "base_s2",
+      "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=997, policy_ticks=350, sim_s=7, link=none",
+      "servo": {
+        "half_width_mrad": 2,
+        "passive_fraction": 0.0025,
+        "smoothing_rad_s": 0.2,
+        "joint_ticks": 101500,
+        "bypass": 0,
+        "play_offset": 101384,
+        "play_held": 855,
+        "friction_active": 101355,
+        "peak_offset_rad": 0.0020000000000000018,
+        "peak_friction_nm": 0.34750000000000003,
+        "dissipation_j": 24.50850094619169
+      },
+      "csv": "base_s2/gap193_offset-92_v76_combined.csv",
+      "csv_sha256": "832e414bd623df38b0d1029e36bc01b7186f442ab801e0f5c007a107c2396674",
+      "servo_file": "base_s2/gap193_offset-92_v76_combined.servo.json",
+      "servo_sha256": "42c0520b5932d78ac80945f866df7f65d17cb547872fbb64f1bd3dfff6f1f408",
+      "pose_sha256": "987a40bbbb794324802084fa0acdb8faa630b456a475f15f5c49de62d10508b3",
+      "pose_samples": 3501,
+      "checked_replays": 2,
+      "failure_flags": [],
+      "first_wall_tick": null,
+      "wall_ticks": 0,
+      "onnx_sha256": "b4760b457bfba078f314a79a28a5f42d7133987cae436b320bb7624f00f7bc6d",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+      "scene_sha256": "b55effc90372710016ec18181aea097911b80422f25171141d0c905cc760906b",
+      "reference_passed": true
+    },
+    {
+      "case": "gap193_offset-92_v76_combined",
+      "scene": "gap",
+      "course": "gap193_offset-92",
+      "speed_cm_s": 76,
+      "duration_s": 7,
+      "profile": "combined",
+      "seed": 98801,
+      "flags": [
+        "--seed",
+        "98801",
+        "--sensor-ms",
+        "8",
+        "--actuator-ms",
+        "8",
+        "--scan-ms",
+        "0",
+        "--scan-period-ms",
+        "20",
+        "--imu-heading",
+        "--motor-tau-ms",
+        "4",
+        "--jitter-ms",
+        "0",
+        "--source-timeout-ms",
+        "120",
+        "--send-timeout-ms",
+        "60",
+        "--play-mrad",
+        "2",
+        "--passive-friction-fraction",
+        "0.0025",
+        "--feedback",
+        "--masked-scan"
+      ],
+      "split": "holdout",
+      "width_mm": 193,
+      "offset_mm": -92,
+      "passed": true,
+      "completed": true,
+      "fall": false,
+      "stop": false,
+      "stop_at_ms": null,
+      "ticks": 3500,
+      "sim_s": 7.0,
+      "end_x_m": 5.003165955,
+      "max_lateral_m": 0.1220826162,
+      "end_yaw_rad": 0.01998638482,
+      "mean_vx_after_1s": 0.7419475074153333,
+      "both_ankles_past_gap_last_s": true,
+      "peak_torque_request_over_limit": 0.6340749895,
+      "saturated_joint_fraction": 0.0,
+      "last_policy_seq": 350,
+      "max_sensor_age_us": 8000,
+      "max_action_age_us": 26000,
+      "max_scan_age_us": 18000,
+      "max_applied_age_us": 34000,
+      "late_by_period_ticks": null,
+      "p99_late_us": null,
+      "wall": true,
+      "pit": false,
+      "no_contact": false,
+      "clean_pass": false,
+      "wall_feet": [
+        "left"
+      ],
+      "pit_feet": [],
+      "drop": false,
+      "timing": {
+        "first_effect_tick": 4,
+        "applied_ms": {
+          "p95": 34.0,
+          "max": 34.0
+        }
+      },
+      "actor": "lift_s2",
+      "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=997, policy_ticks=350, sim_s=7, link=none",
+      "servo": {
+        "half_width_mrad": 2,
+        "passive_fraction": 0.0025,
+        "smoothing_rad_s": 0.2,
+        "joint_ticks": 101500,
+        "bypass": 0,
+        "play_offset": 101384,
+        "play_held": 922,
+        "friction_active": 101355,
+        "peak_offset_rad": 0.0020000000000000018,
+        "peak_friction_nm": 0.34750000000000003,
+        "dissipation_j": 23.36967852811738
+      },
+      "csv": "lift_s2/gap193_offset-92_v76_combined.csv",
+      "csv_sha256": "98a320c6123a70e1f622bdc656c8215103a5b7fb9e54bfec534af547b60117d0",
+      "servo_file": "lift_s2/gap193_offset-92_v76_combined.servo.json",
+      "servo_sha256": "68b908344480ee6efc6a9faac7962bfcaeacf114c3f9289ebdb29c67b92a0d37",
+      "pose_sha256": "9485f87a522d2147c0f43fa3b8ec29315556b3c4b21f4486350661fbed8e9757",
+      "pose_samples": 3501,
+      "checked_replays": 2,
+      "failure_flags": [],
+      "first_wall_tick": 2014,
+      "wall_ticks": 4,
+      "onnx_sha256": "9e256a45d8707af51649f9cfafb46e0cff672b5c0d01b0c7b564864a08f7cda9",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+      "scene_sha256": "b55effc90372710016ec18181aea097911b80422f25171141d0c905cc760906b",
+      "reference_passed": true
+    },
+    {
+      "case": "gap193_offset-92_v76_combined",
+      "scene": "gap",
+      "course": "gap193_offset-92",
+      "speed_cm_s": 76,
+      "duration_s": 7,
+      "profile": "combined",
+      "seed": 98801,
+      "flags": [
+        "--seed",
+        "98801",
+        "--sensor-ms",
+        "8",
+        "--actuator-ms",
+        "8",
+        "--scan-ms",
+        "0",
+        "--scan-period-ms",
+        "20",
+        "--imu-heading",
+        "--motor-tau-ms",
+        "4",
+        "--jitter-ms",
+        "0",
+        "--source-timeout-ms",
+        "120",
+        "--send-timeout-ms",
+        "60",
+        "--play-mrad",
+        "2",
+        "--passive-friction-fraction",
+        "0.0025",
+        "--feedback",
+        "--masked-scan"
+      ],
+      "split": "holdout",
+      "width_mm": 193,
+      "offset_mm": -92,
+      "passed": true,
+      "completed": true,
+      "fall": false,
+      "stop": false,
+      "stop_at_ms": null,
+      "ticks": 3500,
+      "sim_s": 7.0,
+      "end_x_m": 4.91002419,
+      "max_lateral_m": 0.1180538898,
+      "end_yaw_rad": 0.01520446975,
+      "mean_vx_after_1s": 0.7265855739547332,
+      "both_ankles_past_gap_last_s": true,
+      "peak_torque_request_over_limit": 0.7044923081,
+      "saturated_joint_fraction": 0.0,
+      "last_policy_seq": 350,
+      "max_sensor_age_us": 8000,
+      "max_action_age_us": 26000,
+      "max_scan_age_us": 18000,
+      "max_applied_age_us": 34000,
+      "late_by_period_ticks": null,
+      "p99_late_us": null,
+      "wall": false,
+      "pit": false,
+      "no_contact": true,
+      "clean_pass": true,
+      "wall_feet": [],
+      "pit_feet": [],
+      "drop": false,
+      "timing": {
+        "first_effect_tick": 4,
+        "applied_ms": {
+          "p95": 34.0,
+          "max": 34.0
+        }
+      },
+      "actor": "step_s2",
+      "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=997, policy_ticks=350, sim_s=7, link=none",
+      "servo": {
+        "half_width_mrad": 2,
+        "passive_fraction": 0.0025,
+        "smoothing_rad_s": 0.2,
+        "joint_ticks": 101500,
+        "bypass": 0,
+        "play_offset": 101384,
+        "play_held": 908,
+        "friction_active": 101355,
+        "peak_offset_rad": 0.0020000000000000018,
+        "peak_friction_nm": 0.34750000000000003,
+        "dissipation_j": 23.184390742869677
+      },
+      "csv": "step_s2/gap193_offset-92_v76_combined.csv",
+      "csv_sha256": "d669882a6f3f78291c7d04382a3c45a9a9192e8640e0962cc3cc2ffa2731265e",
+      "servo_file": "step_s2/gap193_offset-92_v76_combined.servo.json",
+      "servo_sha256": "0a3050c13401b22d3f25f9bfa687d5df21122c54703e8cf51fd8e5b50e665769",
+      "pose_sha256": "10e931edeaee1ba05431a65277d8b3a73c647ed2eada4764b3c21eeb0337edfe",
+      "pose_samples": 3501,
+      "checked_replays": 2,
+      "failure_flags": [],
+      "first_wall_tick": null,
+      "wall_ticks": 0,
+      "onnx_sha256": "7599c963bb647bd08a1512ee97630889dda1c64f28331e76b00844f7eaaa63ec",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+      "scene_sha256": "b55effc90372710016ec18181aea097911b80422f25171141d0c905cc760906b",
+      "reference_passed": true
+    },
+    {
+      "case": "gap257_offset63_v78_clean",
+      "scene": "gap",
+      "course": "gap257_offset63",
+      "speed_cm_s": 78,
+      "duration_s": 7,
+      "profile": "clean",
+      "seed": 98804,
+      "flags": [
+        "--seed",
+        "98804",
+        "--sensor-ms",
+        "0",
+        "--actuator-ms",
+        "0",
+        "--scan-ms",
+        "0",
+        "--scan-period-ms",
+        "20",
+        "--imu-heading",
+        "--motor-tau-ms",
+        "0",
+        "--jitter-ms",
+        "0",
+        "--source-timeout-ms",
+        "120",
+        "--send-timeout-ms",
+        "60",
+        "--feedback",
+        "--masked-scan"
+      ],
+      "split": "holdout",
+      "width_mm": 257,
+      "offset_mm": 63,
+      "passed": true,
+      "completed": true,
+      "fall": false,
+      "stop": false,
+      "stop_at_ms": null,
+      "ticks": 3500,
+      "sim_s": 7.0,
+      "end_x_m": 5.765092961,
+      "max_lateral_m": 0.1998190349,
+      "end_yaw_rad": 0.01254047672,
+      "mean_vx_after_1s": 0.8320931433069333,
+      "both_ankles_past_gap_last_s": true,
+      "peak_torque_request_over_limit": 2.209549735,
+      "saturated_joint_fraction": 0.002285714285714286,
+      "last_policy_seq": 350,
+      "max_sensor_age_us": 0,
+      "max_action_age_us": 18000,
+      "max_scan_age_us": 18000,
+      "max_applied_age_us": 18000,
+      "late_by_period_ticks": null,
+      "p99_late_us": null,
+      "wall": true,
+      "pit": false,
+      "no_contact": false,
+      "clean_pass": false,
+      "wall_feet": [
+        "left",
+        "right"
+      ],
+      "pit_feet": [],
+      "drop": false,
+      "timing": {
+        "first_effect_tick": 0,
+        "applied_ms": {
+          "p95": 18.0,
+          "max": 18.0
+        }
+      },
+      "actor": "base_s2",
+      "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=997, policy_ticks=350, sim_s=7, link=none",
+      "servo": {
+        "half_width_mrad": 0,
+        "passive_fraction": 0,
+        "smoothing_rad_s": 0.2,
+        "joint_ticks": 101500,
+        "bypass": 0,
+        "play_offset": 0,
+        "play_held": 0,
+        "friction_active": 0,
+        "peak_offset_rad": 0,
+        "peak_friction_nm": 0,
+        "dissipation_j": 0
+      },
+      "csv": "base_s2/gap257_offset63_v78_clean.csv",
+      "csv_sha256": "e9c7ee39e2a8fe4cc7d05cba39ca4fc8ca7a8a4c5cc57d83c7da532444f7135c",
+      "servo_file": "base_s2/gap257_offset63_v78_clean.servo.json",
+      "servo_sha256": "ba389b7166cf55ef3b4dafd64d9e9d4ce8f85df9b3b3378984468f21047485dd",
+      "pose_sha256": "b86c260098a1fba4735931ea6c39c452cbb8e2a7dbd60f7e3d520d45b1f25966",
+      "pose_samples": 3501,
+      "checked_replays": 2,
+      "failure_flags": [],
+      "first_wall_tick": 2011,
+      "wall_ticks": 95,
+      "onnx_sha256": "b4760b457bfba078f314a79a28a5f42d7133987cae436b320bb7624f00f7bc6d",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+      "scene_sha256": "ef724fb69fbde42b99fac974ee4e7739355bd19ee2260307dae8860ed20c7f16",
+      "reference_passed": true
+    },
+    {
+      "case": "gap257_offset63_v78_clean",
+      "scene": "gap",
+      "course": "gap257_offset63",
+      "speed_cm_s": 78,
+      "duration_s": 7,
+      "profile": "clean",
+      "seed": 98804,
+      "flags": [
+        "--seed",
+        "98804",
+        "--sensor-ms",
+        "0",
+        "--actuator-ms",
+        "0",
+        "--scan-ms",
+        "0",
+        "--scan-period-ms",
+        "20",
+        "--imu-heading",
+        "--motor-tau-ms",
+        "0",
+        "--jitter-ms",
+        "0",
+        "--source-timeout-ms",
+        "120",
+        "--send-timeout-ms",
+        "60",
+        "--feedback",
+        "--masked-scan"
+      ],
+      "split": "holdout",
+      "width_mm": 257,
+      "offset_mm": 63,
+      "passed": true,
+      "completed": true,
+      "fall": false,
+      "stop": false,
+      "stop_at_ms": null,
+      "ticks": 3500,
+      "sim_s": 7.0,
+      "end_x_m": 5.48377079,
+      "max_lateral_m": 0.1186876124,
+      "end_yaw_rad": 0.01431231741,
+      "mean_vx_after_1s": 0.8189376720993333,
+      "both_ankles_past_gap_last_s": true,
+      "peak_torque_request_over_limit": 1.439856563,
+      "saturated_joint_fraction": 0.0012216748768472906,
+      "last_policy_seq": 350,
+      "max_sensor_age_us": 0,
+      "max_action_age_us": 18000,
+      "max_scan_age_us": 18000,
+      "max_applied_age_us": 18000,
+      "late_by_period_ticks": null,
+      "p99_late_us": null,
+      "wall": true,
+      "pit": false,
+      "no_contact": false,
+      "clean_pass": false,
+      "wall_feet": [
+        "left",
+        "right"
+      ],
+      "pit_feet": [],
+      "drop": false,
+      "timing": {
+        "first_effect_tick": 0,
+        "applied_ms": {
+          "p95": 18.0,
+          "max": 18.0
+        }
+      },
+      "actor": "lift_s2",
+      "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=997, policy_ticks=350, sim_s=7, link=none",
+      "servo": {
+        "half_width_mrad": 0,
+        "passive_fraction": 0,
+        "smoothing_rad_s": 0.2,
+        "joint_ticks": 101500,
+        "bypass": 0,
+        "play_offset": 0,
+        "play_held": 0,
+        "friction_active": 0,
+        "peak_offset_rad": 0,
+        "peak_friction_nm": 0,
+        "dissipation_j": 0
+      },
+      "csv": "lift_s2/gap257_offset63_v78_clean.csv",
+      "csv_sha256": "c50a2714ec8d560f6a62b0bcc795144af3ddcf34fe662e883876c36673da408c",
+      "servo_file": "lift_s2/gap257_offset63_v78_clean.servo.json",
+      "servo_sha256": "ba389b7166cf55ef3b4dafd64d9e9d4ce8f85df9b3b3378984468f21047485dd",
+      "pose_sha256": "097fad26bd493df6af49e7ed47a1b6099b2e76292bb369d0e4afbec59837f1ab",
+      "pose_samples": 3501,
+      "checked_replays": 2,
+      "failure_flags": [],
+      "first_wall_tick": 1047,
+      "wall_ticks": 110,
+      "onnx_sha256": "9e256a45d8707af51649f9cfafb46e0cff672b5c0d01b0c7b564864a08f7cda9",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+      "scene_sha256": "ef724fb69fbde42b99fac974ee4e7739355bd19ee2260307dae8860ed20c7f16",
+      "reference_passed": true
+    },
+    {
+      "case": "gap257_offset63_v78_clean",
+      "scene": "gap",
+      "course": "gap257_offset63",
+      "speed_cm_s": 78,
+      "duration_s": 7,
+      "profile": "clean",
+      "seed": 98804,
+      "flags": [
+        "--seed",
+        "98804",
+        "--sensor-ms",
+        "0",
+        "--actuator-ms",
+        "0",
+        "--scan-ms",
+        "0",
+        "--scan-period-ms",
+        "20",
+        "--imu-heading",
+        "--motor-tau-ms",
+        "0",
+        "--jitter-ms",
+        "0",
+        "--source-timeout-ms",
+        "120",
+        "--send-timeout-ms",
+        "60",
+        "--feedback",
+        "--masked-scan"
+      ],
+      "split": "holdout",
+      "width_mm": 257,
+      "offset_mm": 63,
+      "passed": false,
+      "completed": false,
+      "fall": true,
+      "stop": false,
+      "stop_at_ms": null,
+      "ticks": 2217,
+      "sim_s": 4.434,
+      "end_x_m": 3.162810867,
+      "max_lateral_m": 0.08994786951,
+      "end_yaw_rad": 0.01030828326,
+      "mean_vx_after_1s": 0.7535086474715609,
+      "both_ankles_past_gap_last_s": false,
+      "peak_torque_request_over_limit": 1.65379656,
+      "saturated_joint_fraction": 0.0018197937567075732,
+      "last_policy_seq": 222,
+      "max_sensor_age_us": 0,
+      "max_action_age_us": 18000,
+      "max_scan_age_us": 18000,
+      "max_applied_age_us": 18000,
+      "late_by_period_ticks": null,
+      "p99_late_us": null,
+      "wall": true,
+      "pit": false,
+      "no_contact": false,
+      "clean_pass": false,
+      "wall_feet": [
+        "right"
+      ],
+      "pit_feet": [],
+      "drop": false,
+      "timing": {
+        "first_effect_tick": 0,
+        "applied_ms": {
+          "p95": 18.0,
+          "max": 18.0
+        }
+      },
+      "actor": "step_s2",
+      "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=997, policy_ticks=222, sim_s=4.434, link=none",
+      "servo": {
+        "half_width_mrad": 0,
+        "passive_fraction": 0,
+        "smoothing_rad_s": 0.2,
+        "joint_ticks": 64293,
+        "bypass": 0,
+        "play_offset": 0,
+        "play_held": 0,
+        "friction_active": 0,
+        "peak_offset_rad": 0,
+        "peak_friction_nm": 0,
+        "dissipation_j": 0
+      },
+      "csv": "step_s2/gap257_offset63_v78_clean.csv",
+      "csv_sha256": "a08eb4eab2a13f141902bea3521491cc3bc113e9abf91154b4a90c97b35a7fab",
+      "servo_file": "step_s2/gap257_offset63_v78_clean.servo.json",
+      "servo_sha256": "a429557a4fdfc57e24e3827f670dbd2ddf5791f27d59aba1e55d06d12cfcd26c",
+      "pose_sha256": "4c715ec433f902f48f09118a2d180da736a621c5458f03f5670775bab728f196",
+      "pose_samples": 2218,
+      "checked_replays": 2,
+      "failure_flags": [
+        "fail_tilt"
+      ],
+      "first_wall_tick": 1988,
+      "wall_ticks": 131,
+      "onnx_sha256": "7599c963bb647bd08a1512ee97630889dda1c64f28331e76b00844f7eaaa63ec",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+      "scene_sha256": "ef724fb69fbde42b99fac974ee4e7739355bd19ee2260307dae8860ed20c7f16",
+      "reference_passed": false
+    }
+  ],
+  "chapters": [
+    {
+      "title": "落点组无碰通过，抬脚组有接触",
+      "case": "gap193_offset-92_v76_combined",
+      "actors": [
+        "base_s2",
+        "lift_s2",
+        "step_s2"
+      ],
+      "split": "holdout",
+      "start_frame": 0,
+      "frames": 160,
+      "gaps_m": [
+        [
+          1.008,
+          1.201
+        ],
+        [
+          2.601,
+          2.8340000000000005
+        ]
+      ],
+      "selection": {
+        "seed": "s2",
+        "case": "gap193_offset-92_v76_combined",
+        "course": "gap193_offset-92",
+        "profile": "combined",
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "clean": [
+          true,
+          false,
+          true
+        ],
+        "delta_pass": 0,
+        "delta_clean": 1,
+        "distinct_outcomes": 2,
+        "position_difference_m": 0.09314176500000038
+      }
+    },
+    {
+      "title": "抬脚组通过，落点组未通过",
+      "case": "gap257_offset63_v78_clean",
+      "actors": [
+        "base_s2",
+        "lift_s2",
+        "step_s2"
+      ],
+      "split": "holdout",
+      "start_frame": 160,
+      "frames": 160,
+      "gaps_m": [
+        [
+          1.1630000000000003,
+          1.42
+        ],
+        [
+          2.8200000000000003,
+          3.117
+        ]
+      ],
+      "selection": {
+        "seed": "s2",
+        "case": "gap257_offset63_v78_clean",
+        "course": "gap257_offset63",
+        "profile": "clean",
+        "passes": [
+          true,
+          true,
+          false
+        ],
+        "clean": [
+          false,
+          false,
+          false
+        ],
+        "delta_pass": -1,
+        "delta_clean": 0,
+        "distinct_outcomes": 2,
+        "position_difference_m": 2.320959923
+      }
+    }
+  ],
+  "roles": [
+    "base",
+    "lift",
+    "step"
+  ],
+  "labels": [
+    "基础对照  Base",
+    "相位抬脚  Lift",
+    "显式落点  Step"
+  ],
+  "selection_rule": "Use matched held-out gap episodes only. Prioritize opposite step-minus-lift pass changes. Prefer opposing directions using clean-pass as the second criterion, then other outcome differences. Prefer different courses and stable ordering for ties. These examples are selected post hoc.",
+  "candidates": [
+    {
+      "seed": "s1",
+      "case": "gap193_offset-92_v76_clean",
+      "course": "gap193_offset-92",
+      "profile": "clean",
+      "passes": [
+        false,
+        true,
+        true
+      ],
+      "clean": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": 0,
+      "delta_clean": 0,
+      "distinct_outcomes": 2,
+      "position_difference_m": 0.019470882000000245
+    },
+    {
+      "seed": "s1",
+      "case": "gap193_offset-92_v76_combined",
+      "course": "gap193_offset-92",
+      "profile": "combined",
+      "passes": [
+        false,
+        true,
+        true
+      ],
+      "clean": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": 0,
+      "delta_clean": 0,
+      "distinct_outcomes": 2,
+      "position_difference_m": 0.018099614000000486
+    },
+    {
+      "seed": "s1",
+      "case": "gap212_offset148_v84_clean",
+      "course": "gap212_offset148",
+      "profile": "clean",
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "clean": [
+        true,
+        false,
+        true
+      ],
+      "delta_pass": 0,
+      "delta_clean": 1,
+      "distinct_outcomes": 2,
+      "position_difference_m": 0.03194340699999998
+    },
+    {
+      "seed": "s1",
+      "case": "gap212_offset148_v84_combined",
+      "course": "gap212_offset148",
+      "profile": "combined",
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "clean": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": 0,
+      "delta_clean": 0,
+      "distinct_outcomes": 1,
+      "position_difference_m": 0.011658084000000457
+    },
+    {
+      "seed": "s1",
+      "case": "gap237_offset-9_v81_clean",
+      "course": "gap237_offset-9",
+      "profile": "clean",
+      "passes": [
+        false,
+        true,
+        false
+      ],
+      "clean": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": -1,
+      "delta_clean": 0,
+      "distinct_outcomes": 2,
+      "position_difference_m": 1.6129769850000004
+    },
+    {
+      "seed": "s1",
+      "case": "gap237_offset-9_v81_combined",
+      "course": "gap237_offset-9",
+      "profile": "combined",
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "clean": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": 0,
+      "delta_clean": 0,
+      "distinct_outcomes": 1,
+      "position_difference_m": 0.5078314769999999
+    },
+    {
+      "seed": "s1",
+      "case": "gap257_offset63_v78_clean",
+      "course": "gap257_offset63",
+      "profile": "clean",
+      "passes": [
+        false,
+        true,
+        false
+      ],
+      "clean": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": -1,
+      "delta_clean": 0,
+      "distinct_outcomes": 2,
+      "position_difference_m": 1.9158199779999996
+    },
+    {
+      "seed": "s1",
+      "case": "gap257_offset63_v78_combined",
+      "course": "gap257_offset63",
+      "profile": "combined",
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "clean": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": 0,
+      "delta_clean": 0,
+      "distinct_outcomes": 1,
+      "position_difference_m": 1.9431297319999998
+    },
+    {
+      "seed": "s1",
+      "case": "gap283_offset-163_v84_clean",
+      "course": "gap283_offset-163",
+      "profile": "clean",
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "clean": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": 0,
+      "delta_clean": 0,
+      "distinct_outcomes": 2,
+      "position_difference_m": 5.0679532720000005
+    },
+    {
+      "seed": "s1",
+      "case": "gap283_offset-163_v84_combined",
+      "course": "gap283_offset-163",
+      "profile": "combined",
+      "passes": [
+        false,
+        true,
+        true
+      ],
+      "clean": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": 0,
+      "delta_clean": 0,
+      "distinct_outcomes": 2,
+      "position_difference_m": 0.04729982599999971
+    },
+    {
+      "seed": "s2",
+      "case": "gap193_offset-92_v76_clean",
+      "course": "gap193_offset-92",
+      "profile": "clean",
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "clean": [
+        true,
+        false,
+        false
+      ],
+      "delta_pass": 0,
+      "delta_clean": 0,
+      "distinct_outcomes": 2,
+      "position_difference_m": 0.013849696999999495
+    },
+    {
+      "seed": "s2",
+      "case": "gap193_offset-92_v76_combined",
+      "course": "gap193_offset-92",
+      "profile": "combined",
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "clean": [
+        true,
+        false,
+        true
+      ],
+      "delta_pass": 0,
+      "delta_clean": 1,
+      "distinct_outcomes": 2,
+      "position_difference_m": 0.09314176500000038
+    },
+    {
+      "seed": "s2",
+      "case": "gap212_offset148_v84_clean",
+      "course": "gap212_offset148",
+      "profile": "clean",
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "clean": [
+        true,
+        false,
+        false
+      ],
+      "delta_pass": 0,
+      "delta_clean": 0,
+      "distinct_outcomes": 2,
+      "position_difference_m": 0.008424399999999999
+    },
+    {
+      "seed": "s2",
+      "case": "gap212_offset148_v84_combined",
+      "course": "gap212_offset148",
+      "profile": "combined",
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "clean": [
+        true,
+        false,
+        false
+      ],
+      "delta_pass": 0,
+      "delta_clean": 0,
+      "distinct_outcomes": 2,
+      "position_difference_m": 0.002947651000000384
+    },
+    {
+      "seed": "s2",
+      "case": "gap237_offset-9_v81_clean",
+      "course": "gap237_offset-9",
+      "profile": "clean",
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "clean": [
+        true,
+        false,
+        false
+      ],
+      "delta_pass": 0,
+      "delta_clean": 0,
+      "distinct_outcomes": 2,
+      "position_difference_m": 0.03888761700000032
+    },
+    {
+      "seed": "s2",
+      "case": "gap237_offset-9_v81_combined",
+      "course": "gap237_offset-9",
+      "profile": "combined",
+      "passes": [
+        true,
+        false,
+        false
+      ],
+      "clean": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": 0,
+      "delta_clean": 0,
+      "distinct_outcomes": 2,
+      "position_difference_m": 0.0906242620000004
+    },
+    {
+      "seed": "s2",
+      "case": "gap257_offset63_v78_clean",
+      "course": "gap257_offset63",
+      "profile": "clean",
+      "passes": [
+        true,
+        true,
+        false
+      ],
+      "clean": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": -1,
+      "delta_clean": 0,
+      "distinct_outcomes": 2,
+      "position_difference_m": 2.320959923
+    },
+    {
+      "seed": "s2",
+      "case": "gap257_offset63_v78_combined",
+      "course": "gap257_offset63",
+      "profile": "combined",
+      "passes": [
+        false,
+        true,
+        false
+      ],
+      "clean": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": -1,
+      "delta_clean": 0,
+      "distinct_outcomes": 2,
+      "position_difference_m": 0.20262595699999952
+    },
+    {
+      "seed": "s2",
+      "case": "gap283_offset-163_v84_clean",
+      "course": "gap283_offset-163",
+      "profile": "clean",
+      "passes": [
+        false,
+        true,
+        true
+      ],
+      "clean": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": 0,
+      "delta_clean": 0,
+      "distinct_outcomes": 2,
+      "position_difference_m": 0.010400478000000213
+    },
+    {
+      "seed": "s2",
+      "case": "gap283_offset-163_v84_combined",
+      "course": "gap283_offset-163",
+      "profile": "combined",
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "clean": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": 0,
+      "delta_clean": 0,
+      "distinct_outcomes": 1,
+      "position_difference_m": 0.003960367999999992
+    }
+  ],
+  "video_gif_alignment": {
+    "size": [
+      219,
+      100
+    ],
+    "frames": 160,
+    "mean_rgb_mae_255": 0.9417888127853882,
+    "max_rgb_mae_255": 0.9985844748858448
+  },
+  "matrix_sha256": "6437ac1f935ae3c6e70f2054273324c94a4837373f7122a8d284adf7a2e75396",
+  "summary_sha256": "5bfc60829228c3a25672d5fd3414b461d76a66d510793d4670dabb3b9216cdd5",
+  "binaries": {
+    "g1_cpp_sim": "1ab5d0d7a6c35e54441ab2bc8c2eb35d2b685e5b4ce96fff5544cdcaec007732",
+    "libg1_controller.so": "caa4c2cedc1358d0a84f0cad8fb25003bc99ee4a18b5f978568f446281f9c37f"
+  },
+  "scripts": {
+    "step_demo.py": "02fcf96366fa15cee957d08aa8ffb008708bf850c481363527d071dd188b7117",
+    "foothold_demo.py": "5fa47428b871b05cd4dbda1eea2944a76ccfee8f29854d5ceb5b5ea1a7762145",
+    "stride_demo.py": "5ed4afc68d2e27e3f2309bbec0870fda410c812afa2e446a1f2b4753e7d8af16",
+    "eval_step.py": "ebb6e644ba062385111c6c3c0eeb26f8045093d429b79fb03a4360d163304e57",
+    "showcase_render.py": "adf12128a1db6a3bec1ebd116e0ddf78c62685551964aff57558fa4dcf1233eb"
+  },
+  "fps": 20,
+  "frames": 320,
+  "size": [
+    1314,
+    602
+  ],
+  "seconds": 16.0,
+  "gif_fps": 10,
+  "gif_frames": 160,
+  "tail_hold_s": 1.0,
+  "scoring": "command_speed",
+  "pose_format": "float64 LE time_s + qpos[36] @500 Hz incl. t0",
+  "pose_reference": "Two native reruns per episode. CSV and servo match original. Both rerun pose logs match.",
+  "frame_rule": "min(chapter_frame * 25, terminal_tick) per track. Hold the last measured pose.",
+  "wall_rule": "2 ms per tick with either foot touching a wall.",
+  "files": {
+    "comparison.gif": "4648a91386c7f6530c3014822ac379ed20f8d3bbd8ff9b1a96a6a8083a17d3b6",
+    "comparison.mp4": "ee7dcc3eb637da414bb5bee1ea54db88d2e297a048418196f847d69a53847c7b"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "source_sha256": "71b17fc0b9474042199c46a4698cf102ba51aad006e8722b13542dc0cd0555d1",
+  "detail_sha256": "bd7c162e8d6252a00403b10b39de03ccfc4f1301ad35ee01ac4c65c63b2f748e",
+  "arms": {
+    "base": {
+      "first_site": {
+        "gap1": 21,
+        "no_wall": 2,
+        "gap2": 1
+      },
+      "first_side": {
+        "right": 5,
+        "left": 17
+      },
+      "first_bout_at_least_40ms": 0,
+      "first_bout_median_ms": 4.0,
+      "hit_at_least_100ms_before_fall": 16,
+      "total_median_ms": 276.0
+    },
+    "control": {
+      "first_site": {
+        "gap2": 6,
+        "gap1": 18
+      },
+      "first_side": {
+        "left": 14,
+        "right": 10
+      },
+      "first_bout_at_least_40ms": 0,
+      "first_bout_median_ms": 12.0,
+      "hit_at_least_100ms_before_fall": 19,
+      "total_median_ms": 287.0
+    },
+    "robust": {
+      "first_site": {
+        "gap1": 20,
+        "gap2": 4
+      },
+      "first_side": {
+        "right": 7,
+        "left": 17
+      },
+      "first_bout_at_least_40ms": 1,
+      "first_bout_median_ms": 7.0,
+      "hit_at_least_100ms_before_fall": 18,
+      "total_median_ms": 254.0
+    }
+  }
+}

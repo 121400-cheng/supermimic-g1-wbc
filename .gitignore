@@ -1,6 +1,7 @@
 # Private notes & local archives (never push to GitHub)
 INTERVIEW_NOTES_PRIVATE.md
 *.zip
+!releases/g1-step-v1/G1-Step.zip
 
 # Python cache & virtual environments
 __pycache__/
@@ -12,6 +13,9 @@ venv/
 .ruff_cache/
 
 # Training logs & heavy raw checkpoints
+build_cpp/
+runs/
+MUJOCO_LOG.TXT
 *.log
 *.mjb
 logs/

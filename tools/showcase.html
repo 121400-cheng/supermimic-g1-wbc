@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>SuperMimic G1 · 训练与仿真回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071421;color:#eef6fd;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(94%,1280px);margin:auto;padding:25px 0 50px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header,footer{padding:0 0 16px;border-bottom:1px solid #294152}
+header strong,small,time,td:not(:first-child){font:600 15px/1.4 Consolas,monospace;letter-spacing:.03em}
+strong{color:#60ecdc}header span,footer,p,small,time{color:#a3becf}header span,footer{font-size:14px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,40px);line-height:1.3;letter-spacing:.025em}
+h2{font-size:22px}a{color:#60ecdc;text-decoration:none}a:hover{text-decoration:underline}
+.row{margin:24px 0 20px}.show{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:26px}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#05101a;outline:1px solid #294152}
+nav{display:grid;grid-template-rows:repeat(6,1fr);gap:5px}.chapter{display:flex;align-items:center;border-bottom:1px solid #254050}
+.chapter.selected{background:#113742;box-shadow:inset 3px 0 #60ecdc}
+button{color:inherit;background:transparent;min-height:47px;flex:1;height:100%;border:0;cursor:pointer;text-align:left;font:inherit;font-weight:600;padding:0 10px 0 14px}
+button:hover{background:#163345}time{margin-right:13px;font-size:13px}.chapter a{margin-right:10px;font:600 14px Consolas,monospace;padding:9px 5px}
+#description{padding:15px 0;min-height:80px}section{border-top:1px solid #294152;padding:28px 0;display:grid;grid-template-columns:1.05fr 1fr;gap:42px}
+p{margin:9px 0 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{padding:13px 4px;border-bottom:1px solid #294152;text-align:right}th{color:#a3becf;font-weight:500}td:first-child,th:first-child{text-align:left}
+footer{border:0;border-top:1px solid #294152;padding:17px 0}.warn{color:#ffc57a}.note{font-size:14px}
+@media(max-width:960px){.show,section{grid-template-columns:1fr;gap:16px}nav{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}#description{min-height:0}}
+@media(max-width:620px){nav{grid-template-columns:1fr}.row{gap:7px}time{font-size:14px}section{padding-top:18px}table{font-size:13px}}
+</style>
+<main>
+  <header><strong>SUPERMIMIC &nbsp; / &nbsp; UNITREE G1</strong><span>29 个关节　·　500 Hz 物理仿真　·　50 Hz 策略推理</span></header>
+  <div class="row"><h1>人形机器人在复杂地形上怎么走？</h1><a href="g1.mp4" download>保存完整视频　↓ MP4 · 38 秒</a></div>
+  <div class="show">
+    <video aria-label="G1 仿真回放，含中文说明，无音频" controls playsinline preload="metadata" poster="poster.jpg" src="g1.mp4"></video>
+    <nav aria-label="视频章节与对应 GIF">
+      <div class="chapter selected"><button data-start="0"><time>00:00</time>平地直行</button><a href="stride.gif" aria-label="平地直行 GIF">GIF ↗</a></div>
+      <div class="chapter"><button data-start="6"><time>00:06</time>五级台阶</button><a href="stairs.gif" aria-label="五级台阶 GIF">GIF ↗</a></div>
+      <div class="chapter"><button data-start="12.2"><time>00:12</time>连续跨沟</button><a href="crossing.gif" aria-label="跨沟 GIF">GIF ↗</a></div>
+      <div class="chapter"><button data-start="19.2"><time>00:19</time>三套策略对照</button><a href="training.gif" aria-label="策略对照 GIF">GIF ↗</a></div>
+      <div class="chapter"><button data-start="26.2"><time>00:26</time>扫描缺测</button><a href="scan.gif" aria-label="扫描缺测 GIF">GIF ↗</a></div>
+      <div class="chapter"><button data-start="33.2"><time>00:33</time>90 场复测结果</button></div>
+    </nav>
+  </div>
+  <p id="description" aria-live="polite">感知增强组以 0.75 m/s 为目标在平地行走。6 秒时，骨盆前向位置为 4.44 m。视频中的数值来自仿真记录。</p>
+  <section>
+    <div>
+      <h2>训练后，跨沟更稳了吗？</h2>
+      <p>两组从同一初始权重出发，各更新 64 轮，每组采集 196,608 条训练样本。每套策略在 C++ 控制器上复测 30 场。常规训练组跨沟通过 8 场，其中仅 2 场全程未碰沟壁或坑底。</p>
+      <p class="note">每组训练只有一个随机种子。视频选取了便于观察差异的个案，表格统计全部 90 场。</p>
+    </div>
+    <table aria-label="三套策略的 C++ 仿真通过场数">
+      <thead><tr><th>策略</th><th>平地</th><th>双沟</th><th>双沟通过且无接触</th></tr></thead>
+      <tbody>
+        <tr><td>初始策略</td><td>5/5</td><td>6/25</td><td>1/25</td></tr>
+        <tr><td>常规训练</td><td>5/5</td><td><strong>8/25</strong></td><td><strong>2/25</strong></td></tr>
+        <tr><td>感知增强</td><td>5/5</td><td>6/25</td><td>0/25</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <div><small>01 / STAIRS</small><h2>每级加高 3 厘米，结果就变了</h2>
+      <p>五级直梯首轮复测覆盖 3 套策略和 4 档速度。每级高 5 cm 时完成 10/12，升到 8 cm 后只完成 1/12。换起点、降低骨盆高度后，8 cm 留出组在零延迟下完成 6/12，加入 16 ms 延迟后完成 0/12。</p></div>
+    <div><small>02 / SENSOR DROPOUT</small><h2>地形扫描缺失时，怎样处理？</h2>
+      <p>另做 250 对双沟压力测试，固定初始权重并开启跨沟辅助。把缺测填成深坑时通过 12 场，短时沿用最近有效值后通过 103 场。<span class="warn">有接触的场数也从 208 增至 213。</span>两种测试的工况不同，不能合并计算通过率。</p></div>
+  </section>
+  <footer><span>MuJoCo 仿真 · 七段轨迹按原始控制日志复核 · 尚未进行实机验证</span><a href="poster.jpg" download>保存封面 JPG</a></footer>
+</main>
+<script>
+const video = document.querySelector('video')
+const controls = Array.from(document.querySelectorAll('button'))
+const description = document.querySelector('#description')
+const captions = [
+  description.textContent,
+  '每一级高 5 cm，踏深 34 cm。该次仿真未施加额外延迟，感知增强策略沿五级台阶走上顶部平台。',
+  '常规训练组连续跨过 21 cm 和 25 cm 宽的沟。扫描延迟为 40 ms，途中有随机缺测和遮挡，本次没有记录到脚碰壁或触底。',
+  '同一路线、指令与随机种子。初始策略在 3.900 秒首次触壁，感知增强组在 4.076 秒首次触壁。三者都达到本次任务标准。',
+  '同一初始权重，左侧将缺测填为深坑，3.772 秒触发跌倒判定后保持末帧。右侧保留 40 ms 内的有效高度，过期归零，本次走完 7 秒。',
+  '三套策略都通过了平地试验。双沟仍有频繁跌倒与接触，现有数据不足以替换默认策略。'
+]
+let current = -1
+function highlight() {
+  let index = 0
+  controls.forEach((button, i) => { if (video.currentTime + 0.001 >= Number(button.dataset.start)) index = i })
+  if (current === index) return
+  current = index
+  controls.forEach((button, i) => {
+    button.parentElement.classList.toggle('selected', i === index)
+    if (i === index) button.setAttribute('aria-current', 'true')
+    else button.removeAttribute('aria-current')
+  })
+  description.textContent = captions[index]
+}
+controls.forEach(button => button.addEventListener('click', () => {
+  video.currentTime = Number(button.dataset.start)
+  highlight()
+  video.play().catch(() => { description.textContent = '请使用播放器的播放按钮，或保存 MP4 后用本地播放器打开。' })
+}))
+video.addEventListener('timeupdate', highlight)
+highlight()
+</script>
+</html>

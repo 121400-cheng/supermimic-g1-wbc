@@ -14,7 +14,6 @@ Modes:
 from __future__ import annotations
 
 import argparse
-import copy
 import glob
 import json
 import math
@@ -46,6 +45,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 import supermimic.tasks  # noqa: F401
+from loco4d_policy import Loco4DDeployOnnx
 from loco4d_wbc import (
   Loco4DMultiEncoderAE,
   Loco4DWorldModelEnv,
@@ -64,7 +64,7 @@ from supermimic.learners.policy_learner import (
 from supermimic.learners.wm_learner import WorldModelLearner
 from supermimic.models import build_mlp
 from supermimic.replay_buffer import FieldSpec, ReplayBuffer
-from supermimic.representations import extract_actor_goal, term_major_to_temporal
+from supermimic.representations import extract_actor_goal
 from supermimic.runners.supermimic_runner import (
   Ratio,
   SuperMimicRunnerCfg,
@@ -105,8 +105,7 @@ class Loco4DView(nn.Module):
       with torch.no_grad():
         mg = b.goal_normalizers["motion"](obs_td["goal_motion"])
         z_motion = torch.tanh(b.encoders["motion"](mg))
-      cmd_d = ((cmd_4d - b.cmd_offset) / b.cmd_scale).detach()
-      z_bc = torch.tanh(b.loco4d_encoder(torch.cat([cmd_d, history_flat.detach()], dim=-1)))
+      z_bc = b.encode_cmd4d(cmd_4d.detach(), history_flat.detach())
       mse = ((z_bc - z_motion) ** 2).mean(dim=-1)
       is_ref = obs_td.get("is_ref_cmd", None)
       if is_ref is not None:
@@ -595,33 +594,6 @@ def run_train(args) -> None:
       print(f"[SAVE] Saved 4D Loco-Height checkpoint at step {step} -> {out_dir}", flush=True)
 
   env.close()
-
-
-class Loco4DDeployOnnx(nn.Module):
-  """Standalone 4D deployment ONNX graph: cat([term_major_history(930), cmd_4d(4)]) -> actions(29)."""
-
-  def __init__(self, actor: Loco4DMultiEncoderAE, term_widths: list[int]):
-    super().__init__()
-    self.obs_normalizer = copy.deepcopy(actor.obs_normalizer)
-    self.loco4d_encoder = copy.deepcopy(actor.loco4d_encoder)
-    self.decoder = copy.deepcopy(actor.decoder)
-    self.register_buffer("cmd_offset", actor.cmd_offset.clone())
-    self.register_buffer("cmd_scale", actor.cmd_scale.clone())
-    self.history_length = actor.history_length
-    self.hist_size = actor.history_length * actor.obs_dim
-    self.term_widths = term_widths
-    self.input_size = self.hist_size + 4
-
-  def forward(self, x: torch.Tensor) -> torch.Tensor:
-    history = term_major_to_temporal(
-      x[..., : self.hist_size], self.term_widths, self.history_length
-    )
-    cmd_4d = x[..., self.hist_size :]
-    history_n = self.obs_normalizer(history)
-    history_flat = history_n.flatten(start_dim=1)
-    cmd_n = (cmd_4d - self.cmd_offset) / self.cmd_scale
-    z = torch.tanh(self.loco4d_encoder(torch.cat([cmd_n, history_flat], dim=-1)))
-    return self.decoder(torch.cat([z, history_flat], dim=-1))
 
 
 def build_gate_mj_model() -> mujoco.MjModel:

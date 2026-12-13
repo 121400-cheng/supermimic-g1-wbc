@@ -1,0 +1,18 @@
+*.sh text eol=lf
+*.py text eol=lf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.yml text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+*.mp4 binary
+*.onnx binary
+# Preserve byte-for-byte audit records, including original CSV record separators.
+review/** -text
+tools/*.lock.json -text
+docs/** -text
+releases/g1-step-v1/G1-Step.zip.sha256 -text
+releases/g1-step-v1/G1-Step.zip filter=lfs diff=lfs merge=lfs -text

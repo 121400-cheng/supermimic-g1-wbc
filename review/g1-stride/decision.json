@@ -1,0 +1,48 @@
+{
+  "scope": "offline_simulation",
+  "retention_checks": {
+    "route_regression_same_nongap_logs": true,
+    "plan_regression_same_nongap_logs": true,
+    "route_holdout_same_nongap_logs": true,
+    "plan_holdout_same_nongap_logs": true,
+    "actor_agreement": true,
+    "nongap_inactive": true,
+    "route_s1_degraded_nongap": true,
+    "route_s2_degraded_nongap": true,
+    "plan_s1_degraded_nongap": true,
+    "plan_s2_degraded_nongap": true
+  },
+  "performance_checks": {
+    "regression_vs_default": {
+      "pass_count_not_lower": false,
+      "falls_not_higher": false,
+      "clean_count": false
+    },
+    "regression_vs_monitor": {
+      "pass_count_not_lower": false,
+      "falls_not_higher": false,
+      "clean_count": false
+    },
+    "holdout_vs_default": {
+      "pass_count_not_lower": true,
+      "falls_not_higher": true,
+      "clean_count": false
+    },
+    "holdout_vs_monitor": {
+      "pass_count_not_lower": true,
+      "falls_not_higher": true,
+      "clean_count": true
+    }
+  },
+  "retained": true,
+  "improved": false,
+  "recommendation": "retain_reference",
+  "sha256": {
+    "summary.json": "d66210cd2d0a1ae0b1889b2134cbd3f1fd9317e20bacf44359c8aa6b4ac637d2",
+    "scores.csv": "c2e2927a5be4f27808ff8163b9ed95116fdb85709a70db596475322e9818e3ea",
+    "audit.json": "d44a8ac6e44b50d891f8f74a2d7023418827e93dc34d57d00f6974d001b8a3ec",
+    "ablation_audit.json": "f3bbf914e21f927fe8ab50266c21c96fd4de7d7a719b6a4f49ae521a01a8491a",
+    "switches.json": "9e582ea78056775bcc5712d45d55bb37afe8f0eae57e853aeb381dd0c839d0f2",
+    "noise.json": "3d0fa64bcb969ea6369eb29d36cba0265b162dd9b118aa6900e1c7dee2ca1662"
+  }
+}
