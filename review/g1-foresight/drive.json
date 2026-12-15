@@ -1,0 +1,546 @@
+{
+  "protocol": "Retrospective Cadence SIL. Target is measured joint position at tick k+8 minus q(k) + 0.016*dq(k) baseline, with a constant sensor age of 8 ms across endpoints. Only the current observation and raw target are inputs. Same-foot wall onsets from integration k-1 first visible at k. Merge at gaps <=40 ms. Use the union of [-40,+80] ms windows relative to first contact for training and offline regression metrics. These are label-selected samples, not detections. Include only enabled non-stale combined gap traces. Share coefficients across left/right by axis, no intercept. Minimum overall calibration RMSE selects ridge penalty. Use all samples from each selected route, never random foot-frame splits. Exclude non-gap and clean profiles.",
+  "scope": "Software bench, no device identification. Foresight runtime uses a 20 ms target difference and a fraction of forecast displacement, not the full predicted joint offset. Feed the residual only on a predicted event for 72 ms and only at combined ages 12-20 ms. No timing lead or residual for zero delay. Static PD headroom checks do not constrain unknown future contact loads.",
+  "axes": [
+    "hip_pitch",
+    "knee",
+    "ankle_pitch"
+  ],
+  "training": {
+    "selection": [
+      {
+        "penalty": 0.1,
+        "rmse_mrad": 26.804275526826963
+      },
+      {
+        "penalty": 1.0,
+        "rmse_mrad": 26.803984133388123
+      },
+      {
+        "penalty": 10.0,
+        "rmse_mrad": 26.80119190064008
+      },
+      {
+        "penalty": 100.0,
+        "rmse_mrad": 26.78555356430186
+      },
+      {
+        "penalty": 1000.0,
+        "rmse_mrad": 26.768020428571845
+      }
+    ],
+    "penalty": 1000.0,
+    "errors": {
+      "train": {
+        "foot_ticks": 20131,
+        "constant_velocity": {
+          "rmse_mrad": 36.52442972327511,
+          "by_axis_rmse_mrad": [
+            12.258899201480986,
+            25.88609316529807,
+            56.40683886583987
+          ],
+          "p95_abs_mrad": 80.30488681793213
+        },
+        "hybrid": {
+          "rmse_mrad": 31.57269909429407,
+          "by_axis_rmse_mrad": [
+            10.826928569562718,
+            22.998840020302247,
+            48.418353542501244
+          ],
+          "p95_abs_mrad": 68.55279083463905
+        }
+      },
+      "calibrate": {
+        "foot_ticks": 6959,
+        "constant_velocity": {
+          "rmse_mrad": 30.353502675929658,
+          "by_axis_rmse_mrad": [
+            10.326383709101076,
+            24.490020217576006,
+            45.36088715323078
+          ],
+          "p95_abs_mrad": 67.50659227371217
+        },
+        "hybrid": {
+          "rmse_mrad": 26.768020428571845,
+          "by_axis_rmse_mrad": [
+            9.860241709719425,
+            21.868274002854445,
+            39.675369923358105
+          ],
+          "p95_abs_mrad": 58.95402221442031
+        }
+      },
+      "holdout": {
+        "foot_ticks": 8209,
+        "constant_velocity": {
+          "rmse_mrad": 34.212012443200585,
+          "by_axis_rmse_mrad": [
+            13.695561285663617,
+            28.397017594870515,
+            50.1739611654131
+          ],
+          "p95_abs_mrad": 76.9233175933361
+        },
+        "hybrid": {
+          "rmse_mrad": 30.459704516993106,
+          "by_axis_rmse_mrad": [
+            12.108058690129058,
+            25.653987993054773,
+            44.48200324396578
+          ],
+          "p95_abs_mrad": 67.16421291263448
+        }
+      }
+    },
+    "assigned_courses": {
+      "train": [
+        "flat_cadence",
+        "gap201_offset78",
+        "gap224_offset116",
+        "gap239_offset-94",
+        "gap242_offset36",
+        "gap274_offset126",
+        "gap276_offset-128"
+      ],
+      "calibrate": [
+        "gap217_offset-117"
+      ],
+      "holdout": [
+        "gap255_offset67",
+        "gap261_offset-101",
+        "h6_x102_w32"
+      ]
+    },
+    "contributing_episodes": {
+      "train": 99,
+      "calibrate": 30,
+      "holdout": 36
+    }
+  },
+  "weights": [
+    [
+      -4.85512e-05,
+      -0.0053796787,
+      -0.001563763,
+      -0.0071909897,
+      0.0030437334,
+      0.0003471433,
+      0.0014869002,
+      -0.0017471931,
+      0.0003234124
+    ],
+    [
+      0.0038225072,
+      9.27124e-05,
+      -0.0028168379,
+      -0.0051549644,
+      -0.0128415018,
+      0.001987169,
+      0.0070834303,
+      -0.0097246346,
+      0.0019127098
+    ],
+    [
+      -0.010923676,
+      0.0025602011,
+      0.0119950064,
+      0.0015138841,
+      -0.0002177376,
+      -0.0129157496,
+      0.0109415306,
+      -0.0089987355,
+      -0.0047714921
+    ]
+  ],
+  "cap_rad": {
+    "lead": 0.006,
+    "residual": 0.003,
+    "forecast": 0.09
+  },
+  "parity": {
+    "rows": 35299,
+    "max_abs_error_rad": 2.7755575615628914e-17,
+    "zero_delay_exact": true,
+    "no_event_exact": true,
+    "boundary_checks": true
+  },
+  "fixture_protocol": "One sagittal joint, local PD with Cadence dynamic or nominal drive. 500 Hz semi-implicit integration, J=0.085 kg m^2, 20 Nm fixture limit, tau=4 ms, kp=99.09842777666111, kd=6.308801853496639. Reference 0.080 rad sine sampled at 50 Hz. Last 4 s of 5 s, 2000 points, phase from fundamental DFT including 20 ms hold, transport, actuator and plant. Gate marker 30 ms before each synthetic -24 Nm pulse lasting 20 ms every 500 ms in disturbed case only. No predictor evaluation or PD stress exterior here. Pulse metric is first 100 ms from equivalent phase. Zero case has no transport, motor lag retained. Case values ordered period ticks, sensor ticks, transport ticks, assumed actuator ms, dynamic flag, pulse flag.",
+  "cases": {
+    "zero_2hz": [
+      250,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nominal_2hz": [
+      250,
+      4,
+      4,
+      8,
+      0,
+      0
+    ],
+    "dynamic_2hz": [
+      250,
+      4,
+      4,
+      8,
+      1,
+      0
+    ],
+    "dynamic_4hz": [
+      125,
+      4,
+      4,
+      8,
+      1,
+      0
+    ],
+    "underestimate_2hz": [
+      250,
+      4,
+      6,
+      8,
+      1,
+      0
+    ],
+    "overestimate_2hz": [
+      250,
+      4,
+      2,
+      8,
+      1,
+      0
+    ],
+    "disturbed_2hz": [
+      250,
+      4,
+      4,
+      8,
+      1,
+      1
+    ]
+  },
+  "fixture": {
+    "zero_2hz": {
+      "base": {
+        "lag_ms": 67.69488496388759,
+        "gain": 0.8440609847059487,
+        "tracking_rmse_mrad": 43.787435097810096,
+        "peak_abs_error_mrad": 61.96064035384735,
+        "pulse_window_rmse_mrad": 40.766910628242535,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 1.2397450103540468,
+        "peak_lead_mrad": 0.0,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 0,
+        "residual_ticks": 0
+      },
+      "lead": {
+        "lag_ms": 67.69488496388759,
+        "gain": 0.8440609847059487,
+        "tracking_rmse_mrad": 43.787435097810096,
+        "peak_abs_error_mrad": 61.96064035384735,
+        "pulse_window_rmse_mrad": 40.766910628242535,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 1.2397450103540468,
+        "peak_lead_mrad": 0.0,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 0,
+        "residual_ticks": 0
+      },
+      "residual": {
+        "lag_ms": 67.69488496388759,
+        "gain": 0.8440609847059487,
+        "tracking_rmse_mrad": 43.787435097810096,
+        "peak_abs_error_mrad": 61.96064035384735,
+        "pulse_window_rmse_mrad": 40.766910628242535,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 1.2397450103540468,
+        "peak_lead_mrad": 0.0,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 0,
+        "residual_ticks": 0
+      }
+    },
+    "nominal_2hz": {
+      "base": {
+        "lag_ms": 75.69488496368268,
+        "gain": 0.8440609847031251,
+        "tracking_rmse_mrad": 48.403286057318525,
+        "peak_abs_error_mrad": 68.49080599567672,
+        "pulse_window_rmse_mrad": 43.96014668337079,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 1.2397450103540468,
+        "peak_lead_mrad": 0.0,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 0,
+        "residual_ticks": 0
+      },
+      "lead": {
+        "lag_ms": 75.56798195031782,
+        "gain": 0.8454820992675983,
+        "tracking_rmse_mrad": 48.35555282322387,
+        "peak_abs_error_mrad": 68.45731085718134,
+        "pulse_window_rmse_mrad": 43.99235549050494,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 1.2378929299380832,
+        "peak_lead_mrad": 0.2789512218441814,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 1168,
+        "residual_ticks": 0
+      },
+      "residual": {
+        "lag_ms": 75.56798195031782,
+        "gain": 0.8454820992675983,
+        "tracking_rmse_mrad": 48.35555282322387,
+        "peak_abs_error_mrad": 68.45731085718134,
+        "pulse_window_rmse_mrad": 43.99235549050494,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 1.2378929299380832,
+        "peak_lead_mrad": 0.2789512218441814,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 1168,
+        "residual_ticks": 0
+      }
+    },
+    "dynamic_2hz": {
+      "base": {
+        "lag_ms": 75.78586174612224,
+        "gain": 0.8441481350068691,
+        "tracking_rmse_mrad": 48.456739345209186,
+        "peak_abs_error_mrad": 68.58367145012144,
+        "pulse_window_rmse_mrad": 43.99212873289808,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 1.228899181793134,
+        "peak_lead_mrad": 0.0,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 0,
+        "residual_ticks": 0
+      },
+      "lead": {
+        "lag_ms": 75.65931925271278,
+        "gain": 0.8455701420731379,
+        "tracking_rmse_mrad": 48.4093161542154,
+        "peak_abs_error_mrad": 68.5509342082678,
+        "pulse_window_rmse_mrad": 44.02445016632329,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 1.2270338550188136,
+        "peak_lead_mrad": 0.27896190294995904,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 1168,
+        "residual_ticks": 0
+      },
+      "residual": {
+        "lag_ms": 75.65931925271278,
+        "gain": 0.8455701420731379,
+        "tracking_rmse_mrad": 48.4093161542154,
+        "peak_abs_error_mrad": 68.5509342082678,
+        "pulse_window_rmse_mrad": 44.02445016632329,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 1.2270338550188136,
+        "peak_lead_mrad": 0.27896190294995904,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 1168,
+        "residual_ticks": 0
+      }
+    },
+    "dynamic_4hz": {
+      "base": {
+        "lag_ms": 67.34554265767302,
+        "gain": 0.6049908773655255,
+        "tracking_rmse_mrad": 69.58172132153801,
+        "peak_abs_error_mrad": 98.4868215782519,
+        "pulse_window_rmse_mrad": 60.90566313737788,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 3.4144102639556224,
+        "peak_lead_mrad": 0.0,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 0,
+        "residual_ticks": 0
+      },
+      "lead": {
+        "lag_ms": 67.29225677083394,
+        "gain": 0.607476453076871,
+        "tracking_rmse_mrad": 69.62776533148914,
+        "peak_abs_error_mrad": 98.55112102688058,
+        "pulse_window_rmse_mrad": 60.9275058155867,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 3.4110355425553482,
+        "peak_lead_mrad": 0.6562937051057816,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 864,
+        "residual_ticks": 0
+      },
+      "residual": {
+        "lag_ms": 67.29225677083394,
+        "gain": 0.607476453076871,
+        "tracking_rmse_mrad": 69.62776533148914,
+        "peak_abs_error_mrad": 98.55112102688058,
+        "pulse_window_rmse_mrad": 60.9275058155867,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 3.4110355425553482,
+        "peak_lead_mrad": 0.6562937051057816,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 864,
+        "residual_ticks": 0
+      }
+    },
+    "underestimate_2hz": {
+      "base": {
+        "lag_ms": 79.78586174601993,
+        "gain": 0.8441481350052144,
+        "tracking_rmse_mrad": 50.72654286622446,
+        "peak_abs_error_mrad": 71.77022770728982,
+        "pulse_window_rmse_mrad": 45.40115991357527,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 1.228899181793134,
+        "peak_lead_mrad": 0.0,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 0,
+        "residual_ticks": 0
+      },
+      "lead": {
+        "lag_ms": 79.66781966636334,
+        "gain": 0.8455755221193484,
+        "tracking_rmse_mrad": 50.6875025889264,
+        "peak_abs_error_mrad": 71.75838346750302,
+        "pulse_window_rmse_mrad": 45.43655398400943,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 1.2269903799270752,
+        "peak_lead_mrad": 0.2788195270113647,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 1136,
+        "residual_ticks": 0
+      },
+      "residual": {
+        "lag_ms": 79.66781966636334,
+        "gain": 0.8455755221193484,
+        "tracking_rmse_mrad": 50.6875025889264,
+        "peak_abs_error_mrad": 71.75838346750302,
+        "pulse_window_rmse_mrad": 45.43655398400943,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 1.2269903799270752,
+        "peak_lead_mrad": 0.2788195270113647,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 1136,
+        "residual_ticks": 0
+      }
+    },
+    "overestimate_2hz": {
+      "base": {
+        "lag_ms": 71.78586174622355,
+        "gain": 0.8441481350083404,
+        "tracking_rmse_mrad": 46.1610364542149,
+        "peak_abs_error_mrad": 65.34792145524774,
+        "pulse_window_rmse_mrad": 42.459473337203804,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 1.228899181793134,
+        "peak_lead_mrad": 0.0,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 0,
+        "residual_ticks": 0
+      },
+      "lead": {
+        "lag_ms": 71.65074868326802,
+        "gain": 0.8455566349191856,
+        "tracking_rmse_mrad": 46.10493848343556,
+        "peak_abs_error_mrad": 65.30024831830487,
+        "pulse_window_rmse_mrad": 42.48797085159253,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 1.227085053570554,
+        "peak_lead_mrad": 0.2829463919624686,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 1200,
+        "residual_ticks": 0
+      },
+      "residual": {
+        "lag_ms": 71.65074868326802,
+        "gain": 0.8455566349191856,
+        "tracking_rmse_mrad": 46.10493848343556,
+        "peak_abs_error_mrad": 65.30024831830487,
+        "pulse_window_rmse_mrad": 42.48797085159253,
+        "pd_clipped": 0,
+        "drive_clipped": 0,
+        "peak_motor_nm": 1.227085053570554,
+        "peak_lead_mrad": 0.2829463919624686,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 1200,
+        "residual_ticks": 0
+      }
+    },
+    "disturbed_2hz": {
+      "base": {
+        "lag_ms": 61.95180830474447,
+        "gain": 0.6687233538114888,
+        "tracking_rmse_mrad": 43.16662671856495,
+        "peak_abs_error_mrad": 68.66314031225335,
+        "pulse_window_rmse_mrad": 24.720174284656142,
+        "pd_clipped": 40,
+        "drive_clipped": 0,
+        "peak_motor_nm": 19.37244270414408,
+        "peak_lead_mrad": 0.0,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 0,
+        "residual_ticks": 0
+      },
+      "lead": {
+        "lag_ms": 61.86576385689344,
+        "gain": 0.6698727021244079,
+        "tracking_rmse_mrad": 43.1252281999529,
+        "peak_abs_error_mrad": 68.62470247143182,
+        "pulse_window_rmse_mrad": 24.69600949169393,
+        "pd_clipped": 40,
+        "drive_clipped": 0,
+        "peak_motor_nm": 19.37279071509657,
+        "peak_lead_mrad": 0.7136180065572262,
+        "peak_residual_mrad": 0.0,
+        "lead_ticks": 1008,
+        "residual_ticks": 0
+      },
+      "residual": {
+        "lag_ms": 61.86280789479547,
+        "gain": 0.6698392284742343,
+        "tracking_rmse_mrad": 43.12515232665292,
+        "peak_abs_error_mrad": 68.62471523240215,
+        "pulse_window_rmse_mrad": 24.69868519550474,
+        "pd_clipped": 40,
+        "drive_clipped": 0,
+        "peak_motor_nm": 19.37292993759956,
+        "peak_lead_mrad": 0.7139589288271964,
+        "peak_residual_mrad": 0.052348281315062195,
+        "lead_ticks": 1008,
+        "residual_ticks": 216
+      }
+    }
+  },
+  "summary_sha256": "b12347fa71602cd48f1493e72b68be6ad9089b1be2ed394a7e084876297f5aee",
+  "capture_sha256": "c27e4a30fd8dbd654165684cdae702b154ffa274f295d90e135422b8b11a3a92",
+  "source_sha256": "5ca2bdfd68ad109666d41621bf9d9c010a453c291f502bed6f633413bd64896d",
+  "header_sha256": "fbe801f5b5bf703e21193eeddee1858e71d73e8383b85eaa2c6e4bf1a5a44d43",
+  "weights_sha256": "82c57c79adecae40a21896cc35007edb9a10e185ee90355f85262175e9c4c967",
+  "probe_sha256": "908a23380da071318f10ccd2850b472254c9ac6024ca263276500432719a89b2",
+  "dynamic_sha256": "cd4f6fdfd22b1d55cdbdda4b5a3a807bb416090b8531e793c215db6e2b5f067d"
+}

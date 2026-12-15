@@ -60,6 +60,11 @@ if(MUJOCO_DIR)
   add_executable(g1_cpp_sim src/main_cpp_sim.cpp src/mujoco_backend.cpp)
   target_include_directories(g1_cpp_sim PRIVATE "${MUJOCO_DIR}/include")
   target_link_libraries(g1_cpp_sim PRIVATE g1_controller "${MUJOCO_LIB}")
+  # Experimental virtual-clock backend. Keep the standard runner independent.
+  add_executable(g1_rebound_sim EXCLUDE_FROM_ALL src/main_cpp_sim.cpp src/mujoco_backend.cpp)
+  target_compile_definitions(g1_rebound_sim PRIVATE G1_REBOUND)
+  target_include_directories(g1_rebound_sim PRIVATE "${MUJOCO_DIR}/include" "../tools/rebound_rt")
+  target_link_libraries(g1_rebound_sim PRIVATE g1_controller "${MUJOCO_LIB}")
 endif()
 
 enable_testing()

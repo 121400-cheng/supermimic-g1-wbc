@@ -1,0 +1,240 @@
+{
+  "scope": "simulation_only",
+  "common": {
+    "unchanged_nongap": true,
+    "bounded": true,
+    "lead_bounded": true,
+    "coherent": true
+  },
+  "candidates": {
+    "plan": {
+      "comparisons": {
+        "regression_vs_base": {
+          "nongap": true,
+          "passed": true,
+          "falls": false,
+          "stops": true,
+          "clean": true
+        },
+        "regression_vs_fusion": {
+          "nongap": true,
+          "passed": false,
+          "falls": true,
+          "stops": true,
+          "clean": true
+        },
+        "primary_vs_base": {
+          "nongap": true,
+          "passed": true,
+          "falls": true,
+          "stops": true,
+          "clean": false
+        },
+        "primary_vs_fusion": {
+          "nongap": true,
+          "passed": true,
+          "falls": true,
+          "stops": true,
+          "clean": false
+        },
+        "noise_vs_base": {
+          "nongap": true,
+          "passed": false,
+          "falls": true,
+          "stops": true,
+          "clean": false
+        },
+        "noise_vs_fusion": {
+          "nongap": true,
+          "passed": false,
+          "falls": false,
+          "stops": true,
+          "clean": true
+        }
+      },
+      "meets_screen": false
+    },
+    "servo": {
+      "comparisons": {
+        "regression_vs_base": {
+          "nongap": true,
+          "passed": true,
+          "falls": true,
+          "stops": true,
+          "clean": true
+        },
+        "regression_vs_fusion": {
+          "nongap": true,
+          "passed": true,
+          "falls": true,
+          "stops": true,
+          "clean": false
+        },
+        "primary_vs_base": {
+          "nongap": true,
+          "passed": true,
+          "falls": true,
+          "stops": true,
+          "clean": false
+        },
+        "primary_vs_fusion": {
+          "nongap": true,
+          "passed": true,
+          "falls": true,
+          "stops": true,
+          "clean": true
+        },
+        "noise_vs_base": {
+          "nongap": true,
+          "passed": true,
+          "falls": true,
+          "stops": true,
+          "clean": true
+        },
+        "noise_vs_fusion": {
+          "nongap": true,
+          "passed": false,
+          "falls": true,
+          "stops": true,
+          "clean": true
+        }
+      },
+      "meets_screen": false
+    },
+    "lead": {
+      "comparisons": {
+        "regression_vs_base": {
+          "nongap": true,
+          "passed": true,
+          "falls": true,
+          "stops": true,
+          "clean": true
+        },
+        "regression_vs_fusion": {
+          "nongap": true,
+          "passed": false,
+          "falls": true,
+          "stops": true,
+          "clean": true
+        },
+        "primary_vs_base": {
+          "nongap": true,
+          "passed": true,
+          "falls": true,
+          "stops": true,
+          "clean": false
+        },
+        "primary_vs_fusion": {
+          "nongap": true,
+          "passed": true,
+          "falls": true,
+          "stops": true,
+          "clean": false
+        },
+        "noise_vs_base": {
+          "nongap": true,
+          "passed": false,
+          "falls": true,
+          "stops": true,
+          "clean": true
+        },
+        "noise_vs_fusion": {
+          "nongap": true,
+          "passed": false,
+          "falls": false,
+          "stops": true,
+          "clean": true
+        }
+      },
+      "meets_screen": false
+    }
+  },
+  "compensation": {
+    "lead_vs_plan": {
+      "stable": true,
+      "primary_gain": true,
+      "supported": true
+    },
+    "servo_vs_fusion": {
+      "stable": false,
+      "primary_gain": true,
+      "supported": false
+    }
+  },
+  "further_validation": [],
+  "promote": false,
+  "default": "base",
+  "screen": {
+    "schema": 1,
+    "scope": "offline_sil_only",
+    "candidates": [
+      "plan",
+      "servo",
+      "lead"
+    ],
+    "references": [
+      "base",
+      "fusion"
+    ],
+    "strata": {
+      "regression": {
+        "split": "regression",
+        "noise": false,
+        "expected_gaps": 20,
+        "expected_nongap": 12,
+        "min_clean_net": 0
+      },
+      "primary": {
+        "split": "holdout",
+        "noise": false,
+        "expected_gaps": 20,
+        "expected_nongap": 12,
+        "min_clean_net": 1
+      },
+      "noise": {
+        "split": "holdout",
+        "noise": true,
+        "expected_gaps": 10,
+        "expected_nongap": 6,
+        "min_clean_net": 0
+      }
+    },
+    "rules": {
+      "min_pass_net": 0,
+      "max_fall_net": 0,
+      "max_stop_net": 0,
+      "require_identical_nongap": true,
+      "max_target_error_rad": 0.0001,
+      "max_delta_rad": 0.1401,
+      "max_lead_rad": 0.020001,
+      "require_native_repeat": true,
+      "require_no_nongap_corrections": true
+    },
+    "compensation": {
+      "pairs": [
+        "lead_vs_plan",
+        "servo_vs_fusion"
+      ],
+      "require_noninferior_in_all_strata": [
+        "passed",
+        "clean_pass",
+        "fall",
+        "stop"
+      ],
+      "require_primary_improvement_in_at_least_one": [
+        "passed",
+        "clean_pass",
+        "fall"
+      ]
+    },
+    "note": "Counts are paired by scenario, link and training seed. Added falls or stops count against the candidate. Non-inferiority here is a descriptive count rule, without a statistical guarantee. No automatic promotion to hardware."
+  },
+  "sha256": {
+    "scores.csv": "4510e0c9a813f807d78c1be69bec9cca4275656ff8558d097f990e48171911cc",
+    "summary.json": "df0849fd7703a2521808e5b0aad3cd2f1805e7916938f83f245884dfffcd6df2",
+    "fit.json": "c7a66cef9f9c41bbf5b73df4ee22e832ece0164298dff33693fd2f2142660119",
+    "servo.json": "20c7837bf5bfc8c8c1a561d82c1d63d586d9dc6bb6dccecda327bb047d7d62af",
+    "targets.csv": "656f1e37a0b611dc0be417172f2a46bcbe1d61f413a2787b416fd754fb1a1d33",
+    "replay.json": "e2b8b321f64ad03b67187754a480f83e91c7ee6a28b8bc36f28a8de2e9eb6ee4"
+  }
+}

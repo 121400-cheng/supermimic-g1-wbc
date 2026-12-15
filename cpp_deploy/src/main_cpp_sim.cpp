@@ -19,6 +19,9 @@
 #include "sensor_frontend.hpp"
 #include "command_transport.hpp"
 #include "stride_feedback.hpp"
+#ifdef G1_REBOUND
+#include "loop.hpp"
+#endif
 
 using namespace supermimic;
 
@@ -48,6 +51,9 @@ struct Options {
   std::string drive_profile = "nominal", drive_report;
   std::string scan_mode = "terrain";
   std::string trace, pose_log, policy_waits;
+#ifdef G1_REBOUND
+  std::string response, durations, fallback, diagnostics;
+#endif
 };
 
 template <typename T>
@@ -75,6 +81,12 @@ Options options(int argc, char** argv) {
     else if (key == "--occluded") opt.occluded = true;
     else if (key == "--feedback") opt.feedback = true;
     else if (++i == argc) throw std::invalid_argument("Missing value for " + key);
+#ifdef G1_REBOUND
+    else if (key == "--response") opt.response = argv[i];
+    else if (key == "--durations") opt.durations = argv[i];
+    else if (key == "--fallback") opt.fallback = argv[i];
+    else if (key == "--diagnostics") opt.diagnostics = argv[i];
+#endif
     else if (key == "--trace") opt.trace = argv[i];
     else if (key == "--pose-log") opt.pose_log = argv[i];
     else if (key == "--policy-waits") {
@@ -176,7 +188,7 @@ struct Noise {
 };
 
 void record(std::ofstream& file, uint64_t now, const G1LowState& s, const Command4D& cmd,
-            const Scan& scan, const G1RealtimeController& ctrl, const G1LowCmd& out) {
+            const Scan& scan, const auto& ctrl, const G1LowCmd& out) {
   static_assert(std::endian::native == std::endian::little && sizeof(float) == 4);
   auto write = [&](const auto& x) { file.write(reinterpret_cast<const char*>(&x), sizeof(x)); };
   write(now);
@@ -205,6 +217,14 @@ int run(int argc, char** argv) {
       "[--jitter-ms N] [--drop-at-ms N --drop-ms N] [--freeze-command-ms N] "
       "[--source-timeout-ms N] [--send-timeout-ms N]");
   const auto opt = options(argc, argv);
+#ifdef G1_REBOUND
+  if (opt.async || !opt.policy_waits.empty() || opt.heading_hold || !opt.trace.empty())
+    throw std::invalid_argument("Rebound requires its own virtual clock and diagnostics");
+  if (opt.diagnostics.empty() || std::filesystem::exists(opt.diagnostics) ||
+      std::filesystem::exists(argv[9]) || std::filesystem::weakly_canonical(std::filesystem::absolute(argv[9])) ==
+      std::filesystem::weakly_canonical(std::filesystem::absolute(opt.diagnostics)))
+    throw std::invalid_argument("Expected separate new CSV and diagnostics paths");
+#endif
   const double seconds = number<double>(argv[4]);
   if (seconds <= 0 || seconds > 600 || std::abs(seconds * 500 - std::round(seconds * 500)) > 1e-8)
     throw std::invalid_argument("Expected 0 < duration <= 600 s in 2 ms increments");
@@ -273,7 +293,11 @@ int run(int argc, char** argv) {
                       opt.masked_scan || opt.occluded))
     throw std::invalid_argument("No scanner in blind policy");
   const auto cfg = plant.config();
+#ifdef G1_REBOUND
+  rebound::Controller ctrl(runner, cfg, opt.response, opt.durations, opt.fallback, opt.diagnostics);
+#else
   G1RealtimeController ctrl(runner, cfg);
+#endif
   HeadingHold heading;
   StrideFeedback feedback(meta.joint_names, opt.gains);
   Noise sensors{std::mt19937(opt.seed)}, scanner{std::mt19937(opt.seed ^ 0x75ac1u)};
@@ -373,7 +397,9 @@ int run(int argc, char** argv) {
   if (opt.masked_scan) startup.grid.fill(0);
   Delay<Scan> scans(opt.scan, startup);
   ctrl.reset(fresh);
+#ifndef G1_REBOUND
   if (opt.async) ctrl.start_policy_thread();
+#endif
   const auto start = Clock::now();
   for (int k = 0; k < steps; ++k) {
     const auto deadline = start + std::chrono::microseconds(2000LL * k);
@@ -397,9 +423,13 @@ int run(int argc, char** argv) {
     if (opt.heading_hold && std::abs(cmd.wz) < 1e-4f)
       cmd.wz = std::clamp(static_cast<float>(-1.6 * plant.read_telemetry().yaw), -0.85f, 0.85f);
     G1LowCmd out;
+#ifdef G1_REBOUND
+    out = ctrl.step_sim_500hz(state, cmd, grid, now, scan.stamp);
+#else
     if (opt.async) out = ctrl.step_500hz(state, cmd, grid, scan.stamp);
     else if (!waits.empty()) out = ctrl.step_replay_500hz(state, cmd, grid, now, scan.stamp, waits);
     else out = ctrl.step_sim_500hz(state, cmd, grid, now, scan.stamp);
+#endif
     if (trace.is_open()) record(trace, now, state, cmd, scan, ctrl, out);
     // Local simulated emergency override discards in-flight targets. It is not a DDS guarantee.
     const auto rx_now = opt.async ? G1RealtimeController::now_us() : now;

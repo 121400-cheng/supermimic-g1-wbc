@@ -1,0 +1,1600 @@
+{
+  "summary_sha256": "938bcb872a66b736d13a3cdd5d5d5561e140c59effaa8c72d55c2b2a9fe7ff79",
+  "threshold": 0.65,
+  "seeds": [
+    4301,
+    4302
+  ],
+  "train": [
+    "gap207_offset-67",
+    "gap228_offset135",
+    "gap246_offset-131",
+    "gap259_offset-155",
+    "gap275_offset29",
+    "flat_relay"
+  ],
+  "holdout": [
+    "gap264_offset58",
+    "gap273_offset-19",
+    "h6_x106_w32"
+  ],
+  "latency_ms": [
+    2,
+    6,
+    12,
+    20
+  ],
+  "weights_sha256": "60554812b807c1c13e89a8a6bd998f789c5c5276e5d15431a32d68b7806ecba9",
+  "source_sha256": "2b3cc4b2d26271b11ed98f1364cad590b8ffc8eb90340a5111ac253fc88ed283",
+  "scope": "Exploratory historical Relay only. Binary wall score from delivered IMU, q, dq and previous target. Same trained observer sampled at both cadences. The last post-step state has no decision. Wall clusters split at more than 40 ms. No policy feedback, transport or timed inference test.",
+  "totals": {
+    "gap": {
+      "hz50": {
+        "tp": 45,
+        "fp": 53,
+        "fn": 67,
+        "observed_slots": 5864,
+        "events": 52,
+        "observable": 40,
+        "hit": 19,
+        "episodes": 12,
+        "precision": 0.45918367346938777,
+        "recall": 0.4017857142857143,
+        "false_positive_fraction": 0.009214186369958275,
+        "median_ms": 20.0,
+        "p95_ms": 114
+      },
+      "hz500": {
+        "tp": 481,
+        "fp": 499,
+        "fn": 658,
+        "observed_slots": 58786,
+        "events": 52,
+        "observable": 52,
+        "hit": 27,
+        "episodes": 12,
+        "precision": 0.49081632653061225,
+        "recall": 0.42230026338893767,
+        "false_positive_fraction": 0.008656131281766614,
+        "median_ms": 10.0,
+        "p95_ms": 94
+      }
+    },
+    "stairs": {
+      "hz50": {
+        "tp": 0,
+        "fp": 37,
+        "fn": 0,
+        "observed_slots": 3656,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "episodes": 6,
+        "precision": 0.0,
+        "recall": null,
+        "false_positive_fraction": 0.01012035010940919,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "hz500": {
+        "tp": 0,
+        "fp": 417,
+        "fn": 0,
+        "observed_slots": 36664,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "episodes": 6,
+        "precision": 0.0,
+        "recall": null,
+        "false_positive_fraction": 0.011373554440322932,
+        "median_ms": null,
+        "p95_ms": null
+      }
+    },
+    "fit": {
+      "hz50": {
+        "tp": 270,
+        "fp": 7,
+        "fn": 16,
+        "observed_slots": 16024,
+        "events": 90,
+        "observable": 78,
+        "hit": 73,
+        "episodes": 30,
+        "precision": 0.9747292418772563,
+        "recall": 0.9440559440559441,
+        "false_positive_fraction": 0.0004447833269792858,
+        "median_ms": 10.0,
+        "p95_ms": 54
+      },
+      "hz500": {
+        "tp": 2552,
+        "fp": 118,
+        "fn": 199,
+        "observed_slots": 160680,
+        "events": 90,
+        "observable": 90,
+        "hit": 82,
+        "episodes": 30,
+        "precision": 0.9558052434456928,
+        "recall": 0.9276626681206834,
+        "false_positive_fraction": 0.0007471711971835445,
+        "median_ms": 2.0,
+        "p95_ms": 28
+      }
+    }
+  },
+  "episodes": [
+    {
+      "case": "gap259_offset-155_v82_combined",
+      "actor": "relay_s1",
+      "group": "fit",
+      "hz50": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 698,
+        "events": 4,
+        "observable": 2,
+        "hit": 2,
+        "delays": [
+          14,
+          18
+        ]
+      },
+      "hz500": {
+        "tp": 31,
+        "fp": 1,
+        "fn": 5,
+        "observed_slots": 6998,
+        "events": 4,
+        "observable": 4,
+        "hit": 3,
+        "delays": [
+          4,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case": "gap275_offset29_v80_clean",
+      "actor": "relay_s1",
+      "group": "fit",
+      "hz50": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 1,
+        "observed_slots": 698,
+        "events": 8,
+        "observable": 7,
+        "hit": 7,
+        "delays": [
+          12,
+          8,
+          6,
+          4,
+          8,
+          8,
+          14
+        ]
+      },
+      "hz500": {
+        "tp": 97,
+        "fp": 1,
+        "fn": 11,
+        "observed_slots": 6998,
+        "events": 8,
+        "observable": 8,
+        "hit": 8,
+        "delays": [
+          2,
+          2,
+          2,
+          0,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "case": "gap275_offset29_v80_combined",
+      "actor": "relay_s1",
+      "group": "fit",
+      "hz50": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 698,
+        "events": 4,
+        "observable": 4,
+        "hit": 4,
+        "delays": [
+          10,
+          18,
+          12,
+          12
+        ]
+      },
+      "hz500": {
+        "tp": 98,
+        "fp": 2,
+        "fn": 2,
+        "observed_slots": 6998,
+        "events": 4,
+        "observable": 4,
+        "hit": 4,
+        "delays": [
+          0,
+          2,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "case": "gap207_offset-67_v81_clean",
+      "actor": "relay_s1",
+      "group": "fit",
+      "hz50": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 698,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      },
+      "hz500": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 6998,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      }
+    },
+    {
+      "case": "gap207_offset-67_v81_combined",
+      "actor": "relay_s1",
+      "group": "fit",
+      "hz50": {
+        "tp": 23,
+        "fp": 0,
+        "fn": 2,
+        "observed_slots": 416,
+        "events": 4,
+        "observable": 4,
+        "hit": 4,
+        "delays": [
+          8,
+          52,
+          2,
+          18
+        ]
+      },
+      "hz500": {
+        "tp": 210,
+        "fp": 8,
+        "fn": 18,
+        "observed_slots": 4178,
+        "events": 4,
+        "observable": 4,
+        "hit": 4,
+        "delays": [
+          2,
+          40,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "case": "gap207_offset-67_v81_noise",
+      "actor": "relay_s1",
+      "group": "fit",
+      "hz50": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 1,
+        "observed_slots": 698,
+        "events": 4,
+        "observable": 4,
+        "hit": 3,
+        "delays": [
+          4,
+          10,
+          6
+        ]
+      },
+      "hz500": {
+        "tp": 77,
+        "fp": 11,
+        "fn": 3,
+        "observed_slots": 6998,
+        "events": 4,
+        "observable": 4,
+        "hit": 3,
+        "delays": [
+          0,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "case": "gap228_offset135_v78_clean",
+      "actor": "relay_s1",
+      "group": "fit",
+      "hz50": {
+        "tp": 42,
+        "fp": 2,
+        "fn": 2,
+        "observed_slots": 272,
+        "events": 6,
+        "observable": 6,
+        "hit": 6,
+        "delays": [
+          0,
+          10,
+          10,
+          18,
+          2,
+          14
+        ]
+      },
+      "hz500": {
+        "tp": 438,
+        "fp": 17,
+        "fn": 12,
+        "observed_slots": 2726,
+        "events": 6,
+        "observable": 6,
+        "hit": 6,
+        "delays": [
+          0,
+          2,
+          2,
+          0,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "case": "gap228_offset135_v78_combined",
+      "actor": "relay_s1",
+      "group": "fit",
+      "hz50": {
+        "tp": 41,
+        "fp": 0,
+        "fn": 1,
+        "observed_slots": 260,
+        "events": 8,
+        "observable": 8,
+        "hit": 8,
+        "delays": [
+          0,
+          52,
+          10,
+          2,
+          18,
+          14,
+          10,
+          12
+        ]
+      },
+      "hz500": {
+        "tp": 374,
+        "fp": 9,
+        "fn": 8,
+        "observed_slots": 2610,
+        "events": 8,
+        "observable": 8,
+        "hit": 8,
+        "delays": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case": "gap228_offset135_v78_noise",
+      "actor": "relay_s1",
+      "group": "fit",
+      "hz50": {
+        "tp": 17,
+        "fp": 0,
+        "fn": 1,
+        "observed_slots": 446,
+        "events": 9,
+        "observable": 8,
+        "hit": 7,
+        "delays": [
+          34,
+          14,
+          12,
+          6,
+          8,
+          6,
+          6
+        ]
+      },
+      "hz500": {
+        "tp": 148,
+        "fp": 7,
+        "fn": 6,
+        "observed_slots": 4470,
+        "events": 9,
+        "observable": 9,
+        "hit": 8,
+        "delays": [
+          26,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case": "gap246_offset-131_v83_clean",
+      "actor": "relay_s1",
+      "group": "fit",
+      "hz50": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 184,
+        "events": 3,
+        "observable": 2,
+        "hit": 2,
+        "delays": [
+          6,
+          16
+        ]
+      },
+      "hz500": {
+        "tp": 78,
+        "fp": 4,
+        "fn": 4,
+        "observed_slots": 1842,
+        "events": 3,
+        "observable": 3,
+        "hit": 3,
+        "delays": [
+          2,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "case": "gap246_offset-131_v83_combined",
+      "actor": "relay_s1",
+      "group": "fit",
+      "hz50": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 698,
+        "events": 1,
+        "observable": 1,
+        "hit": 1,
+        "delays": [
+          6
+        ]
+      },
+      "hz500": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 6998,
+        "events": 1,
+        "observable": 1,
+        "hit": 1,
+        "delays": [
+          0
+        ]
+      }
+    },
+    {
+      "case": "gap246_offset-131_v83_noise",
+      "actor": "relay_s1",
+      "group": "fit",
+      "hz50": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 698,
+        "events": 1,
+        "observable": 1,
+        "hit": 1,
+        "delays": [
+          4
+        ]
+      },
+      "hz500": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 3,
+        "observed_slots": 6998,
+        "events": 1,
+        "observable": 1,
+        "hit": 1,
+        "delays": [
+          4
+        ]
+      }
+    },
+    {
+      "case": "gap264_offset58_v80_clean",
+      "actor": "relay_s1",
+      "group": "gap",
+      "hz50": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 6,
+        "observed_slots": 698,
+        "events": 4,
+        "observable": 4,
+        "hit": 1,
+        "delays": [
+          22
+        ]
+      },
+      "hz500": {
+        "tp": 6,
+        "fp": 13,
+        "fn": 51,
+        "observed_slots": 6998,
+        "events": 4,
+        "observable": 4,
+        "hit": 1,
+        "delays": [
+          6
+        ]
+      }
+    },
+    {
+      "case": "gap264_offset58_v80_combined",
+      "actor": "relay_s1",
+      "group": "gap",
+      "hz50": {
+        "tp": 6,
+        "fp": 8,
+        "fn": 2,
+        "observed_slots": 698,
+        "events": 5,
+        "observable": 2,
+        "hit": 2,
+        "delays": [
+          2,
+          18
+        ]
+      },
+      "hz500": {
+        "tp": 62,
+        "fp": 53,
+        "fn": 35,
+        "observed_slots": 6998,
+        "events": 5,
+        "observable": 5,
+        "hit": 2,
+        "delays": [
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "case": "gap264_offset58_v80_noise",
+      "actor": "relay_s1",
+      "group": "gap",
+      "hz50": {
+        "tp": 3,
+        "fp": 6,
+        "fn": 7,
+        "observed_slots": 430,
+        "events": 3,
+        "observable": 3,
+        "hit": 2,
+        "delays": [
+          38,
+          20
+        ]
+      },
+      "hz500": {
+        "tp": 34,
+        "fp": 89,
+        "fn": 53,
+        "observed_slots": 4318,
+        "events": 3,
+        "observable": 3,
+        "hit": 2,
+        "delays": [
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "case": "gap273_offset-19_v82_clean",
+      "actor": "relay_s1",
+      "group": "gap",
+      "hz50": {
+        "tp": 7,
+        "fp": 1,
+        "fn": 5,
+        "observed_slots": 418,
+        "events": 8,
+        "observable": 5,
+        "hit": 3,
+        "delays": [
+          8,
+          14,
+          40
+        ]
+      },
+      "hz500": {
+        "tp": 68,
+        "fp": 22,
+        "fn": 60,
+        "observed_slots": 4194,
+        "events": 8,
+        "observable": 8,
+        "hit": 3,
+        "delays": [
+          2,
+          2,
+          38
+        ]
+      }
+    },
+    {
+      "case": "gap273_offset-19_v82_combined",
+      "actor": "relay_s1",
+      "group": "gap",
+      "hz50": {
+        "tp": 4,
+        "fp": 11,
+        "fn": 3,
+        "observed_slots": 226,
+        "events": 3,
+        "observable": 3,
+        "hit": 1,
+        "delays": [
+          4
+        ]
+      },
+      "hz500": {
+        "tp": 35,
+        "fp": 117,
+        "fn": 27,
+        "observed_slots": 2270,
+        "events": 3,
+        "observable": 3,
+        "hit": 2,
+        "delays": [
+          0,
+          10
+        ]
+      }
+    },
+    {
+      "case": "gap273_offset-19_v82_noise",
+      "actor": "relay_s1",
+      "group": "gap",
+      "hz50": {
+        "tp": 4,
+        "fp": 10,
+        "fn": 0,
+        "observed_slots": 216,
+        "events": 1,
+        "observable": 1,
+        "hit": 1,
+        "delays": [
+          6
+        ]
+      },
+      "hz500": {
+        "tp": 34,
+        "fp": 66,
+        "fn": 26,
+        "observed_slots": 2172,
+        "events": 1,
+        "observable": 1,
+        "hit": 1,
+        "delays": [
+          0
+        ]
+      }
+    },
+    {
+      "case": "h6_x106_w32_v57_clean",
+      "actor": "relay_s1",
+      "group": "stairs",
+      "hz50": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 0,
+        "observed_slots": 678,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      },
+      "hz500": {
+        "tp": 0,
+        "fp": 79,
+        "fn": 0,
+        "observed_slots": 6798,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      }
+    },
+    {
+      "case": "h6_x106_w32_v57_combined",
+      "actor": "relay_s1",
+      "group": "stairs",
+      "hz50": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 0,
+        "observed_slots": 678,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      },
+      "hz500": {
+        "tp": 0,
+        "fp": 87,
+        "fn": 0,
+        "observed_slots": 6798,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      }
+    },
+    {
+      "case": "h6_x106_w32_v57_noise",
+      "actor": "relay_s1",
+      "group": "stairs",
+      "hz50": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "observed_slots": 678,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      },
+      "hz500": {
+        "tp": 0,
+        "fp": 35,
+        "fn": 0,
+        "observed_slots": 6798,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      }
+    },
+    {
+      "case": "flat_relay_v71_clean",
+      "actor": "relay_s1",
+      "group": "fit",
+      "hz50": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 598,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      },
+      "hz500": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 5998,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      }
+    },
+    {
+      "case": "flat_relay_v71_combined",
+      "actor": "relay_s1",
+      "group": "fit",
+      "hz50": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 598,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      },
+      "hz500": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 5998,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      }
+    },
+    {
+      "case": "flat_relay_v71_noise",
+      "actor": "relay_s1",
+      "group": "fit",
+      "hz50": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 598,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      },
+      "hz500": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 5998,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      }
+    },
+    {
+      "case": "gap259_offset-155_v82_combined",
+      "actor": "relay_s2",
+      "group": "fit",
+      "hz50": {
+        "tp": 10,
+        "fp": 1,
+        "fn": 1,
+        "observed_slots": 184,
+        "events": 2,
+        "observable": 2,
+        "hit": 2,
+        "delays": [
+          18,
+          92
+        ]
+      },
+      "hz500": {
+        "tp": 95,
+        "fp": 6,
+        "fn": 15,
+        "observed_slots": 1850,
+        "events": 2,
+        "observable": 2,
+        "hit": 2,
+        "delays": [
+          4,
+          36
+        ]
+      }
+    },
+    {
+      "case": "gap275_offset29_v80_clean",
+      "actor": "relay_s2",
+      "group": "fit",
+      "hz50": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "observed_slots": 698,
+        "events": 2,
+        "observable": 2,
+        "hit": 1,
+        "delays": [
+          2
+        ]
+      },
+      "hz500": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 7,
+        "observed_slots": 6998,
+        "events": 2,
+        "observable": 2,
+        "hit": 2,
+        "delays": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "case": "gap275_offset29_v80_combined",
+      "actor": "relay_s2",
+      "group": "fit",
+      "hz50": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 698,
+        "events": 1,
+        "observable": 1,
+        "hit": 1,
+        "delays": [
+          4
+        ]
+      },
+      "hz500": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 6998,
+        "events": 1,
+        "observable": 1,
+        "hit": 1,
+        "delays": [
+          0
+        ]
+      }
+    },
+    {
+      "case": "gap207_offset-67_v81_clean",
+      "actor": "relay_s2",
+      "group": "fit",
+      "hz50": {
+        "tp": 47,
+        "fp": 0,
+        "fn": 2,
+        "observed_slots": 464,
+        "events": 10,
+        "observable": 9,
+        "hit": 9,
+        "delays": [
+          18,
+          44,
+          8,
+          8,
+          16,
+          12,
+          18,
+          2,
+          16
+        ]
+      },
+      "hz500": {
+        "tp": 459,
+        "fp": 26,
+        "fn": 26,
+        "observed_slots": 4648,
+        "events": 10,
+        "observable": 10,
+        "hit": 10,
+        "delays": [
+          2,
+          14,
+          2,
+          2,
+          2,
+          0,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "case": "gap207_offset-67_v81_combined",
+      "actor": "relay_s2",
+      "group": "fit",
+      "hz50": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 698,
+        "events": 1,
+        "observable": 1,
+        "hit": 1,
+        "delays": [
+          8
+        ]
+      },
+      "hz500": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 6998,
+        "events": 1,
+        "observable": 1,
+        "hit": 1,
+        "delays": [
+          0
+        ]
+      }
+    },
+    {
+      "case": "gap207_offset-67_v81_noise",
+      "actor": "relay_s2",
+      "group": "fit",
+      "hz50": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 698,
+        "events": 3,
+        "observable": 3,
+        "hit": 3,
+        "delays": [
+          6,
+          16,
+          2
+        ]
+      },
+      "hz500": {
+        "tp": 19,
+        "fp": 1,
+        "fn": 6,
+        "observed_slots": 6998,
+        "events": 3,
+        "observable": 3,
+        "hit": 3,
+        "delays": [
+          0,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "case": "gap228_offset135_v78_clean",
+      "actor": "relay_s2",
+      "group": "fit",
+      "hz50": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "observed_slots": 302,
+        "events": 8,
+        "observable": 3,
+        "hit": 3,
+        "delays": [
+          6,
+          12,
+          2
+        ]
+      },
+      "hz500": {
+        "tp": 41,
+        "fp": 2,
+        "fn": 17,
+        "observed_slots": 3020,
+        "events": 8,
+        "observable": 8,
+        "hit": 5,
+        "delays": [
+          2,
+          2,
+          0,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "case": "gap228_offset135_v78_combined",
+      "actor": "relay_s2",
+      "group": "fit",
+      "hz50": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 2,
+        "observed_slots": 468,
+        "events": 4,
+        "observable": 3,
+        "hit": 1,
+        "delays": [
+          18
+        ]
+      },
+      "hz500": {
+        "tp": 24,
+        "fp": 4,
+        "fn": 26,
+        "observed_slots": 4696,
+        "events": 4,
+        "observable": 4,
+        "hit": 2,
+        "delays": [
+          6,
+          28
+        ]
+      }
+    },
+    {
+      "case": "gap228_offset135_v78_noise",
+      "actor": "relay_s2",
+      "group": "fit",
+      "hz50": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 698,
+        "events": 2,
+        "observable": 2,
+        "hit": 2,
+        "delays": [
+          2,
+          4
+        ]
+      },
+      "hz500": {
+        "tp": 81,
+        "fp": 2,
+        "fn": 2,
+        "observed_slots": 6998,
+        "events": 2,
+        "observable": 2,
+        "hit": 2,
+        "delays": [
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "case": "gap246_offset-131_v83_clean",
+      "actor": "relay_s2",
+      "group": "fit",
+      "hz50": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "observed_slots": 698,
+        "events": 1,
+        "observable": 1,
+        "hit": 1,
+        "delays": [
+          58
+        ]
+      },
+      "hz500": {
+        "tp": 31,
+        "fp": 0,
+        "fn": 4,
+        "observed_slots": 6998,
+        "events": 1,
+        "observable": 1,
+        "hit": 1,
+        "delays": [
+          0
+        ]
+      }
+    },
+    {
+      "case": "gap246_offset-131_v83_combined",
+      "actor": "relay_s2",
+      "group": "fit",
+      "hz50": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 182,
+        "events": 2,
+        "observable": 2,
+        "hit": 2,
+        "delays": [
+          16,
+          114
+        ]
+      },
+      "hz500": {
+        "tp": 97,
+        "fp": 8,
+        "fn": 11,
+        "observed_slots": 1838,
+        "events": 2,
+        "observable": 2,
+        "hit": 2,
+        "delays": [
+          0,
+          38
+        ]
+      }
+    },
+    {
+      "case": "gap246_offset-131_v83_noise",
+      "actor": "relay_s2",
+      "group": "fit",
+      "hz50": {
+        "tp": 12,
+        "fp": 1,
+        "fn": 1,
+        "observed_slots": 184,
+        "events": 2,
+        "observable": 2,
+        "hit": 2,
+        "delays": [
+          10,
+          54
+        ]
+      },
+      "hz500": {
+        "tp": 98,
+        "fp": 9,
+        "fn": 13,
+        "observed_slots": 1840,
+        "events": 2,
+        "observable": 2,
+        "hit": 2,
+        "delays": [
+          0,
+          38
+        ]
+      }
+    },
+    {
+      "case": "gap264_offset58_v80_clean",
+      "actor": "relay_s2",
+      "group": "gap",
+      "hz50": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 7,
+        "observed_slots": 504,
+        "events": 7,
+        "observable": 4,
+        "hit": 0,
+        "delays": []
+      },
+      "hz500": {
+        "tp": 2,
+        "fp": 63,
+        "fn": 80,
+        "observed_slots": 5042,
+        "events": 7,
+        "observable": 7,
+        "hit": 1,
+        "delays": [
+          0
+        ]
+      }
+    },
+    {
+      "case": "gap264_offset58_v80_combined",
+      "actor": "relay_s2",
+      "group": "gap",
+      "hz50": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 5,
+        "observed_slots": 698,
+        "events": 4,
+        "observable": 3,
+        "hit": 1,
+        "delays": [
+          6
+        ]
+      },
+      "hz500": {
+        "tp": 35,
+        "fp": 3,
+        "fn": 41,
+        "observed_slots": 6998,
+        "events": 4,
+        "observable": 4,
+        "hit": 2,
+        "delays": [
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "case": "gap264_offset58_v80_noise",
+      "actor": "relay_s2",
+      "group": "gap",
+      "hz50": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 7,
+        "observed_slots": 426,
+        "events": 5,
+        "observable": 5,
+        "hit": 1,
+        "delays": [
+          10
+        ]
+      },
+      "hz500": {
+        "tp": 23,
+        "fp": 12,
+        "fn": 48,
+        "observed_slots": 4260,
+        "events": 5,
+        "observable": 5,
+        "hit": 4,
+        "delays": [
+          10,
+          10,
+          26,
+          10
+        ]
+      }
+    },
+    {
+      "case": "gap273_offset-19_v82_clean",
+      "actor": "relay_s2",
+      "group": "gap",
+      "hz50": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 3,
+        "observed_slots": 698,
+        "events": 2,
+        "observable": 1,
+        "hit": 1,
+        "delays": [
+          26
+        ]
+      },
+      "hz500": {
+        "tp": 26,
+        "fp": 1,
+        "fn": 27,
+        "observed_slots": 6998,
+        "events": 2,
+        "observable": 2,
+        "hit": 1,
+        "delays": [
+          8
+        ]
+      }
+    },
+    {
+      "case": "gap273_offset-19_v82_combined",
+      "actor": "relay_s2",
+      "group": "gap",
+      "hz50": {
+        "tp": 6,
+        "fp": 4,
+        "fn": 11,
+        "observed_slots": 428,
+        "events": 5,
+        "observable": 4,
+        "hit": 2,
+        "delays": [
+          76,
+          110
+        ]
+      },
+      "hz500": {
+        "tp": 70,
+        "fp": 32,
+        "fn": 95,
+        "observed_slots": 4282,
+        "events": 5,
+        "observable": 5,
+        "hit": 4,
+        "delays": [
+          76,
+          10,
+          20,
+          94
+        ]
+      }
+    },
+    {
+      "case": "gap273_offset-19_v82_noise",
+      "actor": "relay_s2",
+      "group": "gap",
+      "hz50": {
+        "tp": 8,
+        "fp": 3,
+        "fn": 11,
+        "observed_slots": 424,
+        "events": 5,
+        "observable": 5,
+        "hit": 4,
+        "delays": [
+          114,
+          20,
+          20,
+          58
+        ]
+      },
+      "hz500": {
+        "tp": 86,
+        "fp": 28,
+        "fn": 115,
+        "observed_slots": 4256,
+        "events": 5,
+        "observable": 5,
+        "hit": 4,
+        "delays": [
+          100,
+          8,
+          10,
+          48
+        ]
+      }
+    },
+    {
+      "case": "h6_x106_w32_v57_clean",
+      "actor": "relay_s2",
+      "group": "stairs",
+      "hz50": {
+        "tp": 0,
+        "fp": 8,
+        "fn": 0,
+        "observed_slots": 678,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      },
+      "hz500": {
+        "tp": 0,
+        "fp": 87,
+        "fn": 0,
+        "observed_slots": 6798,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      }
+    },
+    {
+      "case": "h6_x106_w32_v57_combined",
+      "actor": "relay_s2",
+      "group": "stairs",
+      "hz50": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 0,
+        "observed_slots": 266,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      },
+      "hz500": {
+        "tp": 0,
+        "fp": 59,
+        "fn": 0,
+        "observed_slots": 2674,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      }
+    },
+    {
+      "case": "h6_x106_w32_v57_noise",
+      "actor": "relay_s2",
+      "group": "stairs",
+      "hz50": {
+        "tp": 0,
+        "fp": 7,
+        "fn": 0,
+        "observed_slots": 678,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      },
+      "hz500": {
+        "tp": 0,
+        "fp": 70,
+        "fn": 0,
+        "observed_slots": 6798,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      }
+    },
+    {
+      "case": "flat_relay_v71_clean",
+      "actor": "relay_s2",
+      "group": "fit",
+      "hz50": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 598,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      },
+      "hz500": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 5998,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      }
+    },
+    {
+      "case": "flat_relay_v71_combined",
+      "actor": "relay_s2",
+      "group": "fit",
+      "hz50": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 598,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      },
+      "hz500": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 5998,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      }
+    },
+    {
+      "case": "flat_relay_v71_noise",
+      "actor": "relay_s2",
+      "group": "fit",
+      "hz50": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 598,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      },
+      "hz500": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "observed_slots": 5998,
+        "events": 0,
+        "observable": 0,
+        "hit": 0,
+        "delays": []
+      }
+    }
+  ]
+}

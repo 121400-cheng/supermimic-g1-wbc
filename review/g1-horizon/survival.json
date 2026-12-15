@@ -1,0 +1,6552 @@
+{
+  "schema": 1,
+  "pulse_sha256": "33ad10b6851a058da5f1114f46acd4c092e49a4bde711bb6a990cb14e4393cd0",
+  "summary_sha256": "fb715b29b9e9110111ae3f0576222210068e6820eb82330f1254188e96fa564b",
+  "source_sha256": "9e455a48c1d1a7cff49408697d5e17a9e9fd467d54539c7f67bbd90aedb70d9e",
+  "predictor_sha256": "d5bd9e5ccb8181ee498dd2c7d8d1db184d9c8a349bc0ca5d8f50f0629eabb0e6",
+  "checkpoints": {
+    "horizon_s1": "2dedd541cada2349a094805056844fd61e87d44eb90c0bf8f9d4547315fca1d7",
+    "horizon_s2": "f1776ce4270e9134dd33c15da9370b017a4794fdaf6e75dcdda803178b456dad",
+    "mpc_s1": "2dedd541cada2349a094805056844fd61e87d44eb90c0bf8f9d4547315fca1d7",
+    "mpc_s2": "f1776ce4270e9134dd33c15da9370b017a4794fdaf6e75dcdda803178b456dad"
+  },
+  "times_ms": [
+    20,
+    40,
+    60,
+    80,
+    100,
+    120,
+    140,
+    160
+  ],
+  "scope": "Exploratory analysis proposed AFTER inspecting these same 40 SIL pulse outcomes. No fitting or tuning. Only offline response prediction; no new closed-loop policy, independent holdout or hardware evidence.",
+  "formula": "Multiply kernel sole Z by 1 minus cumulative first-load probability through each bin, from the frozen same-seed predictor on the first 997 channels of the initial 999 packet. Ankle X unchanged. Zero predicts no displacement.",
+  "scoring": "Absolute errors in mm. Wins mean strictly lower error for the first method. Points are repeated observations; windows compare each event's mean on the selected samples. Measured contact (load >=20 N or wall/pit on this foot in either branch) is only a post-hoc stratum, not an input. First-load probability does not model wall/pit hits.",
+  "overall": {
+    "first_80ms": {
+      "all": {
+        "points": 160,
+        "windows": 40,
+        "mae_mm": {
+          "zero": 0.6965383487812502,
+          "kernel": 0.27714382616560684,
+          "survival": 0.2779390920340414
+        },
+        "survival_vs_kernel": {
+          "points": {
+            "wins": 78,
+            "ties": 0,
+            "losses": 82
+          },
+          "windows": {
+            "wins": 19,
+            "ties": 0,
+            "losses": 21
+          }
+        },
+        "survival_vs_zero": {
+          "points": {
+            "wins": 136,
+            "ties": 0,
+            "losses": 24
+          },
+          "windows": {
+            "wins": 38,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "kernel_vs_zero": {
+          "points": {
+            "wins": 136,
+            "ties": 0,
+            "losses": 24
+          },
+          "windows": {
+            "wins": 38,
+            "ties": 0,
+            "losses": 2
+          }
+        }
+      },
+      "before_contact": {
+        "points": 158,
+        "windows": 40,
+        "mae_mm": {
+          "zero": 0.700116785822785,
+          "kernel": 0.2762179806451963,
+          "survival": 0.2762227608952761
+        },
+        "survival_vs_kernel": {
+          "points": {
+            "wins": 77,
+            "ties": 0,
+            "losses": 81
+          },
+          "windows": {
+            "wins": 18,
+            "ties": 0,
+            "losses": 22
+          }
+        },
+        "survival_vs_zero": {
+          "points": {
+            "wins": 135,
+            "ties": 0,
+            "losses": 23
+          },
+          "windows": {
+            "wins": 38,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "kernel_vs_zero": {
+          "points": {
+            "wins": 135,
+            "ties": 0,
+            "losses": 23
+          },
+          "windows": {
+            "wins": 38,
+            "ties": 0,
+            "losses": 2
+          }
+        }
+      },
+      "at_or_after_contact": {
+        "points": 2,
+        "windows": 2,
+        "mae_mm": {
+          "zero": 0.41384182249999985,
+          "kernel": 0.35028562227803905,
+          "survival": 0.4135292519964986
+        },
+        "survival_vs_kernel": {
+          "points": {
+            "wins": 1,
+            "ties": 0,
+            "losses": 1
+          },
+          "windows": {
+            "wins": 1,
+            "ties": 0,
+            "losses": 1
+          }
+        },
+        "survival_vs_zero": {
+          "points": {
+            "wins": 1,
+            "ties": 0,
+            "losses": 1
+          },
+          "windows": {
+            "wins": 1,
+            "ties": 0,
+            "losses": 1
+          }
+        },
+        "kernel_vs_zero": {
+          "points": {
+            "wins": 1,
+            "ties": 0,
+            "losses": 1
+          },
+          "windows": {
+            "wins": 1,
+            "ties": 0,
+            "losses": 1
+          }
+        }
+      }
+    },
+    "full_160ms": {
+      "all": {
+        "points": 320,
+        "windows": 40,
+        "mae_mm": {
+          "zero": 0.7827511320676875,
+          "kernel": 0.5474883966920955,
+          "survival": 0.5294452241240123
+        },
+        "survival_vs_kernel": {
+          "points": {
+            "wins": 176,
+            "ties": 0,
+            "losses": 144
+          },
+          "windows": {
+            "wins": 21,
+            "ties": 0,
+            "losses": 19
+          }
+        },
+        "survival_vs_zero": {
+          "points": {
+            "wins": 214,
+            "ties": 4,
+            "losses": 102
+          },
+          "windows": {
+            "wins": 34,
+            "ties": 0,
+            "losses": 6
+          }
+        },
+        "kernel_vs_zero": {
+          "points": {
+            "wins": 204,
+            "ties": 0,
+            "losses": 116
+          },
+          "windows": {
+            "wins": 30,
+            "ties": 0,
+            "losses": 10
+          }
+        }
+      },
+      "before_contact": {
+        "points": 242,
+        "windows": 40,
+        "mae_mm": {
+          "zero": 0.8554612239351244,
+          "kernel": 0.5178483273275866,
+          "survival": 0.5186151307171399
+        },
+        "survival_vs_kernel": {
+          "points": {
+            "wins": 124,
+            "ties": 0,
+            "losses": 118
+          },
+          "windows": {
+            "wins": 21,
+            "ties": 0,
+            "losses": 19
+          }
+        },
+        "survival_vs_zero": {
+          "points": {
+            "wins": 178,
+            "ties": 0,
+            "losses": 64
+          },
+          "windows": {
+            "wins": 34,
+            "ties": 0,
+            "losses": 6
+          }
+        },
+        "kernel_vs_zero": {
+          "points": {
+            "wins": 178,
+            "ties": 0,
+            "losses": 64
+          },
+          "windows": {
+            "wins": 34,
+            "ties": 0,
+            "losses": 6
+          }
+        }
+      },
+      "at_or_after_contact": {
+        "points": 78,
+        "windows": 33,
+        "mae_mm": {
+          "zero": 0.557163411145641,
+          "kernel": 0.6394486118999311,
+          "survival": 0.5630462831555902
+        },
+        "survival_vs_kernel": {
+          "points": {
+            "wins": 52,
+            "ties": 0,
+            "losses": 26
+          },
+          "windows": {
+            "wins": 18,
+            "ties": 0,
+            "losses": 15
+          }
+        },
+        "survival_vs_zero": {
+          "points": {
+            "wins": 36,
+            "ties": 4,
+            "losses": 38
+          },
+          "windows": {
+            "wins": 15,
+            "ties": 0,
+            "losses": 18
+          }
+        },
+        "kernel_vs_zero": {
+          "points": {
+            "wins": 26,
+            "ties": 0,
+            "losses": 52
+          },
+          "windows": {
+            "wins": 15,
+            "ties": 0,
+            "losses": 18
+          }
+        }
+      }
+    },
+    "by_ms": {
+      "20": {
+        "all": {
+          "points": 40,
+          "windows": 40,
+          "mae_mm": {
+            "zero": 0.3531291237499994,
+            "kernel": 0.16924421535284906,
+            "survival": 0.16923739853073708
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 20,
+              "ties": 0,
+              "losses": 20
+            },
+            "windows": {
+              "wins": 20,
+              "ties": 0,
+              "losses": 20
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 38,
+              "ties": 0,
+              "losses": 2
+            },
+            "windows": {
+              "wins": 38,
+              "ties": 0,
+              "losses": 2
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 38,
+              "ties": 0,
+              "losses": 2
+            },
+            "windows": {
+              "wins": 38,
+              "ties": 0,
+              "losses": 2
+            }
+          }
+        },
+        "before_contact": {
+          "points": 40,
+          "windows": 40,
+          "mae_mm": {
+            "zero": 0.3531291237499994,
+            "kernel": 0.16924421535284906,
+            "survival": 0.16923739853073708
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 20,
+              "ties": 0,
+              "losses": 20
+            },
+            "windows": {
+              "wins": 20,
+              "ties": 0,
+              "losses": 20
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 38,
+              "ties": 0,
+              "losses": 2
+            },
+            "windows": {
+              "wins": 38,
+              "ties": 0,
+              "losses": 2
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 38,
+              "ties": 0,
+              "losses": 2
+            },
+            "windows": {
+              "wins": 38,
+              "ties": 0,
+              "losses": 2
+            }
+          }
+        },
+        "at_or_after_contact": {
+          "points": 0,
+          "windows": 0,
+          "mae_mm": {
+            "zero": null,
+            "kernel": null,
+            "survival": null
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            },
+            "windows": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            },
+            "windows": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            },
+            "windows": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            }
+          }
+        }
+      },
+      "40": {
+        "all": {
+          "points": 40,
+          "windows": 40,
+          "mae_mm": {
+            "zero": 0.7693070680000004,
+            "kernel": 0.15034653119632885,
+            "survival": 0.15034340566679008
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 18,
+              "ties": 0,
+              "losses": 22
+            },
+            "windows": {
+              "wins": 18,
+              "ties": 0,
+              "losses": 22
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 37,
+              "ties": 0,
+              "losses": 3
+            },
+            "windows": {
+              "wins": 37,
+              "ties": 0,
+              "losses": 3
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 37,
+              "ties": 0,
+              "losses": 3
+            },
+            "windows": {
+              "wins": 37,
+              "ties": 0,
+              "losses": 3
+            }
+          }
+        },
+        "before_contact": {
+          "points": 40,
+          "windows": 40,
+          "mae_mm": {
+            "zero": 0.7693070680000004,
+            "kernel": 0.15034653119632885,
+            "survival": 0.15034340566679008
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 18,
+              "ties": 0,
+              "losses": 22
+            },
+            "windows": {
+              "wins": 18,
+              "ties": 0,
+              "losses": 22
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 37,
+              "ties": 0,
+              "losses": 3
+            },
+            "windows": {
+              "wins": 37,
+              "ties": 0,
+              "losses": 3
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 37,
+              "ties": 0,
+              "losses": 3
+            },
+            "windows": {
+              "wins": 37,
+              "ties": 0,
+              "losses": 3
+            }
+          }
+        },
+        "at_or_after_contact": {
+          "points": 0,
+          "windows": 0,
+          "mae_mm": {
+            "zero": null,
+            "kernel": null,
+            "survival": null
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            },
+            "windows": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            },
+            "windows": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            },
+            "windows": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            }
+          }
+        }
+      },
+      "60": {
+        "all": {
+          "points": 40,
+          "windows": 40,
+          "mae_mm": {
+            "zero": 0.8088151402500008,
+            "kernel": 0.3106599502115478,
+            "survival": 0.31106494290950937
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 18,
+              "ties": 0,
+              "losses": 22
+            },
+            "windows": {
+              "wins": 18,
+              "ties": 0,
+              "losses": 22
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 35,
+              "ties": 0,
+              "losses": 5
+            },
+            "windows": {
+              "wins": 35,
+              "ties": 0,
+              "losses": 5
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 35,
+              "ties": 0,
+              "losses": 5
+            },
+            "windows": {
+              "wins": 35,
+              "ties": 0,
+              "losses": 5
+            }
+          }
+        },
+        "before_contact": {
+          "points": 40,
+          "windows": 40,
+          "mae_mm": {
+            "zero": 0.8088151402500008,
+            "kernel": 0.3106599502115478,
+            "survival": 0.31106494290950937
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 18,
+              "ties": 0,
+              "losses": 22
+            },
+            "windows": {
+              "wins": 18,
+              "ties": 0,
+              "losses": 22
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 35,
+              "ties": 0,
+              "losses": 5
+            },
+            "windows": {
+              "wins": 35,
+              "ties": 0,
+              "losses": 5
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 35,
+              "ties": 0,
+              "losses": 5
+            },
+            "windows": {
+              "wins": 35,
+              "ties": 0,
+              "losses": 5
+            }
+          }
+        },
+        "at_or_after_contact": {
+          "points": 0,
+          "windows": 0,
+          "mae_mm": {
+            "zero": null,
+            "kernel": null,
+            "survival": null
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            },
+            "windows": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            },
+            "windows": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            },
+            "windows": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 0
+            }
+          }
+        }
+      },
+      "80": {
+        "all": {
+          "points": 40,
+          "windows": 40,
+          "mae_mm": {
+            "zero": 0.8549020631250004,
+            "kernel": 0.4783246079017016,
+            "survival": 0.48111062102912905
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 22,
+              "ties": 0,
+              "losses": 18
+            },
+            "windows": {
+              "wins": 22,
+              "ties": 0,
+              "losses": 18
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 26,
+              "ties": 0,
+              "losses": 14
+            },
+            "windows": {
+              "wins": 26,
+              "ties": 0,
+              "losses": 14
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 26,
+              "ties": 0,
+              "losses": 14
+            },
+            "windows": {
+              "wins": 26,
+              "ties": 0,
+              "losses": 14
+            }
+          }
+        },
+        "before_contact": {
+          "points": 38,
+          "windows": 38,
+          "mae_mm": {
+            "zero": 0.8781157600000004,
+            "kernel": 0.4850635018818944,
+            "survival": 0.48466753518874117
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 21,
+              "ties": 0,
+              "losses": 17
+            },
+            "windows": {
+              "wins": 21,
+              "ties": 0,
+              "losses": 17
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 25,
+              "ties": 0,
+              "losses": 13
+            },
+            "windows": {
+              "wins": 25,
+              "ties": 0,
+              "losses": 13
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 25,
+              "ties": 0,
+              "losses": 13
+            },
+            "windows": {
+              "wins": 25,
+              "ties": 0,
+              "losses": 13
+            }
+          }
+        },
+        "at_or_after_contact": {
+          "points": 2,
+          "windows": 2,
+          "mae_mm": {
+            "zero": 0.41384182249999985,
+            "kernel": 0.35028562227803905,
+            "survival": 0.4135292519964986
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 1,
+              "ties": 0,
+              "losses": 1
+            },
+            "windows": {
+              "wins": 1,
+              "ties": 0,
+              "losses": 1
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 1,
+              "ties": 0,
+              "losses": 1
+            },
+            "windows": {
+              "wins": 1,
+              "ties": 0,
+              "losses": 1
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 1,
+              "ties": 0,
+              "losses": 1
+            },
+            "windows": {
+              "wins": 1,
+              "ties": 0,
+              "losses": 1
+            }
+          }
+        }
+      },
+      "100": {
+        "all": {
+          "points": 40,
+          "windows": 40,
+          "mae_mm": {
+            "zero": 0.9030151315339998,
+            "kernel": 0.6970981264455094,
+            "survival": 0.7369225201901334
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 22,
+              "ties": 0,
+              "losses": 18
+            },
+            "windows": {
+              "wins": 22,
+              "ties": 0,
+              "losses": 18
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 22,
+              "ties": 0,
+              "losses": 18
+            },
+            "windows": {
+              "wins": 22,
+              "ties": 0,
+              "losses": 18
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 22,
+              "ties": 0,
+              "losses": 18
+            },
+            "windows": {
+              "wins": 22,
+              "ties": 0,
+              "losses": 18
+            }
+          }
+        },
+        "before_contact": {
+          "points": 31,
+          "windows": 31,
+          "mae_mm": {
+            "zero": 0.9915599487096772,
+            "kernel": 0.7851645312323619,
+            "survival": 0.7846097401172535
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 19,
+              "ties": 0,
+              "losses": 12
+            },
+            "windows": {
+              "wins": 19,
+              "ties": 0,
+              "losses": 12
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 16,
+              "ties": 0,
+              "losses": 15
+            },
+            "windows": {
+              "wins": 16,
+              "ties": 0,
+              "losses": 15
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 16,
+              "ties": 0,
+              "losses": 15
+            },
+            "windows": {
+              "wins": 16,
+              "ties": 0,
+              "losses": 15
+            }
+          }
+        },
+        "at_or_after_contact": {
+          "points": 9,
+          "windows": 9,
+          "mae_mm": {
+            "zero": 0.5980274279288889,
+            "kernel": 0.3937582877352399,
+            "survival": 0.5726665404411635
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 3,
+              "ties": 0,
+              "losses": 6
+            },
+            "windows": {
+              "wins": 3,
+              "ties": 0,
+              "losses": 6
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 6,
+              "ties": 0,
+              "losses": 3
+            },
+            "windows": {
+              "wins": 6,
+              "ties": 0,
+              "losses": 3
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 6,
+              "ties": 0,
+              "losses": 3
+            },
+            "windows": {
+              "wins": 6,
+              "ties": 0,
+              "losses": 3
+            }
+          }
+        }
+      },
+      "120": {
+        "all": {
+          "points": 40,
+          "windows": 40,
+          "mae_mm": {
+            "zero": 0.9108931797000004,
+            "kernel": 0.8367737966153271,
+            "survival": 0.7815555423351247
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 22,
+              "ties": 0,
+              "losses": 18
+            },
+            "windows": {
+              "wins": 22,
+              "ties": 0,
+              "losses": 18
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 20,
+              "ties": 0,
+              "losses": 20
+            },
+            "windows": {
+              "wins": 20,
+              "ties": 0,
+              "losses": 20
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 20,
+              "ties": 0,
+              "losses": 20
+            },
+            "windows": {
+              "wins": 20,
+              "ties": 0,
+              "losses": 20
+            }
+          }
+        },
+        "before_contact": {
+          "points": 25,
+          "windows": 25,
+          "mae_mm": {
+            "zero": 1.2396544229600006,
+            "kernel": 1.0268079039534181,
+            "survival": 1.025240557026734
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 14,
+              "ties": 0,
+              "losses": 11
+            },
+            "windows": {
+              "wins": 14,
+              "ties": 0,
+              "losses": 11
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 13,
+              "ties": 0,
+              "losses": 12
+            },
+            "windows": {
+              "wins": 13,
+              "ties": 0,
+              "losses": 12
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 13,
+              "ties": 0,
+              "losses": 12
+            },
+            "windows": {
+              "wins": 13,
+              "ties": 0,
+              "losses": 12
+            }
+          }
+        },
+        "at_or_after_contact": {
+          "points": 15,
+          "windows": 15,
+          "mae_mm": {
+            "zero": 0.3629577742666667,
+            "kernel": 0.5200502843851758,
+            "survival": 0.3754138511824431
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 8,
+              "ties": 0,
+              "losses": 7
+            },
+            "windows": {
+              "wins": 8,
+              "ties": 0,
+              "losses": 7
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 7,
+              "ties": 0,
+              "losses": 8
+            },
+            "windows": {
+              "wins": 7,
+              "ties": 0,
+              "losses": 8
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 7,
+              "ties": 0,
+              "losses": 8
+            },
+            "windows": {
+              "wins": 7,
+              "ties": 0,
+              "losses": 8
+            }
+          }
+        }
+      },
+      "140": {
+        "all": {
+          "points": 40,
+          "windows": 40,
+          "mae_mm": {
+            "zero": 0.9053072608749998,
+            "kernel": 0.9101560844908356,
+            "survival": 0.8473228058447084
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 26,
+              "ties": 0,
+              "losses": 14
+            },
+            "windows": {
+              "wins": 26,
+              "ties": 0,
+              "losses": 14
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 18,
+              "ties": 2,
+              "losses": 20
+            },
+            "windows": {
+              "wins": 18,
+              "ties": 2,
+              "losses": 20
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 14,
+              "ties": 0,
+              "losses": 26
+            },
+            "windows": {
+              "wins": 14,
+              "ties": 0,
+              "losses": 26
+            }
+          }
+        },
+        "before_contact": {
+          "points": 21,
+          "windows": 21,
+          "mae_mm": {
+            "zero": 1.2518651216190475,
+            "kernel": 1.1439118192069397,
+            "survival": 1.1410225134046805
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 11,
+              "ties": 0,
+              "losses": 10
+            },
+            "windows": {
+              "wins": 11,
+              "ties": 0,
+              "losses": 10
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 10,
+              "ties": 0,
+              "losses": 11
+            },
+            "windows": {
+              "wins": 10,
+              "ties": 0,
+              "losses": 11
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 10,
+              "ties": 0,
+              "losses": 11
+            },
+            "windows": {
+              "wins": 10,
+              "ties": 0,
+              "losses": 11
+            }
+          }
+        },
+        "at_or_after_contact": {
+          "points": 19,
+          "windows": 19,
+          "mae_mm": {
+            "zero": 0.5222696253157895,
+            "kernel": 0.6517944829625102,
+            "survival": 0.5227073395942125
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 15,
+              "ties": 0,
+              "losses": 4
+            },
+            "windows": {
+              "wins": 15,
+              "ties": 0,
+              "losses": 4
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 8,
+              "ties": 2,
+              "losses": 9
+            },
+            "windows": {
+              "wins": 8,
+              "ties": 2,
+              "losses": 9
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 4,
+              "ties": 0,
+              "losses": 15
+            },
+            "windows": {
+              "wins": 4,
+              "ties": 0,
+              "losses": 15
+            }
+          }
+        }
+      },
+      "160": {
+        "all": {
+          "points": 40,
+          "windows": 40,
+          "mae_mm": {
+            "zero": 0.7566400893074998,
+            "kernel": 0.8273038613226646,
+            "survival": 0.7580045564859653
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 28,
+              "ties": 0,
+              "losses": 12
+            },
+            "windows": {
+              "wins": 28,
+              "ties": 0,
+              "losses": 12
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 18,
+              "ties": 2,
+              "losses": 20
+            },
+            "windows": {
+              "wins": 18,
+              "ties": 2,
+              "losses": 20
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 12,
+              "ties": 0,
+              "losses": 28
+            },
+            "windows": {
+              "wins": 12,
+              "ties": 0,
+              "losses": 28
+            }
+          }
+        },
+        "before_contact": {
+          "points": 7,
+          "windows": 7,
+          "mae_mm": {
+            "zero": 1.1977539277571432,
+            "kernel": 1.0920582858500754,
+            "survival": 1.1351823944703905
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 3,
+              "ties": 0,
+              "losses": 4
+            },
+            "windows": {
+              "wins": 3,
+              "ties": 0,
+              "losses": 4
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 4,
+              "ties": 0,
+              "losses": 3
+            },
+            "windows": {
+              "wins": 4,
+              "ties": 0,
+              "losses": 3
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 4,
+              "ties": 0,
+              "losses": 3
+            },
+            "windows": {
+              "wins": 4,
+              "ties": 0,
+              "losses": 3
+            }
+          }
+        },
+        "at_or_after_contact": {
+          "points": 33,
+          "windows": 33,
+          "mae_mm": {
+            "zero": 0.6630704872121209,
+            "kernel": 0.7711438318774563,
+            "survival": 0.677997136307451
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 25,
+              "ties": 0,
+              "losses": 8
+            },
+            "windows": {
+              "wins": 25,
+              "ties": 0,
+              "losses": 8
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 14,
+              "ties": 2,
+              "losses": 17
+            },
+            "windows": {
+              "wins": 14,
+              "ties": 2,
+              "losses": 17
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 8,
+              "ties": 0,
+              "losses": 25
+            },
+            "windows": {
+              "wins": 8,
+              "ties": 0,
+              "losses": 25
+            }
+          }
+        }
+      }
+    }
+  },
+  "by_arm": {
+    "mpc": {
+      "first_80ms": {
+        "all": {
+          "points": 80,
+          "windows": 20,
+          "mae_mm": {
+            "zero": 0.7145064137750005,
+            "kernel": 0.2951968506672135,
+            "survival": 0.30320766465151544
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 38,
+              "ties": 0,
+              "losses": 42
+            },
+            "windows": {
+              "wins": 9,
+              "ties": 0,
+              "losses": 11
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 67,
+              "ties": 0,
+              "losses": 13
+            },
+            "windows": {
+              "wins": 19,
+              "ties": 0,
+              "losses": 1
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 67,
+              "ties": 0,
+              "losses": 13
+            },
+            "windows": {
+              "wins": 19,
+              "ties": 0,
+              "losses": 1
+            }
+          }
+        },
+        "before_contact": {
+          "points": 79,
+          "windows": 20,
+          "mae_mm": {
+            "zero": 0.7139146887341778,
+            "kernel": 0.2972827010882695,
+            "survival": 0.2974448568256812
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 38,
+              "ties": 0,
+              "losses": 41
+            },
+            "windows": {
+              "wins": 9,
+              "ties": 0,
+              "losses": 11
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 66,
+              "ties": 0,
+              "losses": 13
+            },
+            "windows": {
+              "wins": 19,
+              "ties": 0,
+              "losses": 1
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 66,
+              "ties": 0,
+              "losses": 13
+            },
+            "windows": {
+              "wins": 19,
+              "ties": 0,
+              "losses": 1
+            }
+          }
+        },
+        "at_or_after_contact": {
+          "points": 1,
+          "windows": 1,
+          "mae_mm": {
+            "zero": 0.7612526920000003,
+            "kernel": 0.13041466740379049,
+            "survival": 0.7584694828924206
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 1
+            },
+            "windows": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 1
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 1,
+              "ties": 0,
+              "losses": 0
+            },
+            "windows": {
+              "wins": 1,
+              "ties": 0,
+              "losses": 0
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 1,
+              "ties": 0,
+              "losses": 0
+            },
+            "windows": {
+              "wins": 1,
+              "ties": 0,
+              "losses": 0
+            }
+          }
+        }
+      },
+      "full_160ms": {
+        "all": {
+          "points": 160,
+          "windows": 20,
+          "mae_mm": {
+            "zero": 0.8658689824443752,
+            "kernel": 0.6188087564506048,
+            "survival": 0.6107203681669218
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 87,
+              "ties": 0,
+              "losses": 73
+            },
+            "windows": {
+              "wins": 10,
+              "ties": 0,
+              "losses": 10
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 107,
+              "ties": 2,
+              "losses": 51
+            },
+            "windows": {
+              "wins": 16,
+              "ties": 0,
+              "losses": 4
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 100,
+              "ties": 0,
+              "losses": 60
+            },
+            "windows": {
+              "wins": 14,
+              "ties": 0,
+              "losses": 6
+            }
+          }
+        },
+        "before_contact": {
+          "points": 123,
+          "windows": 20,
+          "mae_mm": {
+            "zero": 0.96034961106748,
+            "kernel": 0.6240740244782351,
+            "survival": 0.6253313254168827
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 63,
+              "ties": 0,
+              "losses": 60
+            },
+            "windows": {
+              "wins": 11,
+              "ties": 0,
+              "losses": 9
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 87,
+              "ties": 0,
+              "losses": 36
+            },
+            "windows": {
+              "wins": 15,
+              "ties": 0,
+              "losses": 5
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 87,
+              "ties": 0,
+              "losses": 36
+            },
+            "windows": {
+              "wins": 15,
+              "ties": 0,
+              "losses": 5
+            }
+          }
+        },
+        "at_or_after_contact": {
+          "points": 37,
+          "windows": 16,
+          "mae_mm": {
+            "zero": 0.5517847305351351,
+            "kernel": 0.6013052978722667,
+            "survival": 0.5621488075792137
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 24,
+              "ties": 0,
+              "losses": 13
+            },
+            "windows": {
+              "wins": 8,
+              "ties": 0,
+              "losses": 8
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 20,
+              "ties": 2,
+              "losses": 15
+            },
+            "windows": {
+              "wins": 8,
+              "ties": 0,
+              "losses": 8
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 13,
+              "ties": 0,
+              "losses": 24
+            },
+            "windows": {
+              "wins": 8,
+              "ties": 0,
+              "losses": 8
+            }
+          }
+        }
+      },
+      "by_ms": {
+        "20": {
+          "all": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.36288241099999985,
+              "kernel": 0.17491567664665325,
+              "survival": 0.17490954597141156
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              },
+              "windows": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              }
+            }
+          },
+          "before_contact": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.36288241099999985,
+              "kernel": 0.17491567664665325,
+              "survival": 0.17490954597141156
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              },
+              "windows": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              }
+            }
+          },
+          "at_or_after_contact": {
+            "points": 0,
+            "windows": 0,
+            "mae_mm": {
+              "zero": null,
+              "kernel": null,
+              "survival": null
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            }
+          }
+        },
+        "40": {
+          "all": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.7843344445,
+              "kernel": 0.16246442149372947,
+              "survival": 0.16247408873286764
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 11
+              },
+              "windows": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 11
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              }
+            }
+          },
+          "before_contact": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.7843344445,
+              "kernel": 0.16246442149372947,
+              "survival": 0.16247408873286764
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 11
+              },
+              "windows": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 11
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              }
+            }
+          },
+          "at_or_after_contact": {
+            "points": 0,
+            "windows": 0,
+            "mae_mm": {
+              "zero": null,
+              "kernel": null,
+              "survival": null
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            }
+          }
+        },
+        "60": {
+          "all": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.787233345000001,
+              "kernel": 0.31520324814603035,
+              "survival": 0.31564912527769806
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 11
+              },
+              "windows": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 11
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 16,
+                "ties": 0,
+                "losses": 4
+              },
+              "windows": {
+                "wins": 16,
+                "ties": 0,
+                "losses": 4
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 16,
+                "ties": 0,
+                "losses": 4
+              },
+              "windows": {
+                "wins": 16,
+                "ties": 0,
+                "losses": 4
+              }
+            }
+          },
+          "before_contact": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.787233345000001,
+              "kernel": 0.31520324814603035,
+              "survival": 0.31564912527769806
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 11
+              },
+              "windows": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 11
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 16,
+                "ties": 0,
+                "losses": 4
+              },
+              "windows": {
+                "wins": 16,
+                "ties": 0,
+                "losses": 4
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 16,
+                "ties": 0,
+                "losses": 4
+              },
+              "windows": {
+                "wins": 16,
+                "ties": 0,
+                "losses": 4
+              }
+            }
+          },
+          "at_or_after_contact": {
+            "points": 0,
+            "windows": 0,
+            "mae_mm": {
+              "zero": null,
+              "kernel": null,
+              "survival": null
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            }
+          }
+        },
+        "80": {
+          "all": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.923575454600001,
+              "kernel": 0.5282040563824412,
+              "survival": 0.5597978986240847
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              },
+              "windows": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 13,
+                "ties": 0,
+                "losses": 7
+              },
+              "windows": {
+                "wins": 13,
+                "ties": 0,
+                "losses": 7
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 13,
+                "ties": 0,
+                "losses": 7
+              },
+              "windows": {
+                "wins": 13,
+                "ties": 0,
+                "losses": 7
+              }
+            }
+          },
+          "before_contact": {
+            "points": 19,
+            "windows": 19,
+            "mae_mm": {
+              "zero": 0.9321187578947379,
+              "kernel": 0.5491403400128965,
+              "survival": 0.549341499452067
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 9
+              },
+              "windows": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 9
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 12,
+                "ties": 0,
+                "losses": 7
+              },
+              "windows": {
+                "wins": 12,
+                "ties": 0,
+                "losses": 7
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 12,
+                "ties": 0,
+                "losses": 7
+              },
+              "windows": {
+                "wins": 12,
+                "ties": 0,
+                "losses": 7
+              }
+            }
+          },
+          "at_or_after_contact": {
+            "points": 1,
+            "windows": 1,
+            "mae_mm": {
+              "zero": 0.7612526920000003,
+              "kernel": 0.13041466740379049,
+              "survival": 0.7584694828924206
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 1
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 1,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 1,
+                "ties": 0,
+                "losses": 0
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 1,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 1,
+                "ties": 0,
+                "losses": 0
+              }
+            }
+          }
+        },
+        "100": {
+          "all": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 1.0426635328399994,
+              "kernel": 0.8077148592028285,
+              "survival": 0.8719163901250756
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 11,
+                "ties": 0,
+                "losses": 9
+              },
+              "windows": {
+                "wins": 11,
+                "ties": 0,
+                "losses": 9
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 11,
+                "ties": 0,
+                "losses": 9
+              },
+              "windows": {
+                "wins": 11,
+                "ties": 0,
+                "losses": 9
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 11,
+                "ties": 0,
+                "losses": 9
+              },
+              "windows": {
+                "wins": 11,
+                "ties": 0,
+                "losses": 9
+              }
+            }
+          },
+          "before_contact": {
+            "points": 16,
+            "windows": 16,
+            "mae_mm": {
+              "zero": 1.1483651574999993,
+              "kernel": 0.9378781755514357,
+              "survival": 0.9371307666588429
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 6
+              },
+              "windows": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 6
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 8,
+                "ties": 0,
+                "losses": 8
+              },
+              "windows": {
+                "wins": 8,
+                "ties": 0,
+                "losses": 8
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 8,
+                "ties": 0,
+                "losses": 8
+              },
+              "windows": {
+                "wins": 8,
+                "ties": 0,
+                "losses": 8
+              }
+            }
+          },
+          "at_or_after_contact": {
+            "points": 4,
+            "windows": 4,
+            "mae_mm": {
+              "zero": 0.6198570342,
+              "kernel": 0.2870615938083996,
+              "survival": 0.6110588839900071
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 1,
+                "ties": 0,
+                "losses": 3
+              },
+              "windows": {
+                "wins": 1,
+                "ties": 0,
+                "losses": 3
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 3,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 3,
+                "ties": 0,
+                "losses": 1
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 3,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 3,
+                "ties": 0,
+                "losses": 1
+              }
+            }
+          }
+        },
+        "120": {
+          "all": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 1.1211670409500007,
+              "kernel": 0.9966633760079467,
+              "survival": 0.9740345179145512
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              },
+              "windows": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              },
+              "windows": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              },
+              "windows": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              }
+            }
+          },
+          "before_contact": {
+            "points": 13,
+            "windows": 13,
+            "mae_mm": {
+              "zero": 1.5148398353076933,
+              "kernel": 1.2910289590283908,
+              "survival": 1.2808268793390665
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 7,
+                "ties": 0,
+                "losses": 6
+              },
+              "windows": {
+                "wins": 7,
+                "ties": 0,
+                "losses": 6
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 6,
+                "ties": 0,
+                "losses": 7
+              },
+              "windows": {
+                "wins": 6,
+                "ties": 0,
+                "losses": 7
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 6,
+                "ties": 0,
+                "losses": 7
+              },
+              "windows": {
+                "wins": 6,
+                "ties": 0,
+                "losses": 7
+              }
+            }
+          },
+          "at_or_after_contact": {
+            "points": 7,
+            "windows": 7,
+            "mae_mm": {
+              "zero": 0.3900604228571429,
+              "kernel": 0.4499844361128359,
+              "survival": 0.40427727526902274
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 3,
+                "ties": 0,
+                "losses": 4
+              },
+              "windows": {
+                "wins": 3,
+                "ties": 0,
+                "losses": 4
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 4,
+                "ties": 0,
+                "losses": 3
+              },
+              "windows": {
+                "wins": 4,
+                "ties": 0,
+                "losses": 3
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 4,
+                "ties": 0,
+                "losses": 3
+              },
+              "windows": {
+                "wins": 4,
+                "ties": 0,
+                "losses": 3
+              }
+            }
+          }
+        },
+        "140": {
+          "all": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 1.06461042175,
+              "kernel": 1.054812539733594,
+              "survival": 0.986577137820252
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 14,
+                "ties": 0,
+                "losses": 6
+              },
+              "windows": {
+                "wins": 14,
+                "ties": 0,
+                "losses": 6
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 9,
+                "ties": 1,
+                "losses": 10
+              },
+              "windows": {
+                "wins": 9,
+                "ties": 1,
+                "losses": 10
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 6,
+                "ties": 0,
+                "losses": 14
+              },
+              "windows": {
+                "wins": 6,
+                "ties": 0,
+                "losses": 14
+              }
+            }
+          },
+          "before_contact": {
+            "points": 11,
+            "windows": 11,
+            "mae_mm": {
+              "zero": 1.608126959727273,
+              "kernel": 1.4549209015134168,
+              "survival": 1.4607145411755411
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 6,
+                "ties": 0,
+                "losses": 5
+              },
+              "windows": {
+                "wins": 6,
+                "ties": 0,
+                "losses": 5
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 5,
+                "ties": 0,
+                "losses": 6
+              },
+              "windows": {
+                "wins": 5,
+                "ties": 0,
+                "losses": 6
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 5,
+                "ties": 0,
+                "losses": 6
+              },
+              "windows": {
+                "wins": 5,
+                "ties": 0,
+                "losses": 6
+              }
+            }
+          },
+          "at_or_after_contact": {
+            "points": 9,
+            "windows": 9,
+            "mae_mm": {
+              "zero": 0.4003124308888888,
+              "kernel": 0.5657912086693656,
+              "survival": 0.4070758670526766
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 8,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 8,
+                "ties": 0,
+                "losses": 1
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 4,
+                "ties": 1,
+                "losses": 4
+              },
+              "windows": {
+                "wins": 4,
+                "ties": 1,
+                "losses": 4
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 1,
+                "ties": 0,
+                "losses": 8
+              },
+              "windows": {
+                "wins": 1,
+                "ties": 0,
+                "losses": 8
+              }
+            }
+          }
+        },
+        "160": {
+          "all": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.8404852089149998,
+              "kernel": 0.9104918739916161,
+              "survival": 0.8404042408694334
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 14,
+                "ties": 0,
+                "losses": 6
+              },
+              "windows": {
+                "wins": 14,
+                "ties": 0,
+                "losses": 6
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 10,
+                "ties": 1,
+                "losses": 9
+              },
+              "windows": {
+                "wins": 10,
+                "ties": 1,
+                "losses": 9
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 6,
+                "ties": 0,
+                "losses": 14
+              },
+              "windows": {
+                "wins": 6,
+                "ties": 0,
+                "losses": 14
+              }
+            }
+          },
+          "before_contact": {
+            "points": 4,
+            "windows": 4,
+            "mae_mm": {
+              "zero": 1.4918962038249999,
+              "kernel": 1.3705536080024971,
+              "survival": 1.4262269215418648
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 2,
+                "ties": 0,
+                "losses": 2
+              },
+              "windows": {
+                "wins": 2,
+                "ties": 0,
+                "losses": 2
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 2,
+                "ties": 0,
+                "losses": 2
+              },
+              "windows": {
+                "wins": 2,
+                "ties": 0,
+                "losses": 2
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 2,
+                "ties": 0,
+                "losses": 2
+              },
+              "windows": {
+                "wins": 2,
+                "ties": 0,
+                "losses": 2
+              }
+            }
+          },
+          "at_or_after_contact": {
+            "points": 16,
+            "windows": 16,
+            "mae_mm": {
+              "zero": 0.6776324601874998,
+              "kernel": 0.7954764404888961,
+              "survival": 0.6939485707013257
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 12,
+                "ties": 0,
+                "losses": 4
+              },
+              "windows": {
+                "wins": 12,
+                "ties": 0,
+                "losses": 4
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 8,
+                "ties": 1,
+                "losses": 7
+              },
+              "windows": {
+                "wins": 8,
+                "ties": 1,
+                "losses": 7
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 4,
+                "ties": 0,
+                "losses": 12
+              },
+              "windows": {
+                "wins": 4,
+                "ties": 0,
+                "losses": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    "horizon": {
+      "first_80ms": {
+        "all": {
+          "points": 80,
+          "windows": 20,
+          "mae_mm": {
+            "zero": 0.6785702837875001,
+            "kernel": 0.2590908016640001,
+            "survival": 0.2526705194165673
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 40,
+              "ties": 0,
+              "losses": 40
+            },
+            "windows": {
+              "wins": 10,
+              "ties": 0,
+              "losses": 10
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 69,
+              "ties": 0,
+              "losses": 11
+            },
+            "windows": {
+              "wins": 19,
+              "ties": 0,
+              "losses": 1
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 69,
+              "ties": 0,
+              "losses": 11
+            },
+            "windows": {
+              "wins": 19,
+              "ties": 0,
+              "losses": 1
+            }
+          }
+        },
+        "before_contact": {
+          "points": 79,
+          "windows": 20,
+          "mae_mm": {
+            "zero": 0.6863188829113924,
+            "kernel": 0.2551532602021231,
+            "survival": 0.255000664964871
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 39,
+              "ties": 0,
+              "losses": 40
+            },
+            "windows": {
+              "wins": 9,
+              "ties": 0,
+              "losses": 11
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 69,
+              "ties": 0,
+              "losses": 10
+            },
+            "windows": {
+              "wins": 19,
+              "ties": 0,
+              "losses": 1
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 69,
+              "ties": 0,
+              "losses": 10
+            },
+            "windows": {
+              "wins": 19,
+              "ties": 0,
+              "losses": 1
+            }
+          }
+        },
+        "at_or_after_contact": {
+          "points": 1,
+          "windows": 1,
+          "mae_mm": {
+            "zero": 0.06643095299999936,
+            "kernel": 0.5701565771522876,
+            "survival": 0.06858902110057657
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 1,
+              "ties": 0,
+              "losses": 0
+            },
+            "windows": {
+              "wins": 1,
+              "ties": 0,
+              "losses": 0
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 1
+            },
+            "windows": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 1
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 1
+            },
+            "windows": {
+              "wins": 0,
+              "ties": 0,
+              "losses": 1
+            }
+          }
+        }
+      },
+      "full_160ms": {
+        "all": {
+          "points": 160,
+          "windows": 20,
+          "mae_mm": {
+            "zero": 0.699633281691,
+            "kernel": 0.47616803693358617,
+            "survival": 0.44817008008110265
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 89,
+              "ties": 0,
+              "losses": 71
+            },
+            "windows": {
+              "wins": 11,
+              "ties": 0,
+              "losses": 9
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 107,
+              "ties": 2,
+              "losses": 51
+            },
+            "windows": {
+              "wins": 18,
+              "ties": 0,
+              "losses": 2
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 104,
+              "ties": 0,
+              "losses": 56
+            },
+            "windows": {
+              "wins": 16,
+              "ties": 0,
+              "losses": 4
+            }
+          }
+        },
+        "before_contact": {
+          "points": 119,
+          "windows": 20,
+          "mae_mm": {
+            "zero": 0.7470471767310928,
+            "kernel": 0.40805201850800865,
+            "survival": 0.4083118370358933
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 61,
+              "ties": 0,
+              "losses": 58
+            },
+            "windows": {
+              "wins": 10,
+              "ties": 0,
+              "losses": 10
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 91,
+              "ties": 0,
+              "losses": 28
+            },
+            "windows": {
+              "wins": 19,
+              "ties": 0,
+              "losses": 1
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 91,
+              "ties": 0,
+              "losses": 28
+            },
+            "windows": {
+              "wins": 19,
+              "ties": 0,
+              "losses": 1
+            }
+          }
+        },
+        "at_or_after_contact": {
+          "points": 41,
+          "windows": 17,
+          "mae_mm": {
+            "zero": 0.5620173424282926,
+            "kernel": 0.6738706269980671,
+            "survival": 0.5638562001391494
+          },
+          "survival_vs_kernel": {
+            "points": {
+              "wins": 28,
+              "ties": 0,
+              "losses": 13
+            },
+            "windows": {
+              "wins": 10,
+              "ties": 0,
+              "losses": 7
+            }
+          },
+          "survival_vs_zero": {
+            "points": {
+              "wins": 16,
+              "ties": 2,
+              "losses": 23
+            },
+            "windows": {
+              "wins": 7,
+              "ties": 0,
+              "losses": 10
+            }
+          },
+          "kernel_vs_zero": {
+            "points": {
+              "wins": 13,
+              "ties": 0,
+              "losses": 28
+            },
+            "windows": {
+              "wins": 7,
+              "ties": 0,
+              "losses": 10
+            }
+          }
+        }
+      },
+      "by_ms": {
+        "20": {
+          "all": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.3433758364999991,
+              "kernel": 0.16357275405904484,
+              "survival": 0.1635652510900626
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              },
+              "windows": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              }
+            }
+          },
+          "before_contact": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.3433758364999991,
+              "kernel": 0.16357275405904484,
+              "survival": 0.1635652510900626
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              },
+              "windows": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              }
+            }
+          },
+          "at_or_after_contact": {
+            "points": 0,
+            "windows": 0,
+            "mae_mm": {
+              "zero": null,
+              "kernel": null,
+              "survival": null
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            }
+          }
+        },
+        "40": {
+          "all": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.7542796915000008,
+              "kernel": 0.13822864089892822,
+              "survival": 0.13821272260071246
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 11
+              },
+              "windows": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 11
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 2
+              },
+              "windows": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 2
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 2
+              },
+              "windows": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 2
+              }
+            }
+          },
+          "before_contact": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.7542796915000008,
+              "kernel": 0.13822864089892822,
+              "survival": 0.13821272260071246
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 11
+              },
+              "windows": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 11
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 2
+              },
+              "windows": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 2
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 2
+              },
+              "windows": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 2
+              }
+            }
+          },
+          "at_or_after_contact": {
+            "points": 0,
+            "windows": 0,
+            "mae_mm": {
+              "zero": null,
+              "kernel": null,
+              "survival": null
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            }
+          }
+        },
+        "60": {
+          "all": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.8303969355000007,
+              "kernel": 0.3061166522770653,
+              "survival": 0.30648076054132056
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 11
+              },
+              "windows": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 11
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              }
+            }
+          },
+          "before_contact": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.8303969355000007,
+              "kernel": 0.3061166522770653,
+              "survival": 0.30648076054132056
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 11
+              },
+              "windows": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 11
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 19,
+                "ties": 0,
+                "losses": 1
+              }
+            }
+          },
+          "at_or_after_contact": {
+            "points": 0,
+            "windows": 0,
+            "mae_mm": {
+              "zero": null,
+              "kernel": null,
+              "survival": null
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 0
+              }
+            }
+          }
+        },
+        "80": {
+          "all": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.7862286716499997,
+              "kernel": 0.4284451594209622,
+              "survival": 0.40242334343417363
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 12,
+                "ties": 0,
+                "losses": 8
+              },
+              "windows": {
+                "wins": 12,
+                "ties": 0,
+                "losses": 8
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 13,
+                "ties": 0,
+                "losses": 7
+              },
+              "windows": {
+                "wins": 13,
+                "ties": 0,
+                "losses": 7
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 13,
+                "ties": 0,
+                "losses": 7
+              },
+              "windows": {
+                "wins": 13,
+                "ties": 0,
+                "losses": 7
+              }
+            }
+          },
+          "before_contact": {
+            "points": 19,
+            "windows": 19,
+            "mae_mm": {
+              "zero": 0.8241127621052627,
+              "kernel": 0.42098666375089244,
+              "survival": 0.41999357092541567
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 11,
+                "ties": 0,
+                "losses": 8
+              },
+              "windows": {
+                "wins": 11,
+                "ties": 0,
+                "losses": 8
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 13,
+                "ties": 0,
+                "losses": 6
+              },
+              "windows": {
+                "wins": 13,
+                "ties": 0,
+                "losses": 6
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 13,
+                "ties": 0,
+                "losses": 6
+              },
+              "windows": {
+                "wins": 13,
+                "ties": 0,
+                "losses": 6
+              }
+            }
+          },
+          "at_or_after_contact": {
+            "points": 1,
+            "windows": 1,
+            "mae_mm": {
+              "zero": 0.06643095299999936,
+              "kernel": 0.5701565771522876,
+              "survival": 0.06858902110057657
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 1,
+                "ties": 0,
+                "losses": 0
+              },
+              "windows": {
+                "wins": 1,
+                "ties": 0,
+                "losses": 0
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 1
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 0,
+                "ties": 0,
+                "losses": 1
+              }
+            }
+          }
+        },
+        "100": {
+          "all": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.7633667302280005,
+              "kernel": 0.5864813936881903,
+              "survival": 0.6019286502551912
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 11,
+                "ties": 0,
+                "losses": 9
+              },
+              "windows": {
+                "wins": 11,
+                "ties": 0,
+                "losses": 9
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 11,
+                "ties": 0,
+                "losses": 9
+              },
+              "windows": {
+                "wins": 11,
+                "ties": 0,
+                "losses": 9
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 11,
+                "ties": 0,
+                "losses": 9
+              },
+              "windows": {
+                "wins": 11,
+                "ties": 0,
+                "losses": 9
+              }
+            }
+          },
+          "before_contact": {
+            "points": 15,
+            "windows": 15,
+            "mae_mm": {
+              "zero": 0.8243010593333336,
+              "kernel": 0.6222699772920163,
+              "survival": 0.6219206451395588
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 6
+              },
+              "windows": {
+                "wins": 9,
+                "ties": 0,
+                "losses": 6
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 8,
+                "ties": 0,
+                "losses": 7
+              },
+              "windows": {
+                "wins": 8,
+                "ties": 0,
+                "losses": 7
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 8,
+                "ties": 0,
+                "losses": 7
+              },
+              "windows": {
+                "wins": 8,
+                "ties": 0,
+                "losses": 7
+              }
+            }
+          },
+          "at_or_after_contact": {
+            "points": 5,
+            "windows": 5,
+            "mae_mm": {
+              "zero": 0.580563742912,
+              "kernel": 0.47911564287671216,
+              "survival": 0.5419526656020888
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 2,
+                "ties": 0,
+                "losses": 3
+              },
+              "windows": {
+                "wins": 2,
+                "ties": 0,
+                "losses": 3
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 3,
+                "ties": 0,
+                "losses": 2
+              },
+              "windows": {
+                "wins": 3,
+                "ties": 0,
+                "losses": 2
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 3,
+                "ties": 0,
+                "losses": 2
+              },
+              "windows": {
+                "wins": 3,
+                "ties": 0,
+                "losses": 2
+              }
+            }
+          }
+        },
+        "120": {
+          "all": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.7006193184500001,
+              "kernel": 0.6768842172227076,
+              "survival": 0.5890765667556985
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 12,
+                "ties": 0,
+                "losses": 8
+              },
+              "windows": {
+                "wins": 12,
+                "ties": 0,
+                "losses": 8
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              },
+              "windows": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              },
+              "windows": {
+                "wins": 10,
+                "ties": 0,
+                "losses": 10
+              }
+            }
+          },
+          "before_contact": {
+            "points": 12,
+            "windows": 12,
+            "mae_mm": {
+              "zero": 0.941536892916667,
+              "kernel": 0.7405684276221974,
+              "survival": 0.7483553745217071
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 7,
+                "ties": 0,
+                "losses": 5
+              },
+              "windows": {
+                "wins": 7,
+                "ties": 0,
+                "losses": 5
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 7,
+                "ties": 0,
+                "losses": 5
+              },
+              "windows": {
+                "wins": 7,
+                "ties": 0,
+                "losses": 5
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 7,
+                "ties": 0,
+                "losses": 5
+              },
+              "windows": {
+                "wins": 7,
+                "ties": 0,
+                "losses": 5
+              }
+            }
+          },
+          "at_or_after_contact": {
+            "points": 8,
+            "windows": 8,
+            "mae_mm": {
+              "zero": 0.33924295675,
+              "kernel": 0.581357901623473,
+              "survival": 0.3501583551066858
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 5,
+                "ties": 0,
+                "losses": 3
+              },
+              "windows": {
+                "wins": 5,
+                "ties": 0,
+                "losses": 3
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 3,
+                "ties": 0,
+                "losses": 5
+              },
+              "windows": {
+                "wins": 3,
+                "ties": 0,
+                "losses": 5
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 3,
+                "ties": 0,
+                "losses": 5
+              },
+              "windows": {
+                "wins": 3,
+                "ties": 0,
+                "losses": 5
+              }
+            }
+          }
+        },
+        "140": {
+          "all": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.7460040999999997,
+              "kernel": 0.7654996292480776,
+              "survival": 0.7080684738691645
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 12,
+                "ties": 0,
+                "losses": 8
+              },
+              "windows": {
+                "wins": 12,
+                "ties": 0,
+                "losses": 8
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 9,
+                "ties": 1,
+                "losses": 10
+              },
+              "windows": {
+                "wins": 9,
+                "ties": 1,
+                "losses": 10
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 8,
+                "ties": 0,
+                "losses": 12
+              },
+              "windows": {
+                "wins": 8,
+                "ties": 0,
+                "losses": 12
+              }
+            }
+          },
+          "before_contact": {
+            "points": 10,
+            "windows": 10,
+            "mae_mm": {
+              "zero": 0.8599770996999997,
+              "kernel": 0.801801828669815,
+              "survival": 0.789361282856734
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 5,
+                "ties": 0,
+                "losses": 5
+              },
+              "windows": {
+                "wins": 5,
+                "ties": 0,
+                "losses": 5
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 5,
+                "ties": 0,
+                "losses": 5
+              },
+              "windows": {
+                "wins": 5,
+                "ties": 0,
+                "losses": 5
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 5,
+                "ties": 0,
+                "losses": 5
+              },
+              "windows": {
+                "wins": 5,
+                "ties": 0,
+                "losses": 5
+              }
+            }
+          },
+          "at_or_after_contact": {
+            "points": 10,
+            "windows": 10,
+            "mae_mm": {
+              "zero": 0.6320311003,
+              "kernel": 0.7291974298263404,
+              "survival": 0.6267756648815951
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 7,
+                "ties": 0,
+                "losses": 3
+              },
+              "windows": {
+                "wins": 7,
+                "ties": 0,
+                "losses": 3
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 4,
+                "ties": 1,
+                "losses": 5
+              },
+              "windows": {
+                "wins": 4,
+                "ties": 1,
+                "losses": 5
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 3,
+                "ties": 0,
+                "losses": 7
+              },
+              "windows": {
+                "wins": 3,
+                "ties": 0,
+                "losses": 7
+              }
+            }
+          }
+        },
+        "160": {
+          "all": {
+            "points": 20,
+            "windows": 20,
+            "mae_mm": {
+              "zero": 0.6727949697000001,
+              "kernel": 0.7441158486537128,
+              "survival": 0.6756048721024973
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 14,
+                "ties": 0,
+                "losses": 6
+              },
+              "windows": {
+                "wins": 14,
+                "ties": 0,
+                "losses": 6
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 8,
+                "ties": 1,
+                "losses": 11
+              },
+              "windows": {
+                "wins": 8,
+                "ties": 1,
+                "losses": 11
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 6,
+                "ties": 0,
+                "losses": 14
+              },
+              "windows": {
+                "wins": 6,
+                "ties": 0,
+                "losses": 14
+              }
+            }
+          },
+          "before_contact": {
+            "points": 3,
+            "windows": 3,
+            "mae_mm": {
+              "zero": 0.8055642263333342,
+              "kernel": 0.7207311896468466,
+              "survival": 0.7471230250417581
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 1,
+                "ties": 0,
+                "losses": 2
+              },
+              "windows": {
+                "wins": 1,
+                "ties": 0,
+                "losses": 2
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 2,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 2,
+                "ties": 0,
+                "losses": 1
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 2,
+                "ties": 0,
+                "losses": 1
+              },
+              "windows": {
+                "wins": 2,
+                "ties": 0,
+                "losses": 1
+              }
+            }
+          },
+          "at_or_after_contact": {
+            "points": 17,
+            "windows": 17,
+            "mae_mm": {
+              "zero": 0.6493651008823528,
+              "kernel": 0.7482425531843362,
+              "survival": 0.662984021583804
+            },
+            "survival_vs_kernel": {
+              "points": {
+                "wins": 13,
+                "ties": 0,
+                "losses": 4
+              },
+              "windows": {
+                "wins": 13,
+                "ties": 0,
+                "losses": 4
+              }
+            },
+            "survival_vs_zero": {
+              "points": {
+                "wins": 6,
+                "ties": 1,
+                "losses": 10
+              },
+              "windows": {
+                "wins": 6,
+                "ties": 1,
+                "losses": 10
+              }
+            },
+            "kernel_vs_zero": {
+              "points": {
+                "wins": 4,
+                "ties": 0,
+                "losses": 13
+              },
+              "windows": {
+                "wins": 4,
+                "ties": 0,
+                "losses": 13
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "episodes": [
+    {
+      "actor": "horizon_s1",
+      "case": "gap200_offset112_v79_clean",
+      "tick": 840,
+      "foot": "right",
+      "trace_sha256": "b824a4da75f967f4344056c1568f2cb0ebecc8b9d4bbdbce2b7d3a39dbe67d89",
+      "packet_sha256": "d394abf91ebc88d8c0f8fecce19bf9becd934c341a172a2913ac253cf61e1421",
+      "probabilities": [
+        2.1881924112676643e-06,
+        8.277700053183068e-11,
+        1.3514489007049324e-12,
+        3.955845373493361e-11,
+        1.3196406598581234e-06,
+        0.017894349992275238,
+        0.6948748230934143,
+        0.124358169734478,
+        0.1628691405057907
+      ],
+      "survival": [
+        0.9999978118075887,
+        0.9999978117248117,
+        0.9999978117234603,
+        0.9999978116839018,
+        0.9999964920432419,
+        0.9821021420509667,
+        0.2872273189575524,
+        0.16286914922307438
+      ],
+      "kernel_z_mm": [
+        0.14085845301388572,
+        0.306726608694394,
+        0.22877857750831493,
+        0.12444194983581645,
+        0.09599453807499682,
+        0.046050687005880955,
+        0.1083263229750402,
+        0.17548715084089905
+      ],
+      "weighted_z_mm": [
+        0.14085814478848777,
+        0.3067259374921666,
+        0.22877807687752097,
+        0.12444167751749434,
+        0.09599420133030824,
+        0.0452264783513943,
+        0.031114279320650706,
+        0.02858144295703855
+      ],
+      "first_contact_ms": 136,
+      "observed_z_mm": [
+        0.22776787999999326,
+        0.3349805899999919,
+        0.13859719000000603,
+        -0.12281857000000229,
+        -0.2794477200000062,
+        -0.41792836,
+        -0.9241676979999999,
+        -1.0269341700000003
+      ]
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap200_offset112_v79_combined",
+      "tick": 790,
+      "foot": "left",
+      "trace_sha256": "514ebd428c2266a7bd7a0404cf0d9384d287acdf2f5debc4bcd42bad6894dc7b",
+      "packet_sha256": "0ab728a76823faf260563fffcbbc073061a4f99f14c3ce0a28c8b326d050a764",
+      "probabilities": [
+        8.514613000443205e-05,
+        4.6384269580812543e-07,
+        5.377847500653843e-09,
+        4.502648809356913e-10,
+        5.895155030799515e-09,
+        9.9483564554248e-05,
+        0.08336237072944641,
+        0.5908946990966797,
+        0.32555776834487915
+      ],
+      "survival": [
+        0.9999148538699956,
+        0.9999143900272998,
+        0.9999143846494523,
+        0.9999143841991873,
+        0.9999143783040323,
+        0.999814894739478,
+        0.9164525240100316,
+        0.32555782491335195
+      ],
+      "kernel_z_mm": [
+        0.3608494847655021,
+        0.7621624879968983,
+        0.767227025813358,
+        0.6795119412917633,
+        0.5667461069601166,
+        0.5286983308232213,
+        0.35219031921024874,
+        0.23300379859341414
+      ],
+      "weighted_z_mm": [
+        0.3608187598283602,
+        0.7620972392871078,
+        0.7671613394025932,
+        0.6794537643327478,
+        0.5666975811972556,
+        0.5286004659809567,
+        0.3227657069721312,
+        0.07585620986662064
+      ],
+      "first_contact_ms": null,
+      "observed_z_mm": [
+        0.20483919000000017,
+        0.7584162200000022,
+        0.5385081300000039,
+        0.29131036999999194,
+        0.33334305000000397,
+        0.36671351999999907,
+        0.38397547100000107,
+        0.3995895999999999
+      ]
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap217_offset-47_v84_clean",
+      "tick": 650,
+      "foot": "left",
+      "trace_sha256": "b4fe87053067ea92429be6e7eb55c3b7a376af010953c509333b39509554ef6d",
+      "packet_sha256": "9226ede5dff495fff6f497a4a1d8a818fc600aae3f89d00d5d18dfdccae2dc89",
+      "probabilities": [
+        5.274748970940379e-10,
+        1.197382415440984e-09,
+        4.884346438416287e-08,
+        0.000798088381998241,
+        0.9337173104286194,
+        0.06547489017248154,
+        9.670619874668773e-06,
+        2.0047676851930873e-09,
+        2.600654136486469e-09
+      ],
+      "survival": [
+        0.999999999472525,
+        0.9999999982751426,
+        0.9999999494316782,
+        0.99920186104968,
+        0.06548455062106062,
+        9.660448579085212e-06,
+        0.0,
+        0.0
+      ],
+      "kernel_z_mm": [
+        0.3267320675474088,
+        0.6928401323279573,
+        0.6736755704717416,
+        0.5734239700749819,
+        0.4759468934127507,
+        0.4310686658689434,
+        0.3102288855029541,
+        0.2360936029846282
+      ],
+      "weighted_z_mm": [
+        0.3267320673750658,
+        0.6928401311329069,
+        0.6736755364050987,
+        0.5729662980694179,
+        0.031167168434623818,
+        4.1643166806817925e-06,
+        0.0,
+        0.0
+      ],
+      "first_contact_ms": 94,
+      "observed_z_mm": [
+        0.4901081400000007,
+        0.7263189899999883,
+        0.6798123699999978,
+        0.5686016699999984,
+        0.409461171,
+        0.2457287780000001,
+        0.12013928799999973,
+        0.05572132600000033
+      ]
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap217_offset-47_v84_combined",
+      "tick": 720,
+      "foot": "left",
+      "trace_sha256": "3b4c1ae28d14330ca3c422e7899419a6d2c39e876bf8610f06d9680407f22e07",
+      "packet_sha256": "96411fe57d38b49133f55b3618c0a3bc7cc4b25339ff7bc1d5b3d79998954cd4",
+      "probabilities": [
+        2.9666354748769663e-05,
+        3.0269330864030053e-07,
+        1.1544203815105902e-08,
+        4.2874088279631906e-08,
+        1.7054713680408895e-05,
+        0.07226770371198654,
+        0.830583393573761,
+        0.09214433282613754,
+        0.004957483150064945
+      ],
+      "survival": [
+        0.9999703336452512,
+        0.9999700309519426,
+        0.9999700194077388,
+        0.9999699765336505,
+        0.9999529218199701,
+        0.9276852181079835,
+        0.09710182453422256,
+        0.004957491708085016
+      ],
+      "kernel_z_mm": [
+        0.9020511324664304,
+        1.9031940447172853,
+        1.9337123878433446,
+        1.7301043864943688,
+        1.4447333798402884,
+        1.3574623214832282,
+        0.8869185303098193,
+        0.563574897362877
+      ],
+      "weighted_z_mm": [
+        0.9020243718975332,
+        1.9031370078034966,
+        1.9336544140006942,
+        1.7300524427635398,
+        1.444665364422137,
+        1.2592977297785382,
+        0.08612140750629463,
+        0.0027939178805613265
+      ],
+      "first_contact_ms": 134,
+      "observed_z_mm": [
+        0.5197245700000047,
+        1.9011962900000041,
+        1.618157130000006,
+        1.7842166600000042,
+        1.8889291099999996,
+        1.879654065,
+        1.8528084199999975,
+        2.735319939999998
+      ]
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap243_offset96_v77_clean",
+      "tick": 840,
+      "foot": "right",
+      "trace_sha256": "5984ab3b8c06e54e39f10f656368a9b85a1f2f6ec7627fd8e987f4e8f21a200c",
+      "packet_sha256": "9bce4735a8b03e05bc83b9e6435604d67c88c732416b540302a4dd9d67ba5569",
+      "probabilities": [
+        4.788882392858795e-07,
+        8.227241587652201e-13,
+        1.3840384950446075e-15,
+        1.1013916897104938e-14,
+        1.5722015911379117e-09,
+        0.0007768574287183583,
+        0.3537876307964325,
+        0.2797936499118805,
+        0.36564135551452637
+      ],
+      "survival": [
+        0.9999995211117607,
+        0.999999521110938,
+        0.9999995211109366,
+        0.9999995211109256,
+        0.999999519538724,
+        0.9992226621100057,
+        0.6454350313135732,
+        0.36564138140169267
+      ],
+      "kernel_z_mm": [
+        0.06490859450269988,
+        0.14118551551206288,
+        0.10662241351675573,
+        0.05973252227888783,
+        0.04635958950747354,
+        0.023940428588835244,
+        0.05041211274096931,
+        0.07943165036860761
+      ],
+      "weighted_z_mm": [
+        0.06490856341873734,
+        0.1411854478998638,
+        0.10662236245644799,
+        0.05973249367363553,
+        0.04635956723348601,
+        0.02392181878659044,
+        0.032537743565550906,
+        0.029043498367793956
+      ],
+      "first_contact_ms": 152,
+      "observed_z_mm": [
+        0.10318559999999977,
+        0.14499129999999416,
+        0.0918126699999966,
+        0.0034243300000014187,
+        -0.034991859999999875,
+        -0.06181028000000477,
+        -0.11462080699999999,
+        -0.16052350999999979
+      ]
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap243_offset96_v77_combined",
+      "tick": 790,
+      "foot": "left",
+      "trace_sha256": "664757ae0d73d7eaa1a82a0e17001044e56705b47fa7e5b8ea601384fb9b0bc2",
+      "packet_sha256": "5d3cf1421aa5a6a0cf2b1637d577218e27fe84f2cd4950518138bb1dc05080f6",
+      "probabilities": [
+        0.0003292399342171848,
+        5.0161788749392144e-06,
+        7.892648312690653e-08,
+        1.1871063243518165e-08,
+        3.620725408381986e-07,
+        0.0014350222190842032,
+        0.22184725105762482,
+        0.5852934122085571,
+        0.1910896748304367
+      ],
+      "survival": [
+        0.9996707600657828,
+        0.9996657438869079,
+        0.9996656649604247,
+        0.9996656530893615,
+        0.9996652910168207,
+        0.9982302687977365,
+        0.7763830177401116,
+        0.19108960553155452
+      ],
+      "kernel_z_mm": [
+        0.20415173119135624,
+        0.43603766701760094,
+        0.39690642856616426,
+        0.310449019739639,
+        0.2548331627857059,
+        0.21486855089675394,
+        0.18393488486503937,
+        0.1762407228773391
+      ],
+      "weighted_z_mm": [
+        0.20408451628880847,
+        0.4358919187618619,
+        0.39677372883966194,
+        0.3103452220689783,
+        0.2547478678369095,
+        0.2144882913178468,
+        0.14280392097919925,
+        0.033677770213226745
+      ],
+      "first_contact_ms": null,
+      "observed_z_mm": [
+        0.11078886999998927,
+        -0.005616650000012102,
+        -1.290338540000005,
+        -1.6174042199999934,
+        -1.7398322999999938,
+        -1.5675434799999992,
+        -1.4701145340000004,
+        -1.5257413200000027
+      ]
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap259_offset-155_v82_clean",
+      "tick": 620,
+      "foot": "left",
+      "trace_sha256": "f2bfb947e2f6e2b287b7a5e974a87ba0b1b37aae5ef9e60af393312d239ba4f9",
+      "packet_sha256": "0ae02861ff7b463dbb46df12eb49f921feca54b3162a21d374705d56500bc144",
+      "probabilities": [
+        1.4051720427232794e-05,
+        2.832938106323013e-09,
+        1.6380509145277888e-12,
+        1.8142483500759032e-14,
+        4.0100073869092645e-13,
+        1.6964568771982158e-07,
+        0.009071522392332554,
+        0.706577479839325,
+        0.28433677554130554
+      ],
+      "survival": [
+        0.9999859482795728,
+        0.9999859454466347,
+        0.9999859454449966,
+        0.9999859454449784,
+        0.9999859454445774,
+        0.9999857757988897,
+        0.9909142534065571,
+        0.2843367735672322
+      ],
+      "kernel_z_mm": [
+        0.01116632561652634,
+        0.03189197848312019,
+        -0.040005192601027785,
+        -0.10591312441389175,
+        -0.09536506125843754,
+        -0.12817836637682228,
+        -0.015382713294813765,
+        0.0834188108303955
+      ],
+      "weighted_z_mm": [
+        0.011166168710440577,
+        0.031891530255606676,
+        -0.040004630345847954,
+        -0.10591163585205716,
+        -0.0953637209448987,
+        -0.12817654314196095,
+        -0.015242949859897503,
+        0.02371903552632994
+      ],
+      "first_contact_ms": 152,
+      "observed_z_mm": [
+        0.026577829999999136,
+        -0.012064600000000203,
+        -0.16031360000000328,
+        -0.2908750399999993,
+        -0.2506122100000008,
+        -0.10196867000000082,
+        -0.03704378999999994,
+        -0.013605682000000612
+      ]
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap259_offset-155_v82_combined",
+      "tick": 610,
+      "foot": "right",
+      "trace_sha256": "a490e0f67b54ac1b33ae07dff995ae4987e40346e2b2f367b552ca036861dcfe",
+      "packet_sha256": "3685aabd8b9fe8a5f06ca22e1bf560c7e300bded422f50d65e882ac94b270887",
+      "probabilities": [
+        3.3950209399336018e-06,
+        2.0554012658546839e-10,
+        3.0365779335461696e-11,
+        2.294880019348966e-08,
+        0.0021842215210199356,
+        0.7688104510307312,
+        0.21889708936214447,
+        0.0054503618739545345,
+        0.004654473625123501
+      ],
+      "survival": [
+        0.9999966049790601,
+        0.9999966047735199,
+        0.9999966047431541,
+        0.9999965817943539,
+        0.997812360273334,
+        0.22900190924260277,
+        0.010104819880458304,
+        0.00465445800650377
+      ],
+      "kernel_z_mm": [
+        0.249622723482932,
+        0.5293286375740611,
+        0.5146869621256501,
+        0.43809493024262963,
+        0.3636226124325631,
+        0.3293357327548517,
+        0.2370143273429561,
+        0.18037507943821038
+      ],
+      "weighted_z_mm": [
+        0.24962187600855867,
+        0.5293268403834541,
+        0.5146852146312185,
+        0.43809343274406554,
+        0.3628271371600916,
+        0.07541851158267263,
+        0.0023949870868885553,
+        0.0008395482326649318
+      ],
+      "first_contact_ms": 112,
+      "observed_z_mm": [
+        0.1318282799999959,
+        0.5230407800000114,
+        0.5659891000000041,
+        0.600046180000001,
+        0.6258545700000007,
+        -0.32874336600000054,
+        -0.6553779350000005,
+        -0.4258130180000005
+      ]
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap275_offset29_v80_clean",
+      "tick": 700,
+      "foot": "left",
+      "trace_sha256": "eb58ad2ecdf424f0cc644841d3268d8d42f1eb2b349a550a77c1a869045d360c",
+      "packet_sha256": "86d4503183351080e8ec760d2b123251322214ac7bfd4d716c2858a620c5b535",
+      "probabilities": [
+        1.3356280703646917e-07,
+        2.572815027690467e-08,
+        3.407808790711897e-08,
+        1.0484835001989268e-05,
+        0.020519200712442398,
+        0.9580028057098389,
+        0.02145238220691681,
+        1.4203294085746165e-05,
+        7.247255666698038e-07
+      ],
+      "survival": [
+        0.999999866437193,
+        0.9999998407090427,
+        0.9999998066309548,
+        0.9999893217959528,
+        0.9794701210835104,
+        0.021467315373671525,
+        1.4933166754715899e-05,
+        7.298726689697332e-07
+      ],
+      "kernel_z_mm": [
+        0.1849175705041754,
+        0.3921204101711245,
+        0.38127406222820004,
+        0.3245356166240276,
+        0.2693673952670808,
+        0.24396809335920044,
+        0.17557743118868935,
+        0.13361969774170404
+      ],
+      "weighted_z_mm": [
+        0.18491754580606562,
+        0.39212034770988896,
+        0.38127398850159866,
+        0.3245321511664927,
+        0.2638373152581974,
+        0.005237340001255294,
+        2.621927058305354e-06,
+        9.752536541766657e-08
+      ],
+      "first_contact_ms": 110,
+      "observed_z_mm": [
+        0.27941807999999624,
+        0.4290861500000076,
+        0.4096351400000031,
+        0.346966490000003,
+        0.2583715200000017,
+        0.174579737999999,
+        0.11624015000000036,
+        0.0624898359999999
+      ]
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap275_offset29_v80_combined",
+      "tick": 710,
+      "foot": "right",
+      "trace_sha256": "1c33666ebef2cff6db9d16aa24b508681b561313f53fa0fb4326e851431f7f43",
+      "packet_sha256": "e4fbc920fd745b5c29b6544e69b46e02b917950c0ff62ba8360078a3dc849525",
+      "probabilities": [
+        5.912611555913827e-08,
+        6.700549559646163e-10,
+        6.525216367236908e-09,
+        0.00017291036783717573,
+        0.9113301634788513,
+        0.08834810554981232,
+        0.00013308053894434124,
+        6.617590884161473e-07,
+        1.4989847841206938e-05
+      ],
+      "survival": [
+        0.9999999408738844,
+        0.9999999402038295,
+        0.9999999336786132,
+        0.999827023310776,
+        0.08849685983192468,
+        0.0001487542821123622,
+        1.5673743168020948e-05,
+        1.5011984079604801e-05
+      ],
+      "kernel_z_mm": [
+        0.39080518190824615,
+        0.8287081049880867,
+        0.8057853539586362,
+        0.6858741542874424,
+        0.5692815304034978,
+        0.5156025675931215,
+        0.37106569125093203,
+        0.282392209628047
+      ],
+      "weighted_z_mm": [
+        0.3908051588014538,
+        0.8287080554345155,
+        0.805785300517834,
+        0.6857555140470094,
+        0.05037962780102191,
+        7.66980897976055e-05,
+        5.815988343131266e-06,
+        4.239267355140663e-06
+      ],
+      "first_contact_ms": 90,
+      "observed_z_mm": [
+        0.19270176000001082,
+        0.816927120000005,
+        0.9457418199999984,
+        0.956937330000001,
+        0.003838324000000372,
+        -0.2716961900000002,
+        -0.18029285400000036,
+        -0.07054233799999934
+      ]
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap200_offset112_v79_clean",
+      "tick": 850,
+      "foot": "right",
+      "trace_sha256": "11e5f4a1aa88c899a658c08f63b4e0e32395445583f01a2ff58fb346e4a60299",
+      "packet_sha256": "546ff2e2224bd58645c2868f20edcab11705d6497dc05404bb59519a945c68fe",
+      "probabilities": [
+        3.4846787677622615e-09,
+        1.1397688043748074e-14,
+        1.1023011489859607e-16,
+        3.0686057620826985e-15,
+        5.51628465128573e-11,
+        2.874042183975689e-05,
+        0.13022415339946747,
+        0.8277933597564697,
+        0.041953787207603455
+      ],
+      "survival": [
+        0.9999999965153212,
+        0.9999999965153098,
+        0.9999999965153097,
+        0.9999999965153067,
+        0.9999999964601438,
+        0.9999712560383041,
+        0.8697471026388366,
+        0.04195374288236686
+      ],
+      "kernel_z_mm": [
+        0.391033982640211,
+        0.8197600982258738,
+        0.878644194083945,
+        0.8304218516863661,
+        0.6978207290319149,
+        0.6800342918033462,
+        0.40112622846862733,
+        0.1960194078811782
+      ],
+      "weighted_z_mm": [
+        0.39103398127758315,
+        0.8197600953692639,
+        0.8786441910221421,
+        0.8304218487926006,
+        0.6978207265617299,
+        0.6800147449237106,
+        0.34887837500303265,
+        0.008223747838200747
+      ],
+      "first_contact_ms": 148,
+      "observed_z_mm": [
+        0.6627049000000051,
+        2.368717199999995,
+        3.407036320000001,
+        3.774240440000007,
+        3.772917279999996,
+        3.4599145499999984,
+        3.0005652350000007,
+        1.4098258299999993
+      ]
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap200_offset112_v79_combined",
+      "tick": 820,
+      "foot": "left",
+      "trace_sha256": "942552e6b01b80e577013b6cccb63f113cf2b05bc6bf02b2397282a1e8eb5f50",
+      "packet_sha256": "ce8090b1c6a346e78c3bb34fdbf251d280d4d03f2086d1f5c9edabad91b26e1f",
+      "probabilities": [
+        6.75710737141344e-07,
+        3.597725589665757e-11,
+        1.430804666370175e-13,
+        2.2785915407101676e-13,
+        1.849621428240411e-10,
+        4.453825567907188e-06,
+        0.004969478584825993,
+        0.32167738676071167,
+        0.673348069190979
+      ],
+      "survival": [
+        0.9999993242892629,
+        0.9999993242532856,
+        0.9999993242531425,
+        0.9999993242529147,
+        0.9999993240679526,
+        0.9999948702423846,
+        0.9950253916575587,
+        0.673348004896847
+      ],
+      "kernel_z_mm": [
+        0.2798400534010552,
+        0.5929172554141766,
+        0.5807330830853962,
+        0.4985792000531564,
+        0.4142677879809365,
+        0.37768759321172557,
+        0.26724821078097205,
+        0.19773603434338788
+      ],
+      "weighted_z_mm": [
+        0.2798398643101265,
+        0.5929168547522894,
+        0.5807326906568403,
+        0.4985788631397152,
+        0.41426750796406236,
+        0.37768565576591806,
+        0.26591875560211853,
+        0.13314516422133466
+      ],
+      "first_contact_ms": null,
+      "observed_z_mm": [
+        0.16355269999999977,
+        0.654078080000009,
+        0.60468679999999,
+        0.4956422499999974,
+        0.5626270800000027,
+        0.5924625199999964,
+        0.5442356499999988,
+        0.49136175900000006
+      ]
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap217_offset-47_v84_clean",
+      "tick": 690,
+      "foot": "left",
+      "trace_sha256": "9a2287e30ab0d0b6aa5a77068f6c38657711f0bc721cbded1cb2b00c80dc9cbf",
+      "packet_sha256": "d71ab5ebd7c699b9d5be257d93770dac08539693d404f6af535df391cd72e220",
+      "probabilities": [
+        3.073474317716318e-06,
+        7.84967483014043e-07,
+        1.5076291674631648e-05,
+        0.014025277458131313,
+        0.8510599732398987,
+        0.1342238485813141,
+        0.00033146404894068837,
+        1.4749390402357676e-06,
+        0.0003390676574781537
+      ],
+      "survival": [
+        0.9999969265256823,
+        0.9999961415581993,
+        0.9999810652665246,
+        0.9859557878083933,
+        0.13489581456849464,
+        0.0006719659871805561,
+        0.00034050193823986774,
+        0.000339026999199632
+      ],
+      "kernel_z_mm": [
+        0.9505098107139734,
+        2.0203756535781205,
+        1.9229403245254681,
+        1.594736957291172,
+        1.3192830212930429,
+        1.1704246382864847,
+        0.8872962096543074,
+        0.7309160919642025
+      ],
+      "weighted_z_mm": [
+        0.9505068893464815,
+        2.0203678580762454,
+        1.9229039141629343,
+        1.5723401330731777,
+        0.17796575780370968,
+        0.000786485547486623,
+        0.0003021260791801797,
+        0.0002478002893253458
+      ],
+      "first_contact_ms": 98,
+      "observed_z_mm": [
+        1.4683332199999928,
+        2.1840061199999985,
+        1.9659796800000005,
+        1.5314839199999999,
+        0.7984610544599999,
+        -0.46160421800000084,
+        -0.4242085349999997,
+        -0.3227446940000005
+      ]
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap217_offset-47_v84_combined",
+      "tick": 650,
+      "foot": "right",
+      "trace_sha256": "c6fa8f8e7938c7ff9cc6542e7b8c75b2a6ab3b647494c3c9f75ebad613bb8956",
+      "packet_sha256": "9903d44b5bab1e714f1d9f0175832a8e2fc56da538f06670a567d2f4e3615ecb",
+      "probabilities": [
+        6.197680590958043e-08,
+        4.956754764862126e-06,
+        0.012784279882907867,
+        0.9829264879226685,
+        0.004281415604054928,
+        1.1858819561894052e-06,
+        4.3916500991336704e-10,
+        2.1959474169608306e-12,
+        1.6444803350168513e-06
+      ],
+      "survival": [
+        0.9999999380231941,
+        0.9999949812684292,
+        0.9872107013855214,
+        0.004284213462852904,
+        2.797858797976005e-06,
+        1.6119768417865998e-06,
+        1.6115376767489309e-06,
+        1.6115354808388105e-06
+      ],
+      "kernel_z_mm": [
+        0.28701851086671065,
+        0.6086269498721589,
+        0.5917918338269512,
+        0.5037256241522883,
+        0.4180966625294496,
+        0.3786732995722342,
+        0.2725212670204935,
+        0.2073969122572459
+      ],
+      "weighted_z_mm": [
+        0.28701849307822014,
+        0.6086238953368708,
+        0.5842232313465284,
+        0.0021580681005772154,
+        1.1697754256624252e-06,
+        6.104125895133611e-07,
+        4.3917828951888114e-07,
+        3.342274827189654e-07
+      ],
+      "first_contact_ms": 76,
+      "observed_z_mm": [
+        0.15911441999999498,
+        0.6406509699999965,
+        0.6816241000000001,
+        -0.06643095299999936,
+        -0.7550450169999997,
+        -0.4781893419999999,
+        -0.2727444120000002,
+        -0.15783667599999965
+      ]
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap243_offset96_v77_clean",
+      "tick": 850,
+      "foot": "right",
+      "trace_sha256": "762d4288b1f63064bf01812297ad45b7277b76f8166364f3af3bc6dba462224e",
+      "packet_sha256": "5719810b8ea253801473059dfbcaefa639ce99314ccab5ab0a29f52b9b03f68d",
+      "probabilities": [
+        3.375214552292505e-10,
+        2.4168473140323717e-16,
+        9.074982990682781e-19,
+        2.378332692833494e-17,
+        9.973832740609034e-13,
+        2.7401549687056104e-06,
+        0.051644809544086456,
+        0.9006229043006897,
+        0.0477294921875
+      ],
+      "survival": [
+        0.9999999996624785,
+        0.9999999996624783,
+        0.9999999996624783,
+        0.9999999996624783,
+        0.9999999996614809,
+        0.9999972595065122,
+        0.9483524499624257,
+        0.04772954566173604
+      ],
+      "kernel_z_mm": [
+        0.24297720711209728,
+        0.5064820800886141,
+        0.5681650432816892,
+        0.5602094143937866,
+        0.47292607720263047,
+        0.4728918937156591,
+        0.25840110663547405,
+        0.09525974351701302
+      ],
+      "weighted_z_mm": [
+        0.24297720703008727,
+        0.5064820799176654,
+        0.5681650430899211,
+        0.5602094142047037,
+        0.472926077042536,
+        0.47289059775850395,
+        0.24505532255075385,
+        0.004546704277920537
+      ],
+      "first_contact_ms": 156,
+      "observed_z_mm": [
+        0.41345169999999765,
+        0.6339201000000044,
+        0.9517329000000019,
+        1.4784542799999993,
+        1.9292302299999953,
+        2.092733450000002,
+        2.07515099,
+        1.4886050299999996
+      ]
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap243_offset96_v77_combined",
+      "tick": 810,
+      "foot": "left",
+      "trace_sha256": "def8a20776bba3aab3a36dcd851d64de1bf0f9062ced739d0c4ac021b468c7e9",
+      "packet_sha256": "644cd636db0cf51acbe60a63dccaf4ce40d3870953b0226b32d57221d7ae6d19",
+      "probabilities": [
+        0.00026188496849499643,
+        1.6401715541292106e-08,
+        1.0874700445695495e-10,
+        2.684198419089512e-10,
+        1.3257843534120184e-07,
+        0.0007403642521239817,
+        0.12048707902431488,
+        0.4704633057117462,
+        0.40804725885391235
+      ],
+      "survival": [
+        0.999738115031505,
+        0.9997380986297895,
+        0.9997380985210425,
+        0.9997380982526226,
+        0.9997379656741873,
+        0.9989976014220633,
+        0.8785105223977484,
+        0.4080472166860022
+      ],
+      "kernel_z_mm": [
+        0.12726046511081282,
+        0.2751102396382549,
+        0.22208678849690092,
+        0.14308260708748588,
+        0.11399158844414845,
+        0.07650866531267284,
+        0.10421529392047138,
+        0.14014318932831377
+      ],
+      "weighted_z_mm": [
+        0.12722713750791662,
+        0.2750381878895347,
+        0.22202862363853665,
+        0.14304513350267037,
+        0.11396171873512216,
+        0.07643197313536358,
+        0.0915542323039082,
+        0.057185038342917875
+      ],
+      "first_contact_ms": 150,
+      "observed_z_mm": [
+        0.06912809999999603,
+        0.2745447400000073,
+        0.18989746000000474,
+        -0.0426952199999997,
+        -0.3301190800000034,
+        -0.53858356,
+        -0.5745610500000001,
+        -0.42782478700000015
+      ]
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap259_offset-155_v82_clean",
+      "tick": 690,
+      "foot": "left",
+      "trace_sha256": "6ea69063892d9e6ec1075a25caa3ebfc6200e12cd5eb9f1516491e11bd47aeaf",
+      "packet_sha256": "19d1d64fd5b1cf6f58fb358328fd98e4bc3b95dbf780479df0ed83d3ce4fe1b2",
+      "probabilities": [
+        1.5312250980059616e-05,
+        4.182522328477489e-09,
+        2.0145266010906937e-10,
+        2.7892019804909296e-09,
+        2.5109811758738942e-06,
+        0.008378961123526096,
+        0.44020983576774597,
+        0.34274569153785706,
+        0.20864766836166382
+      ],
+      "survival": [
+        0.9999846877490199,
+        0.9999846835664976,
+        0.999984683365045,
+        0.999984680575843,
+        0.9999821695946671,
+        0.991603208471141,
+        0.5513933727033951,
+        0.208647681165538
+      ],
+      "kernel_z_mm": [
+        0.3660272715123279,
+        0.781028395489289,
+        0.7173857966391173,
+        0.5680899498681967,
+        0.4671057456654971,
+        0.39831360981247177,
+        0.3321569677861804,
+        0.30909288356105086
+      ],
+      "weighted_z_mm": [
+        0.36602166681088094,
+        0.781016432919806,
+        0.7173748087027483,
+        0.5680812470572953,
+        0.4670974169807186,
+        0.39496905346776917,
+        0.18314915073455496,
+        0.0644915134197829
+      ],
+      "first_contact_ms": 156,
+      "observed_z_mm": [
+        0.5925457300000048,
+        0.8074746099999974,
+        0.602313499999993,
+        0.37146776000000076,
+        0.16881466999999623,
+        -0.0028951800000003025,
+        -0.14741299999999902,
+        -0.228156979999998
+      ]
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap259_offset-155_v82_combined",
+      "tick": 620,
+      "foot": "right",
+      "trace_sha256": "1f4ed40c416be21074aa6550b71331988630b22b0338a1a49bf3af53732d9ed8",
+      "packet_sha256": "15b4fb04a80435ca53fd3f8b4d9c9ef03031e525d289e2ce6dc2c4252839bbf0",
+      "probabilities": [
+        2.5731717201438187e-08,
+        3.87560263829384e-14,
+        6.200777746966806e-16,
+        4.824257092845554e-15,
+        2.3085179601256556e-11,
+        1.960418558155652e-06,
+        0.005220853257924318,
+        0.49362942576408386,
+        0.5011476874351501
+      ],
+      "survival": [
+        0.9999999742682828,
+        0.999999974268244,
+        0.9999999742682434,
+        0.9999999742682386,
+        0.9999999742451534,
+        0.9999980138265953,
+        0.9947771605686709,
+        0.5011477348045871
+      ],
+      "kernel_z_mm": [
+        0.05971648075313144,
+        0.13131527187319433,
+        0.0871712549805531,
+        0.033204593587637485,
+        0.023306560327330004,
+        -0.0027397421363324244,
+        0.041876608775627246,
+        0.08613534483306617
+      ],
+      "weighted_z_mm": [
+        0.05971647921652384,
+        0.13131526849422182,
+        0.08717125273748358,
+        0.033204592733224805,
+        0.023306559727073118,
+        -0.0027397366947294576,
+        0.041657893972063556,
+        0.04316653294970311
+      ],
+      "first_contact_ms": 156,
+      "observed_z_mm": [
+        0.03165389999999768,
+        0.12809499999999474,
+        0.08571326999999573,
+        -0.025739289999993087,
+        -0.13283008000000707,
+        -0.2162350800000018,
+        -0.2520904699999972,
+        -0.2723203880000006
+      ]
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap275_offset29_v80_clean",
+      "tick": 740,
+      "foot": "left",
+      "trace_sha256": "4dbfe3bf6c3adb7a9d3c71c494b1cbd7fd5ca01c70fa08e78d32b0b217152d18",
+      "packet_sha256": "331666ae4358262230be313e23293a3735467b3d323021a4eef9fa4690a22dc9",
+      "probabilities": [
+        2.133563770101432e-09,
+        1.071113864270501e-09,
+        2.8575760779858683e-07,
+        0.003845975501462817,
+        0.9654186964035034,
+        0.030734019353985786,
+        8.105353686005401e-07,
+        4.345356366397546e-11,
+        5.8305531069891003e-08
+      ],
+      "survival": [
+        0.9999999978664362,
+        0.9999999967953224,
+        0.9999997110377146,
+        0.9961537355362517,
+        0.030735039132748332,
+        1.0197787625454424e-06,
+        2.0924339394490232e-07,
+        2.0919994037083e-07
+      ],
+      "kernel_z_mm": [
+        0.60124779656099,
+        1.2756539939789826,
+        1.2343226639688945,
+        1.0445218881161469,
+        0.86632750889518,
+        0.7810803382037864,
+        0.5686667211662746,
+        0.44087084197863385
+      ],
+      "weighted_z_mm": [
+        0.6012477952781895,
+        1.2756539898909227,
+        1.2343223072961964,
+        1.0405043806962786,
+        0.026626609887669735,
+        7.96529140742033e-07,
+        1.1898975476035072e-07,
+        9.223015385316782e-08
+      ],
+      "first_contact_ms": 100,
+      "observed_z_mm": [
+        0.9500129000000052,
+        1.4637692599999974,
+        1.4478802000000013,
+        1.2680370699999985,
+        0.9360131480999999,
+        0.5915507659999992,
+        0.24357229100000105,
+        0.09365840000000007
+      ]
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap275_offset29_v80_combined",
+      "tick": 720,
+      "foot": "right",
+      "trace_sha256": "43efd76fbb3336e7762a7e6a212b153c1159ed751a3c65b5cf58ef8c89b071bd",
+      "packet_sha256": "c9027b77c7a3059b899dac479b9cbfed0a0a494b7722b4f976d1fe9d600ab663",
+      "probabilities": [
+        1.735626753429642e-08,
+        6.421693472119516e-12,
+        2.267543965095431e-11,
+        1.1867407323506995e-07,
+        0.002842881018295884,
+        0.8497775793075562,
+        0.14517059922218323,
+        0.000677210686262697,
+        0.001531650428660214
+      ],
+      "survival": [
+        0.9999999826437325,
+        0.9999999826373108,
+        0.9999999826146353,
+        0.9999998639405621,
+        0.9971569829222662,
+        0.14737940361471003,
+        0.0022088043925267975,
+        0.0015315937062641005
+      ],
+      "kernel_z_mm": [
+        0.129823166959008,
+        0.2787860690428459,
+        0.2408642263343973,
+        0.17445016641686703,
+        0.1416232100946633,
+        0.11048478734915812,
+        0.1122115725284213,
+        0.12586360386021533
+      ],
+      "weighted_z_mm": [
+        0.12982316470576238,
+        0.27878606420237007,
+        0.24086422214688488,
+        0.17445014268127543,
+        0.1412205728897607,
+        0.01628318206801698,
+        0.0002478534142931163,
+        0.00019277190352002375
+      ],
+      "first_contact_ms": 120,
+      "observed_z_mm": [
+        0.07007895999999736,
+        0.27769905999999733,
+        0.2321687900000008,
+        0.08778138999999963,
+        -0.05659512999999991,
+        -0.16185125600000003,
+        1.5307594199999996,
+        2.0872841100000006
+      ]
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap200_offset112_v79_clean",
+      "tick": 840,
+      "foot": "right",
+      "trace_sha256": "221120d3bd2a4d2b09a628d620a1842a54ccbf3a7d28a74c78b3110fe89c6f64",
+      "packet_sha256": "b9b3544a406effef341a9630a666b550b9d9d3398bd814fd3fe723dfec07e755",
+      "probabilities": [
+        1.2419056929502403e-06,
+        4.040984560860217e-11,
+        5.805775239904609e-13,
+        1.853255049422131e-11,
+        7.289112886610383e-07,
+        0.015049782581627369,
+        0.7179454565048218,
+        0.1214640885591507,
+        0.14553870260715485
+      ],
+      "survival": [
+        0.999998758094307,
+        0.9999987580538972,
+        0.9999987580533166,
+        0.9999987580347841,
+        0.9999980291234954,
+        0.9849482465418681,
+        0.2670027900370463,
+        0.1455387014778956
+      ],
+      "kernel_z_mm": [
+        0.2837349119128764,
+        0.6186638091784311,
+        0.45457089472090223,
+        0.238193355270908,
+        0.18227033281833538,
+        0.07855851337360768,
+        0.2156221592629586,
+        0.3609767957030875
+      ],
+      "weighted_z_mm": [
+        0.283734559540874,
+        0.6186630408313243,
+        0.4545703301680872,
+        0.2381930594430461,
+        0.18226997358601896,
+        0.07737606999827078,
+        0.057571718117022296,
+        0.05253609411027896
+      ],
+      "first_contact_ms": 138,
+      "observed_z_mm": [
+        0.46044990000000674,
+        0.5542703599999976,
+        -0.042393290000011796,
+        -0.8009076900000051,
+        -1.4533895299999946,
+        -2.031434380000002,
+        -1.6466347990000003,
+        -1.7114561300000004
+      ]
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap200_offset112_v79_combined",
+      "tick": 790,
+      "foot": "left",
+      "trace_sha256": "2e2edeb5718c0e2cb77839f70f9e7dad39ff53b0ec6824e0376f71c2de259945",
+      "packet_sha256": "5c34bf0d63ef09deeced2d4e8d944148c7d5cda914c4089c1c2f30d507219f7c",
+      "probabilities": [
+        8.512452041031793e-05,
+        4.6359099314940977e-07,
+        5.373899103489066e-09,
+        4.498733607860572e-10,
+        5.890220311499661e-09,
+        9.943166514858603e-05,
+        0.08334650099277496,
+        0.5908968448638916,
+        0.3255716562271118
+      ],
+      "survival": [
+        0.9999148754795897,
+        0.9999144118885965,
+        0.9999144065146974,
+        0.9999144060648241,
+        0.9999144001746038,
+        0.9998149685094552,
+        0.9164684675166802,
+        0.3255716226527886
+      ],
+      "kernel_z_mm": [
+        0.5825692801534723,
+        1.2304625623121406,
+        1.2386550601334745,
+        1.0970585875696568,
+        0.9150019504352488,
+        0.8535832326738606,
+        0.5685954675912345,
+        0.3761532473026654
+      ],
+      "weighted_z_mm": [
+        0.5825196892228934,
+        1.2303572493452797,
+        1.23854903932979,
+        1.0969646860080282,
+        0.9149236264280544,
+        0.8534252928960149,
+        0.5210998168202688,
+        0.12246482309044446
+      ],
+      "first_contact_ms": null,
+      "observed_z_mm": [
+        0.3307944600000057,
+        1.2798754899999987,
+        1.2137157100000073,
+        1.2170720700000053,
+        1.3400398800000046,
+        1.3998220200000036,
+        1.3458158700000011,
+        1.2903796499999995
+      ]
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap217_offset-47_v84_clean",
+      "tick": 650,
+      "foot": "left",
+      "trace_sha256": "654bafddb063bd871623d3e52ee0d2b5df1a756dc4101b0f54f73b8cd628f89a",
+      "packet_sha256": "9226ede5dff495fff6f497a4a1d8a818fc600aae3f89d00d5d18dfdccae2dc89",
+      "probabilities": [
+        5.274748970940379e-10,
+        1.197382415440984e-09,
+        4.884346438416287e-08,
+        0.000798088381998241,
+        0.9337173104286194,
+        0.06547489017248154,
+        9.670619874668773e-06,
+        2.0047676851930873e-09,
+        2.600654136486469e-09
+      ],
+      "survival": [
+        0.999999999472525,
+        0.9999999982751426,
+        0.9999999494316782,
+        0.99920186104968,
+        0.06548455062106062,
+        9.660448579085212e-06,
+        0.0,
+        0.0
+      ],
+      "kernel_z_mm": [
+        0.5124033411509936,
+        1.086558786831959,
+        1.056503617389384,
+        0.8992822670368146,
+        0.7464121195542944,
+        0.6760310429606202,
+        0.4865219317809593,
+        0.3702579736050974
+      ],
+      "weighted_z_mm": [
+        0.5124033408807137,
+        1.0865587849578002,
+        1.0565035639637692,
+        0.8985645148321604,
+        0.04887846222712635,
+        6.5307631283864176e-06,
+        0.0,
+        0.0
+      ],
+      "first_contact_ms": 94,
+      "observed_z_mm": [
+        0.769033740000008,
+        1.1653780499999988,
+        1.130198290000002,
+        0.8006115799999991,
+        -0.24296553500000018,
+        -0.8038176129999998,
+        -0.3713178639999995,
+        -0.20346009499999998
+      ]
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap217_offset-47_v84_combined",
+      "tick": 710,
+      "foot": "left",
+      "trace_sha256": "f716bfa210c975fb2e631f27012cb56bd55264cd8975f08348fa7e22e904fb72",
+      "packet_sha256": "bf923c9d19df3bda8729a0fec82c3034f33082e922fd76805d0e3c1a047f0428",
+      "probabilities": [
+        2.841177411028184e-05,
+        3.314806917842361e-08,
+        9.833308473039537e-11,
+        2.8782241347224957e-12,
+        3.956311320219008e-11,
+        3.741417685887427e-06,
+        0.027470501139760017,
+        0.7246087789535522,
+        0.2478885054588318
+      ],
+      "survival": [
+        0.9999715882258897,
+        0.9999715550778205,
+        0.9999715549794874,
+        0.9999715549766093,
+        0.9999715549370461,
+        0.9999678135193603,
+        0.9724973123796002,
+        0.247888533426048
+      ],
+      "kernel_z_mm": [
+        0.1923184284091089,
+        0.4015540332888419,
+        0.44457077118611465,
+        0.4331819252906516,
+        0.3652275488712145,
+        0.36265138965758353,
+        0.20240894042876606,
+        0.08153945786769841
+      ],
+      "weighted_z_mm": [
+        0.1923129643013637,
+        0.4015426111156142,
+        0.444558125361409,
+        0.43316960342065425,
+        0.3652171599505944,
+        0.36263971718565136,
+        0.1968421505685776,
+        0.02021269662717879
+      ],
+      "first_contact_ms": 156,
+      "observed_z_mm": [
+        0.11373976000000896,
+        0.42919447999999194,
+        0.4418162000000003,
+        0.7652165999999933,
+        1.474667839999999,
+        2.031823600000003,
+        2.24705377,
+        1.538447739999999
+      ]
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap243_offset96_v77_clean",
+      "tick": 840,
+      "foot": "right",
+      "trace_sha256": "9bf0e9c2add44615b9d6e8eb2624528792668a5915034dc519040fa900537a75",
+      "packet_sha256": "b0bbe9e4564e9d8f0b0373dc91b4844e40fb455035af231738c3d019c9ca994d",
+      "probabilities": [
+        4.931484909320716e-07,
+        8.893788483455012e-13,
+        1.5478376205055257e-15,
+        1.2684710561387726e-14,
+        1.7970428478619738e-09,
+        0.000847398245241493,
+        0.3650679886341095,
+        0.27568015456199646,
+        0.3584040701389313
+      ],
+      "survival": [
+        0.9999995068515091,
+        0.9999995068506197,
+        0.9999995068506181,
+        0.9999995068506055,
+        0.9999995050535626,
+        0.9991521068083211,
+        0.6340841181742116,
+        0.35840396361221516
+      ],
+      "kernel_z_mm": [
+        0.18053682403445234,
+        0.392973172364064,
+        0.29441373339520305,
+        0.16186682018573115,
+        0.1251438876938186,
+        0.061722232676205156,
+        0.1393315797084735,
+        0.2234967234102457
+      ],
+      "weighted_z_mm": [
+        0.18053673500299,
+        0.39297297856958757,
+        0.29441358820525243,
+        0.16186674036120677,
+        0.12514382575429722,
+        0.06166989881534378,
+        0.0883479418532673,
+        0.08010211152457501
+      ],
+      "first_contact_ms": 154,
+      "observed_z_mm": [
+        0.28756939999999287,
+        0.3360246799999911,
+        0.03838054000000757,
+        -0.28410412999999024,
+        -0.4165692700000001,
+        -0.5120278400000053,
+        -0.5896898450000001,
+        -0.7003482600000006
+      ]
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap243_offset96_v77_combined",
+      "tick": 780,
+      "foot": "left",
+      "trace_sha256": "1b1fa52cabd5be4adef32204ac4ae871652ad47c3f006813bae28c45b1593d34",
+      "packet_sha256": "639d89f8e181c6c436e1bbdd89977a65adf2ef92bfd0cf700501bcd4390c1467",
+      "probabilities": [
+        0.00012855858949478716,
+        9.468699317949358e-07,
+        5.577652562038793e-09,
+        8.19036505284032e-11,
+        3.0777277948423887e-10,
+        3.143163439744967e-06,
+        0.00837844517081976,
+        0.37822192907333374,
+        0.6132670044898987
+      ],
+      "survival": [
+        0.9998714414105052,
+        0.9998704945405734,
+        0.9998704889629209,
+        0.9998704888810173,
+        0.9998704885732445,
+        0.9998673454098047,
+        0.991488900238985,
+        0.6132669711656512
+      ],
+      "kernel_z_mm": [
+        0.1255014962992964,
+        0.2731089803806874,
+        0.20519488442515227,
+        0.11358033927548004,
+        0.0879351885986124,
+        0.04411069267093057,
+        0.09707629433774492,
+        0.15473055535193764
+      ],
+      "weighted_z_mm": [
+        0.1254853620039527,
+        0.2730736112767097,
+        0.20516830942286704,
+        0.11356562935864603,
+        0.08792379998687497,
+        0.044104841185071075,
+        0.09625006831220671,
+        0.09489113902746193
+      ],
+      "first_contact_ms": null,
+      "observed_z_mm": [
+        0.06419703000000443,
+        0.25994109999999404,
+        -0.42588323000000705,
+        -2.476984250000008,
+        -2.9346953500000024,
+        -2.9673451999999987,
+        -2.805406320000002,
+        -2.5758554250000003
+      ]
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap259_offset-155_v82_clean",
+      "tick": 620,
+      "foot": "left",
+      "trace_sha256": "1505eee3e534814287b33701d6cfa0b2e82621c3f08c90a298c888ee169d5364",
+      "packet_sha256": "d91c60ff05fb5da35255a58f39ee32294416e2e77449ad72f2ea57a54b992a06",
+      "probabilities": [
+        1.444947520212736e-05,
+        2.9790445665867082e-09,
+        1.7498315079897409e-12,
+        1.9639522755472705e-14,
+        4.327519787829248e-13,
+        1.7774885918697692e-07,
+        0.009245292283594608,
+        0.7085255980491638,
+        0.282214492559433
+      ],
+      "survival": [
+        0.9999855505247979,
+        0.9999855475457533,
+        0.9999855475440035,
+        0.9999855475439838,
+        0.9999855475435511,
+        0.9999853697946919,
+        0.9907400775110973,
+        0.28221447946193345
+      ],
+      "kernel_z_mm": [
+        0.018587809392937034,
+        0.05308836922420844,
+        -0.06659387522204138,
+        -0.17630624758982033,
+        -0.15874761692369815,
+        -0.21336965482935605,
+        -0.02560653812987634,
+        0.13886152067838592
+      ],
+      "weighted_z_mm": [
+        0.01858754080884615,
+        0.053087601966981195,
+        -0.0665929127769901,
+        -0.17630369953153166,
+        -0.1587453226306782,
+        -0.21336653318749937,
+        -0.025369423571584553,
+        0.03918873177554319
+      ],
+      "first_contact_ms": 154,
+      "observed_z_mm": [
+        0.04454186999999776,
+        -0.029692799999994635,
+        -0.25362009999999047,
+        -0.28462140000000413,
+        -0.08407961999999658,
+        0.14133809999999913,
+        0.2525958800000012,
+        0.2730297089999999
+      ]
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap259_offset-155_v82_combined",
+      "tick": 610,
+      "foot": "right",
+      "trace_sha256": "e16f1976946a644645d9c7fe175d0c123867901e9b6377f3252ca176a94f1d2d",
+      "packet_sha256": "3685aabd8b9fe8a5f06ca22e1bf560c7e300bded422f50d65e882ac94b270887",
+      "probabilities": [
+        3.3950209399336018e-06,
+        2.0554012658546839e-10,
+        3.0365779335461696e-11,
+        2.294880019348966e-08,
+        0.0021842215210199356,
+        0.7688104510307312,
+        0.21889708936214447,
+        0.0054503618739545345,
+        0.004654473625123501
+      ],
+      "survival": [
+        0.9999966049790601,
+        0.9999966047735199,
+        0.9999966047431541,
+        0.9999965817943539,
+        0.997812360273334,
+        0.22900190924260277,
+        0.010104819880458304,
+        0.00465445800650377
+      ],
+      "kernel_z_mm": [
+        0.22565633125734538,
+        0.4785075504186839,
+        0.46527164429832657,
+        0.3960332620042075,
+        0.3287110626096606,
+        0.29771608872238003,
+        0.21425847861502634,
+        0.16305716905818615
+      ],
+      "weighted_z_mm": [
+        0.22565556514937554,
+        0.4785059257771778,
+        0.4652700645815911,
+        0.3960319082810753,
+        0.3279919612305011,
+        0.06817755272966515,
+        0.0021650433342658686,
+        0.0007589427460407133
+      ],
+      "first_contact_ms": 112,
+      "observed_z_mm": [
+        0.11937584999999196,
+        0.4728762500000039,
+        0.5145470299999997,
+        0.5537446500000001,
+        0.5770547500000001,
+        -0.3506966440000002,
+        -0.6575262169999998,
+        -0.4235240439999996
+      ]
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap275_offset29_v80_clean",
+      "tick": 700,
+      "foot": "left",
+      "trace_sha256": "e121dfc895ebc4e85935c9099bc319e859c2e4c8ddf34bc7fdab315c71b3e900",
+      "packet_sha256": "86d4503183351080e8ec760d2b123251322214ac7bfd4d716c2858a620c5b535",
+      "probabilities": [
+        1.3356280703646917e-07,
+        2.572815027690467e-08,
+        3.407808790711897e-08,
+        1.0484835001989268e-05,
+        0.020519200712442398,
+        0.9580028057098389,
+        0.02145238220691681,
+        1.4203294085746165e-05,
+        7.247255666698038e-07
+      ],
+      "survival": [
+        0.999999866437193,
+        0.9999998407090427,
+        0.9999998066309548,
+        0.9999893217959528,
+        0.9794701210835104,
+        0.021467315373671525,
+        1.4933166754715899e-05,
+        7.298726689697332e-07
+      ],
+      "kernel_z_mm": [
+        0.2700595217705765,
+        0.5726651683644162,
+        0.5568247594173222,
+        0.4739620732749777,
+        0.3933926530199657,
+        0.35629867717978475,
+        0.25641886370221706,
+        0.1951425306551624
+      ],
+      "weighted_z_mm": [
+        0.27005948570066873,
+        0.5726650771440333,
+        0.5568246517446501,
+        0.47395701221124864,
+        0.3853163494868292,
+        0.007648776070240421,
+        3.829145650719975e-06,
+        1.4242919967879136e-07
+      ],
+      "first_contact_ms": 110,
+      "observed_z_mm": [
+        0.40816991999999275,
+        0.6103897400000086,
+        0.5745427699999917,
+        0.47843283999999403,
+        0.3619817799999994,
+        0.25470327100000045,
+        0.13483397199999872,
+        0.04097346599999958
+      ]
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap275_offset29_v80_combined",
+      "tick": 710,
+      "foot": "right",
+      "trace_sha256": "cf241b7dbf2b1d70d478aabca251f95a7c827ba87ab230b252c0614ca5786ee0",
+      "packet_sha256": "847df4be72ef2e33d30c4830b6093101ccf15007941cd11628a0fee3a8322c54",
+      "probabilities": [
+        5.8969245486650834e-08,
+        6.621793113836816e-10,
+        6.413231723456647e-09,
+        0.00017032533651217818,
+        0.9103557467460632,
+        0.08932334929704666,
+        0.0001347700454061851,
+        6.672688641629065e-07,
+        1.5023138985270634e-05
+      ],
+      "survival": [
+        0.9999999410307545,
+        0.9999999403685752,
+        0.9999999339553435,
+        0.9998296086188313,
+        0.08947386187276807,
+        0.00015051257572140653,
+        1.5742530315221437e-05,
+        1.507526145105853e-05
+      ],
+      "kernel_z_mm": [
+        0.4155943929496963,
+        0.8812739907607523,
+        0.8568972140399091,
+        0.729379903806452,
+        0.6053916809367265,
+        0.5483077969666553,
+        0.3946028006545163,
+        0.3003046746863056
+      ],
+      "weighted_z_mm": [
+        0.41559436844240855,
+        0.8812739382091286,
+        0.856897157446427,
+        0.7292556237572457,
+        0.05416673163905554,
+        8.252721880958131e-05,
+        6.212046551775005e-06,
+        4.5271714858711355e-06
+      ],
+      "first_contact_ms": 92,
+      "observed_z_mm": [
+        0.20470932999999691,
+        0.8657701500000003,
+        0.9902348700000021,
+        0.9064257600000027,
+        0.677541514,
+        0.3835908940000004,
+        0.19073364000000026,
+        0.07578838799999957
+      ]
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap200_offset112_v79_clean",
+      "tick": 850,
+      "foot": "right",
+      "trace_sha256": "bfd07b3f93e06a5d0520fca0ff2691c2f83c945f5ed9841d0392a6486ca43c5d",
+      "packet_sha256": "b65b93d26f459d3763a51c36c05999837822eb62cb50d51a8071872ce6fb3826",
+      "probabilities": [
+        3.5145426569016536e-09,
+        1.1569295224795901e-14,
+        1.128887263269007e-16,
+        3.1737587614954522e-15,
+        5.715703604858291e-11,
+        2.9616088795592077e-05,
+        0.13257431983947754,
+        0.8259245157241821,
+        0.041471533477306366
+      ],
+      "survival": [
+        0.9999999964854573,
+        0.9999999964854458,
+        0.9999999964854457,
+        0.9999999964854425,
+        0.9999999964282854,
+        0.9999703803394898,
+        0.8673960605000124,
+        0.04147154477583026
+      ],
+      "kernel_z_mm": [
+        0.539225914857766,
+        1.1305336867597906,
+        1.2108194603137776,
+        1.1435205594039715,
+        0.9608450299153274,
+        0.9359167305385636,
+        0.552809528547308,
+        0.27127237029721524
+      ],
+      "weighted_z_mm": [
+        0.5392259129626336,
+        1.1305336827864687,
+        1.2108194560582868,
+        1.1435205553850027,
+        0.9608450264834631,
+        0.9358890090027393,
+        0.4795048072688041,
+        0.011250084251226568
+      ],
+      "first_contact_ms": 150,
+      "observed_z_mm": [
+        0.9141925000000078,
+        3.0201816999999993,
+        4.245155119999996,
+        4.8687426600000085,
+        5.1067352499999945,
+        4.931221799999996,
+        4.624964182,
+        3.1378410699999977
+      ]
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap200_offset112_v79_combined",
+      "tick": 820,
+      "foot": "left",
+      "trace_sha256": "1242143904ecfce34451d7a3d1de53f9d39cc95545c75dea345d0afb3f4e481c",
+      "packet_sha256": "4e45902ef2eb7fa44655e2d171a90b1aecd46b81877851a2e7b887a8dbefd925",
+      "probabilities": [
+        6.685074254164647e-07,
+        3.5394145947442723e-11,
+        1.404182217550065e-13,
+        2.237257146035787e-13,
+        1.8225819464756654e-10,
+        4.4142111619294155e-06,
+        0.004949541296809912,
+        0.3216165602207184,
+        0.6734288334846497
+      ],
+      "survival": [
+        0.9999993314925746,
+        0.9999993314571805,
+        0.99999933145704,
+        0.9999993314568163,
+        0.9999993312745581,
+        0.9999949170633962,
+        0.9950453757665862,
+        0.6734288155458679
+      ],
+      "kernel_z_mm": [
+        0.6343279735914447,
+        1.3439875589038863,
+        1.3164450283275206,
+        1.1302891816292417,
+        0.9391613283067788,
+        0.8562764554470353,
+        0.6058130980869559,
+        0.4481381866540506
+      ],
+      "weighted_z_mm": [
+        0.6343275495384841,
+        1.3439866603906543,
+        1.3164441482274647,
+        1.1302884259821138,
+        0.9391607002657045,
+        0.856272103048097,
+        0.6028115218302549,
+        0.30178916823931035
+      ],
+      "first_contact_ms": null,
+      "observed_z_mm": [
+        0.37305489999998886,
+        1.4705734599999993,
+        1.417052060000007,
+        1.2899978899999915,
+        1.4170553099999983,
+        1.4834185799999997,
+        1.4137606499999982,
+        1.3060253873
+      ]
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap217_offset-47_v84_clean",
+      "tick": 680,
+      "foot": "left",
+      "trace_sha256": "d3f8c468a7e4d357b308fa7a1a58d4c84694a9e64d9f77f630ec9407e8f8fb35",
+      "packet_sha256": "023a91359f5dedb8ff6f6dbb03d8a3b46f4eafd15b65297e64e03bb60e0f3ed1",
+      "probabilities": [
+        7.677952089579776e-05,
+        8.201367052151909e-08,
+        4.1480930690340756e-08,
+        1.0417569683340844e-05,
+        0.011690476909279823,
+        0.8527842164039612,
+        0.13214914500713348,
+        0.0005322310025803745,
+        0.0027565539348870516
+      ],
+      "survival": [
+        0.9999232204791042,
+        0.9999231384654337,
+        0.999923096984503,
+        0.9999126794148196,
+        0.9882222025055398,
+        0.13543798610157864,
+        0.0032888410944451607,
+        0.0027566100918647862
+      ],
+      "kernel_z_mm": [
+        0.2734456348564734,
+        0.5840018705220393,
+        0.5319116260665026,
+        0.41639186939500883,
+        0.3418357431672186,
+        0.28844804259699036,
+        0.24648454762228303,
+        0.23571928777800216
+      ],
+      "weighted_z_mm": [
+        0.27342463983163806,
+        0.5839569832420815,
+        0.5318707204584802,
+        0.41635550981330893,
+        0.3378096710078268,
+        0.03906682198427874,
+        0.0008106485093658896,
+        0.0006497861675360205
+      ],
+      "first_contact_ms": 120,
+      "observed_z_mm": [
+        0.4347180699999925,
+        0.5414842400000008,
+        0.35958570999999884,
+        0.19502153999999966,
+        0.0688201200000002,
+        -0.029747069999999827,
+        -0.05323247800000097,
+        -0.025200457000000738
+      ]
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap217_offset-47_v84_combined",
+      "tick": 650,
+      "foot": "right",
+      "trace_sha256": "7800acb03041d857e503140778bc674ecb37f12073cd2ba70332987dd27e104c",
+      "packet_sha256": "6f766474bad2316625bef295e3fd5e65ec3b0cb8aed956a4c0096efe850c3da4",
+      "probabilities": [
+        6.103401517520979e-08,
+        4.822085884370608e-06,
+        0.012455718591809273,
+        0.9831274747848511,
+        0.004409007262438536,
+        1.2376902986943605e-06,
+        4.583979029693097e-10,
+        2.2775832868998647e-12,
+        1.666040930103918e-06
+      ],
+      "survival": [
+        0.9999999389659848,
+        0.9999951168801005,
+        0.9875393982882912,
+        0.004411923503440107,
+        2.9162410015715068e-06,
+        1.6785507028771463e-06,
+        1.6780923050019325e-06,
+        1.6780900273793975e-06
+      ],
+      "kernel_z_mm": [
+        0.3594460633898525,
+        0.7622106347381231,
+        0.7411272647954984,
+        0.6308380245962099,
+        0.5236010633636848,
+        0.47422942831077397,
+        0.3412905176975511,
+        0.25973239416928234
+      ],
+      "weighted_z_mm": [
+        0.359446041451416,
+        0.762206912772205,
+        0.7318923731311935,
+        0.002783209107579747,
+        1.5269468894476183e-06,
+        7.960181402160769e-07,
+        5.727169915183863e-07,
+        4.3585434044284746e-07
+      ],
+      "first_contact_ms": 78,
+      "observed_z_mm": [
+        0.1993142800000014,
+        0.804952830000004,
+        0.8641115099999979,
+        0.7612526920000003,
+        0.5149851109999999,
+        0.2641094770000005,
+        0.13122039399999977,
+        0.06640265000000013
+      ]
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap243_offset96_v77_clean",
+      "tick": 850,
+      "foot": "right",
+      "trace_sha256": "97a50301aa6c3abee8aa279d5d73b49c3f6984cb5e23b138e67bb6fa3fbfc221",
+      "packet_sha256": "9b6fff7601aba8a3af2f3ebd33f320df7ae1f5194295b28b6cb8361688980c88",
+      "probabilities": [
+        3.308978924199124e-10,
+        2.348478784996945e-16,
+        8.793308346568927e-19,
+        2.3105601308857995e-17,
+        9.762637746824065e-13,
+        2.7100370516564e-06,
+        0.0514749214053154,
+        0.9009029269218445,
+        0.04761941730976105
+      ],
+      "survival": [
+        0.9999999996691021,
+        0.9999999996691019,
+        0.9999999996691019,
+        0.9999999996691018,
+        0.9999999996681256,
+        0.9999972896310739,
+        0.9485223682257585,
+        0.047619441303914045
+      ],
+      "kernel_z_mm": [
+        0.4977314270385102,
+        1.048421221566525,
+        1.080163966409865,
+        0.980888455501111,
+        0.8205236984412801,
+        0.7789129835166966,
+        0.49481750076473136,
+        0.2952051274514917
+      ],
+      "weighted_z_mm": [
+        0.49773142687381194,
+        1.0484212212196045,
+        1.080163966052441,
+        0.9808884551765368,
+        0.8205236981689693,
+        0.7789108723751499,
+        0.4693454676649141,
+        0.014057503239290774
+      ],
+      "first_contact_ms": 160,
+      "observed_z_mm": [
+        0.8480887999999936,
+        0.5712939000000056,
+        0.4612568000000039,
+        0.9755980900000016,
+        1.439850389999997,
+        1.601061960000004,
+        1.7039146899999988,
+        1.8440674100000005
+      ]
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap243_offset96_v77_combined",
+      "tick": 810,
+      "foot": "left",
+      "trace_sha256": "9595a65af0aaad8d661bef7336355b665b05d50259b6bc2560d7a75d5edccbc5",
+      "packet_sha256": "8469f7ef3d106f4f0b44a743f4097ebde8a9b3d1b1963647b0522e22eb2e4d35",
+      "probabilities": [
+        0.00026972568593919277,
+        1.710208508143296e-08,
+        1.1435058455688818e-10,
+        2.8316998745836486e-10,
+        1.3872460158381728e-07,
+        0.0007618144736625254,
+        0.12198154628276825,
+        0.469106525182724,
+        0.4078802168369293
+      ],
+      "survival": [
+        0.9997302743140608,
+        0.9997302572119757,
+        0.9997302570976252,
+        0.9997302568144552,
+        0.9997301180898536,
+        0.998968303616191,
+        0.8769867573334228,
+        0.4078802321506988
+      ],
+      "kernel_z_mm": [
+        0.2759236081164114,
+        0.5964894026322496,
+        0.4815175912953257,
+        0.3102157899546371,
+        0.24714266771287974,
+        0.1658696819673803,
+        0.22595482024526853,
+        0.30386352191967364
+      ],
+      "weighted_z_mm": [
+        0.2758491844319454,
+        0.5963285039177566,
+        0.48138770534270514,
+        0.31013211135924845,
+        0.2470759683776387,
+        0.16569855481631102,
+        0.19815938511075448,
+        0.12393992386272544
+      ],
+      "first_contact_ms": 150,
+      "observed_z_mm": [
+        0.15035559999999892,
+        0.6132389199999949,
+        0.4713924799999991,
+        -0.10325849000000775,
+        -0.7948779999999989,
+        -1.1960162000000039,
+        -1.3418758100000003,
+        -0.047512463999999435
+      ]
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap259_offset-155_v82_clean",
+      "tick": 680,
+      "foot": "left",
+      "trace_sha256": "1031d8931ec7525863279b17cd35d47a059bc400fe92c569c55eac77fa68e41b",
+      "packet_sha256": "66eac2758cfd2d7174f08b3f3ec56bbb50ae119fb7cf483b66ddeeb48c47030c",
+      "probabilities": [
+        1.3026607120991684e-05,
+        1.241306391008834e-09,
+        1.934857829510861e-11,
+        4.828422731084636e-11,
+        1.5551373522271206e-08,
+        0.0001413424324709922,
+        0.06493594497442245,
+        0.5728620886802673,
+        0.36204755306243896
+      ],
+      "survival": [
+        0.999986973392879,
+        0.9999869721515726,
+        0.9999869721322241,
+        0.9999869720839398,
+        0.9999869565325663,
+        0.9998456141000953,
+        0.9349096691256729,
+        0.3620475804454055
+      ],
+      "kernel_z_mm": [
+        0.1917276106470801,
+        0.41153731915233166,
+        0.3571303324974622,
+        0.26044856995472754,
+        0.21165731591347636,
+        0.1663722968406582,
+        0.16630079439499398,
+        0.18419049531476678
+      ],
+      "weighted_z_mm": [
+        0.19172511308682197,
+        0.4115319577065155,
+        0.35712567985071164,
+        0.2604451768526202,
+        0.21165455516816914,
+        0.16634661130389125,
+        0.15547622066316039,
+        0.06668572316975212
+      ],
+      "first_contact_ms": null,
+      "observed_z_mm": [
+        0.31413349999999396,
+        0.3891535600000079,
+        0.20024477999999735,
+        -0.05309540000000834,
+        -0.3176073100000093,
+        -0.5601157700000012,
+        -0.7137148800000006,
+        -0.7953243529999999
+      ]
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap259_offset-155_v82_combined",
+      "tick": 620,
+      "foot": "right",
+      "trace_sha256": "e99257139490a2f269300ccdfce19b292188a64e238abc7ed655dc65668ed1f5",
+      "packet_sha256": "94262a664c0e468fb189a329db03901bdbe98b222a0b81ff88c9460a0e968699",
+      "probabilities": [
+        2.575530899662226e-08,
+        3.8811100465168877e-14,
+        6.21172088324974e-16,
+        4.833452906037421e-15,
+        2.3123055553631033e-11,
+        1.962635224117548e-06,
+        0.005224237218499184,
+        0.4936887323856354,
+        0.5010850429534912
+      ],
+      "survival": [
+        0.999999974244691,
+        0.9999999742446521,
+        0.9999999742446516,
+        0.9999999742446467,
+        0.9999999742215236,
+        0.9999980115862995,
+        0.9947737743678003,
+        0.5010850419821651
+      ],
+      "kernel_z_mm": [
+        0.12108656899268343,
+        0.26626835717256636,
+        0.17674435212462383,
+        0.06730472943831085,
+        0.04723722248854676,
+        -0.005582592538214501,
+        0.08490786825022256,
+        0.17467022474542235
+      ],
+      "weighted_z_mm": [
+        0.12108656587406143,
+        0.2662683503147322,
+        0.17674434757251145,
+        0.06730472770485377,
+        0.047237221270843135,
+        -0.005582581437711014,
+        0.08446412057279781,
+        0.08752463689959417
+      ],
+      "first_contact_ms": 156,
+      "observed_z_mm": [
+        0.06433504000000201,
+        0.2730802900000051,
+        0.19174878000000062,
+        -0.13663176000000554,
+        -0.5288536199999916,
+        -0.6465184099999979,
+        -0.6506046599999982,
+        -0.6388091739999999
+      ]
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap275_offset29_v80_clean",
+      "tick": 740,
+      "foot": "left",
+      "trace_sha256": "f672feacb0321fbd934fc74962d5a6bb40e89814c4779e4f9a0b4d4a2ea16ecc",
+      "packet_sha256": "e1d0699a2d1e93045d643fe56e0cb568f1aa95ec30908d7c3a0ba5ea3a52e036",
+      "probabilities": [
+        2.1180164289091863e-09,
+        1.0582000831149685e-09,
+        2.818722748543223e-07,
+        0.003810879774391651,
+        0.9652281999588013,
+        0.03095967136323452,
+        8.191275924218644e-07,
+        4.39377458028023e-11,
+        5.868247043849806e-08
+      ],
+      "survival": [
+        0.9999999978819836,
+        0.9999999968237835,
+        0.9999997149515086,
+        0.996188835177117,
+        0.030960635218315713,
+        9.638550811930102e-07,
+        1.4472748877114583e-07,
+        1.4468355102881247e-07
+      ],
+      "kernel_z_mm": [
+        0.6703691906225775,
+        1.4223139517436667,
+        1.3761734196339979,
+        1.164501998501173,
+        0.9658330415476549,
+        0.870760282052647,
+        0.634021473371134,
+        0.4916157227944849
+      ],
+      "weighted_z_mm": [
+        0.6703691892027245,
+        1.4223139472260897,
+        1.3761730273578408,
+        1.1600638894483084,
+        0.02990280448115331,
+        8.392867223575025e-07,
+        9.176033566798614e-08,
+        7.112870851550239e-08
+      ],
+      "first_contact_ms": 100,
+      "observed_z_mm": [
+        1.0602880700000124,
+        1.610610150000011,
+        1.5720218899999971,
+        1.3800364399999994,
+        1.0439359768,
+        0.6437579909999991,
+        0.27061708400000045,
+        0.1065500059999995
+      ]
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap275_offset29_v80_combined",
+      "tick": 720,
+      "foot": "right",
+      "trace_sha256": "c59c89ba1c92757f7c4e6ed9b1491819719017e967ed2f24016100254702cf4b",
+      "packet_sha256": "80c173e5dd953c1f56dad41e31a5e4ceccbf05457bb9d1e959aa6c2ea82f07ba",
+      "probabilities": [
+        1.7620953585151256e-08,
+        6.672070448215939e-12,
+        2.389528852564382e-11,
+        1.2561204698613437e-07,
+        0.002963184379041195,
+        0.853675127029419,
+        0.1412038654088974,
+        0.0006518747541122139,
+        0.001505791675299406
+      ],
+      "survival": [
+        0.9999999823790464,
+        0.9999999823723743,
+        0.9999999823484791,
+        0.9999998567364321,
+        0.9970366723573909,
+        0.14336154532797196,
+        0.002157679919074562,
+        0.0015058051649623483
+      ],
+      "kernel_z_mm": [
+        0.17898825605799581,
+        0.38430412094549227,
+        0.3325457216469847,
+        0.2414403433024308,
+        0.19607931906593437,
+        0.15337892038288084,
+        0.15489840731764268,
+        0.17297416259217882
+      ],
+      "weighted_z_mm": [
+        0.17898825290405207,
+        0.3843041141711231,
+        0.33254571577704695,
+        0.2414403087128258,
+        0.19549827179960233,
+        0.021988639046825773,
+        0.00033422118296590984,
+        0.0002604653874363399
+      ],
+      "first_contact_ms": 122,
+      "observed_z_mm": [
+        0.0965861999999984,
+        0.3887067399999944,
+        0.33676574000000153,
+        0.13975315999999877,
+        -0.05756449999999927,
+        -0.1907739989999999,
+        -0.14669542999999965,
+        -0.008708300000000169
+      ]
+    }
+  ]
+}

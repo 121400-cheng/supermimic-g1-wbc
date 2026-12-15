@@ -1,0 +1,325 @@
+{
+  "source_sha256": "0073043400fbfdd9c0f26c0cbbcf6dfc24559266badddc3bf97fba1acfe60728",
+  "timing_sha256": "df8feaab231eb28b9f38bf7d702b20df6dce191eebab2b57fcd4821b3cb0c32d",
+  "limit_ns": 60000000,
+  "scope": "Post-hoc wall-time exposure proxy if the previous policy is held between observed command writes until the next write or damping. Excludes source tick 0 and never extrapolates after the last write. The simulator itself steps on a fixed 2 ms grid.",
+  "episodes": [
+    {
+      "episode": 0,
+      "samples": 3485,
+      "over_age_ticks": 0,
+      "max_at_write_ns": 38323763,
+      "max_before_next_ns": 40140023,
+      "over_age_ns": 0,
+      "crossed_between": 0,
+      "intervals": []
+    },
+    {
+      "episode": 1,
+      "samples": 1151,
+      "over_age_ticks": 0,
+      "max_at_write_ns": 38403286,
+      "max_before_next_ns": 40045044,
+      "over_age_ns": 0,
+      "crossed_between": 0,
+      "intervals": []
+    },
+    {
+      "episode": 2,
+      "samples": 3485,
+      "over_age_ticks": 0,
+      "max_at_write_ns": 38118174,
+      "max_before_next_ns": 40072538,
+      "over_age_ns": 0,
+      "crossed_between": 0,
+      "intervals": []
+    },
+    {
+      "episode": 3,
+      "samples": 2238,
+      "over_age_ticks": 0,
+      "max_at_write_ns": 38088865,
+      "max_before_next_ns": 40075602,
+      "over_age_ns": 0,
+      "crossed_between": 0,
+      "intervals": []
+    },
+    {
+      "episode": 4,
+      "samples": 3485,
+      "over_age_ticks": 0,
+      "max_at_write_ns": 40021261,
+      "max_before_next_ns": 42002324,
+      "over_age_ns": 0,
+      "crossed_between": 0,
+      "intervals": []
+    },
+    {
+      "episode": 5,
+      "samples": 3485,
+      "over_age_ticks": 0,
+      "max_at_write_ns": 38329343,
+      "max_before_next_ns": 40416608,
+      "over_age_ns": 0,
+      "crossed_between": 0,
+      "intervals": []
+    },
+    {
+      "episode": 6,
+      "samples": 2359,
+      "over_age_ticks": 0,
+      "max_at_write_ns": 40052110,
+      "max_before_next_ns": 42017323,
+      "over_age_ns": 0,
+      "crossed_between": 0,
+      "intervals": []
+    },
+    {
+      "episode": 7,
+      "samples": 3485,
+      "over_age_ticks": 0,
+      "max_at_write_ns": 40085299,
+      "max_before_next_ns": 42039050,
+      "over_age_ns": 0,
+      "crossed_between": 0,
+      "intervals": []
+    },
+    {
+      "episode": 8,
+      "samples": 3485,
+      "over_age_ticks": 0,
+      "max_at_write_ns": 44139267,
+      "max_before_next_ns": 46122475,
+      "over_age_ns": 0,
+      "crossed_between": 0,
+      "intervals": []
+    },
+    {
+      "episode": 9,
+      "samples": 1491,
+      "over_age_ticks": 23,
+      "max_at_write_ns": 88662833,
+      "max_before_next_ns": 88975288,
+      "over_age_ns": 40054249,
+      "crossed_between": 1,
+      "intervals": [
+        {
+          "tick": 1482,
+          "seq": 148,
+          "begin_ns": 2992098558,
+          "end_ns": 3002012237,
+          "crossed_between": true,
+          "age_at_write_ns": 32019436
+        },
+        {
+          "tick": 1483,
+          "seq": 148,
+          "begin_ns": 3002012237,
+          "end_ns": 3020466015,
+          "crossed_between": false,
+          "age_at_write_ns": 69913679
+        },
+        {
+          "tick": 1484,
+          "seq": 148,
+          "begin_ns": 3020466015,
+          "end_ns": 3020761391,
+          "crossed_between": false,
+          "age_at_write_ns": 88367457
+        },
+        {
+          "tick": 1485,
+          "seq": 148,
+          "begin_ns": 3020761391,
+          "end_ns": 3021073846,
+          "crossed_between": false,
+          "age_at_write_ns": 88662833
+        },
+        {
+          "tick": 1486,
+          "seq": 149,
+          "begin_ns": 3021073846,
+          "end_ns": 3028605093,
+          "crossed_between": false,
+          "age_at_write_ns": 68985581
+        },
+        {
+          "tick": 1487,
+          "seq": 149,
+          "begin_ns": 3028605093,
+          "end_ns": 3028884444,
+          "crossed_between": false,
+          "age_at_write_ns": 76516828
+        },
+        {
+          "tick": 1488,
+          "seq": 149,
+          "begin_ns": 3028884444,
+          "end_ns": 3029064926,
+          "crossed_between": false,
+          "age_at_write_ns": 76796179
+        },
+        {
+          "tick": 1489,
+          "seq": 149,
+          "begin_ns": 3029064926,
+          "end_ns": 3029313723,
+          "crossed_between": false,
+          "age_at_write_ns": 76976661
+        },
+        {
+          "tick": 1490,
+          "seq": 149,
+          "begin_ns": 3029313723,
+          "end_ns": 3029500556,
+          "crossed_between": false,
+          "age_at_write_ns": 77225458
+        },
+        {
+          "tick": 1491,
+          "seq": 149,
+          "begin_ns": 3029500556,
+          "end_ns": 3029668313,
+          "crossed_between": false,
+          "age_at_write_ns": 77412291
+        },
+        {
+          "tick": 1492,
+          "seq": 149,
+          "begin_ns": 3029668313,
+          "end_ns": 3029816918,
+          "crossed_between": false,
+          "age_at_write_ns": 77580048
+        },
+        {
+          "tick": 1493,
+          "seq": 149,
+          "begin_ns": 3029816918,
+          "end_ns": 3029965260,
+          "crossed_between": false,
+          "age_at_write_ns": 77728653
+        },
+        {
+          "tick": 1494,
+          "seq": 149,
+          "begin_ns": 3029965260,
+          "end_ns": 3030124514,
+          "crossed_between": false,
+          "age_at_write_ns": 77876995
+        },
+        {
+          "tick": 1495,
+          "seq": 149,
+          "begin_ns": 3030124514,
+          "end_ns": 3030261596,
+          "crossed_between": false,
+          "age_at_write_ns": 78036249
+        },
+        {
+          "tick": 1496,
+          "seq": 149,
+          "begin_ns": 3030261596,
+          "end_ns": 3030372315,
+          "crossed_between": false,
+          "age_at_write_ns": 78173331
+        },
+        {
+          "tick": 1497,
+          "seq": 149,
+          "begin_ns": 3030372315,
+          "end_ns": 3030475243,
+          "crossed_between": false,
+          "age_at_write_ns": 78284050
+        },
+        {
+          "tick": 1498,
+          "seq": 149,
+          "begin_ns": 3030475243,
+          "end_ns": 3030579842,
+          "crossed_between": false,
+          "age_at_write_ns": 78386978
+        },
+        {
+          "tick": 1499,
+          "seq": 149,
+          "begin_ns": 3030579842,
+          "end_ns": 3030721476,
+          "crossed_between": false,
+          "age_at_write_ns": 78491577
+        },
+        {
+          "tick": 1500,
+          "seq": 149,
+          "begin_ns": 3030721476,
+          "end_ns": 3030834059,
+          "crossed_between": false,
+          "age_at_write_ns": 78633211
+        },
+        {
+          "tick": 1501,
+          "seq": 149,
+          "begin_ns": 3030834059,
+          "end_ns": 3030970032,
+          "crossed_between": false,
+          "age_at_write_ns": 78745794
+        },
+        {
+          "tick": 1502,
+          "seq": 149,
+          "begin_ns": 3030970032,
+          "end_ns": 3031075210,
+          "crossed_between": false,
+          "age_at_write_ns": 78881767
+        },
+        {
+          "tick": 1503,
+          "seq": 149,
+          "begin_ns": 3031075210,
+          "end_ns": 3031193908,
+          "crossed_between": false,
+          "age_at_write_ns": 78986945
+        },
+        {
+          "tick": 1504,
+          "seq": 149,
+          "begin_ns": 3031193908,
+          "end_ns": 3031308906,
+          "crossed_between": false,
+          "age_at_write_ns": 79105643
+        },
+        {
+          "tick": 1505,
+          "seq": 149,
+          "begin_ns": 3031308906,
+          "end_ns": 3032152807,
+          "crossed_between": false,
+          "age_at_write_ns": 79220641
+        }
+      ]
+    },
+    {
+      "episode": 10,
+      "samples": 3485,
+      "over_age_ticks": 0,
+      "max_at_write_ns": 43974693,
+      "max_before_next_ns": 46018380,
+      "over_age_ns": 0,
+      "crossed_between": 0,
+      "intervals": []
+    },
+    {
+      "episode": 11,
+      "samples": 3485,
+      "over_age_ticks": 0,
+      "max_at_write_ns": 40030919,
+      "max_before_next_ns": 42024685,
+      "over_age_ns": 0,
+      "crossed_between": 0,
+      "intervals": []
+    }
+  ],
+  "samples": 35119,
+  "over_age_ticks": 23,
+  "crossed_between": 1,
+  "over_age_ns": 40054249
+}

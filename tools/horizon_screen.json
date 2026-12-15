@@ -1,0 +1,33 @@
+{
+  "scope": "SIL only",
+  "reference": [
+    "base",
+    "lead"
+  ],
+  "strata": {
+    "regression": {
+      "gap": 20,
+      "nongap": 12,
+      "min_clean_net": 0
+    },
+    "primary": {
+      "gap": 20,
+      "nongap": 12,
+      "min_clean_net": 1
+    },
+    "noise": {
+      "gap": 10,
+      "nongap": 6,
+      "min_clean_net": 0
+    }
+  },
+  "minimum_pass_net": 0,
+  "maximum_fall_net": 0,
+  "maximum_stop_net": 0,
+  "require_nongap_identity": true,
+  "max_addition_rad": 0.1401,
+  "max_action_error": 0.0001,
+  "first_step_limit_rad": 0.1,
+  "inner_slew_rad": 0.06,
+  "description": "Compare every candidate with both references, using the same seed, scene, command and link. Require no extra falls or stops, no lost net passes and an extra clean pass in primary. Never auto-promote. The 8 factorial arms use Lead as the zero cell. Base is external to the factorial."
+}

@@ -1,0 +1,1033 @@
+{
+  "schema": 1,
+  "data": {
+    "index_sha256": "53f76e54f912425a39a8039b27e175c282f2a5e3e3587955b4a98dabbda34cd2",
+    "servo_sha256": "20c7837bf5bfc8c8c1a561d82c1d63d586d9dc6bb6dccecda327bb047d7d62af",
+    "metadata_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+    "counts": {
+      "regression": {
+        "episodes": 138,
+        "frames": 36231,
+        "leg_samples": 68166,
+        "courses": 13
+      },
+      "holdout": {
+        "episodes": 70,
+        "frames": 16051,
+        "leg_samples": 30352,
+        "courses": 7
+      }
+    },
+    "beta_40ms": [
+      -0.007946820374883479,
+      -0.013752925647291143,
+      1.8116722074449898,
+      -0.3501182130571346,
+      0.059486566002463305,
+      0.028945338190594076,
+      0.05126726559288035
+    ],
+    "tau_s": 0.06366197723857772,
+    "beta_20ms": [
+      -0.002075711179586613,
+      -0.004425999606678357,
+      1.0428302143952692,
+      -0.19450284920688965,
+      0.01521182230893235,
+      0.03451212741293923,
+      -0.017154481317287012
+    ],
+    "arx_profile": "combined"
+  },
+  "models": {
+    "s1": {
+      "sha256": "019678552f7d9433cc038f63fe15587dc09242bbc62c79d6d8cbee16f29e1b91",
+      "recipe": {
+        "version": 1,
+        "seed": 31103,
+        "epochs": 48,
+        "batch": 768,
+        "index_sha256": "53f76e54f912425a39a8039b27e175c282f2a5e3e3587955b4a98dabbda34cd2",
+        "servo_sha256": "20c7837bf5bfc8c8c1a561d82c1d63d586d9dc6bb6dccecda327bb047d7d62af",
+        "network_sha256": "a7cd990be57258d8456d49c35bd6b1aca5216b8cd76c4184b45bdd46148ecf98",
+        "trainer_sha256": "808e663ad17036ba14038592c0d3b61e8cb44201c5a9e2cfa93a8c3c35de3b19",
+        "horizon_ms": 40,
+        "limit_rad": 0.06
+      },
+      "epoch": 48,
+      "last": {
+        "epoch": 48,
+        "loss": 0.2284236768425041,
+        "lr": 0.0002
+      },
+      "training": {
+        "all": {
+          "n": 68166,
+          "arx": {
+            "rmse_mrad": 28.053607149621566,
+            "mae_mrad": 17.846250627777707,
+            "p95_mrad": 52.15700250118971,
+            "p99_mrad": 109.99540425837064,
+            "max_mrad": 410.5350375175476
+          },
+          "hybrid": {
+            "rmse_mrad": 12.718421561085718,
+            "mae_mrad": 4.507827519504473,
+            "p95_mrad": 13.71801272034645,
+            "p99_mrad": 53.08237895369562,
+            "max_mrad": 350.53563117980957
+          },
+          "near_limit": 1287,
+          "episodes": 138,
+          "episodes_lower_rmse": 138,
+          "mean_episode_gain_mrad": 15.848961136599616
+        },
+        "by_profile": {
+          "clean": {
+            "n": 31788,
+            "arx": {
+              "rmse_mrad": 27.03217272217666,
+              "mae_mrad": 16.936532823441112,
+              "p95_mrad": 50.36074444651596,
+              "p99_mrad": 108.92672978341584,
+              "max_mrad": 401.79479122161865
+            },
+            "hybrid": {
+              "rmse_mrad": 12.215275287839479,
+              "mae_mrad": 4.322577754863887,
+              "p95_mrad": 12.93825614266097,
+              "p99_mrad": 51.71967878937729,
+              "max_mrad": 341.7949080467224
+            },
+            "near_limit": 549,
+            "episodes": 64,
+            "episodes_lower_rmse": 64,
+            "mean_episode_gain_mrad": 15.306248089825704
+          },
+          "combined": {
+            "n": 36378,
+            "arx": {
+              "rmse_mrad": 28.916637942992477,
+              "mae_mrad": 18.64118464185907,
+              "p95_mrad": 53.94034422934055,
+              "p99_mrad": 111.30828388035452,
+              "max_mrad": 410.5350375175476
+            },
+            "hybrid": {
+              "rmse_mrad": 13.142322429133893,
+              "mae_mrad": 4.6697033653012445,
+              "p95_mrad": 14.435489894822249,
+              "p99_mrad": 53.97593602538109,
+              "max_mrad": 350.53563117980957
+            },
+            "near_limit": 738,
+            "episodes": 74,
+            "episodes_lower_rmse": 74,
+            "mean_episode_gain_mrad": 16.31833458245814
+          }
+        },
+        "by_scene": {
+          "gap": {
+            "n": 63042,
+            "arx": {
+              "rmse_mrad": 28.3724333534462,
+              "mae_mrad": 17.98004530484593,
+              "p95_mrad": 52.759379521012306,
+              "p99_mrad": 111.9993084669113,
+              "max_mrad": 410.5350375175476
+            },
+            "hybrid": {
+              "rmse_mrad": 12.915560774393839,
+              "mae_mrad": 4.528939657008708,
+              "p95_mrad": 13.664130773395295,
+              "p99_mrad": 54.2721336334941,
+              "max_mrad": 350.53563117980957
+            },
+            "near_limit": 1252,
+            "episodes": 128,
+            "episodes_lower_rmse": 128,
+            "mean_episode_gain_mrad": 15.970189480391285
+          },
+          "flat": {
+            "n": 1172,
+            "arx": {
+              "rmse_mrad": 17.960838581544827,
+              "mae_mrad": 14.587993339322031,
+              "p95_mrad": 33.51025506854057,
+              "p99_mrad": 47.96623531728982,
+              "max_mrad": 66.79178029298782
+            },
+            "hybrid": {
+              "rmse_mrad": 2.3128723525995007,
+              "mae_mrad": 1.4931209071175495,
+              "p95_mrad": 5.318169016391039,
+              "p99_mrad": 8.253575665876268,
+              "max_mrad": 13.661926612257957
+            },
+            "near_limit": 0,
+            "episodes": 2,
+            "episodes_lower_rmse": 2,
+            "mean_episode_gain_mrad": 15.648888696412598
+          },
+          "stairs": {
+            "n": 3952,
+            "arx": {
+              "rmse_mrad": 25.253790620056005,
+              "mae_mrad": 16.67823279132407,
+              "p95_mrad": 49.01731275022028,
+              "p99_mrad": 96.09286054968804,
+              "max_mrad": 244.48402225971222
+            },
+            "hybrid": {
+              "rmse_mrad": 11.292927148481159,
+              "mae_mrad": 5.065085813324184,
+              "p95_mrad": 16.139449551701535,
+              "p99_mrad": 43.41658342629668,
+              "max_mrad": 184.50666964054108
+            },
+            "near_limit": 35,
+            "episodes": 8,
+            "episodes_lower_rmse": 8,
+            "mean_episode_gain_mrad": 13.959325745979681
+          }
+        },
+        "by_load": {
+          "loaded": {
+            "n": 41548,
+            "arx": {
+              "rmse_mrad": 24.59160366108838,
+              "mae_mrad": 16.02074783369032,
+              "p95_mrad": 42.86524597555408,
+              "p99_mrad": 99.44545961916418,
+              "max_mrad": 287.1413230895996
+            },
+            "hybrid": {
+              "rmse_mrad": 10.400010381691024,
+              "mae_mrad": 4.036298682371623,
+              "p95_mrad": 11.513514909893278,
+              "p99_mrad": 43.56625389307724,
+              "max_mrad": 227.48155891895294
+            },
+            "near_limit": 605,
+            "episodes": 138,
+            "episodes_lower_rmse": 138,
+            "mean_episode_gain_mrad": 14.50137949571614
+          },
+          "unloaded": {
+            "n": 26618,
+            "arx": {
+              "rmse_mrad": 32.73363694705658,
+              "mae_mrad": 20.695675456417835,
+              "p95_mrad": 64.14077877998352,
+              "p99_mrad": 125.7608586549745,
+              "max_mrad": 410.5350375175476
+            },
+            "hybrid": {
+              "rmse_mrad": 15.665865466177728,
+              "mae_mrad": 5.243836240114424,
+              "p95_mrad": 18.3769105002284,
+              "p99_mrad": 68.66909563541412,
+              "max_mrad": 350.53563117980957
+            },
+            "near_limit": 682,
+            "episodes": 138,
+            "episodes_lower_rmse": 138,
+            "mean_episode_gain_mrad": 18.090694590176852
+          }
+        },
+        "gap_by_profile": {
+          "clean": {
+            "n": 31788,
+            "arx": {
+              "rmse_mrad": 27.03217272217666,
+              "mae_mrad": 16.936532823441112,
+              "p95_mrad": 50.36074444651596,
+              "p99_mrad": 108.92672978341584,
+              "max_mrad": 401.79479122161865
+            },
+            "hybrid": {
+              "rmse_mrad": 12.215275287839479,
+              "mae_mrad": 4.322577754863887,
+              "p95_mrad": 12.93825614266097,
+              "p99_mrad": 51.71967878937729,
+              "max_mrad": 341.7949080467224
+            },
+            "near_limit": 549,
+            "episodes": 64,
+            "episodes_lower_rmse": 64,
+            "mean_episode_gain_mrad": 15.306248089825704
+          },
+          "combined": {
+            "n": 31254,
+            "arx": {
+              "rmse_mrad": 29.673562666169655,
+              "mae_mrad": 19.04138704538783,
+              "p95_mrad": 55.89508619159457,
+              "p99_mrad": 114.10851523280151,
+              "max_mrad": 410.5350375175476
+            },
+            "hybrid": {
+              "rmse_mrad": 13.590848354498716,
+              "mae_mrad": 4.738827420027188,
+              "p95_mrad": 14.623821247369031,
+              "p99_mrad": 56.85041844844818,
+              "max_mrad": 350.53563117980957
+            },
+            "near_limit": 703,
+            "episodes": 64,
+            "episodes_lower_rmse": 64,
+            "mean_episode_gain_mrad": 16.63413087095687
+          }
+        },
+        "auxiliary_20ms": {
+          "arx": {
+            "rmse_mrad": 11.51852205649632,
+            "mae_mrad": 6.465268408443964,
+            "p95_mrad": 21.007515490055084,
+            "p99_mrad": 48.83347712457207,
+            "max_mrad": 243.87456476688385
+          },
+          "hybrid": {
+            "rmse_mrad": 5.8679403754180415,
+            "mae_mrad": 2.3324782516198566,
+            "p95_mrad": 7.818344281986356,
+            "p99_mrad": 23.18258639425041,
+            "max_mrad": 213.92692625522614
+          }
+        }
+      },
+      "validation": {
+        "all": {
+          "n": 30352,
+          "arx": {
+            "rmse_mrad": 27.434997531021104,
+            "mae_mrad": 17.439227482584897,
+            "p95_mrad": 50.030690245330334,
+            "p99_mrad": 109.0729646384715,
+            "max_mrad": 407.05227851867676
+          },
+          "hybrid": {
+            "rmse_mrad": 14.733853080557127,
+            "mae_mrad": 5.496321054883635,
+            "p95_mrad": 20.399093627929677,
+            "p99_mrad": 64.41811203956603,
+            "max_mrad": 347.0523953437805
+          },
+          "near_limit": 522,
+          "episodes": 70,
+          "episodes_lower_rmse": 70,
+          "mean_episode_gain_mrad": 13.180474468652015
+        },
+        "by_profile": {
+          "clean": {
+            "n": 15310,
+            "arx": {
+              "rmse_mrad": 26.152726960334203,
+              "mae_mrad": 16.608556873050034,
+              "p95_mrad": 48.08247331529855,
+              "p99_mrad": 107.17124342918392,
+              "max_mrad": 315.71903824806213
+            },
+            "hybrid": {
+              "rmse_mrad": 13.544638016540485,
+              "mae_mrad": 5.153004716057343,
+              "p95_mrad": 18.3006152510643,
+              "p99_mrad": 59.48468729853625,
+              "max_mrad": 255.72577118873596
+            },
+            "near_limit": 223,
+            "episodes": 32,
+            "episodes_lower_rmse": 32,
+            "mean_episode_gain_mrad": 13.057035190901619
+          },
+          "combined": {
+            "n": 15042,
+            "arx": {
+              "rmse_mrad": 28.68130598692777,
+              "mae_mrad": 18.284697967359453,
+              "p95_mrad": 52.69959717988945,
+              "p99_mrad": 109.47637252509597,
+              "max_mrad": 407.05227851867676
+            },
+            "hybrid": {
+              "rmse_mrad": 15.852911353518609,
+              "mae_mrad": 5.845754185280559,
+              "p95_mrad": 22.824917174875722,
+              "p99_mrad": 66.97300940752045,
+              "max_mrad": 347.0523953437805
+            },
+            "near_limit": 299,
+            "episodes": 38,
+            "episodes_lower_rmse": 38,
+            "mean_episode_gain_mrad": 13.284423334126036
+          }
+        },
+        "by_scene": {
+          "gap": {
+            "n": 27494,
+            "arx": {
+              "rmse_mrad": 27.860956889320665,
+              "mae_mrad": 17.590883350542526,
+              "p95_mrad": 50.97510740160935,
+              "p99_mrad": 111.04170769453047,
+              "max_mrad": 407.05227851867676
+            },
+            "hybrid": {
+              "rmse_mrad": 14.899779903711337,
+              "mae_mrad": 5.4887926877773925,
+              "p95_mrad": 20.279070176184156,
+              "p99_mrad": 65.22893175482749,
+              "max_mrad": 347.0523953437805
+            },
+            "near_limit": 496,
+            "episodes": 64,
+            "episodes_lower_rmse": 64,
+            "mean_episode_gain_mrad": 13.321282592114956
+          },
+          "flat": {
+            "n": 1172,
+            "arx": {
+              "rmse_mrad": 17.483406350050572,
+              "mae_mrad": 14.13763726725431,
+              "p95_mrad": 34.14446618407965,
+              "p99_mrad": 42.34017327427864,
+              "max_mrad": 65.68289548158646
+            },
+            "hybrid": {
+              "rmse_mrad": 2.389228131919887,
+              "mae_mrad": 1.638496143945732,
+              "p95_mrad": 5.39398980326951,
+              "p99_mrad": 7.984004784375427,
+              "max_mrad": 11.87175139784813
+            },
+            "near_limit": 0,
+            "episodes": 2,
+            "episodes_lower_rmse": 2,
+            "mean_episode_gain_mrad": 15.092127140596146
+          },
+          "stairs": {
+            "n": 1686,
+            "arx": {
+              "rmse_mrad": 26.06365058753117,
+              "mae_mrad": 17.261195038184237,
+              "p95_mrad": 54.064493626356125,
+              "p99_mrad": 99.7309882193804,
+              "max_mrad": 223.23311865329742
+            },
+            "hybrid": {
+              "rmse_mrad": 16.847553697763963,
+              "mae_mrad": 8.30080250259317,
+              "p95_mrad": 33.84004067629576,
+              "p99_mrad": 72.9684133082633,
+              "max_mrad": 168.12188923358917
+            },
+            "near_limit": 26,
+            "episodes": 4,
+            "episodes_lower_rmse": 4,
+            "mean_episode_gain_mrad": 9.971718157272935
+          }
+        },
+        "by_load": {
+          "loaded": {
+            "n": 18659,
+            "arx": {
+              "rmse_mrad": 24.061647303388916,
+              "mae_mrad": 15.657261085947598,
+              "p95_mrad": 41.28664135932914,
+              "p99_mrad": 96.73873707652055,
+              "max_mrad": 306.2509596347809
+            },
+            "hybrid": {
+              "rmse_mrad": 12.506976895234759,
+              "mae_mrad": 4.968920119553878,
+              "p95_mrad": 16.990352421998953,
+              "p99_mrad": 52.427277192472985,
+              "max_mrad": 246.39002978801727
+            },
+            "near_limit": 251,
+            "episodes": 70,
+            "episodes_lower_rmse": 70,
+            "mean_episode_gain_mrad": 12.090681779638881
+          },
+          "unloaded": {
+            "n": 11693,
+            "arx": {
+              "rmse_mrad": 32.09182433434453,
+              "mae_mrad": 20.28278439653816,
+              "p95_mrad": 62.68066167831413,
+              "p99_mrad": 122.87166714668267,
+              "max_mrad": 407.05227851867676
+            },
+            "hybrid": {
+              "rmse_mrad": 17.716861988617023,
+              "mae_mrad": 6.3379163727933205,
+              "p95_mrad": 26.07526704668998,
+              "p99_mrad": 83.39736670255658,
+              "max_mrad": 347.0523953437805
+            },
+            "near_limit": 271,
+            "episodes": 70,
+            "episodes_lower_rmse": 70,
+            "mean_episode_gain_mrad": 15.081519549134548
+          }
+        },
+        "gap_by_profile": {
+          "clean": {
+            "n": 15310,
+            "arx": {
+              "rmse_mrad": 26.152726960334203,
+              "mae_mrad": 16.608556873050034,
+              "p95_mrad": 48.08247331529855,
+              "p99_mrad": 107.17124342918392,
+              "max_mrad": 315.71903824806213
+            },
+            "hybrid": {
+              "rmse_mrad": 13.544638016540485,
+              "mae_mrad": 5.153004716057343,
+              "p95_mrad": 18.3006152510643,
+              "p99_mrad": 59.48468729853625,
+              "max_mrad": 255.72577118873596
+            },
+            "near_limit": 223,
+            "episodes": 32,
+            "episodes_lower_rmse": 32,
+            "mean_episode_gain_mrad": 13.057035190901619
+          },
+          "combined": {
+            "n": 12184,
+            "arx": {
+              "rmse_mrad": 29.869273295050807,
+              "mae_mrad": 18.825241391449456,
+              "p95_mrad": 55.90900052338839,
+              "p99_mrad": 114.1868594288826,
+              "max_mrad": 407.05227851867676
+            },
+            "hybrid": {
+              "rmse_mrad": 16.44503915906595,
+              "mae_mrad": 5.910732432281162,
+              "p95_mrad": 23.30536078661681,
+              "p99_mrad": 70.68625129759313,
+              "max_mrad": 347.0523953437805
+            },
+            "near_limit": 273,
+            "episodes": 32,
+            "episodes_lower_rmse": 32,
+            "mean_episode_gain_mrad": 13.585529993328292
+          }
+        },
+        "auxiliary_20ms": {
+          "arx": {
+            "rmse_mrad": 11.212367940809193,
+            "mae_mrad": 6.335522194006679,
+            "p95_mrad": 20.45436203479766,
+            "p99_mrad": 49.035995863378005,
+            "max_mrad": 202.49208807945251
+          },
+          "hybrid": {
+            "rmse_mrad": 6.617695621845656,
+            "mae_mrad": 2.67978878806419,
+            "p95_mrad": 9.737867768853876,
+            "p99_mrad": 29.41539932042355,
+            "max_mrad": 172.69033193588257
+          }
+        }
+      }
+    },
+    "s2": {
+      "sha256": "2a485621f8376a6059e08c76d6fc4e1c8b2705ef778a6d19ac79a3046bf6def5",
+      "recipe": {
+        "version": 1,
+        "seed": 37039,
+        "epochs": 48,
+        "batch": 768,
+        "index_sha256": "53f76e54f912425a39a8039b27e175c282f2a5e3e3587955b4a98dabbda34cd2",
+        "servo_sha256": "20c7837bf5bfc8c8c1a561d82c1d63d586d9dc6bb6dccecda327bb047d7d62af",
+        "network_sha256": "a7cd990be57258d8456d49c35bd6b1aca5216b8cd76c4184b45bdd46148ecf98",
+        "trainer_sha256": "808e663ad17036ba14038592c0d3b61e8cb44201c5a9e2cfa93a8c3c35de3b19",
+        "horizon_ms": 40,
+        "limit_rad": 0.06
+      },
+      "epoch": 48,
+      "last": {
+        "epoch": 48,
+        "loss": 0.23036352317065759,
+        "lr": 0.0002
+      },
+      "training": {
+        "all": {
+          "n": 68166,
+          "arx": {
+            "rmse_mrad": 28.053607149621566,
+            "mae_mrad": 17.846250627777707,
+            "p95_mrad": 52.15700250118971,
+            "p99_mrad": 109.99540425837064,
+            "max_mrad": 410.5350375175476
+          },
+          "hybrid": {
+            "rmse_mrad": 12.75718122576351,
+            "mae_mrad": 4.543079885980721,
+            "p95_mrad": 14.104684814810753,
+            "p99_mrad": 53.59772648662331,
+            "max_mrad": 350.53518414497375
+          },
+          "near_limit": 1245,
+          "episodes": 138,
+          "episodes_lower_rmse": 138,
+          "mean_episode_gain_mrad": 15.816554839218163
+        },
+        "by_profile": {
+          "clean": {
+            "n": 31788,
+            "arx": {
+              "rmse_mrad": 27.03217272217666,
+              "mae_mrad": 16.936532823441112,
+              "p95_mrad": 50.36074444651596,
+              "p99_mrad": 108.92672978341584,
+              "max_mrad": 401.79479122161865
+            },
+            "hybrid": {
+              "rmse_mrad": 12.241797466752505,
+              "mae_mrad": 4.336654520603554,
+              "p95_mrad": 13.354921899735919,
+              "p99_mrad": 52.13010154664531,
+              "max_mrad": 341.79481863975525
+            },
+            "near_limit": 509,
+            "episodes": 64,
+            "episodes_lower_rmse": 64,
+            "mean_episode_gain_mrad": 15.298307982426481
+          },
+          "combined": {
+            "n": 36378,
+            "arx": {
+              "rmse_mrad": 28.916637942992477,
+              "mae_mrad": 18.64118464185907,
+              "p95_mrad": 53.94034422934055,
+              "p99_mrad": 111.30828388035452,
+              "max_mrad": 410.5350375175476
+            },
+            "hybrid": {
+              "rmse_mrad": 13.191061031409191,
+              "mae_mrad": 4.723459497685854,
+              "p95_mrad": 14.82626991346479,
+              "p99_mrad": 54.158678017557236,
+              "max_mrad": 350.53518414497375
+            },
+            "near_limit": 736,
+            "episodes": 74,
+            "episodes_lower_rmse": 74,
+            "mean_episode_gain_mrad": 16.26476833698395
+          }
+        },
+        "by_scene": {
+          "gap": {
+            "n": 63042,
+            "arx": {
+              "rmse_mrad": 28.3724333534462,
+              "mae_mrad": 17.98004530484593,
+              "p95_mrad": 52.759379521012306,
+              "p99_mrad": 111.9993084669113,
+              "max_mrad": 410.5350375175476
+            },
+            "hybrid": {
+              "rmse_mrad": 12.957591692187188,
+              "mae_mrad": 4.561528456805662,
+              "p95_mrad": 14.071537088602756,
+              "p99_mrad": 54.51953504234517,
+              "max_mrad": 350.53518414497375
+            },
+            "near_limit": 1210,
+            "episodes": 128,
+            "episodes_lower_rmse": 128,
+            "mean_episode_gain_mrad": 15.936869512212924
+          },
+          "flat": {
+            "n": 1172,
+            "arx": {
+              "rmse_mrad": 17.960838581544827,
+              "mae_mrad": 14.587993339322031,
+              "p95_mrad": 33.51025506854057,
+              "p99_mrad": 47.96623531728982,
+              "max_mrad": 66.79178029298782
+            },
+            "hybrid": {
+              "rmse_mrad": 2.375827584297107,
+              "mae_mrad": 1.5314629903445998,
+              "p95_mrad": 5.3833886981010455,
+              "p99_mrad": 8.682681862264866,
+              "max_mrad": 14.997381716966629
+            },
+            "near_limit": 0,
+            "episodes": 2,
+            "episodes_lower_rmse": 2,
+            "mean_episode_gain_mrad": 15.586414006793778
+          },
+          "stairs": {
+            "n": 3952,
+            "arx": {
+              "rmse_mrad": 25.253790620056005,
+              "mae_mrad": 16.67823279132407,
+              "p95_mrad": 49.01731275022028,
+              "p99_mrad": 96.09286054968804,
+              "max_mrad": 244.48402225971222
+            },
+            "hybrid": {
+              "rmse_mrad": 11.275060400084168,
+              "mae_mrad": 5.141910908182047,
+              "p95_mrad": 16.79323771968482,
+              "p99_mrad": 45.028098449110736,
+              "max_mrad": 184.52832102775574
+            },
+            "near_limit": 35,
+            "episodes": 8,
+            "episodes_lower_rmse": 8,
+            "mean_episode_gain_mrad": 13.949055279408162
+          }
+        },
+        "by_load": {
+          "loaded": {
+            "n": 41548,
+            "arx": {
+              "rmse_mrad": 24.59160366108838,
+              "mae_mrad": 16.02074783369032,
+              "p95_mrad": 42.86524597555408,
+              "p99_mrad": 99.44545961916418,
+              "max_mrad": 287.1413230895996
+            },
+            "hybrid": {
+              "rmse_mrad": 10.443029356062999,
+              "mae_mrad": 4.068418816285236,
+              "p95_mrad": 12.035003397613773,
+              "p99_mrad": 42.966996058821586,
+              "max_mrad": 227.2537350654602
+            },
+            "near_limit": 557,
+            "episodes": 138,
+            "episodes_lower_rmse": 138,
+            "mean_episode_gain_mrad": 14.457998791420316
+          },
+          "unloaded": {
+            "n": 26618,
+            "arx": {
+              "rmse_mrad": 32.73363694705658,
+              "mae_mrad": 20.695675456417835,
+              "p95_mrad": 64.14077877998352,
+              "p99_mrad": 125.7608586549745,
+              "max_mrad": 410.5350375175476
+            },
+            "hybrid": {
+              "rmse_mrad": 15.701861813988057,
+              "mae_mrad": 5.283977704137906,
+              "p95_mrad": 18.678542040288438,
+              "p99_mrad": 69.02974143624238,
+              "max_mrad": 350.53518414497375
+            },
+            "near_limit": 688,
+            "episodes": 138,
+            "episodes_lower_rmse": 138,
+            "mean_episode_gain_mrad": 18.063951284720975
+          }
+        },
+        "gap_by_profile": {
+          "clean": {
+            "n": 31788,
+            "arx": {
+              "rmse_mrad": 27.03217272217666,
+              "mae_mrad": 16.936532823441112,
+              "p95_mrad": 50.36074444651596,
+              "p99_mrad": 108.92672978341584,
+              "max_mrad": 401.79479122161865
+            },
+            "hybrid": {
+              "rmse_mrad": 12.241797466752505,
+              "mae_mrad": 4.336654520603554,
+              "p95_mrad": 13.354921899735919,
+              "p99_mrad": 52.13010154664531,
+              "max_mrad": 341.79481863975525
+            },
+            "near_limit": 509,
+            "episodes": 64,
+            "episodes_lower_rmse": 64,
+            "mean_episode_gain_mrad": 15.298307982426481
+          },
+          "combined": {
+            "n": 31254,
+            "arx": {
+              "rmse_mrad": 29.673562666169655,
+              "mae_mrad": 19.04138704538783,
+              "p95_mrad": 55.89508619159457,
+              "p99_mrad": 114.10851523280151,
+              "max_mrad": 410.5350375175476
+            },
+            "hybrid": {
+              "rmse_mrad": 13.647158912313873,
+              "mae_mrad": 4.790244547033874,
+              "p95_mrad": 14.88986411131918,
+              "p99_mrad": 57.595837637782424,
+              "max_mrad": 350.53518414497375
+            },
+            "near_limit": 701,
+            "episodes": 64,
+            "episodes_lower_rmse": 64,
+            "mean_episode_gain_mrad": 16.575431041999362
+          }
+        },
+        "auxiliary_20ms": {
+          "arx": {
+            "rmse_mrad": 11.51852205649632,
+            "mae_mrad": 6.465268408443964,
+            "p95_mrad": 21.007515490055084,
+            "p99_mrad": 48.83347712457207,
+            "max_mrad": 243.87456476688385
+          },
+          "hybrid": {
+            "rmse_mrad": 5.908191575196229,
+            "mae_mrad": 2.3660641005793854,
+            "p95_mrad": 8.089789655059576,
+            "p99_mrad": 23.25264327228094,
+            "max_mrad": 213.88211846351624
+          }
+        }
+      },
+      "validation": {
+        "all": {
+          "n": 30352,
+          "arx": {
+            "rmse_mrad": 27.434997531021104,
+            "mae_mrad": 17.439227482584897,
+            "p95_mrad": 50.030690245330334,
+            "p99_mrad": 109.0729646384715,
+            "max_mrad": 407.05227851867676
+          },
+          "hybrid": {
+            "rmse_mrad": 14.759492974390021,
+            "mae_mrad": 5.579961828062721,
+            "p95_mrad": 21.087515354156373,
+            "p99_mrad": 64.77592691779058,
+            "max_mrad": 347.0529615879059
+          },
+          "near_limit": 503,
+          "episodes": 70,
+          "episodes_lower_rmse": 70,
+          "mean_episode_gain_mrad": 13.264956903910281
+        },
+        "by_profile": {
+          "clean": {
+            "n": 15310,
+            "arx": {
+              "rmse_mrad": 26.152726960334203,
+              "mae_mrad": 16.608556873050034,
+              "p95_mrad": 48.08247331529855,
+              "p99_mrad": 107.17124342918392,
+              "max_mrad": 315.71903824806213
+            },
+            "hybrid": {
+              "rmse_mrad": 13.651718941685395,
+              "mae_mrad": 5.228018167319442,
+              "p95_mrad": 18.749358411878333,
+              "p99_mrad": 62.04323098063469,
+              "max_mrad": 255.73205947875977
+            },
+            "near_limit": 209,
+            "episodes": 32,
+            "episodes_lower_rmse": 32,
+            "mean_episode_gain_mrad": 12.949329249596845
+          },
+          "combined": {
+            "n": 15042,
+            "arx": {
+              "rmse_mrad": 28.68130598692777,
+              "mae_mrad": 18.284697967359453,
+              "p95_mrad": 52.69959717988945,
+              "p99_mrad": 109.47637252509597,
+              "max_mrad": 407.05227851867676
+            },
+            "hybrid": {
+              "rmse_mrad": 15.807485150382334,
+              "mae_mrad": 5.938175991470484,
+              "p95_mrad": 23.342237807810292,
+              "p99_mrad": 67.26680211722874,
+              "max_mrad": 347.0529615879059
+            },
+            "near_limit": 294,
+            "episodes": 38,
+            "episodes_lower_rmse": 38,
+            "mean_episode_gain_mrad": 13.530748612805805
+          }
+        },
+        "by_scene": {
+          "gap": {
+            "n": 27494,
+            "arx": {
+              "rmse_mrad": 27.860956889320665,
+              "mae_mrad": 17.590883350542526,
+              "p95_mrad": 50.97510740160935,
+              "p99_mrad": 111.04170769453047,
+              "max_mrad": 407.05227851867676
+            },
+            "hybrid": {
+              "rmse_mrad": 14.908081490818944,
+              "mae_mrad": 5.553796076933124,
+              "p95_mrad": 20.86623348295688,
+              "p99_mrad": 65.95578409731388,
+              "max_mrad": 347.0529615879059
+            },
+            "near_limit": 479,
+            "episodes": 64,
+            "episodes_lower_rmse": 64,
+            "mean_episode_gain_mrad": 13.404897814358783
+          },
+          "flat": {
+            "n": 1172,
+            "arx": {
+              "rmse_mrad": 17.483406350050572,
+              "mae_mrad": 14.13763726725431,
+              "p95_mrad": 34.14446618407965,
+              "p99_mrad": 42.34017327427864,
+              "max_mrad": 65.68289548158646
+            },
+            "hybrid": {
+              "rmse_mrad": 2.730811001029629,
+              "mae_mrad": 1.814291126565287,
+              "p95_mrad": 6.4994253218174,
+              "p99_mrad": 9.38446110114455,
+              "max_mrad": 15.794198960065842
+            },
+            "near_limit": 0,
+            "episodes": 2,
+            "episodes_lower_rmse": 2,
+            "mean_episode_gain_mrad": 14.750628983762667
+          },
+          "stairs": {
+            "n": 1686,
+            "arx": {
+              "rmse_mrad": 26.06365058753117,
+              "mae_mrad": 17.261195038184237,
+              "p95_mrad": 54.064493626356125,
+              "p99_mrad": 99.7309882193804,
+              "max_mrad": 223.23311865329742
+            },
+            "hybrid": {
+              "rmse_mrad": 17.09393368309998,
+              "mae_mrad": 8.62430774960015,
+              "p95_mrad": 33.44388213008642,
+              "p99_mrad": 70.85090316832074,
+              "max_mrad": 180.75011670589447
+            },
+            "near_limit": 24,
+            "episodes": 4,
+            "episodes_lower_rmse": 4,
+            "mean_episode_gain_mrad": 10.283066296808077
+          }
+        },
+        "by_load": {
+          "loaded": {
+            "n": 18659,
+            "arx": {
+              "rmse_mrad": 24.061647303388916,
+              "mae_mrad": 15.657261085947598,
+              "p95_mrad": 41.28664135932914,
+              "p99_mrad": 96.73873707652055,
+              "max_mrad": 306.2509596347809
+            },
+            "hybrid": {
+              "rmse_mrad": 12.624913067364883,
+              "mae_mrad": 5.047561707426217,
+              "p95_mrad": 17.868917435407624,
+              "p99_mrad": 51.70356474816793,
+              "max_mrad": 246.55777215957642
+            },
+            "near_limit": 233,
+            "episodes": 70,
+            "episodes_lower_rmse": 70,
+            "mean_episode_gain_mrad": 12.0231679328143
+          },
+          "unloaded": {
+            "n": 11693,
+            "arx": {
+              "rmse_mrad": 32.09182433434453,
+              "mae_mrad": 20.28278439653816,
+              "p95_mrad": 62.68066167831413,
+              "p99_mrad": 122.87166714668267,
+              "max_mrad": 407.05227851867676
+            },
+            "hybrid": {
+              "rmse_mrad": 17.638605485965527,
+              "mae_mrad": 6.429534551141186,
+              "p95_mrad": 27.121525257825848,
+              "p99_mrad": 82.34545111656188,
+              "max_mrad": 347.0529615879059
+            },
+            "near_limit": 270,
+            "episodes": 70,
+            "episodes_lower_rmse": 70,
+            "mean_episode_gain_mrad": 15.404189753632458
+          }
+        },
+        "gap_by_profile": {
+          "clean": {
+            "n": 15310,
+            "arx": {
+              "rmse_mrad": 26.152726960334203,
+              "mae_mrad": 16.608556873050034,
+              "p95_mrad": 48.08247331529855,
+              "p99_mrad": 107.17124342918392,
+              "max_mrad": 315.71903824806213
+            },
+            "hybrid": {
+              "rmse_mrad": 13.651718941685395,
+              "mae_mrad": 5.228018167319442,
+              "p95_mrad": 18.749358411878333,
+              "p99_mrad": 62.04323098063469,
+              "max_mrad": 255.73205947875977
+            },
+            "near_limit": 209,
+            "episodes": 32,
+            "episodes_lower_rmse": 32,
+            "mean_episode_gain_mrad": 12.949329249596845
+          },
+          "combined": {
+            "n": 12184,
+            "arx": {
+              "rmse_mrad": 29.869273295050807,
+              "mae_mrad": 18.825241391449456,
+              "p95_mrad": 55.90900052338839,
+              "p99_mrad": 114.1868594288826,
+              "max_mrad": 407.05227851867676
+            },
+            "hybrid": {
+              "rmse_mrad": 16.350483803116223,
+              "mae_mrad": 5.9631575178544525,
+              "p95_mrad": 23.510086350142988,
+              "p99_mrad": 72.71532371640205,
+              "max_mrad": 347.0529615879059
+            },
+            "near_limit": 270,
+            "episodes": 32,
+            "episodes_lower_rmse": 32,
+            "mean_episode_gain_mrad": 13.860466379120718
+          }
+        },
+        "auxiliary_20ms": {
+          "arx": {
+            "rmse_mrad": 11.212367940809193,
+            "mae_mrad": 6.335522194006679,
+            "p95_mrad": 20.45436203479766,
+            "p99_mrad": 49.035995863378005,
+            "max_mrad": 202.49208807945251
+          },
+          "hybrid": {
+            "rmse_mrad": 6.614488492972843,
+            "mae_mrad": 2.7098038024865794,
+            "p95_mrad": 9.993726201355447,
+            "p99_mrad": 29.089246224611934,
+            "max_mrad": 172.5153625011444
+          }
+        }
+      }
+    }
+  },
+  "torch": "2.15.0+cu132",
+  "scope": "Old closed-loop Step SIL observations only. Both conditions use the frozen combined Lead ARX. Training targets are observed future pitch minus its forecast. The current command is the archived scaled action. No future command is a feature.",
+  "validation": "Fixed epochs and training-only normalization. Original holdout courses. Errors pool individual leg samples. Percentiles are absolute errors. Near-limit counts use 99% of 60 mrad. Load labels are diagnostic only. This checks forecast accuracy, not new-policy performance or hardware dynamics."
+}

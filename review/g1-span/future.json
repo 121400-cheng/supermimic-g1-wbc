@@ -1,0 +1,103 @@
+{
+  "scores": {
+    "40": {
+      "train": {
+        "samples": 43758,
+        "prior_mrad": 57.537949999401164,
+        "fit_mrad": 42.44695704193273,
+        "static_height_mm": 11.10623738937996,
+        "fit_height_mm": 6.610343497974326
+      },
+      "calibrate": {
+        "samples": 12578,
+        "prior_mrad": 55.92508772476949,
+        "fit_mrad": 43.06969256950398,
+        "static_height_mm": 12.020347873492971,
+        "fit_height_mm": 8.335722299665125
+      },
+      "holdout": {
+        "samples": 16895,
+        "prior_mrad": 59.33999017842228,
+        "fit_mrad": 46.31074145296836,
+        "static_height_mm": 12.516965366558182,
+        "fit_height_mm": 8.0873441985821
+      }
+    },
+    "80": {
+      "train": {
+        "samples": 43604,
+        "prior_mrad": 120.92676843008103,
+        "fit_mrad": 78.05627337753295,
+        "static_height_mm": 20.76751500306406,
+        "fit_height_mm": 13.682320856398766
+      },
+      "calibrate": {
+        "samples": 12554,
+        "prior_mrad": 120.98716334405016,
+        "fit_mrad": 81.69431099038412,
+        "static_height_mm": 22.738612481112558,
+        "fit_height_mm": 16.319397881634245
+      },
+      "holdout": {
+        "samples": 16810,
+        "prior_mrad": 126.11054970492368,
+        "fit_mrad": 87.41648507107345,
+        "static_height_mm": 23.604013671962278,
+        "fit_height_mm": 16.255844197832268
+      }
+    },
+    "120": {
+      "train": {
+        "samples": 43410,
+        "prior_mrad": 179.30478284878825,
+        "fit_mrad": 107.99644303461643,
+        "static_height_mm": 28.47077154517641,
+        "fit_height_mm": 20.911383464773532
+      },
+      "calibrate": {
+        "samples": 12518,
+        "prior_mrad": 183.54835996839884,
+        "fit_mrad": 117.59829009024958,
+        "static_height_mm": 31.615397261940196,
+        "fit_height_mm": 24.61996384596128
+      },
+      "holdout": {
+        "samples": 16713,
+        "prior_mrad": 186.82364890724284,
+        "fit_mrad": 120.774265313989,
+        "static_height_mm": 32.785108801871786,
+        "fit_height_mm": 25.158650669175447
+      }
+    }
+  },
+  "weights_sha256": "4e7a3b70735395c76136b1f63dc9840805cd71ec1ab5cc7102e0963d4a76e54d",
+  "source_sha256": "5d09b05c93be84744bf937a58e5b45d9b1bb72a62c6b25a16264f2254cc282b3",
+  "splits": {
+    "train": [
+      "gap201_offset78",
+      "gap242_offset36",
+      "gap274_offset126",
+      "gap224_offset116",
+      "gap239_offset-94",
+      "gap276_offset-128",
+      "flat_cadence"
+    ],
+    "calibrate": [
+      "gap217_offset-117"
+    ],
+    "holdout": [
+      "gap261_offset-101",
+      "gap255_offset67",
+      "h6_x102_w32"
+    ]
+  },
+  "capture_sha256": "c27e4a30fd8dbd654165684cdae702b154ffa274f295d90e135422b8b11a3a92",
+  "historical_sha256": "b12347fa71602cd48f1493e72b68be6ad9089b1be2ed394a7e084876297f5aee",
+  "episodes": {
+    "train": 144,
+    "calibrate": 36,
+    "holdout": 66
+  },
+  "ridge": 0.005,
+  "scope": "Post hoc Span diagnostic, train only on historical Cadence training courses. 45 causal inputs to bounded joint and vertical pelvis displacement predictions. Historical holdout already studied by Arc. No current rollout as fitting data."
+}

@@ -35,7 +35,7 @@ jobs:
       - name: Install Linux build and simulation dependencies
         run: |
           sudo apt-get update && sudo apt-get install -y cmake ninja-build g++
-          python -m pip install numpy onnxruntime mujoco
+          python -m pip install numpy onnx onnxruntime mujoco
       - name: Build controller, simulator and replay, then run CTest
         run: bash cpp_deploy/build_sil.sh build_cpp
       - name: Compare both archived policies with Python and inject sensor faults
@@ -43,3 +43,5 @@ jobs:
           python cpp_deploy/verify_replay.py --binary build_cpp/g1_replay --models \
             results/onnx/policy_unified_flagship_g1.onnx \
             results/onnx/policy_perceptive_g1.onnx
+      - name: Verify 999-input packet timing, reset and metadata rejection on a synthetic model
+        run: python -m tools.smoke_fusion --binary build_cpp/g1_replay

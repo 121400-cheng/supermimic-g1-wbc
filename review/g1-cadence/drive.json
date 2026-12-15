@@ -1,0 +1,279 @@
+{
+  "scope": "Independent 500 Hz SIL excitation, zero initial heat. Synthetic torque commands. No sensor estimates of torque, motor constants or degrees Celsius.",
+  "source_sha256": "b5db6a2527c19562fd78ffeb1d8c2c96c4ca2d5333786eae391db1e15a99fc30",
+  "header_sha256": "cd4f6fdfd22b1d55cdbdda4b5a3a807bb416090b8531e793c215db6e2b5f067d",
+  "probe_sha256": "e6f55496cec3c5015e697c15f109fe11d627ec4ecfa41cf85cc09e46c9d9f256",
+  "nominal_sha256": "144f18ec56ea95b52b462157fbff816171c111ba634e8f18687693b4874483f6",
+  "anchor_sha256": "b1e09f7c13b604a45dc6c3904ad7f4d3a5196bede30584d24e8face1da2a0a6b",
+  "anchor_order": [
+    "hip_pitch",
+    "hip_roll",
+    "hip_yaw",
+    "knee",
+    "ankle_pitch",
+    "ankle_roll"
+  ],
+  "anchors": {
+    "friction_rad": {
+      "values": [
+        0.009402329530378428,
+        0.00528074862627161,
+        0.008014791506365256,
+        0.02000906068521875,
+        0.0208504393357857,
+        0.010022378165627415
+      ],
+      "median": 0.009712353848002921,
+      "weights": [
+        0.98391,
+        0.73737,
+        0.908414,
+        1.35,
+        1.35,
+        1.015835
+      ]
+    },
+    "bandwidth_hz": {
+      "values": [
+        3.4686176232603807,
+        2.4773642635028206,
+        5.853576461331382,
+        7.577134060357291,
+        3.613578988826584,
+        10.889266277870847
+      ],
+      "median": 4.733577725078983,
+      "weights": [
+        1.168198,
+        1.35,
+        0.899258,
+        0.790392,
+        1.144527,
+        0.659319
+      ]
+    }
+  },
+  "provenance": "Historical A-only right-leg position response estimates. Relative weights use the square root of normalized friction or inverse normalized bandwidth, clipped to [0.65,1.35] and rounded to 6 decimals. Mirror the six axes to the left leg. Remaining joints use weight 1. No absolute angle-to-torque conversion.",
+  "protocol": "Two profiles, identical inputs. Peak requested torque 100 Nm on an illustrative axis, base tau 4 ms. Steps of 15 and 95 Nm at rest. A 7 s full command followed by 10 s zero torque probes hot derating and cooling. Cold motoring and braking at 16 rad/s bypass lag. Reversal retains old torque. The sine test uses 70 Nm at 12 Hz and zero joint speed. A separate seeded test covers 29 axes with varied speeds and pole weights.",
+  "assumptions": {
+    "period_ms": 2,
+    "heat_times_s": [
+      0.35,
+      2.0
+    ],
+    "heat_fast_weight": 0.7,
+    "thermal_knee": 0.04,
+    "thermal_full": 0.2,
+    "thermal_floor": 0.75,
+    "speed_knee_rad_s": 4,
+    "speed_full_rad_s": 16,
+    "speed_floor": 0.65,
+    "loss_fraction": 0.03,
+    "lag_load": 0.28,
+    "lag_heat": 0.2
+  },
+  "per_profile_joint_ticks": 13887,
+  "validation": {
+    "max_abs_error": 1.2789769243681803e-13,
+    "nominal_bit_exact": true,
+    "invalid_inputs_rejected": 5,
+    "isolation_exact": true,
+    "reset_exact": true,
+    "heat_cool": {
+      "first_thermal_cap_ms": 30,
+      "torque_after_7s_nm": 75.0,
+      "heat_after_7s": 0.5564960351118404,
+      "recovery_ms": 3210,
+      "heat_after_10s_cooling": 0.0013380793729550267
+    },
+    "response": {
+      "nominal": {
+        "low_step_t90_ms": 10,
+        "high_step_t90_ms": 10,
+        "torque_gain_12hz": 0.9583020042281952
+      },
+      "dynamic": {
+        "low_step_t90_ms": 10,
+        "high_step_t90_ms": 12,
+        "torque_gain_12hz": 0.9241849023546087
+      }
+    },
+    "speed_probe_nm": {
+      "motoring": 65.0,
+      "braking": -100.0,
+      "reversal": 65.0
+    }
+  },
+  "dynamic_diagnostics": {
+    "low_step": {
+      "schema": 1,
+      "profile": "dynamic",
+      "joint_ticks": 50,
+      "invalid_inputs": 0,
+      "friction_active": 0,
+      "loss_proxy_j": 0,
+      "min_bandwidth_scale": 0.9678701339419218,
+      "peak_heat": 0.003775862166263849,
+      "min_thermal_scale": 1,
+      "min_speed_scale": 1,
+      "thermal_active": 0,
+      "thermal_clipped": 0,
+      "speed_clipped": 0,
+      "dynamic_clipped": 0,
+      "peak_output_ratio": 0.1499999999953487
+    },
+    "high_step": {
+      "schema": 1,
+      "profile": "dynamic",
+      "joint_ticks": 50,
+      "invalid_inputs": 0,
+      "friction_active": 0,
+      "loss_proxy_j": 0,
+      "min_bandwidth_scale": 0.7651187708015568,
+      "peak_heat": 0.14006021541800776,
+      "min_thermal_scale": 0.8470025743019236,
+      "min_speed_scale": 1,
+      "thermal_active": 35,
+      "thermal_clipped": 25,
+      "speed_clipped": 0,
+      "dynamic_clipped": 25,
+      "peak_output_ratio": 0.9499672016475733
+    },
+    "heat_cool": {
+      "schema": 1,
+      "profile": "dynamic",
+      "joint_ticks": 8501,
+      "invalid_inputs": 0,
+      "friction_active": 0,
+      "loss_proxy_j": 0,
+      "min_bandwidth_scale": 0.7249591007073745,
+      "peak_heat": 0.5564960351118404,
+      "min_thermal_scale": 0.75,
+      "min_speed_scale": 1,
+      "thermal_active": 5090,
+      "thermal_clipped": 3486,
+      "speed_clipped": 0,
+      "dynamic_clipped": 3486,
+      "peak_output_ratio": 0.9967579572663398
+    },
+    "motoring": {
+      "schema": 1,
+      "profile": "dynamic",
+      "joint_ticks": 1,
+      "invalid_inputs": 0,
+      "friction_active": 1,
+      "loss_proxy_j": 0.1296,
+      "min_bandwidth_scale": 1,
+      "peak_heat": 0.0016859024719991782,
+      "min_thermal_scale": 1,
+      "min_speed_scale": 0.65,
+      "thermal_active": 0,
+      "thermal_clipped": 0,
+      "speed_clipped": 1,
+      "dynamic_clipped": 1,
+      "peak_output_ratio": 0.65
+    },
+    "braking": {
+      "schema": 1,
+      "profile": "dynamic",
+      "joint_ticks": 1,
+      "invalid_inputs": 0,
+      "friction_active": 0,
+      "loss_proxy_j": 0,
+      "min_bandwidth_scale": 1,
+      "peak_heat": 0.003990301708873794,
+      "min_thermal_scale": 1,
+      "min_speed_scale": 1,
+      "thermal_active": 0,
+      "thermal_clipped": 0,
+      "speed_clipped": 0,
+      "dynamic_clipped": 0,
+      "peak_output_ratio": 1
+    },
+    "reversal": {
+      "schema": 1,
+      "profile": "dynamic",
+      "joint_ticks": 21,
+      "invalid_inputs": 0,
+      "friction_active": 0,
+      "loss_proxy_j": 0,
+      "min_bandwidth_scale": 0.8034515798245436,
+      "peak_heat": 0.06495545441457287,
+      "min_thermal_scale": 0.9631190679269951,
+      "min_speed_scale": 0.65,
+      "thermal_active": 7,
+      "thermal_clipped": 6,
+      "speed_clipped": 1,
+      "dynamic_clipped": 7,
+      "peak_output_ratio": 0.9967579572663398
+    },
+    "isolation": {
+      "schema": 1,
+      "profile": "dynamic",
+      "joint_ticks": 501,
+      "invalid_inputs": 0,
+      "friction_active": 0,
+      "loss_proxy_j": 0,
+      "min_bandwidth_scale": 0.7249591007073745,
+      "peak_heat": 0.4250862911893105,
+      "min_thermal_scale": 0.75,
+      "min_speed_scale": 1,
+      "thermal_active": 486,
+      "thermal_clipped": 486,
+      "speed_clipped": 0,
+      "dynamic_clipped": 486,
+      "peak_output_ratio": 0.9967579572663398
+    },
+    "sweep": {
+      "schema": 1,
+      "profile": "dynamic",
+      "joint_ticks": 1000,
+      "invalid_inputs": 0,
+      "friction_active": 0,
+      "loss_proxy_j": 0,
+      "min_bandwidth_scale": 0.6985251080299085,
+      "peak_heat": 0.18370486030013491,
+      "min_thermal_scale": 0.7754611557810392,
+      "min_speed_scale": 1,
+      "thermal_active": 945,
+      "thermal_clipped": 0,
+      "speed_clipped": 0,
+      "dynamic_clipped": 0,
+      "peak_output_ratio": 0.6590482073887222
+    },
+    "all_axes": {
+      "schema": 1,
+      "profile": "dynamic",
+      "joint_ticks": 3712,
+      "invalid_inputs": 0,
+      "friction_active": 1900,
+      "loss_proxy_j": 26.42429167989103,
+      "min_bandwidth_scale": 0.6969545311219989,
+      "peak_heat": 0.08723186554265729,
+      "min_thermal_scale": 0.926200210089598,
+      "min_speed_scale": 0.65,
+      "thermal_active": 1970,
+      "thermal_clipped": 9,
+      "speed_clipped": 129,
+      "dynamic_clipped": 136,
+      "peak_output_ratio": 0.9962329934440679
+    },
+    "repeat": {
+      "schema": 1,
+      "profile": "dynamic",
+      "joint_ticks": 50,
+      "invalid_inputs": 0,
+      "friction_active": 0,
+      "loss_proxy_j": 0,
+      "min_bandwidth_scale": 0.7651187708015568,
+      "peak_heat": 0.14006021541800776,
+      "min_thermal_scale": 0.8470025743019236,
+      "min_speed_scale": 1,
+      "thermal_active": 35,
+      "thermal_clipped": 25,
+      "speed_clipped": 0,
+      "dynamic_clipped": 25,
+      "peak_output_ratio": 0.9499672016475733
+    }
+  }
+}

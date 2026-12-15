@@ -3,12 +3,17 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <memory>
 #include <numeric>
 #include <stdexcept>
 
 namespace supermimic {
 
 namespace {
+bool supported_input_dim(int64_t n) noexcept {
+  return n == kBlindInputDim || n == kPerceptiveInputDim || n == kFusionInputDim;
+}
+
 bool is_finite_arr(const float* p, int n) noexcept {
   for (int i = 0; i < n; ++i) {
     if (!std::isfinite(p[i])) return false;
@@ -27,7 +32,8 @@ bool finite_state(const G1LowState& s) noexcept {
 // OnnxPolicyRunner
 // ============================================================================
 
-OnnxPolicyRunner::OnnxPolicyRunner(const std::string& onnx_path, int intra_op_threads) {
+OnnxPolicyRunner::OnnxPolicyRunner(const std::string& onnx_path, int intra_op_threads)
+    : OnnxPolicyRunner() {
   const OrtApiBase* base = OrtGetApiBase();
   if (!base) {
     throw std::runtime_error("OrtGetApiBase() returned null");
@@ -45,21 +51,32 @@ OnnxPolicyRunner::OnnxPolicyRunner(const std::string& onnx_path, int intra_op_th
   check_status(api_->SetSessionGraphOptimizationLevel(opts_, ORT_ENABLE_ALL), "SetGraphOpt");
   check_status(api_->CreateSession(env_, onnx_path.c_str(), opts_, &session_), "CreateSession");
 
-  // Introspect input dimension ([1, 934] blind vs [1, 997] perceptive)
+  // Support one observation at a time, including models with a dynamic batch axis.
+  size_t inputs = 0;
+  check_status(api_->SessionGetInputCount(session_, &inputs), "SessionGetInputCount");
+  if (inputs != 1) throw std::runtime_error("Expected one ONNX observation input");
   OrtTypeInfo* type_info = nullptr;
   check_status(api_->SessionGetInputTypeInfo(session_, 0, &type_info), "SessionGetInputTypeInfo");
+  const std::unique_ptr<OrtTypeInfo, decltype(api_->ReleaseTypeInfo)> type_guard(
+      type_info, api_->ReleaseTypeInfo);
   const OrtTensorTypeAndShapeInfo* tensor_info = nullptr;
   check_status(api_->CastTypeInfoToTensorInfo(type_info, &tensor_info), "CastTypeInfoToTensorInfo");
+  if (!tensor_info) throw std::runtime_error("Expected tensor ONNX observation input");
+  ONNXTensorElementDataType dtype = ONNX_TENSOR_ELEMENT_DATA_TYPE_UNDEFINED;
+  check_status(api_->GetTensorElementType(tensor_info, &dtype), "GetTensorElementType");
+  if (dtype != ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT) {
+    throw std::runtime_error("Expected float32 ONNX observation input");
+  }
   size_t num_dims = 0;
   check_status(api_->GetDimensionsCount(tensor_info, &num_dims), "GetDimensionsCount");
   std::vector<int64_t> dims(num_dims, 1);
   check_status(api_->GetDimensions(tensor_info, dims.data(), num_dims), "GetDimensions");
-  api_->ReleaseTypeInfo(type_info);
 
-  if (num_dims != 2 || (dims[1] != kBlindInputDim && dims[1] != kPerceptiveInputDim)) {
-    throw std::runtime_error("Unexpected ONNX input shape; expected [1, 934] or [1, 997]");
+  if (num_dims != 2 || (dims[0] != 1 && dims[0] != -1) || !supported_input_dim(dims[1])) {
+    throw std::runtime_error("Unexpected ONNX input shape; expected [1, 934], [1, 997] or [1, 999]");
   }
   input_dim_ = static_cast<int>(dims[1]);
+  if (input_dim_ == kFusionInputDim) validate_fusion_contract();
 
   // Pre-allocate zero-copy input & output OrtValues for zero-allocation hot-path inference
   in_buf_.assign(static_cast<size_t>(input_dim_), 0.0f);
@@ -77,6 +94,21 @@ OnnxPolicyRunner::OnnxPolicyRunner(const std::string& onnx_path, int intra_op_th
                    mem_info_, out_buf_.data(), out_buf_.size() * sizeof(float), out_shape, 2,
                    ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT, &output_tensor_),
                "CreateOutputTensor");
+}
+
+void OnnxPolicyRunner::validate_fusion_contract() {
+  OrtAllocator* allocator = nullptr;
+  check_status(api_->GetAllocatorWithDefaultOptions(&allocator), "GetAllocatorWithDefaultOptions");
+  OrtModelMetadata* metadata = nullptr;
+  check_status(api_->SessionGetModelMetadata(session_, &metadata), "SessionGetModelMetadata");
+  const std::unique_ptr<OrtModelMetadata, decltype(api_->ReleaseModelMetadata)> metadata_guard(
+      metadata, api_->ReleaseModelMetadata);
+  char* value = nullptr;
+  check_status(api_->ModelMetadataLookupCustomMetadataMap(metadata, allocator, "fusion_contract", &value),
+               "ModelMetadataLookupCustomMetadataMap");
+  const bool valid = value && std::strcmp(value, "step-edge-v1") == 0;
+  if (value) check_status(api_->AllocatorFree(allocator, value), "AllocatorFree");
+  if (!valid) throw std::runtime_error("999-input ONNX requires fusion_contract=step-edge-v1");
 }
 
 OnnxPolicyRunner::~OnnxPolicyRunner() {
@@ -124,7 +156,7 @@ double OnnxPolicyRunner::infer(const float* obs_data, int obs_len, float* action
 
 G1RealtimeController::G1RealtimeController(PolicyRunner& runner, const Config& cfg)
     : runner_(runner), cfg_(cfg) {
-  if (runner.input_dim() != kBlindInputDim && runner.input_dim() != kPerceptiveInputDim) {
+  if (!supported_input_dim(runner.input_dim())) {
     throw std::invalid_argument("Unsupported controller observation size");
   }
   if (!std::isfinite(cfg.watchdog_timeout_ms) || cfg.watchdog_timeout_ms <= 0 ||
@@ -166,6 +198,8 @@ void G1RealtimeController::reset(const G1LowState& init_state) {
   last_state_us_ = init_state.timestamp_us;
   tick_500hz_ = 0;
   last_action_.fill(0.0f);
+  edge_history_.reset();
+  latest_edges_ = EdgeHistory::kUnavailable;
 
   std::array<float, kNumJoints> jp_rel{};
   for (int j = 0; j < kNumJoints; ++j) {
@@ -239,6 +273,9 @@ void G1RealtimeController::pack_observation(
       std::memcpy(p, height_scan->data(), kHeightScanDim * sizeof(float));
     } else {
       std::memset(p, 0, kHeightScanDim * sizeof(float));
+    }
+    if (runner_.input_dim() == kFusionInputDim) {
+      std::copy(latest_edges_.begin(), latest_edges_.end(), out_obs + kPerceptiveInputDim);
     }
   }
 }
@@ -399,6 +436,10 @@ G1LowCmd G1RealtimeController::step_impl(
     PolicyObsPacket obs{};
     obs.active_dim = runner_.input_dim();
     obs.stamp_us = state.timestamp_us;
+    if (obs.active_dim == kFusionInputDim) {
+      // Sample before async publication. Worker latency must not change the edge history.
+      latest_edges_ = edge_history_.update(height_scan->data(), cmd.vx, now, scan_stamp_us);
+    }
     pack_observation(state, cmd, height_scan, obs.obs.data());
     if (!is_finite_arr(obs.obs.data(), obs.active_dim)) return fault_command(state, true);
 

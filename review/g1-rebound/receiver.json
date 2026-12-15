@@ -1,0 +1,2345 @@
+{
+  "summary_sha256": "742f33fb34c2e0e7aff45ba774704e343268517f811185302bb81fcce4ab120f",
+  "matrix_sha256": "d99d5cb72b56964e56b2b6d433ff529fd109fb135e81740e72e7710830cc3e72",
+  "timing_sha256": "997fa7c898f714dca99835e672ed5f4b152a621a291b11c84ef598e90880e2fb",
+  "native": {
+    "libg1_controller.so": "5d514f5dd267a46246e392d893f882434f8f84337c9f2c8953a4e78bdecce114",
+    "g1_rebound_sim": "a4723ebb3ba7256ed9173e70a854310a1d6b39673354bcc718bb3954c3ac52b4"
+  },
+  "source_sha256": "3de0f3ac89c8ec40ea62b885e9517d21d63afad005e64cefd8514643040d2966",
+  "repetitions": 2,
+  "native_runs": 96,
+  "prefix_exact": true,
+  "baseline_timeout_ms": 120,
+  "receiver_timeout_ms": 58,
+  "overall": {
+    "episodes": 48,
+    "before": {
+      "ticks": 56854,
+      "active_ticks": 56521,
+      "over_age_ticks": 27,
+      "stop": 28,
+      "receiver_stop": 0,
+      "fall": 7,
+      "passed": 12,
+      "max_applied_us": 66000,
+      "over_age_episodes": 9
+    },
+    "after": {
+      "ticks": 54303,
+      "active_ticks": 53968,
+      "over_age_ticks": 0,
+      "stop": 30,
+      "receiver_stop": 9,
+      "fall": 5,
+      "passed": 12,
+      "max_applied_us": 58000,
+      "over_age_episodes": 0
+    },
+    "identical": 39,
+    "shortened_ticks": 2551,
+    "removed_active_ticks": 2553,
+    "new_stops": 2,
+    "fall_to_stop": 2,
+    "controller_to_receiver": 7,
+    "losses": 0,
+    "gains": 0
+  },
+  "by_stratum": {
+    "primary": {
+      "episodes": 20,
+      "before": {
+        "ticks": 25525,
+        "active_ticks": 25394,
+        "over_age_ticks": 6,
+        "stop": 10,
+        "receiver_stop": 0,
+        "fall": 5,
+        "passed": 4,
+        "max_applied_us": 64000,
+        "over_age_episodes": 3
+      },
+      "after": {
+        "ticks": 24713,
+        "active_ticks": 24581,
+        "over_age_ticks": 0,
+        "stop": 11,
+        "receiver_stop": 3,
+        "fall": 4,
+        "passed": 4,
+        "max_applied_us": 58000,
+        "over_age_episodes": 0
+      },
+      "identical": 17,
+      "shortened_ticks": 812,
+      "removed_active_ticks": 813,
+      "new_stops": 1,
+      "fall_to_stop": 1,
+      "controller_to_receiver": 2,
+      "losses": 0,
+      "gains": 0
+    },
+    "noise": {
+      "episodes": 10,
+      "before": {
+        "ticks": 5646,
+        "active_ticks": 5558,
+        "over_age_ticks": 14,
+        "stop": 8,
+        "receiver_stop": 0,
+        "fall": 1,
+        "passed": 1,
+        "max_applied_us": 66000,
+        "over_age_episodes": 3
+      },
+      "after": {
+        "ticks": 4327,
+        "active_ticks": 4238,
+        "over_age_ticks": 0,
+        "stop": 9,
+        "receiver_stop": 3,
+        "fall": 0,
+        "passed": 1,
+        "max_applied_us": 58000,
+        "over_age_episodes": 0
+      },
+      "identical": 7,
+      "shortened_ticks": 1319,
+      "removed_active_ticks": 1320,
+      "new_stops": 1,
+      "fall_to_stop": 1,
+      "controller_to_receiver": 2,
+      "losses": 0,
+      "gains": 0
+    },
+    "regression": {
+      "episodes": 6,
+      "before": {
+        "ticks": 1292,
+        "active_ticks": 1247,
+        "over_age_ticks": 4,
+        "stop": 6,
+        "receiver_stop": 0,
+        "fall": 0,
+        "passed": 0,
+        "max_applied_us": 64000,
+        "over_age_episodes": 1
+      },
+      "after": {
+        "ticks": 1062,
+        "active_ticks": 1017,
+        "over_age_ticks": 0,
+        "stop": 6,
+        "receiver_stop": 1,
+        "fall": 0,
+        "passed": 0,
+        "max_applied_us": 58000,
+        "over_age_episodes": 0
+      },
+      "identical": 5,
+      "shortened_ticks": 230,
+      "removed_active_ticks": 230,
+      "new_stops": 0,
+      "fall_to_stop": 0,
+      "controller_to_receiver": 1,
+      "losses": 0,
+      "gains": 0
+    },
+    "nongap": {
+      "episodes": 12,
+      "before": {
+        "ticks": 24391,
+        "active_ticks": 24322,
+        "over_age_ticks": 3,
+        "stop": 4,
+        "receiver_stop": 0,
+        "fall": 1,
+        "passed": 7,
+        "max_applied_us": 62000,
+        "over_age_episodes": 2
+      },
+      "after": {
+        "ticks": 24201,
+        "active_ticks": 24132,
+        "over_age_ticks": 0,
+        "stop": 4,
+        "receiver_stop": 2,
+        "fall": 1,
+        "passed": 7,
+        "max_applied_us": 58000,
+        "over_age_episodes": 0
+      },
+      "identical": 10,
+      "shortened_ticks": 190,
+      "removed_active_ticks": 190,
+      "new_stops": 0,
+      "fall_to_stop": 0,
+      "controller_to_receiver": 2,
+      "losses": 0,
+      "gains": 0
+    }
+  },
+  "episodes": [
+    {
+      "actor": "stress_s1",
+      "case": "gap207_offset-67_v81_combined",
+      "stratum": "regression",
+      "identical_prefix_ticks": 147,
+      "before": {
+        "active_ticks": 139,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 147,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.1024126214,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "9bdb7a75c46f1d4eac2096765dc7c5d88d96bbea2009f3cfb4767188f2325ecb",
+          "servo_sha256": "89fa9cc272e243f00d50401d51e5cb71d5037780cdf50dd62fee3b6afa52043d",
+          "diag_sha256": "c23534da7c208605d9e63d3ac962ead2430faab518dd739243fd3fcad8e37db1",
+          "pose_sha256": "e4ed46377a16d09c25c1aa65c3850e961bedf8fc1edf6c956d6079d68cf92c92"
+        }
+      },
+      "after": {
+        "active_ticks": 139,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 147,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.1024126214,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "9bdb7a75c46f1d4eac2096765dc7c5d88d96bbea2009f3cfb4767188f2325ecb",
+          "servo_sha256": "89fa9cc272e243f00d50401d51e5cb71d5037780cdf50dd62fee3b6afa52043d",
+          "diag_sha256": "c23534da7c208605d9e63d3ac962ead2430faab518dd739243fd3fcad8e37db1",
+          "pose_sha256": "e4ed46377a16d09c25c1aa65c3850e961bedf8fc1edf6c956d6079d68cf92c92"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap228_offset135_v78_combined",
+      "stratum": "regression",
+      "identical_prefix_ticks": 57,
+      "before": {
+        "active_ticks": 50,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 57,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.008889627949,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "de92532777e971b3494b2b1409989b14c950d1fe3f4bb7e8d904ce18c169508f",
+          "servo_sha256": "e65e695ec6483da9144cce351a86b1d9f867f27835a280e3b51dd13460054197",
+          "diag_sha256": "07d517f066dfa16d883c02685af70732e7353e38ed38511ed915c3b5215d5ced",
+          "pose_sha256": "9fc2504307a1970efa4e6172357fbaa7158027c451ce46e5ed88011bd226c32d"
+        }
+      },
+      "after": {
+        "active_ticks": 50,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 57,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.008889627949,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "de92532777e971b3494b2b1409989b14c950d1fe3f4bb7e8d904ce18c169508f",
+          "servo_sha256": "e65e695ec6483da9144cce351a86b1d9f867f27835a280e3b51dd13460054197",
+          "diag_sha256": "07d517f066dfa16d883c02685af70732e7353e38ed38511ed915c3b5215d5ced",
+          "pose_sha256": "9fc2504307a1970efa4e6172357fbaa7158027c451ce46e5ed88011bd226c32d"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap273_offset-19_v82_combined",
+      "stratum": "regression",
+      "identical_prefix_ticks": 107,
+      "before": {
+        "active_ticks": 99,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 107,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.0623144755,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "3e7c64a9eaac9eb8cc10325a7c6b08dcd00cdaad6ccacbb2c5ab123ca2423d1a",
+          "servo_sha256": "689c16bd5caca724823cb8c962ebbd7a7c82afd69632cc30db33e55718e2996c",
+          "diag_sha256": "4006c710a65dee3efb136dbd02a820458e127b859ba171200036f2883b337ab2",
+          "pose_sha256": "ec43a567180f756dd3b819266c94aab81c11a66aa487223f8fbc774030944369"
+        }
+      },
+      "after": {
+        "active_ticks": 99,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 107,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.0623144755,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "3e7c64a9eaac9eb8cc10325a7c6b08dcd00cdaad6ccacbb2c5ab123ca2423d1a",
+          "servo_sha256": "689c16bd5caca724823cb8c962ebbd7a7c82afd69632cc30db33e55718e2996c",
+          "diag_sha256": "4006c710a65dee3efb136dbd02a820458e127b859ba171200036f2883b337ab2",
+          "pose_sha256": "ec43a567180f756dd3b819266c94aab81c11a66aa487223f8fbc774030944369"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap199_offset41_v82_clean",
+      "stratum": "primary",
+      "identical_prefix_ticks": 2174,
+      "before": {
+        "active_ticks": 2166,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 2174,
+        "passed": false,
+        "fall": true,
+        "end_x_m": 3.503284763,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "2ca725a2be2639af8512a01f907d4e9352edef40a73e02fe9d2cc476ba728b04",
+          "servo_sha256": "dbded2842ca7e3b68ac4c48c5d0a8455f9ace655458061357360ec19ae622261",
+          "diag_sha256": "6bb67004a3b35cf6aebbac1f9bd9fca4625e6d56084b24cc167066a32af5307f",
+          "pose_sha256": "56652f11fc7b4d2470fd2effcf92269bcfd856e002a616bf32e6e9ff4b39f950"
+        }
+      },
+      "after": {
+        "active_ticks": 2166,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 2174,
+        "passed": false,
+        "fall": true,
+        "end_x_m": 3.503284763,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "2ca725a2be2639af8512a01f907d4e9352edef40a73e02fe9d2cc476ba728b04",
+          "servo_sha256": "dbded2842ca7e3b68ac4c48c5d0a8455f9ace655458061357360ec19ae622261",
+          "diag_sha256": "6bb67004a3b35cf6aebbac1f9bd9fca4625e6d56084b24cc167066a32af5307f",
+          "pose_sha256": "56652f11fc7b4d2470fd2effcf92269bcfd856e002a616bf32e6e9ff4b39f950"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap199_offset41_v82_combined",
+      "stratum": "primary",
+      "identical_prefix_ticks": 147,
+      "before": {
+        "active_ticks": 139,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 147,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.08577545004,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "e144e92024e587bc2d3fa9a5bd7918b9b3ce92159a028992d38b98a69f5e69ad",
+          "servo_sha256": "10409bb399975cb4593490a0751af6d6042392770742af86bb9f7a292bc358ca",
+          "diag_sha256": "2878b453d3dc88769897343fa74f6bb93817b6a6eb46681db201c7b1f8c1cbdc",
+          "pose_sha256": "4e35f81836aee2e9c55d765c38ebacbc1193e776a9551c29ac04315cef68963c"
+        }
+      },
+      "after": {
+        "active_ticks": 139,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 147,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.08577545004,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "e144e92024e587bc2d3fa9a5bd7918b9b3ce92159a028992d38b98a69f5e69ad",
+          "servo_sha256": "10409bb399975cb4593490a0751af6d6042392770742af86bb9f7a292bc358ca",
+          "diag_sha256": "2878b453d3dc88769897343fa74f6bb93817b6a6eb46681db201c7b1f8c1cbdc",
+          "pose_sha256": "4e35f81836aee2e9c55d765c38ebacbc1193e776a9551c29ac04315cef68963c"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap199_offset41_v82_noise",
+      "stratum": "noise",
+      "identical_prefix_ticks": 47,
+      "before": {
+        "active_ticks": 39,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 47,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.01017865848,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "bc69ebce585fedfb9f50ed3fa171a127ac469df3300ef2ea2bcf2562f0a65309",
+          "servo_sha256": "a20da7f47f3c6a54ab20c697935ea0e449952fc6955feb473d6c38ba4cf671f7",
+          "diag_sha256": "3e8079c10c2127f9a4d4facd788bda2bca2efeba2d3d3ec5d556a9bc63493ac2",
+          "pose_sha256": "61df205e4b10d63411fbdd6ef8c3bc56a671ad2fb95b613d391288e75a2615a3"
+        }
+      },
+      "after": {
+        "active_ticks": 39,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 47,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.01017865848,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "bc69ebce585fedfb9f50ed3fa171a127ac469df3300ef2ea2bcf2562f0a65309",
+          "servo_sha256": "a20da7f47f3c6a54ab20c697935ea0e449952fc6955feb473d6c38ba4cf671f7",
+          "diag_sha256": "3e8079c10c2127f9a4d4facd788bda2bca2efeba2d3d3ec5d556a9bc63493ac2",
+          "pose_sha256": "61df205e4b10d63411fbdd6ef8c3bc56a671ad2fb95b613d391288e75a2615a3"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap221_offset-104_v80_clean",
+      "stratum": "primary",
+      "identical_prefix_ticks": 939,
+      "before": {
+        "active_ticks": 937,
+        "max_applied_us": 34000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 939,
+        "passed": false,
+        "fall": true,
+        "end_x_m": 1.244254918,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "6779ae9a18773a9faf4e8ae0216a510a84f69a972acac990339052efbeda009f",
+          "servo_sha256": "2bb89a4db555083ec78b5750c4eff34d621a9ef354ab6fd80d2911e78a812b1b",
+          "diag_sha256": "c5f0a8d2290e3fa70a2e7645778fa143be05a364cfd387b2961b16aa537fe483",
+          "pose_sha256": "6a07d6920acd74da75ad98bc6ec64cff36a8f131ddbe55fe569747afff4cc964"
+        }
+      },
+      "after": {
+        "active_ticks": 937,
+        "max_applied_us": 34000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 939,
+        "passed": false,
+        "fall": true,
+        "end_x_m": 1.244254918,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "6779ae9a18773a9faf4e8ae0216a510a84f69a972acac990339052efbeda009f",
+          "servo_sha256": "2bb89a4db555083ec78b5750c4eff34d621a9ef354ab6fd80d2911e78a812b1b",
+          "diag_sha256": "c5f0a8d2290e3fa70a2e7645778fa143be05a364cfd387b2961b16aa537fe483",
+          "pose_sha256": "6a07d6920acd74da75ad98bc6ec64cff36a8f131ddbe55fe569747afff4cc964"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap221_offset-104_v80_combined",
+      "stratum": "primary",
+      "identical_prefix_ticks": 57,
+      "before": {
+        "active_ticks": 50,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 57,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.0204831889,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "a7f7a787976647bbef8a9d40f59428ee3eb6097b0eaf6ff1496347049c8455c4",
+          "servo_sha256": "0a688bba89ea61ddc68e42102eb423d6c14225bee1e13f0130c4290bfc0535ef",
+          "diag_sha256": "f3c44ab1915601bdea5a3bb5bcc3444bbc125aa02f793aad12e5b8c3f229c968",
+          "pose_sha256": "eac8727a80b3274c53478ca8fbc630b36e42c25fbf0d5a036138179d7b4f134a"
+        }
+      },
+      "after": {
+        "active_ticks": 50,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 57,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.0204831889,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "a7f7a787976647bbef8a9d40f59428ee3eb6097b0eaf6ff1496347049c8455c4",
+          "servo_sha256": "0a688bba89ea61ddc68e42102eb423d6c14225bee1e13f0130c4290bfc0535ef",
+          "diag_sha256": "f3c44ab1915601bdea5a3bb5bcc3444bbc125aa02f793aad12e5b8c3f229c968",
+          "pose_sha256": "eac8727a80b3274c53478ca8fbc630b36e42c25fbf0d5a036138179d7b4f134a"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap221_offset-104_v80_noise",
+      "stratum": "noise",
+      "identical_prefix_ticks": 76,
+      "before": {
+        "active_ticks": 555,
+        "max_applied_us": 66000,
+        "over_age_ticks": 11,
+        "first_over_age_tick": 76,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 567,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.6865954995,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "8a46fafe29c888b1d82a6d51454695c3b61934e84b9fba19def79524ce231c9d",
+          "servo_sha256": "a2818ade6513ea5509975603d5a0ac9dda274a74a3ce37d39c8f59570d03a615",
+          "diag_sha256": "0a1d6645b962567c403e7d01e561171eedd77b9db71d86bdaffe541ce7c0e335",
+          "pose_sha256": "1739b0b99407920ed7c9cbb84dda092db3f68e1845b2b991b810f75a2f6e01df"
+        }
+      },
+      "after": {
+        "active_ticks": 65,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": true,
+        "ticks": 77,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.03435116258,
+        "link": "source_timeout",
+        "hashes": {
+          "csv_sha256": "a68353d3e3182d50fc1a2bbc3c42d9ffbd1e60b60e9632ba00a578ca0d528bf9",
+          "servo_sha256": "2e6a798a5736ec1f3a28268709ea3cf20268d159f705409f6e9568010d6d16f7",
+          "diag_sha256": "42cd1e4310dcbb2048c8afe9b570949c36bee1195897b8a4c3ba19f347d73b26",
+          "pose_sha256": "4f3224e4b5858d6d2420f35bd965ae91f17dfb618f3231d7f6c6afdcc0bd8301"
+        }
+      },
+      "shortened_ms": 980
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap238_offset122_v79_clean",
+      "stratum": "primary",
+      "identical_prefix_ticks": 3500,
+      "before": {
+        "active_ticks": 3497,
+        "max_applied_us": 34000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3500,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 5.331711879,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "37f3358a8d9c9737f10ac51f6611f19d83c8e58512892aed8ad7504651c5ddd9",
+          "servo_sha256": "ba389b7166cf55ef3b4dafd64d9e9d4ce8f85df9b3b3378984468f21047485dd",
+          "diag_sha256": "d28d48bc2b2c01d7080a1898fc383be72a4fcad5ce4ce6e3700ab0d1158ac59f",
+          "pose_sha256": "9be1fe0c5b46f80d2db0501edb5cd6256799645592176b4ee508c269a9dc3c2e"
+        }
+      },
+      "after": {
+        "active_ticks": 3497,
+        "max_applied_us": 34000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3500,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 5.331711879,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "37f3358a8d9c9737f10ac51f6611f19d83c8e58512892aed8ad7504651c5ddd9",
+          "servo_sha256": "ba389b7166cf55ef3b4dafd64d9e9d4ce8f85df9b3b3378984468f21047485dd",
+          "diag_sha256": "d28d48bc2b2c01d7080a1898fc383be72a4fcad5ce4ce6e3700ab0d1158ac59f",
+          "pose_sha256": "9be1fe0c5b46f80d2db0501edb5cd6256799645592176b4ee508c269a9dc3c2e"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap238_offset122_v79_combined",
+      "stratum": "primary",
+      "identical_prefix_ticks": 67,
+      "before": {
+        "active_ticks": 55,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 67,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.01370231676,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "671be12a49d65dd8cc49cf355da0ac851ef47ba5544dcf381658019b5641c7b9",
+          "servo_sha256": "371bc493de13b4d36d74d989ba1fa17a5c4b4689037c46582f4a744ee7ed0369",
+          "diag_sha256": "dcb2540f410684086c3e6f7539a1955329ec09383ae4e773069370b46869f178",
+          "pose_sha256": "e5f1d5bac719bf3bf2d6810512d697f5b8d0e3779eb8b9473f381efb0f08c36f"
+        }
+      },
+      "after": {
+        "active_ticks": 55,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 67,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.01370231676,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "671be12a49d65dd8cc49cf355da0ac851ef47ba5544dcf381658019b5641c7b9",
+          "servo_sha256": "371bc493de13b4d36d74d989ba1fa17a5c4b4689037c46582f4a744ee7ed0369",
+          "diag_sha256": "dcb2540f410684086c3e6f7539a1955329ec09383ae4e773069370b46869f178",
+          "pose_sha256": "e5f1d5bac719bf3bf2d6810512d697f5b8d0e3779eb8b9473f381efb0f08c36f"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap238_offset122_v79_noise",
+      "stratum": "noise",
+      "identical_prefix_ticks": 156,
+      "before": {
+        "active_ticks": 269,
+        "max_applied_us": 60000,
+        "over_age_ticks": 1,
+        "first_over_age_tick": 156,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 277,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.2865592797,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "c3bbfba15e1054a8a814117b7323bc8e786c8ef5388287807f837e42959db6a6",
+          "servo_sha256": "7a58ea4b272849b07438bee24f404422be294facf8d19cda5c7f3f2c00b9848a",
+          "diag_sha256": "6e631f7c17ee8b5e1c708daffd4e33b22d2c969b67562b99abe5be4b6f1fae52",
+          "pose_sha256": "7547061730f946614b4e6e572e1814b302ae6e538c6535da36e2cbb3ae33dbdb"
+        }
+      },
+      "after": {
+        "active_ticks": 149,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": true,
+        "ticks": 157,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.10841073,
+        "link": "source_timeout",
+        "hashes": {
+          "csv_sha256": "922ecb285bcb4eb3c2755459aad3052d90725e4fcf18a927f9e6d2f2a6887a50",
+          "servo_sha256": "8659e6695b400110ff7e9a8b551d5647bcaf3694e5bc729bf8c6087e1dc38547",
+          "diag_sha256": "ee512e8bfd8544e240f1a969ce69314a90de10a698798a305306490cb84cb6e0",
+          "pose_sha256": "3576bd9082b7312b7b52b4006b35ad090ac0859deb7f2466e5980ab2ba057cf1"
+        }
+      },
+      "shortened_ms": 240
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap257_offset-53_v83_clean",
+      "stratum": "primary",
+      "identical_prefix_ticks": 960,
+      "before": {
+        "active_ticks": 957,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 960,
+        "passed": false,
+        "fall": true,
+        "end_x_m": 1.324272231,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "339e1c444013de90b44bfe8379544dca3bbbe95c0a84d89213670dbc6ceed4b5",
+          "servo_sha256": "7cc699a8c18c9dd300f5dfcded41e60f1fcdfecc7db2cc650d1db3caf5c4566d",
+          "diag_sha256": "65877a391928ecc9edda520256510f888fdd2c9487d7002dc70e5765f3664c91",
+          "pose_sha256": "993481505532c1333ac2de706a34c58c553c80602b65a899a1ff9ced4f2478b4"
+        }
+      },
+      "after": {
+        "active_ticks": 957,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 960,
+        "passed": false,
+        "fall": true,
+        "end_x_m": 1.324272231,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "339e1c444013de90b44bfe8379544dca3bbbe95c0a84d89213670dbc6ceed4b5",
+          "servo_sha256": "7cc699a8c18c9dd300f5dfcded41e60f1fcdfecc7db2cc650d1db3caf5c4566d",
+          "diag_sha256": "65877a391928ecc9edda520256510f888fdd2c9487d7002dc70e5765f3664c91",
+          "pose_sha256": "993481505532c1333ac2de706a34c58c553c80602b65a899a1ff9ced4f2478b4"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap257_offset-53_v83_combined",
+      "stratum": "primary",
+      "identical_prefix_ticks": 116,
+      "before": {
+        "active_ticks": 169,
+        "max_applied_us": 60000,
+        "over_age_ticks": 1,
+        "first_over_age_tick": 116,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 177,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.1381653493,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "ff6245e029e52fa5d1a1223c1c8e83a1b05d41ff0ba3d519cbbfee74e2f6e079",
+          "servo_sha256": "6fc126218deb757d4eb53687ebc8fdd0611742da7604fa1bfc9b6e535f50a3ca",
+          "diag_sha256": "172588f23c54e66f1b10e8c9d07aa0ccd5c9c65a12987ff0a3dec1e7e920c4fd",
+          "pose_sha256": "9e3dff769549e8f581e85d87a11d5a0f198260aa3f5587d680750bdeffcc2e58"
+        }
+      },
+      "after": {
+        "active_ticks": 109,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": true,
+        "ticks": 117,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.06890485052,
+        "link": "source_timeout",
+        "hashes": {
+          "csv_sha256": "8c5099dcdf6b65de2521f143e73bb7219ed2c8dca4fbfde5ae61199cc5697804",
+          "servo_sha256": "2de4543480c418642c7e3d7f2c1711a860df3b2369896a2b032a3313da2ef05a",
+          "diag_sha256": "92191264649b6b2e79cb72fce4d025918c646e05a497f36113548ca6eee00ae1",
+          "pose_sha256": "1ce832efeca6ead636438c7def7248e61fbe336eba59fb6c60420c860a8f63ab"
+        }
+      },
+      "shortened_ms": 120
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap257_offset-53_v83_noise",
+      "stratum": "noise",
+      "identical_prefix_ticks": 37,
+      "before": {
+        "active_ticks": 25,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 37,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.005327089429,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "fa8416e8d5ab1e44014aaf69863f4bcb081386a9847942e980b1db7de010078e",
+          "servo_sha256": "7f57d38b4e748fadd572cdca386b0b8bb4de79eb3771bbf012ba72c531ad487d",
+          "diag_sha256": "74006cef98fe2b7a87afbaed8a252b2197fef9db9004954bd94e102b226a26c7",
+          "pose_sha256": "0c63242ceb8d06b11f78a6588ce1651707e771a2a094c6dfaabaa96723bad809"
+        }
+      },
+      "after": {
+        "active_ticks": 25,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 37,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.005327089429,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "fa8416e8d5ab1e44014aaf69863f4bcb081386a9847942e980b1db7de010078e",
+          "servo_sha256": "7f57d38b4e748fadd572cdca386b0b8bb4de79eb3771bbf012ba72c531ad487d",
+          "diag_sha256": "74006cef98fe2b7a87afbaed8a252b2197fef9db9004954bd94e102b226a26c7",
+          "pose_sha256": "0c63242ceb8d06b11f78a6588ce1651707e771a2a094c6dfaabaa96723bad809"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap278_offset94_v81_clean",
+      "stratum": "primary",
+      "identical_prefix_ticks": 3500,
+      "before": {
+        "active_ticks": 3496,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3500,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 5.308461047,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "3bbb883cfbf41a1dbb304deeae0dbdb6439c449d3dc7f7c5cbfe31d3955474ea",
+          "servo_sha256": "ba389b7166cf55ef3b4dafd64d9e9d4ce8f85df9b3b3378984468f21047485dd",
+          "diag_sha256": "6813f6f35b27d40b7ce57ad2b0ff15cf27001ce0a7b447d2629fd1e6128671c8",
+          "pose_sha256": "f2afe274fdac68d8bd526bc725f836aa0cd1c32bfbc19f731818c6cddb252901"
+        }
+      },
+      "after": {
+        "active_ticks": 3496,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3500,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 5.308461047,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "3bbb883cfbf41a1dbb304deeae0dbdb6439c449d3dc7f7c5cbfe31d3955474ea",
+          "servo_sha256": "ba389b7166cf55ef3b4dafd64d9e9d4ce8f85df9b3b3378984468f21047485dd",
+          "diag_sha256": "6813f6f35b27d40b7ce57ad2b0ff15cf27001ce0a7b447d2629fd1e6128671c8",
+          "pose_sha256": "f2afe274fdac68d8bd526bc725f836aa0cd1c32bfbc19f731818c6cddb252901"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap278_offset94_v81_combined",
+      "stratum": "primary",
+      "identical_prefix_ticks": 107,
+      "before": {
+        "active_ticks": 99,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 107,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.04151977155,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "a32d82fe7e5b8bb3f719b28fa65cb67845abcec5675172743c4635d5b4113c4e",
+          "servo_sha256": "b9b2a2a6431f8055a2b72f1a7670b0f9a3f8ec1ef92b778c34e273bb8f50d98e",
+          "diag_sha256": "f3e90919cf24a11d17fa957663359d0e93c2b416a57f35587d9e94e8f2bb8790",
+          "pose_sha256": "6f1918cdc443911906ff9f1bc031692b77aaf575d9b9a1db92f9ab2d466179b5"
+        }
+      },
+      "after": {
+        "active_ticks": 99,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 107,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.04151977155,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "a32d82fe7e5b8bb3f719b28fa65cb67845abcec5675172743c4635d5b4113c4e",
+          "servo_sha256": "b9b2a2a6431f8055a2b72f1a7670b0f9a3f8ec1ef92b778c34e273bb8f50d98e",
+          "diag_sha256": "f3e90919cf24a11d17fa957663359d0e93c2b416a57f35587d9e94e8f2bb8790",
+          "pose_sha256": "6f1918cdc443911906ff9f1bc031692b77aaf575d9b9a1db92f9ab2d466179b5"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "gap278_offset94_v81_noise",
+      "stratum": "noise",
+      "identical_prefix_ticks": 67,
+      "before": {
+        "active_ticks": 59,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 67,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.0241375851,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "4414b45186e8cb7d62427399505e5ef21a01c2c2ae70d84f2052fedc470d760d",
+          "servo_sha256": "076b69d1322eab1d317841cc2ee32f7880b3756c49f8cccf6b4deed02890128f",
+          "diag_sha256": "4dca42c5e7d43a4dcae80d0bb1eb127345e76d3631f59ba937fad6c0f7c1f2e7",
+          "pose_sha256": "010d1bd4fb05cf943959c7a093a6409a49352e553b72644912cc18862104b2e3"
+        }
+      },
+      "after": {
+        "active_ticks": 59,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 67,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.0241375851,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "4414b45186e8cb7d62427399505e5ef21a01c2c2ae70d84f2052fedc470d760d",
+          "servo_sha256": "076b69d1322eab1d317841cc2ee32f7880b3756c49f8cccf6b4deed02890128f",
+          "diag_sha256": "4dca42c5e7d43a4dcae80d0bb1eb127345e76d3631f59ba937fad6c0f7c1f2e7",
+          "pose_sha256": "010d1bd4fb05cf943959c7a093a6409a49352e553b72644912cc18862104b2e3"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "h6_x99_w32_v59_clean",
+      "stratum": "nongap",
+      "identical_prefix_ticks": 3400,
+      "before": {
+        "active_ticks": 3398,
+        "max_applied_us": 34000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3400,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 3.684261455,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "c0e989b52868254acac2aa4d86993f4811713a760611e8135949795e3e5bb959",
+          "servo_sha256": "4aeae01c1fcb27e6da7520790a17826101cdb63b9fee97a03d9454fdaa96d284",
+          "diag_sha256": "05bd754b316d896febf78ac08d5e2911539430bec0c05943b0b4d1651085622c",
+          "pose_sha256": "afac17d18ae6211c8c25909b8223174424c6ac3b079e975b209ba9fd9dc2b672"
+        }
+      },
+      "after": {
+        "active_ticks": 3398,
+        "max_applied_us": 34000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3400,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 3.684261455,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "c0e989b52868254acac2aa4d86993f4811713a760611e8135949795e3e5bb959",
+          "servo_sha256": "4aeae01c1fcb27e6da7520790a17826101cdb63b9fee97a03d9454fdaa96d284",
+          "diag_sha256": "05bd754b316d896febf78ac08d5e2911539430bec0c05943b0b4d1651085622c",
+          "pose_sha256": "afac17d18ae6211c8c25909b8223174424c6ac3b079e975b209ba9fd9dc2b672"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "h6_x99_w32_v59_combined",
+      "stratum": "nongap",
+      "identical_prefix_ticks": 37,
+      "before": {
+        "active_ticks": 30,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 37,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.001380473461,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "f3ace6104a1d0904b3094326e69eb3745e0e8a69f2ce6bd4f518fb77f6d90e47",
+          "servo_sha256": "3cfe4d8b9b255d861d045b44f9058f2e528e49432944d96824adcd222f28b157",
+          "diag_sha256": "7987a1e8753fa0456278bff0c5caa39d9d7964117326040338d5df60a6061536",
+          "pose_sha256": "65e2277cf4e886ae4ec3513f68fade28ce776087fed1314ead924b10f46e0c31"
+        }
+      },
+      "after": {
+        "active_ticks": 30,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 37,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.001380473461,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "f3ace6104a1d0904b3094326e69eb3745e0e8a69f2ce6bd4f518fb77f6d90e47",
+          "servo_sha256": "3cfe4d8b9b255d861d045b44f9058f2e528e49432944d96824adcd222f28b157",
+          "diag_sha256": "7987a1e8753fa0456278bff0c5caa39d9d7964117326040338d5df60a6061536",
+          "pose_sha256": "65e2277cf4e886ae4ec3513f68fade28ce776087fed1314ead924b10f46e0c31"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "h6_x99_w32_v59_noise",
+      "stratum": "nongap",
+      "identical_prefix_ticks": 36,
+      "before": {
+        "active_ticks": 75,
+        "max_applied_us": 60000,
+        "over_age_ticks": 1,
+        "first_over_age_tick": 36,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 87,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.04029816876,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "0e9b049f1c54dd3c2dc0aff3a7d3c4e2361f6bbaf2f15bbb0d103b6f7c5db8eb",
+          "servo_sha256": "bb8e8d9002699c2c34c708c0e32169a544850b5871d26a3abda04a2e282d76bf",
+          "diag_sha256": "9719e46608f1758626c697cceb39289d4f1400c6ee04aa974b584511ada412e4",
+          "pose_sha256": "e65fdc23bdcaec0f420829291e2189582dc19018956b1bde996cbd66dd612f5f"
+        }
+      },
+      "after": {
+        "active_ticks": 25,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": true,
+        "ticks": 37,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.004748139622,
+        "link": "source_timeout",
+        "hashes": {
+          "csv_sha256": "e87b7c6da2026a3cd6e1ae818fee1f2c911d03af9ab9730d613181be6be4156e",
+          "servo_sha256": "7be7676cff8c3f2164521e1ebaa9ed7cbeca23a21567a5b46d8029cea75db7ea",
+          "diag_sha256": "08cab256fc57ccd20fdd54f7ae35f4b5d63a8ca002d96b269cd59f03e6935cd8",
+          "pose_sha256": "96b43e071ee0093dd75f309fafcd78750b01d35e857e19707f672b2b9f4bdaa2"
+        }
+      },
+      "shortened_ms": 100
+    },
+    {
+      "actor": "stress_s1",
+      "case": "flat_rebound_v73_clean",
+      "stratum": "nongap",
+      "identical_prefix_ticks": 3000,
+      "before": {
+        "active_ticks": 2998,
+        "max_applied_us": 34000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3000,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 4.319354871,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "5318af610f790f94e0c05a56aa06cf435921ae75c4475cca89f081fa5c20faf8",
+          "servo_sha256": "540a533f3f9ac55c4ea21fe4633dd2d871d3ab9a6f38160390ea9bc1d2073458",
+          "diag_sha256": "ba3dfb11610676d754d2f83af387a33c8a9f563e5a6d7066bd21563ecd5a7a4a",
+          "pose_sha256": "336728393086b6f4ee85c4898c83473d4f10b01727bee403b856e43852834c5e"
+        }
+      },
+      "after": {
+        "active_ticks": 2998,
+        "max_applied_us": 34000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3000,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 4.319354871,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "5318af610f790f94e0c05a56aa06cf435921ae75c4475cca89f081fa5c20faf8",
+          "servo_sha256": "540a533f3f9ac55c4ea21fe4633dd2d871d3ab9a6f38160390ea9bc1d2073458",
+          "diag_sha256": "ba3dfb11610676d754d2f83af387a33c8a9f563e5a6d7066bd21563ecd5a7a4a",
+          "pose_sha256": "336728393086b6f4ee85c4898c83473d4f10b01727bee403b856e43852834c5e"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "flat_rebound_v73_combined",
+      "stratum": "nongap",
+      "identical_prefix_ticks": 107,
+      "before": {
+        "active_ticks": 95,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 107,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.04295927253,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "34198ff012b05989bc2cfe66788b228730bdac8492449046ab79e67fa9c504db",
+          "servo_sha256": "2a541d5cc3dc2ab4fb552baa6a637f7abf39c40f333cc587269d3db2ba915133",
+          "diag_sha256": "45fd384e51570b9d80cdb1b56835d460d027001ec76601b8154e5cb4ef8b16fe",
+          "pose_sha256": "ded878e478e48ce4eef19eabde96d11c53ea39e6d1aade211da7224b605bbe88"
+        }
+      },
+      "after": {
+        "active_ticks": 95,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 107,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.04295927253,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "34198ff012b05989bc2cfe66788b228730bdac8492449046ab79e67fa9c504db",
+          "servo_sha256": "2a541d5cc3dc2ab4fb552baa6a637f7abf39c40f333cc587269d3db2ba915133",
+          "diag_sha256": "45fd384e51570b9d80cdb1b56835d460d027001ec76601b8154e5cb4ef8b16fe",
+          "pose_sha256": "ded878e478e48ce4eef19eabde96d11c53ea39e6d1aade211da7224b605bbe88"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s1",
+      "case": "flat_rebound_v73_noise",
+      "stratum": "nongap",
+      "identical_prefix_ticks": 86,
+      "before": {
+        "active_ticks": 215,
+        "max_applied_us": 62000,
+        "over_age_ticks": 2,
+        "first_over_age_tick": 86,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 227,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.1998546812,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "187a7f154f2e5881c9a76344a9939585e5ce5bdb6e76175b9836089c24585c1f",
+          "servo_sha256": "5aad9a41df2f4bb0bb8bcf00f08b8868e312ff9e25c9e4c5edea4dc8bf3ea6e7",
+          "diag_sha256": "c80328bb852c81839fcc209a5d2a0bc419984909363914631ea2e006f218426a",
+          "pose_sha256": "90dc95e9d45b1924287611b50c5b6fe6e1355cd4f1bc0f50a299df1d85723fa6"
+        }
+      },
+      "after": {
+        "active_ticks": 75,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": true,
+        "ticks": 87,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.03578297782,
+        "link": "source_timeout",
+        "hashes": {
+          "csv_sha256": "9de9b8e14386a3dd1f1b2ccbbb222a69bbb9bb6f496964b0413802f40a6d331f",
+          "servo_sha256": "67cbcb2baf9dc0aeb241ee758d17911724f74d35f9735ef84ffef6e6379eb00e",
+          "diag_sha256": "8830e7547bd968012c074434a78c494cf2de0b6b7dee900578bb04bdac1df0f7",
+          "pose_sha256": "66244ce6fbffd139070408ab388e7d043acf9a3473c9821a558a945ef0349deb"
+        }
+      },
+      "shortened_ms": 280
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap207_offset-67_v81_combined",
+      "stratum": "regression",
+      "identical_prefix_ticks": 347,
+      "before": {
+        "active_ticks": 340,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 347,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.3811520628,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "7e879ca847b9fa57a165527fddb56c6f2025531d109ac672da03b06e5a12bc87",
+          "servo_sha256": "92fdf05734f1f50f84e4e19e25f41abdd428dda436600feae94bd864c3d34d65",
+          "diag_sha256": "09a334a11ba7cb35e4b581480e030f69d8de63f94597be59bc8465ac4dcc3ce9",
+          "pose_sha256": "8f548d868b6d1ec2f23a7c814de32ea399fd6e68e2f3d515858bdefc3bf33ca9"
+        }
+      },
+      "after": {
+        "active_ticks": 340,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 347,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.3811520628,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "7e879ca847b9fa57a165527fddb56c6f2025531d109ac672da03b06e5a12bc87",
+          "servo_sha256": "92fdf05734f1f50f84e4e19e25f41abdd428dda436600feae94bd864c3d34d65",
+          "diag_sha256": "09a334a11ba7cb35e4b581480e030f69d8de63f94597be59bc8465ac4dcc3ce9",
+          "pose_sha256": "8f548d868b6d1ec2f23a7c814de32ea399fd6e68e2f3d515858bdefc3bf33ca9"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap228_offset135_v78_combined",
+      "stratum": "regression",
+      "identical_prefix_ticks": 256,
+      "before": {
+        "active_ticks": 480,
+        "max_applied_us": 64000,
+        "over_age_ticks": 4,
+        "first_over_age_tick": 256,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 487,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.5811080758,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "12b5fe46577fa64ad111067c5c193058977152d7816392916b4757f31cdc98e4",
+          "servo_sha256": "04b574e48a2af74f03da088937558cc7fedde8a16121249521b1419890925455",
+          "diag_sha256": "66e6430dc8ad7c83b5369569a3c9fec8b6d8d0048fb307c1ea9108d056a4bc49",
+          "pose_sha256": "0cef3876f6b23f8b762191afdb5590b13fc6b6a65f4d7092369af07e32818b7e"
+        }
+      },
+      "after": {
+        "active_ticks": 250,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": true,
+        "ticks": 257,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.2403205902,
+        "link": "source_timeout",
+        "hashes": {
+          "csv_sha256": "0d80afc8a73fc3066cab0017e82526a041b56646cda3015680906fbe1f7de03c",
+          "servo_sha256": "b4671a7b346737912b9668ed823e0ff4704e5ade69b112e40792282d433ec12e",
+          "diag_sha256": "3c6517da53d9a3cdfc4437e62fa7b43d2ae17a9f7b7de0fe0ceed21980190351",
+          "pose_sha256": "3ba9e962f560acc8084ecfacd6d0ac520f52cd55b55b2f0a68ded9e1f3613cab"
+        }
+      },
+      "shortened_ms": 460
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap273_offset-19_v82_combined",
+      "stratum": "regression",
+      "identical_prefix_ticks": 147,
+      "before": {
+        "active_ticks": 139,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 147,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.1022563376,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "51a357f4b8ff6f67c18eb686473555faba65b570f17081c7e9638fda4ed7f8cf",
+          "servo_sha256": "9268aaf1746d2c6e52f9f2b5bcd9bc90486b950f69aeabf8bdc1aa39efc79567",
+          "diag_sha256": "bfc1e37747b4a8c399ee8150d7ed35bf1900fdcd55bdc66527af53d1f4d6e00e",
+          "pose_sha256": "897f7830819bdce965a5c70ddc2242fb54f397b272d9aec60ed414d8f987f16f"
+        }
+      },
+      "after": {
+        "active_ticks": 139,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 147,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.1022563376,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "51a357f4b8ff6f67c18eb686473555faba65b570f17081c7e9638fda4ed7f8cf",
+          "servo_sha256": "9268aaf1746d2c6e52f9f2b5bcd9bc90486b950f69aeabf8bdc1aa39efc79567",
+          "diag_sha256": "bfc1e37747b4a8c399ee8150d7ed35bf1900fdcd55bdc66527af53d1f4d6e00e",
+          "pose_sha256": "897f7830819bdce965a5c70ddc2242fb54f397b272d9aec60ed414d8f987f16f"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap199_offset41_v82_clean",
+      "stratum": "primary",
+      "identical_prefix_ticks": 3500,
+      "before": {
+        "active_ticks": 3497,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3500,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 5.415104498,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "a17ee84401d7086188e84ff5c6f75dec67c2100161ff5cb5b1879e283c67d2fe",
+          "servo_sha256": "ba389b7166cf55ef3b4dafd64d9e9d4ce8f85df9b3b3378984468f21047485dd",
+          "diag_sha256": "f07aec384bd9c8864208593ae27a9929048f7f925726d31d90158157ee9a8d6f",
+          "pose_sha256": "f2fa02f887605686854769650ba89ca7162be947f3471d747ee681c7cc095fec"
+        }
+      },
+      "after": {
+        "active_ticks": 3497,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3500,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 5.415104498,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "a17ee84401d7086188e84ff5c6f75dec67c2100161ff5cb5b1879e283c67d2fe",
+          "servo_sha256": "ba389b7166cf55ef3b4dafd64d9e9d4ce8f85df9b3b3378984468f21047485dd",
+          "diag_sha256": "f07aec384bd9c8864208593ae27a9929048f7f925726d31d90158157ee9a8d6f",
+          "pose_sha256": "f2fa02f887605686854769650ba89ca7162be947f3471d747ee681c7cc095fec"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap199_offset41_v82_combined",
+      "stratum": "primary",
+      "identical_prefix_ticks": 347,
+      "before": {
+        "active_ticks": 340,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 347,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.3831554433,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "bc56c7aacda3e2a29f688d427c8b41ff1b9ae6d1a276664b1c901eb4a3f3b5cd",
+          "servo_sha256": "f28ef2d3596325c35366306dd906250445dc52f6fb51674dfbefcf8662bf380c",
+          "diag_sha256": "5419bb34f23077a5338158b9b821d23c4168dbb46a211770a3e272c45a9c37b2",
+          "pose_sha256": "115bd091e10fc83b5905838bdd39645f1535b95e56c2ed3a1d9f1f6a9e2194f0"
+        }
+      },
+      "after": {
+        "active_ticks": 340,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 347,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.3831554433,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "bc56c7aacda3e2a29f688d427c8b41ff1b9ae6d1a276664b1c901eb4a3f3b5cd",
+          "servo_sha256": "f28ef2d3596325c35366306dd906250445dc52f6fb51674dfbefcf8662bf380c",
+          "diag_sha256": "5419bb34f23077a5338158b9b821d23c4168dbb46a211770a3e272c45a9c37b2",
+          "pose_sha256": "115bd091e10fc83b5905838bdd39645f1535b95e56c2ed3a1d9f1f6a9e2194f0"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap199_offset41_v82_noise",
+      "stratum": "noise",
+      "identical_prefix_ticks": 57,
+      "before": {
+        "active_ticks": 49,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 57,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.01493360457,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "cc5735bf88cb4db1290f5d9486233ee738fcec0965c787e71a2d7ab58f99fb9b",
+          "servo_sha256": "73a555a6642a53cb8bb60ca1b1adac66257547157c743ae1ec0416ba52f5095b",
+          "diag_sha256": "ae3315004e865b8a585705807adb8e6048664faedbc1b584b075962eb9a4da1c",
+          "pose_sha256": "0c0628f6bc329e09033f8c2142cb9bb159c5006ffc9cb945e2834854fff1f5ee"
+        }
+      },
+      "after": {
+        "active_ticks": 49,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 57,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.01493360457,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "cc5735bf88cb4db1290f5d9486233ee738fcec0965c787e71a2d7ab58f99fb9b",
+          "servo_sha256": "73a555a6642a53cb8bb60ca1b1adac66257547157c743ae1ec0416ba52f5095b",
+          "diag_sha256": "ae3315004e865b8a585705807adb8e6048664faedbc1b584b075962eb9a4da1c",
+          "pose_sha256": "0c0628f6bc329e09033f8c2142cb9bb159c5006ffc9cb945e2834854fff1f5ee"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap221_offset-104_v80_clean",
+      "stratum": "primary",
+      "identical_prefix_ticks": 3500,
+      "before": {
+        "active_ticks": 3492,
+        "max_applied_us": 34000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3500,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 4.982345559,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "c42b61dfce4a5af2c558086493f799d98d23716111e0629893aa3b624c3f8ab8",
+          "servo_sha256": "ba389b7166cf55ef3b4dafd64d9e9d4ce8f85df9b3b3378984468f21047485dd",
+          "diag_sha256": "f197181d3e89b7ffa33130a8a1eb63c776f517259b142c1551e2e12bcbdb55ac",
+          "pose_sha256": "27f64a69a52eef29c8a6279635effa85d21e334828d2f9d8464ea5217eb438d6"
+        }
+      },
+      "after": {
+        "active_ticks": 3492,
+        "max_applied_us": 34000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3500,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 4.982345559,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "c42b61dfce4a5af2c558086493f799d98d23716111e0629893aa3b624c3f8ab8",
+          "servo_sha256": "ba389b7166cf55ef3b4dafd64d9e9d4ce8f85df9b3b3378984468f21047485dd",
+          "diag_sha256": "f197181d3e89b7ffa33130a8a1eb63c776f517259b142c1551e2e12bcbdb55ac",
+          "pose_sha256": "27f64a69a52eef29c8a6279635effa85d21e334828d2f9d8464ea5217eb438d6"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap221_offset-104_v80_combined",
+      "stratum": "primary",
+      "identical_prefix_ticks": 256,
+      "before": {
+        "active_ticks": 480,
+        "max_applied_us": 64000,
+        "over_age_ticks": 4,
+        "first_over_age_tick": 256,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 487,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.5622328276,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "76774175d13c3624dcc28d236cb69f6386abd0bc9fb37d719e45e32f1fb3d47d",
+          "servo_sha256": "a5c48df5e50387e8f2cd4df0ee977c989f842acb75adc76f6703a411d99d5824",
+          "diag_sha256": "074a9c87250229e4eb30038e17ea828385c11b7b677c7af87f725c14f42c06fc",
+          "pose_sha256": "29b9e93ec7950bca0638adc97b5e7ce475f310bb45b0636a8a7a10099f0bf818"
+        }
+      },
+      "after": {
+        "active_ticks": 250,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": true,
+        "ticks": 257,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.2526558554,
+        "link": "source_timeout",
+        "hashes": {
+          "csv_sha256": "58c556ec04ee0b5ac02061c5c365f9a1ad136ea49429d331464e8f363d53fb2a",
+          "servo_sha256": "0568a8211f956b0a3a179857b6240f23e2b6461b47f61db73cc52c6a62ee4cbc",
+          "diag_sha256": "21c00ce9b15c5b7f47a75b4f90e46cafed60708d60ad4db205fe24556b3893cf",
+          "pose_sha256": "755560fdeafd830a1454623e10db829de8b9619a8d32ef6c2dda694f228b2c66"
+        }
+      },
+      "shortened_ms": 460
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap221_offset-104_v80_noise",
+      "stratum": "noise",
+      "identical_prefix_ticks": 31,
+      "before": {
+        "active_ticks": 23,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 31,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.002590621466,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "d4492d0f4f4d57126d9f5b3efeafa76b8f74f64caba811408edc250ab7b74b7c",
+          "servo_sha256": "480834a98197718e56c7116f9e20a76069b38856e21539670522820232635c57",
+          "diag_sha256": "9080000d05385fa25a0f0a26f845341de1dae0c03417c4d8d7d92b83ff9a1da3",
+          "pose_sha256": "89d0e5ae8dc9fae6cdd38d94208ccc2f1a7a93cfc094a0fe08179d9e069bd6bf"
+        }
+      },
+      "after": {
+        "active_ticks": 23,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 31,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.002590621466,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "d4492d0f4f4d57126d9f5b3efeafa76b8f74f64caba811408edc250ab7b74b7c",
+          "servo_sha256": "480834a98197718e56c7116f9e20a76069b38856e21539670522820232635c57",
+          "diag_sha256": "9080000d05385fa25a0f0a26f845341de1dae0c03417c4d8d7d92b83ff9a1da3",
+          "pose_sha256": "89d0e5ae8dc9fae6cdd38d94208ccc2f1a7a93cfc094a0fe08179d9e069bd6bf"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap238_offset122_v79_clean",
+      "stratum": "primary",
+      "identical_prefix_ticks": 3500,
+      "before": {
+        "active_ticks": 3493,
+        "max_applied_us": 34000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3500,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 5.144377082,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "431355cc8640fc0ee470f507b327300466d7fa0a5dc5353f48f1c053276f51e7",
+          "servo_sha256": "ba389b7166cf55ef3b4dafd64d9e9d4ce8f85df9b3b3378984468f21047485dd",
+          "diag_sha256": "8c6c7d3ec90575361bbdaa997ff4792acc14b0db81ffd236ef25c452242bed0f",
+          "pose_sha256": "634ce8d513c3b93def63fee93448c56351677adc7326502356daa9d8199356f0"
+        }
+      },
+      "after": {
+        "active_ticks": 3493,
+        "max_applied_us": 34000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3500,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 5.144377082,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "431355cc8640fc0ee470f507b327300466d7fa0a5dc5353f48f1c053276f51e7",
+          "servo_sha256": "ba389b7166cf55ef3b4dafd64d9e9d4ce8f85df9b3b3378984468f21047485dd",
+          "diag_sha256": "8c6c7d3ec90575361bbdaa997ff4792acc14b0db81ffd236ef25c452242bed0f",
+          "pose_sha256": "634ce8d513c3b93def63fee93448c56351677adc7326502356daa9d8199356f0"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap238_offset122_v79_combined",
+      "stratum": "primary",
+      "identical_prefix_ticks": 47,
+      "before": {
+        "active_ticks": 34,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 47,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.003636994719,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "ca8ad41fe4026751f064a0706ac9e0c2ee64e028f9396da6a63ea7aba8f10a0b",
+          "servo_sha256": "37999dfc198781e907a91cab1d282f50c58de2a254db02755334977034d0579d",
+          "diag_sha256": "983aa0a044e5fe25bff0fe388152932271b9ff36de627c544908beb90c35f2a3",
+          "pose_sha256": "89491727a748dff2775e8cb0861fb25ecaf60984b7ba6cb25bdb0535fa28735b"
+        }
+      },
+      "after": {
+        "active_ticks": 34,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 47,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.003636994719,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "ca8ad41fe4026751f064a0706ac9e0c2ee64e028f9396da6a63ea7aba8f10a0b",
+          "servo_sha256": "37999dfc198781e907a91cab1d282f50c58de2a254db02755334977034d0579d",
+          "diag_sha256": "983aa0a044e5fe25bff0fe388152932271b9ff36de627c544908beb90c35f2a3",
+          "pose_sha256": "89491727a748dff2775e8cb0861fb25ecaf60984b7ba6cb25bdb0535fa28735b"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap238_offset122_v79_noise",
+      "stratum": "noise",
+      "identical_prefix_ticks": 107,
+      "before": {
+        "active_ticks": 94,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 107,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.05461067993,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "69d7cc578ecacbbedc710fc40f4f9d28b8dec244c236394e4b76e53800dd6df1",
+          "servo_sha256": "7b277a6c770545cf0ca1bab6edeb5a6b4e57e78f5bfc8f0c2b3a9b4e60a3169e",
+          "diag_sha256": "396209005b8a2253420bec56a78ba8d0d05720b41b80974d3d250c9b67bb54f3",
+          "pose_sha256": "d7c3df729728b70584681443445e666c53b22e0b7e13ee5047299fb0f5367dc5"
+        }
+      },
+      "after": {
+        "active_ticks": 94,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 107,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.05461067993,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "69d7cc578ecacbbedc710fc40f4f9d28b8dec244c236394e4b76e53800dd6df1",
+          "servo_sha256": "7b277a6c770545cf0ca1bab6edeb5a6b4e57e78f5bfc8f0c2b3a9b4e60a3169e",
+          "diag_sha256": "396209005b8a2253420bec56a78ba8d0d05720b41b80974d3d250c9b67bb54f3",
+          "pose_sha256": "d7c3df729728b70584681443445e666c53b22e0b7e13ee5047299fb0f5367dc5"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap257_offset-53_v83_clean",
+      "stratum": "primary",
+      "identical_prefix_ticks": 1099,
+      "before": {
+        "active_ticks": 1096,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 1099,
+        "passed": false,
+        "fall": true,
+        "end_x_m": 1.294637149,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "b1506823f5eb3f5ff649fa57b74bbfcbc72a48505d0c834269cd73684809f358",
+          "servo_sha256": "a43f87b3b3fb3bd2566ddc7e77054adba587a6a1a08f02b80fd8de4956d87fb8",
+          "diag_sha256": "521414961ce4ec9e244a0039c15eca1516720eb6b7f5ef388edc0a186a1a416a",
+          "pose_sha256": "04fdd4babda6161b92f3687b7921304f01443c1a15b9915648a84eaabc0e7814"
+        }
+      },
+      "after": {
+        "active_ticks": 1096,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 1099,
+        "passed": false,
+        "fall": true,
+        "end_x_m": 1.294637149,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "b1506823f5eb3f5ff649fa57b74bbfcbc72a48505d0c834269cd73684809f358",
+          "servo_sha256": "a43f87b3b3fb3bd2566ddc7e77054adba587a6a1a08f02b80fd8de4956d87fb8",
+          "diag_sha256": "521414961ce4ec9e244a0039c15eca1516720eb6b7f5ef388edc0a186a1a416a",
+          "pose_sha256": "04fdd4babda6161b92f3687b7921304f01443c1a15b9915648a84eaabc0e7814"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap257_offset-53_v83_combined",
+      "stratum": "primary",
+      "identical_prefix_ticks": 416,
+      "before": {
+        "active_ticks": 932,
+        "max_applied_us": 60000,
+        "over_age_ticks": 1,
+        "first_over_age_tick": 416,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 939,
+        "passed": false,
+        "fall": true,
+        "end_x_m": 1.337120262,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "b35cadd5287d3f8309de483983487308046d2db6ba6e8a9552301fd6e5006e05",
+          "servo_sha256": "d9b9e95714a7f91f742c4e2b38a0f0ed65f9b04c81787902348c61bbff9a278d",
+          "diag_sha256": "9de69539efb7d70f0420a34a2e49da103bde4df72446715798362f0b95f9f576",
+          "pose_sha256": "ae28c0764944b6d10906fb4955542d63c2bf600d3a667402d7dd655f00fd0d19"
+        }
+      },
+      "after": {
+        "active_ticks": 409,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": true,
+        "ticks": 417,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.4705798219,
+        "link": "source_timeout",
+        "hashes": {
+          "csv_sha256": "39af8ce1548b4c2d047d1b55c17a301abcb8482da9945f436c84a4cf69c71b26",
+          "servo_sha256": "c507dd1ce69dba49b692a03e5a2699175a30acee01555fb1b51df0e925c544f5",
+          "diag_sha256": "6c860b60d2311fee073eccc7183f0e6809aa502ecb0c6b55405fb43a50bf36af",
+          "pose_sha256": "a030b03057a1e69b85938d39d4a7a570333c1d660755f2d4363c82cd9c27f2cd"
+        }
+      },
+      "shortened_ms": 1044
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap257_offset-53_v83_noise",
+      "stratum": "noise",
+      "identical_prefix_ticks": 246,
+      "before": {
+        "active_ticks": 950,
+        "max_applied_us": 60000,
+        "over_age_ticks": 2,
+        "first_over_age_tick": 246,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 956,
+        "passed": false,
+        "fall": true,
+        "end_x_m": 1.357384179,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "bbf6a1ce517c01e62861056b830ad8fa5ca7f8926fd5225fc04aea3f06497aca",
+          "servo_sha256": "b568158b33a4285272daff3e9da4ffb279913eb8be1be246907f06cba2a0ce79",
+          "diag_sha256": "6d896fce01f74f343eb22863a2733cd7ec5167195df7161dd45352aacf05099d",
+          "pose_sha256": "9ad7282fee497e2fc8f6db63d5bc7f54b914d6760aacf11cb1ce33002b0330a7"
+        }
+      },
+      "after": {
+        "active_ticks": 240,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": true,
+        "ticks": 247,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.2417122166,
+        "link": "source_timeout",
+        "hashes": {
+          "csv_sha256": "3d908038587b6dcefd96f443ce170e14ae3eab78c96972c9cb40a945dc22514e",
+          "servo_sha256": "930b720e5f5bb698c6266bf38bbd8db2e06e1dd22a03afa90595e748889e3d10",
+          "diag_sha256": "7124563a066f502bff9cc82188c948fddbf584a9ff7377c244e0d36468905391",
+          "pose_sha256": "da78af456dd69a0f256e8396dfae44f7cecc2bb46453726813a1ca75f20f5df9"
+        }
+      },
+      "shortened_ms": 1418
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap278_offset94_v81_clean",
+      "stratum": "primary",
+      "identical_prefix_ticks": 331,
+      "before": {
+        "active_ticks": 326,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 331,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.35172645,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "2a9835de488b7ba329891f9c545c4d8d2beeabc88902e70bec1c8872c149aa32",
+          "servo_sha256": "77da1fab2cf487c6ab3c44d57948e2a94e7b5bf2d2219196c90d8b855203b87e",
+          "diag_sha256": "2e4bcc87a7c00051d4d51537827dcfb638dda93cb90939d3ca70b12e9aae220e",
+          "pose_sha256": "392ea86b270d52848525cd4ca26e4fccfd9df299c35ae2900f571a07be1fdf9d"
+        }
+      },
+      "after": {
+        "active_ticks": 326,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 331,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.35172645,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "2a9835de488b7ba329891f9c545c4d8d2beeabc88902e70bec1c8872c149aa32",
+          "servo_sha256": "77da1fab2cf487c6ab3c44d57948e2a94e7b5bf2d2219196c90d8b855203b87e",
+          "diag_sha256": "2e4bcc87a7c00051d4d51537827dcfb638dda93cb90939d3ca70b12e9aae220e",
+          "pose_sha256": "392ea86b270d52848525cd4ca26e4fccfd9df299c35ae2900f571a07be1fdf9d"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap278_offset94_v81_combined",
+      "stratum": "primary",
+      "identical_prefix_ticks": 147,
+      "before": {
+        "active_ticks": 139,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 147,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.0839797488,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "a96fe5f1430d774ed377faac2b1e08c5658991272e1b641b084093a7928dcea2",
+          "servo_sha256": "eb799e6cc82bbf03efd10c0cd4fd3ea91d6c31956002542b4810f4757d1ca26e",
+          "diag_sha256": "5ae8c2478c59253d0fe1b858ef2049df49776c71e9deeab24f90697c56178731",
+          "pose_sha256": "cc2478367397489de4279b2e0520cefa514d629ff9abe2e1d01b554a2b24390d"
+        }
+      },
+      "after": {
+        "active_ticks": 139,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": true,
+        "receiver_stop": false,
+        "ticks": 147,
+        "passed": false,
+        "fall": false,
+        "end_x_m": 0.0839797488,
+        "link": "local_stop",
+        "hashes": {
+          "csv_sha256": "a96fe5f1430d774ed377faac2b1e08c5658991272e1b641b084093a7928dcea2",
+          "servo_sha256": "eb799e6cc82bbf03efd10c0cd4fd3ea91d6c31956002542b4810f4757d1ca26e",
+          "diag_sha256": "5ae8c2478c59253d0fe1b858ef2049df49776c71e9deeab24f90697c56178731",
+          "pose_sha256": "cc2478367397489de4279b2e0520cefa514d629ff9abe2e1d01b554a2b24390d"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "gap278_offset94_v81_noise",
+      "stratum": "noise",
+      "identical_prefix_ticks": 3500,
+      "before": {
+        "active_ticks": 3495,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3500,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 5.940096033,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "ce50e920365b03fc79ad4e57fd0e19f91433bde1943b365bb12947add10ce20f",
+          "servo_sha256": "7b3735771dbcd3a1e67faf0f646a1264033af917d7258f485387ffa4a94f4444",
+          "diag_sha256": "6e2619276c63d4f0a4afee5d4d3dbb9298645112556ad4f3cef331cdffa2514a",
+          "pose_sha256": "e052a23ed3b2649fdbb52b6403969cab9fce9301319e8b4bfc6c4fb98e1f321b"
+        }
+      },
+      "after": {
+        "active_ticks": 3495,
+        "max_applied_us": 58000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3500,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 5.940096033,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "ce50e920365b03fc79ad4e57fd0e19f91433bde1943b365bb12947add10ce20f",
+          "servo_sha256": "7b3735771dbcd3a1e67faf0f646a1264033af917d7258f485387ffa4a94f4444",
+          "diag_sha256": "6e2619276c63d4f0a4afee5d4d3dbb9298645112556ad4f3cef331cdffa2514a",
+          "pose_sha256": "e052a23ed3b2649fdbb52b6403969cab9fce9301319e8b4bfc6c4fb98e1f321b"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "h6_x99_w32_v59_clean",
+      "stratum": "nongap",
+      "identical_prefix_ticks": 1733,
+      "before": {
+        "active_ticks": 1732,
+        "max_applied_us": 22000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 1733,
+        "passed": false,
+        "fall": true,
+        "end_x_m": 2.468513293,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "f52eeb358d747654e408d92328156ec8806afd152cc066300e36f6b6c5a096a5",
+          "servo_sha256": "5952d0d7c44678cde029ed5684d313e80074e958af5c1b91793f9ab4ae1ef9bf",
+          "diag_sha256": "af6efe7e5518b18d7e9ef93850d6f9d1382648a0e28e1c43038592d14ae253fc",
+          "pose_sha256": "596fbcfe33eb6941671264f757c2a8a5cf63eca8ce4514db6e68cb683f203949"
+        }
+      },
+      "after": {
+        "active_ticks": 1732,
+        "max_applied_us": 22000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 1733,
+        "passed": false,
+        "fall": true,
+        "end_x_m": 2.468513293,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "f52eeb358d747654e408d92328156ec8806afd152cc066300e36f6b6c5a096a5",
+          "servo_sha256": "5952d0d7c44678cde029ed5684d313e80074e958af5c1b91793f9ab4ae1ef9bf",
+          "diag_sha256": "af6efe7e5518b18d7e9ef93850d6f9d1382648a0e28e1c43038592d14ae253fc",
+          "pose_sha256": "596fbcfe33eb6941671264f757c2a8a5cf63eca8ce4514db6e68cb683f203949"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "h6_x99_w32_v59_combined",
+      "stratum": "nongap",
+      "identical_prefix_ticks": 3400,
+      "before": {
+        "active_ticks": 3395,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3400,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 4.038392232,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "c606ecb4b9d90f2cc1f5ba26a7eb03d19b40335a861eb63423e4d2d33c7b5aad",
+          "servo_sha256": "c621d386c056e7da4faf30cfd79ea185c5b7dec011e31c1c262153cb15683f49",
+          "diag_sha256": "0a4103e224dbdaae13c2d9f3419ef2f809d75870687d4e8858fa416277e06009",
+          "pose_sha256": "d64424e7667b6db3520021ac32fbfdcce806145055cb6f4f0e3f2bc4ec8aea98"
+        }
+      },
+      "after": {
+        "active_ticks": 3395,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3400,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 4.038392232,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "c606ecb4b9d90f2cc1f5ba26a7eb03d19b40335a861eb63423e4d2d33c7b5aad",
+          "servo_sha256": "c621d386c056e7da4faf30cfd79ea185c5b7dec011e31c1c262153cb15683f49",
+          "diag_sha256": "0a4103e224dbdaae13c2d9f3419ef2f809d75870687d4e8858fa416277e06009",
+          "pose_sha256": "d64424e7667b6db3520021ac32fbfdcce806145055cb6f4f0e3f2bc4ec8aea98"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "h6_x99_w32_v59_noise",
+      "stratum": "nongap",
+      "identical_prefix_ticks": 3400,
+      "before": {
+        "active_ticks": 3395,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3400,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 4.180052676,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "d175b28e6e40ff6e24f83beee4cffd18266319587617bde03f694d1c163fb634",
+          "servo_sha256": "80ee5ff09f63f4843981e4facb5a2c4089a0ef7e664c78decfe8188a3c24967f",
+          "diag_sha256": "46dcbd2340090742a9eac2a46bf723cd51554367561a9b8f9d4b6e5e67bf1846",
+          "pose_sha256": "0d0c416191eb7b9c79097552a120e716c02389497ba16eef61bb53826f0819ae"
+        }
+      },
+      "after": {
+        "active_ticks": 3395,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3400,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 4.180052676,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "d175b28e6e40ff6e24f83beee4cffd18266319587617bde03f694d1c163fb634",
+          "servo_sha256": "80ee5ff09f63f4843981e4facb5a2c4089a0ef7e664c78decfe8188a3c24967f",
+          "diag_sha256": "46dcbd2340090742a9eac2a46bf723cd51554367561a9b8f9d4b6e5e67bf1846",
+          "pose_sha256": "0d0c416191eb7b9c79097552a120e716c02389497ba16eef61bb53826f0819ae"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "flat_rebound_v73_clean",
+      "stratum": "nongap",
+      "identical_prefix_ticks": 3000,
+      "before": {
+        "active_ticks": 2999,
+        "max_applied_us": 20000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3000,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 4.325190401,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "7630190cc550633b08b426e3b5953bdcb9fe65d61cfbb84d32b8062b912797c1",
+          "servo_sha256": "540a533f3f9ac55c4ea21fe4633dd2d871d3ab9a6f38160390ea9bc1d2073458",
+          "diag_sha256": "49a46eb74afa6aba29bad39f5d4c46691aa08f87e27eeea5f472c41cbc632ad4",
+          "pose_sha256": "06872f29aba29b8896ab564f019cb55524367a609263839ed22e865541c06b5c"
+        }
+      },
+      "after": {
+        "active_ticks": 2999,
+        "max_applied_us": 20000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3000,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 4.325190401,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "7630190cc550633b08b426e3b5953bdcb9fe65d61cfbb84d32b8062b912797c1",
+          "servo_sha256": "540a533f3f9ac55c4ea21fe4633dd2d871d3ab9a6f38160390ea9bc1d2073458",
+          "diag_sha256": "49a46eb74afa6aba29bad39f5d4c46691aa08f87e27eeea5f472c41cbc632ad4",
+          "pose_sha256": "06872f29aba29b8896ab564f019cb55524367a609263839ed22e865541c06b5c"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "flat_rebound_v73_combined",
+      "stratum": "nongap",
+      "identical_prefix_ticks": 3000,
+      "before": {
+        "active_ticks": 2995,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3000,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 4.310874288,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "f00b9fd50f216998da733d22b9b0c162f81d483dbb0d184dff80094113a13866",
+          "servo_sha256": "840530a6b7f750e586ec33bca905308160b194da5109d4c3a9e9370e4a193428",
+          "diag_sha256": "cb97da17ca8c7ab2691648b25a9e23b1d8ba08b81194814b070734899adb961f",
+          "pose_sha256": "7e2ab98a7335a5ba6bb4d65017cdd4745b719ed9b98cb8f839dea3ebe4d9a86b"
+        }
+      },
+      "after": {
+        "active_ticks": 2995,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3000,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 4.310874288,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "f00b9fd50f216998da733d22b9b0c162f81d483dbb0d184dff80094113a13866",
+          "servo_sha256": "840530a6b7f750e586ec33bca905308160b194da5109d4c3a9e9370e4a193428",
+          "diag_sha256": "cb97da17ca8c7ab2691648b25a9e23b1d8ba08b81194814b070734899adb961f",
+          "pose_sha256": "7e2ab98a7335a5ba6bb4d65017cdd4745b719ed9b98cb8f839dea3ebe4d9a86b"
+        }
+      },
+      "shortened_ms": 0
+    },
+    {
+      "actor": "stress_s2",
+      "case": "flat_rebound_v73_noise",
+      "stratum": "nongap",
+      "identical_prefix_ticks": 3000,
+      "before": {
+        "active_ticks": 2995,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3000,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 4.285548714,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "3548ec2123368472fbb97b3fa58759f9044a205cc99b2c4bd1aa8ee3a8a91e91",
+          "servo_sha256": "1eaf13682a88a61c210ad20d502ac10b680656d6bd4c6c0d592902fdd4979343",
+          "diag_sha256": "5d9e6910de81a8957270ee526db70ad285c597b6161e8dcf1e126467798e1790",
+          "pose_sha256": "219ccd4504b8e68af8873eb4423260d4ceb5a838f96fbd340ef50f532ebbadd7"
+        }
+      },
+      "after": {
+        "active_ticks": 2995,
+        "max_applied_us": 36000,
+        "over_age_ticks": 0,
+        "first_over_age_tick": null,
+        "stop": false,
+        "receiver_stop": false,
+        "ticks": 3000,
+        "passed": true,
+        "fall": false,
+        "end_x_m": 4.285548714,
+        "link": "none",
+        "hashes": {
+          "csv_sha256": "3548ec2123368472fbb97b3fa58759f9044a205cc99b2c4bd1aa8ee3a8a91e91",
+          "servo_sha256": "1eaf13682a88a61c210ad20d502ac10b680656d6bd4c6c0d592902fdd4979343",
+          "diag_sha256": "5d9e6910de81a8957270ee526db70ad285c597b6161e8dcf1e126467798e1790",
+          "pose_sha256": "219ccd4504b8e68af8873eb4423260d4ceb5a838f96fbd340ef50f532ebbadd7"
+        }
+      },
+      "shortened_ms": 0
+    }
+  ],
+  "scope": "Post-hoc Rebound stress only. Change --source-timeout-ms from 120 to 58. Strict > timeout on 2 ms ticks enforces source age <60 ms for nonzero active policy commands at the simulated receiver. Idle and damping are excluded. The original source stamps, delay schedules, actions and physics must match before the first violation. Stops censor later behavior. A fall replaced by a stop is not a recovery."
+}

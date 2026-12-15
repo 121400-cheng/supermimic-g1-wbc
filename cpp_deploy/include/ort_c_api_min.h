@@ -1,6 +1,6 @@
 #pragma once
 
-// Minimal, ABI-exact ONNX Runtime C API v1 header subset (immutable since ORT v1.0).
+// Minimal ONNX Runtime C API prefix through ReleaseModelMetadata.
 // If the full system <onnxruntime_c_api.h> is available in the include path, use it directly.
 #if __has_include(<onnxruntime_c_api.h>)
 #include <onnxruntime_c_api.h>
@@ -83,7 +83,8 @@ typedef OrtStatus* OrtStatusPtr;
 typedef void (*OrtLoggingFunction)(void* param, OrtLoggingLevel severity, const char* category,
                                    const char* logid, const char* code_location, const char* message);
 
-// Exact v1 OrtApi function-pointer table layout (indices 0..99 are ABI-frozen across all ORT 1.x).
+// Slots 0..118 follow the OrtApi table in Microsoft ONNX Runtime v1.17.0.
+// https://github.com/microsoft/onnxruntime/blob/v1.17.0/include/onnxruntime/core/session/onnxruntime_c_api.h
 struct OrtApi {
   OrtStatus* (*CreateStatus)(OrtErrorCode code, const char* msg);                                         // 0
   OrtErrorCode (*GetErrorCode)(const OrtStatus* status);                                                  // 1
@@ -203,6 +204,25 @@ struct OrtApi {
   void (*ReleaseTypeInfo)(OrtTypeInfo* input);                                                            // 98
   void (*ReleaseTensorTypeAndShapeInfo)(OrtTensorTypeAndShapeInfo* input);                                // 99
   void (*ReleaseSessionOptions)(OrtSessionOptions* input);                                                // 100
+  void (*ReleaseCustomOpDomain)(OrtCustomOpDomain*);                                                     // 101
+  OrtStatusPtr (*GetDenotationFromTypeInfo)(const OrtTypeInfo*, const char**, size_t*);                 // 102
+  OrtStatusPtr (*CastTypeInfoToMapTypeInfo)(const OrtTypeInfo*, const OrtMapTypeInfo**);                // 103
+  OrtStatusPtr (*CastTypeInfoToSequenceTypeInfo)(const OrtTypeInfo*, const OrtSequenceTypeInfo**);      // 104
+  OrtStatusPtr (*GetMapKeyType)(const OrtMapTypeInfo*, ONNXTensorElementDataType*);                      // 105
+  OrtStatusPtr (*GetMapValueType)(const OrtMapTypeInfo*, OrtTypeInfo**);                                 // 106
+  OrtStatusPtr (*GetSequenceElementType)(const OrtSequenceTypeInfo*, OrtTypeInfo**);                     // 107
+  void (*ReleaseMapTypeInfo)(OrtMapTypeInfo*);                                                          // 108
+  void (*ReleaseSequenceTypeInfo)(OrtSequenceTypeInfo*);                                                // 109
+  OrtStatusPtr (*SessionEndProfiling)(OrtSession*, OrtAllocator*, char**);                              // 110
+  OrtStatusPtr (*SessionGetModelMetadata)(const OrtSession*, OrtModelMetadata**);                        // 111
+  OrtStatusPtr (*ModelMetadataGetProducerName)(const OrtModelMetadata*, OrtAllocator*, char**);           // 112
+  OrtStatusPtr (*ModelMetadataGetGraphName)(const OrtModelMetadata*, OrtAllocator*, char**);              // 113
+  OrtStatusPtr (*ModelMetadataGetDomain)(const OrtModelMetadata*, OrtAllocator*, char**);                 // 114
+  OrtStatusPtr (*ModelMetadataGetDescription)(const OrtModelMetadata*, OrtAllocator*, char**);            // 115
+  OrtStatusPtr (*ModelMetadataLookupCustomMetadataMap)(const OrtModelMetadata*, OrtAllocator*,
+                                                        const char*, char**);                           // 116
+  OrtStatusPtr (*ModelMetadataGetVersion)(const OrtModelMetadata*, int64_t*);                           // 117
+  void (*ReleaseModelMetadata)(OrtModelMetadata*);                                                      // 118
 };
 
 struct OrtApiBase {

@@ -1,0 +1,382 @@
+{
+  "schema": 1,
+  "protocol": {
+    "source": "Archived Step default_s1/s2 combined regression. Fresh scans from 20 ms, per-episode reset.",
+    "timing": "Warm Python CPU ORT session.run only, batch one. AB/BA inverted on pass two. Unpaced host replay excludes filters, transport, simulation and control. No device deadlines.",
+    "numpy_reference": "Separate NumPy filter_history call on the latest one to five scans. Once per frame. Not the deployed C++ front end. Do not add to model percentiles.",
+    "contention": "Host mode has no injected work. Shared CPU adds one SHA-256 process on the same logical CPU. Other host loads and VM scheduling are uncontrolled.",
+    "bypass": "Every twelfth stored frame with valid edges in that subsample is retested with (-9,-9). This verifies output fallback to Base without implying skipped computation.",
+    "fallback": "Offline sensitivity only. A late output is discarded. Start each episode/pass on Horizon. After an overrun use Lead starting next tick until 50 consecutive on-time calls. Paired recorded times omit backlog, switching costs and closed-loop feedback.",
+    "recovery_calls": 50,
+    "warmup_per_model": 128,
+    "passes": 2,
+    "budget_ms": 20,
+    "percentiles": "nearest rank",
+    "cpu_affinity": 15,
+    "provider": "CPUExecutionProvider",
+    "threads": 1,
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "python": "3.13.18",
+    "ort": "1.32.0",
+    "numpy": "2.4.2"
+  },
+  "source_sha256": "da34c2939301900e64b423c7a678c8840f30de4395e889ca52e6a87deb828853",
+  "index_sha256": "53f76e54f912425a39a8039b27e175c282f2a5e3e3587955b4a98dabbda34cd2",
+  "lead_summary_sha256": "5213300a9a977ffda2436481075e44451614cae3a0f0186960dcaf2fd8105f32",
+  "model_sha256": {
+    "base_s1": "54b3777df980fb0f2c7c3b378f673cfbd63e2fb6092a0c07a5a82de246888968",
+    "lead_s1": "d45baa41515482b9ad512fa1aff60ff7761663a23c47238e713287b4a13d84f2",
+    "horizon_s1": "f01a07f7efa9083f07e01affb3205067195531422da8bb3405defc38b6bd3363",
+    "base_s2": "b4760b457bfba078f314a79a28a5f42d7133987cae436b320bb7624f00f7bc6d",
+    "lead_s2": "3c9dba9b1db3b87841628915761ec143c30c1091f032662333f24a45ce26fad1",
+    "horizon_s2": "ee11c983e98328867af628b9d190d8b6516785cef986e0d7dc535c2cc8c772ac"
+  },
+  "raw_sha256": "4d2fa911ef5ebd234147a88dba3de15823edce6084ac10f484f98f1cb084f687",
+  "bypass": {
+    "s1": {
+      "tested_per_model": 101,
+      "active_before_bypass": {
+        "lead": 35,
+        "horizon": 15
+      },
+      "exact_base": true
+    },
+    "s2": {
+      "tested_per_model": 102,
+      "active_before_bypass": {
+        "lead": 32,
+        "horizon": 20
+      },
+      "exact_base": true
+    }
+  },
+  "modes": {
+    "host": {
+      "pooled": {
+        "lead": {
+          "n": 13782,
+          "mean_ms": 6.100697225293862,
+          "max_ms": 28.293308,
+          "p50_ms": 3.749233,
+          "p95_ms": 13.780606,
+          "p99_ms": 14.676389,
+          "over_20ms": 1,
+          "over_20ms_fraction": 7.255840951966333e-05
+        },
+        "horizon": {
+          "n": 13782,
+          "mean_ms": 7.1728079224350605,
+          "max_ms": 31.039473,
+          "p50_ms": 4.597859,
+          "p95_ms": 14.504229,
+          "p99_ms": 15.306063,
+          "over_20ms": 1,
+          "over_20ms_fraction": 7.255840951966333e-05
+        },
+        "paired_horizon_minus_lead": {
+          "n": 13782,
+          "mean_ms": 1.0721106971411987,
+          "max_ms": 18.11781,
+          "p50_ms": 0.675325,
+          "p95_ms": 10.841481,
+          "p99_ms": 11.768641
+        },
+        "numpy_reference": {
+          "n": 6891,
+          "mean_ms": 0.2376173223044551,
+          "max_ms": 11.98346,
+          "p50_ms": 0.117,
+          "p95_ms": 0.308369,
+          "p99_ms": 3.7283,
+          "over_20ms": 0,
+          "over_20ms_fraction": 0.0
+        },
+        "offline_fallback": {
+          "lead_calls": 50,
+          "horizon_overruns": 1,
+          "recovery_completed": 1,
+          "n": 13782,
+          "mean_ms": 7.169880794949935,
+          "max_ms": 31.039473,
+          "p50_ms": 4.594899,
+          "p95_ms": 14.504229,
+          "p99_ms": 15.306063,
+          "over_20ms": 1,
+          "over_20ms_fraction": 7.255840951966333e-05
+        }
+      },
+      "by_seed": {
+        "s1": {
+          "lead": {
+            "n": 6902,
+            "mean_ms": 6.34113130020284,
+            "max_ms": 28.293308,
+            "p50_ms": 3.884357,
+            "p95_ms": 13.91616,
+            "p99_ms": 14.826228,
+            "over_20ms": 1,
+            "over_20ms_fraction": 0.0001448855404230658
+          },
+          "horizon": {
+            "n": 6902,
+            "mean_ms": 7.377735831932773,
+            "max_ms": 16.541589,
+            "p50_ms": 4.715295,
+            "p95_ms": 14.59382,
+            "p99_ms": 15.3644,
+            "over_20ms": 0,
+            "over_20ms_fraction": 0.0
+          },
+          "paired_horizon_minus_lead": {
+            "n": 6902,
+            "mean_ms": 1.0366045317299333,
+            "max_ms": 12.76266,
+            "p50_ms": 0.657706,
+            "p95_ms": 10.879164,
+            "p99_ms": 11.781683
+          },
+          "numpy_reference": {
+            "n": 3451,
+            "mean_ms": 0.25176201361924083,
+            "max_ms": 11.98346,
+            "p50_ms": 0.115837,
+            "p95_ms": 0.322496,
+            "p99_ms": 5.626228,
+            "over_20ms": 0,
+            "over_20ms_fraction": 0.0
+          },
+          "offline_fallback": {
+            "lead_calls": 0,
+            "horizon_overruns": 0,
+            "recovery_completed": 0,
+            "n": 6902,
+            "mean_ms": 7.377735831932773,
+            "max_ms": 16.541589,
+            "p50_ms": 4.715295,
+            "p95_ms": 14.59382,
+            "p99_ms": 15.3644,
+            "over_20ms": 0,
+            "over_20ms_fraction": 0.0
+          }
+        },
+        "s2": {
+          "lead": {
+            "n": 6880,
+            "mean_ms": 5.8594943204941865,
+            "max_ms": 16.089733,
+            "p50_ms": 3.639869,
+            "p95_ms": 13.640761,
+            "p99_ms": 14.43511,
+            "over_20ms": 0,
+            "over_20ms_fraction": 0.0
+          },
+          "horizon": {
+            "n": 6880,
+            "mean_ms": 6.967224720203488,
+            "max_ms": 31.039473,
+            "p50_ms": 4.469214,
+            "p95_ms": 14.405695,
+            "p99_ms": 15.264915,
+            "over_20ms": 1,
+            "over_20ms_fraction": 0.00014534883720930232
+          },
+          "paired_horizon_minus_lead": {
+            "n": 6880,
+            "mean_ms": 1.1077303997093022,
+            "max_ms": 18.11781,
+            "p50_ms": 0.685634,
+            "p95_ms": 10.797031,
+            "p99_ms": 11.733033
+          },
+          "numpy_reference": {
+            "n": 3440,
+            "mean_ms": 0.223427400872093,
+            "max_ms": 11.479892,
+            "p50_ms": 0.118062,
+            "p95_ms": 0.295374,
+            "p99_ms": 1.882518,
+            "over_20ms": 0,
+            "over_20ms_fraction": 0.0
+          },
+          "offline_fallback": {
+            "lead_calls": 50,
+            "horizon_overruns": 1,
+            "recovery_completed": 1,
+            "n": 6880,
+            "mean_ms": 6.961361105232558,
+            "max_ms": 31.039473,
+            "p50_ms": 4.458649,
+            "p95_ms": 14.4001,
+            "p99_ms": 15.264915,
+            "over_20ms": 1,
+            "over_20ms_fraction": 0.00014534883720930232
+          }
+        }
+      }
+    },
+    "shared_cpu": {
+      "pooled": {
+        "lead": {
+          "n": 13782,
+          "mean_ms": 12.459676024307067,
+          "max_ms": 71.100694,
+          "p50_ms": 7.992265,
+          "p95_ms": 30.26112,
+          "p99_ms": 41.051964,
+          "over_20ms": 3276,
+          "over_20ms_fraction": 0.23770134958641706
+        },
+        "horizon": {
+          "n": 13782,
+          "mean_ms": 14.6856505319257,
+          "max_ms": 81.926205,
+          "p50_ms": 10.267084,
+          "p95_ms": 31.73492,
+          "p99_ms": 44.99325,
+          "over_20ms": 3976,
+          "over_20ms_fraction": 0.2884922362501814
+        },
+        "paired_horizon_minus_lead": {
+          "n": 13782,
+          "mean_ms": 2.2259745076186332,
+          "max_ms": 68.244349,
+          "p50_ms": 1.036391,
+          "p95_ms": 27.147974,
+          "p99_ms": 40.453701
+        },
+        "numpy_reference": {
+          "n": 6891,
+          "mean_ms": 0.5625655739370193,
+          "max_ms": 41.611715,
+          "p50_ms": 0.124503,
+          "p95_ms": 0.478331,
+          "p99_ms": 18.770052,
+          "over_20ms": 63,
+          "over_20ms_fraction": 0.00914235959947758
+        },
+        "offline_fallback": {
+          "lead_calls": 13578,
+          "horizon_overruns": 52,
+          "recovery_completed": 0,
+          "n": 13782,
+          "mean_ms": 12.512592251560006,
+          "max_ms": 71.100694,
+          "p50_ms": 8.014152,
+          "p95_ms": 30.270024,
+          "p99_ms": 41.051964,
+          "over_20ms": 3294,
+          "over_20ms_fraction": 0.239007400957771
+        }
+      },
+      "by_seed": {
+        "s1": {
+          "lead": {
+            "n": 6902,
+            "mean_ms": 12.515446940886699,
+            "max_ms": 65.851051,
+            "p50_ms": 8.081267,
+            "p95_ms": 30.318079,
+            "p99_ms": 42.31887,
+            "over_20ms": 1630,
+            "over_20ms_fraction": 0.2361634308895972
+          },
+          "horizon": {
+            "n": 6902,
+            "mean_ms": 14.878796152419588,
+            "max_ms": 81.926205,
+            "p50_ms": 11.240716,
+            "p95_ms": 31.918564,
+            "p99_ms": 44.419514,
+            "over_20ms": 2026,
+            "over_20ms_fraction": 0.2935381048971313
+          },
+          "paired_horizon_minus_lead": {
+            "n": 6902,
+            "mean_ms": 2.363349211532889,
+            "max_ms": 66.940324,
+            "p50_ms": 1.033677,
+            "p95_ms": 27.109934,
+            "p99_ms": 38.904087
+          },
+          "numpy_reference": {
+            "n": 3451,
+            "mean_ms": 0.5834234169805853,
+            "max_ms": 41.611715,
+            "p50_ms": 0.126634,
+            "p95_ms": 0.552288,
+            "p99_ms": 19.077136,
+            "over_20ms": 31,
+            "over_20ms_fraction": 0.008982903506230079
+          },
+          "offline_fallback": {
+            "lead_calls": 6796,
+            "horizon_overruns": 26,
+            "recovery_completed": 0,
+            "n": 6902,
+            "mean_ms": 12.583855206606781,
+            "max_ms": 65.851051,
+            "p50_ms": 8.102253,
+            "p95_ms": 30.338324,
+            "p99_ms": 42.540054,
+            "over_20ms": 1640,
+            "over_20ms_fraction": 0.23761228629382788
+          }
+        },
+        "s2": {
+          "lead": {
+            "n": 6880,
+            "mean_ms": 12.403726770494185,
+            "max_ms": 71.100694,
+            "p50_ms": 7.894204,
+            "p95_ms": 30.205669,
+            "p99_ms": 38.899252,
+            "over_20ms": 1646,
+            "over_20ms_fraction": 0.23924418604651163
+          },
+          "horizon": {
+            "n": 6880,
+            "mean_ms": 14.491887294622094,
+            "max_ms": 75.965105,
+            "p50_ms": 9.606412,
+            "p95_ms": 31.617962,
+            "p99_ms": 45.242378,
+            "over_20ms": 1950,
+            "over_20ms_fraction": 0.28343023255813954
+          },
+          "paired_horizon_minus_lead": {
+            "n": 6880,
+            "mean_ms": 2.088160524127907,
+            "max_ms": 68.244349,
+            "p50_ms": 1.039998,
+            "p95_ms": 27.181151,
+            "p99_ms": 41.172986
+          },
+          "numpy_reference": {
+            "n": 3440,
+            "mean_ms": 0.5416410343023256,
+            "max_ms": 37.843824,
+            "p50_ms": 0.122701,
+            "p95_ms": 0.425273,
+            "p99_ms": 18.255454,
+            "over_20ms": 32,
+            "over_20ms_fraction": 0.009302325581395349
+          },
+          "offline_fallback": {
+            "lead_calls": 6782,
+            "horizon_overruns": 26,
+            "recovery_completed": 0,
+            "n": 6880,
+            "mean_ms": 12.441101420784884,
+            "max_ms": 71.100694,
+            "p50_ms": 7.913741,
+            "p95_ms": 30.200819,
+            "p99_ms": 38.805494,
+            "over_20ms": 1654,
+            "over_20ms_fraction": 0.24040697674418604
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "scope": "simulation_only",
+  "checks": {
+    "nongap_inactive": true,
+    "correction_bounded": true,
+    "action_match": true,
+    "regression_fusion_vs_base_identical_nongap": true,
+    "regression_fusion_vs_step_identical_nongap": true,
+    "primary_fusion_vs_base_identical_nongap": true,
+    "primary_fusion_vs_step_identical_nongap": true,
+    "noise_fusion_vs_base_identical_nongap": true,
+    "noise_fusion_vs_step_identical_nongap": true
+  },
+  "performance": {
+    "regression_fusion_vs_base": {
+      "pass_not_lower": true,
+      "falls_not_higher": true,
+      "clean_gain": false
+    },
+    "regression_fusion_vs_step": {
+      "pass_not_lower": true,
+      "falls_not_higher": false,
+      "clean_gain": true
+    },
+    "primary_fusion_vs_base": {
+      "pass_not_lower": true,
+      "falls_not_higher": false,
+      "clean_gain": true
+    },
+    "primary_fusion_vs_step": {
+      "pass_not_lower": true,
+      "falls_not_higher": false,
+      "clean_gain": true
+    },
+    "noise_fusion_vs_base": {
+      "pass_not_lower": true,
+      "falls_not_higher": true,
+      "clean_gain": true
+    },
+    "noise_fusion_vs_step": {
+      "pass_not_lower": true,
+      "falls_not_higher": true,
+      "clean_gain": true
+    }
+  },
+  "meets_screen": false,
+  "recommendation": "retain_reference",
+  "promote": false,
+  "summary_sha256": "a4ffeb0a40126b340261d944d3b42a917b324ece0d476c5d8addc287a4574796",
+  "sha256": {
+    "scores.csv": "18df432550fdf32a59e380c2edfa5ba3194dbe2b630bb5b382af462240131974",
+    "summary.json": "80aec4b909056f266389ec49be36bd98abc4579ebb82a88c6e53e49183a2d7fa",
+    "replay.json": "f8fe93f9330907c33a9a17df1ea06e11539817322d6e8b0264b93ccdafb881e9",
+    "targets.csv": "de7876e108b7959333376972f7b46f85f7e18d556179fe9fcc20066891045bb9",
+    "packet.json": "d872588505ccc4756aae0b844345f2b017f7f5489c9d0083e9113a05b7060122"
+  }
+}

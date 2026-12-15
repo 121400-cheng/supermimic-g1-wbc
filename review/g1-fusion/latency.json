@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "protocol": {
+    "scope": "Warm Python ORT session.run wall time including dispatch and output allocation. Excludes scan filtering, input construction, simulation, transport and actuation. Unpaced host replay, no end-to-end or hardware deadline claim.",
+    "source": "Step dataset, default_s1/s2 regression combined, every stored frame from 20 ms, fresh 50 Hz scans, filter reset per episode.",
+    "order": "Alternating AB/BA, inverted second pass on each frame",
+    "passes": 2,
+    "percentiles": "nearest rank",
+    "budget_ms": 20,
+    "warmup_per_model": 128,
+    "clock": "perf_counter_ns",
+    "provider": "CPUExecutionProvider",
+    "threads": 1,
+    "batch": 1,
+    "python": "3.13.18",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "ort": "1.32.0",
+    "numpy": "2.4.2",
+    "fusion_contract": "step-edge-v1"
+  },
+  "model_sha256": {
+    "step_s1": "d3e96ad123a5d1a556e6639d5211ccd513f0b0d6edb83869888eb191571392db",
+    "fusion_s1": "faba72204c91e658770483ebe48cab387c5e6df6d7afb5b0a89b8d39c90eda3f",
+    "step_s2": "7599c963bb647bd08a1512ee97630889dda1c64f28331e76b00844f7eaaa63ec",
+    "fusion_s2": "940e774cffacbbed2752650e822a605b67d1f75b6558d295ecb9412551fc04d2"
+  },
+  "index_sha256": "53f76e54f912425a39a8039b27e175c282f2a5e3e3587955b4a98dabbda34cd2",
+  "eval_sha256": "a4ffeb0a40126b340261d944d3b42a917b324ece0d476c5d8addc287a4574796",
+  "raw_sha256": "0d186a52a550e67c10bbdeb1d6b74a399cda7ffef4e5bc4eeed55795f4d63451",
+  "by_seed": {
+    "s1": {
+      "frames": 3451,
+      "frames_with_edges": 1252,
+      "step": {
+        "p50_ms": 1.297059,
+        "p95_ms": 1.792978,
+        "p99_ms": 2.168523,
+        "max_ms": 12.06703,
+        "n": 6902,
+        "mean_ms": 1.3691467715155028,
+        "over_20ms": 0,
+        "over_20ms_fraction": 0.0
+      },
+      "fusion": {
+        "p50_ms": 1.289331,
+        "p95_ms": 1.807637,
+        "p99_ms": 2.166438,
+        "max_ms": 11.095395,
+        "n": 6902,
+        "mean_ms": 1.361446282816575,
+        "over_20ms": 0,
+        "over_20ms_fraction": 0.0
+      },
+      "paired_fusion_minus_step": {
+        "p50_ms": -0.006445,
+        "p95_ms": 0.367029,
+        "p99_ms": 0.654916,
+        "max_ms": 9.24059,
+        "n": 6902,
+        "mean_ms": -0.007700488698927846
+      }
+    },
+    "s2": {
+      "frames": 3440,
+      "frames_with_edges": 1217,
+      "step": {
+        "p50_ms": 1.290321,
+        "p95_ms": 1.80617,
+        "p99_ms": 2.345571,
+        "max_ms": 4.417989,
+        "n": 6880,
+        "mean_ms": 1.3643305981104652,
+        "over_20ms": 0,
+        "over_20ms_fraction": 0.0
+      },
+      "fusion": {
+        "p50_ms": 1.276575,
+        "p95_ms": 1.799719,
+        "p99_ms": 2.289014,
+        "max_ms": 4.328962,
+        "n": 6880,
+        "mean_ms": 1.3487073703488373,
+        "over_20ms": 0,
+        "over_20ms_fraction": 0.0
+      },
+      "paired_fusion_minus_step": {
+        "p50_ms": -0.01628,
+        "p95_ms": 0.360042,
+        "p99_ms": 0.660522,
+        "max_ms": 1.778026,
+        "n": 6880,
+        "mean_ms": -0.015623227761627907
+      }
+    }
+  },
+  "pooled": {
+    "step": {
+      "p50_ms": 1.293077,
+      "p95_ms": 1.798268,
+      "p99_ms": 2.220125,
+      "max_ms": 12.06703,
+      "n": 13782,
+      "mean_ms": 1.3667425288056885,
+      "over_20ms": 0,
+      "over_20ms_fraction": 0.0
+    },
+    "fusion": {
+      "p50_ms": 1.283313,
+      "p95_ms": 1.804023,
+      "p99_ms": 2.226133,
+      "max_ms": 11.095395,
+      "n": 13782,
+      "mean_ms": 1.3550869940502104,
+      "over_20ms": 0,
+      "over_20ms_fraction": 0.0
+    },
+    "paired_fusion_minus_step": {
+      "p50_ms": -0.011242,
+      "p95_ms": 0.363602,
+      "p99_ms": 0.65716,
+      "max_ms": 9.24059,
+      "n": 13782,
+      "mean_ms": -0.01165553475547816
+    }
+  }
+}

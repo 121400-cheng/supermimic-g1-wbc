@@ -1,0 +1,4594 @@
+{
+  "audit": {
+    "actors": [
+      "fusion_s1",
+      "step_s1",
+      "base_s1",
+      "fusion_s2",
+      "step_s2",
+      "base_s2"
+    ],
+    "episodes": 240,
+    "ticks": 650832,
+    "regression_matches": 64,
+    "native_regenerated": true,
+    "summary_sha256": "a4ffeb0a40126b340261d944d3b42a917b324ece0d476c5d8addc287a4574796",
+    "matrix_sha256": "495605a2d1ccb35d809270615b6af7322502b688ab37ad9e023139077eca09f9"
+  },
+  "stats": {
+    "gap_regression": {
+      "n": 20,
+      "groups": {
+        "base": {
+          "passed": 9,
+          "fall": 10,
+          "stop": 0,
+          "drop": 5,
+          "clean_pass": 6,
+          "wall": 14,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 2,
+              "fall": 8,
+              "stop": 0,
+              "drop": 4,
+              "clean_pass": 1,
+              "wall": 9,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 7,
+              "fall": 2,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 5,
+              "wall": 5,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 0
+        },
+        "step": {
+          "passed": 11,
+          "fall": 7,
+          "stop": 0,
+          "drop": 3,
+          "clean_pass": 2,
+          "wall": 18,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 5,
+              "fall": 5,
+              "stop": 0,
+              "drop": 2,
+              "clean_pass": 1,
+              "wall": 9,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 6,
+              "fall": 2,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 1,
+              "wall": 9,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 22
+        },
+        "fusion": {
+          "passed": 11,
+          "fall": 9,
+          "stop": 0,
+          "drop": 3,
+          "clean_pass": 2,
+          "wall": 18,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 4,
+              "fall": 6,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 1,
+              "wall": 9,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 7,
+              "fall": 3,
+              "stop": 0,
+              "drop": 2,
+              "clean_pass": 1,
+              "wall": 9,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 24
+        }
+      },
+      "paired": {
+        "fusion_vs_base": {
+          "passed": {
+            "gained": 4,
+            "lost": 2,
+            "net": 2,
+            "by_seed": {
+              "s1": 2,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": 2,
+              "gap212_offset148": -1,
+              "gap237_offset-9": 1,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              3
+            ]
+          },
+          "fall": {
+            "gained": 2,
+            "lost": 3,
+            "net": -1,
+            "by_seed": {
+              "s1": -2,
+              "s2": 1
+            },
+            "by_course": {
+              "gap193_offset-92": -2,
+              "gap212_offset148": 1,
+              "gap237_offset-9": -1,
+              "gap257_offset63": 1,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              -2,
+              1
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 2,
+            "lost": 4,
+            "net": -2,
+            "by_seed": {
+              "s1": -3,
+              "s2": 1
+            },
+            "by_course": {
+              "gap193_offset-92": -1,
+              "gap212_offset148": 1,
+              "gap237_offset-9": -1,
+              "gap257_offset63": -1,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              -3,
+              -1
+            ]
+          },
+          "clean_pass": {
+            "gained": 0,
+            "lost": 4,
+            "net": -4,
+            "by_seed": {
+              "s1": 0,
+              "s2": -4
+            },
+            "by_course": {
+              "gap193_offset-92": -2,
+              "gap212_offset148": -2,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              -4,
+              -2
+            ]
+          },
+          "wall": {
+            "gained": 4,
+            "lost": 0,
+            "net": 4,
+            "by_seed": {
+              "s1": 0,
+              "s2": 4
+            },
+            "by_course": {
+              "gap193_offset-92": 2,
+              "gap212_offset148": 2,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              2,
+              4
+            ]
+          },
+          "pit": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 0,
+          "both_passed": {
+            "n": 7,
+            "shorter": 1,
+            "longer": 4,
+            "median_wall_delta_ms": 6
+          }
+        },
+        "fusion_vs_step": {
+          "passed": {
+            "gained": 3,
+            "lost": 3,
+            "net": 0,
+            "by_seed": {
+              "s1": -1,
+              "s2": 1
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": -1,
+              "gap237_offset-9": 2,
+              "gap257_offset63": 1,
+              "gap283_offset-163": -2
+            },
+            "omit_one_course_net": [
+              -2,
+              2
+            ]
+          },
+          "fall": {
+            "gained": 3,
+            "lost": 1,
+            "net": 2,
+            "by_seed": {
+              "s1": 1,
+              "s2": 1
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 1,
+              "gap237_offset-9": -1,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 2
+            },
+            "omit_one_course_net": [
+              0,
+              3
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 2,
+            "lost": 2,
+            "net": 0,
+            "by_seed": {
+              "s1": -1,
+              "s2": 1
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 1,
+              "gap237_offset-9": 0,
+              "gap257_offset63": -2,
+              "gap283_offset-163": 1
+            },
+            "omit_one_course_net": [
+              -1,
+              2
+            ]
+          },
+          "clean_pass": {
+            "gained": 1,
+            "lost": 1,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": -1,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 1,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              1
+            ]
+          },
+          "wall": {
+            "gained": 1,
+            "lost": 1,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": 1,
+              "gap212_offset148": 0,
+              "gap237_offset-9": -1,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              1
+            ]
+          },
+          "pit": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 0,
+          "both_passed": {
+            "n": 8,
+            "shorter": 4,
+            "longer": 3,
+            "median_wall_delta_ms": -3.0
+          }
+        }
+      }
+    },
+    "stairs_regression": {
+      "n": 8,
+      "groups": {
+        "base": {
+          "passed": 5,
+          "fall": 3,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 3,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 2,
+              "fall": 2,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "step": {
+          "passed": 5,
+          "fall": 3,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 3,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 2,
+              "fall": 2,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "fusion": {
+          "passed": 5,
+          "fall": 3,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 3,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 2,
+              "fall": 2,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        }
+      },
+      "paired": {
+        "fusion_vs_base": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x114_w35": 0,
+              "h8_x114_w35": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x114_w35": 0,
+              "h8_x114_w35": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x114_w35": 0,
+              "h8_x114_w35": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x114_w35": 0,
+              "h8_x114_w35": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 8
+        },
+        "fusion_vs_step": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x114_w35": 0,
+              "h8_x114_w35": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x114_w35": 0,
+              "h8_x114_w35": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x114_w35": 0,
+              "h8_x114_w35": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x114_w35": 0,
+              "h8_x114_w35": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 8
+        }
+      }
+    },
+    "flat_regression": {
+      "n": 4,
+      "groups": {
+        "base": {
+          "passed": 4,
+          "fall": 0,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 2,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 2,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "step": {
+          "passed": 4,
+          "fall": 0,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 2,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 2,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "fusion": {
+          "passed": 4,
+          "fall": 0,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 2,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 2,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        }
+      },
+      "paired": {
+        "fusion_vs_base": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_step": 0
+            },
+            "omit_one_course_net": null
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_step": 0
+            },
+            "omit_one_course_net": null
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_step": 0
+            },
+            "omit_one_course_net": null
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_step": 0
+            },
+            "omit_one_course_net": null
+          },
+          "identical": 4
+        },
+        "fusion_vs_step": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_step": 0
+            },
+            "omit_one_course_net": null
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_step": 0
+            },
+            "omit_one_course_net": null
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_step": 0
+            },
+            "omit_one_course_net": null
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_step": 0
+            },
+            "omit_one_course_net": null
+          },
+          "identical": 4
+        }
+      }
+    },
+    "nongap_regression": {
+      "n": 12,
+      "groups": {
+        "base": {
+          "passed": 9,
+          "fall": 3,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 5,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 4,
+              "fall": 2,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "step": {
+          "passed": 9,
+          "fall": 3,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 5,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 4,
+              "fall": 2,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "fusion": {
+          "passed": 9,
+          "fall": 3,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 5,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 4,
+              "fall": 2,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        }
+      },
+      "paired": {
+        "fusion_vs_base": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_step": 0,
+              "h5_x114_w35": 0,
+              "h8_x114_w35": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_step": 0,
+              "h5_x114_w35": 0,
+              "h8_x114_w35": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_step": 0,
+              "h5_x114_w35": 0,
+              "h8_x114_w35": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_step": 0,
+              "h5_x114_w35": 0,
+              "h8_x114_w35": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 12
+        },
+        "fusion_vs_step": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_step": 0,
+              "h5_x114_w35": 0,
+              "h8_x114_w35": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_step": 0,
+              "h5_x114_w35": 0,
+              "h8_x114_w35": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_step": 0,
+              "h5_x114_w35": 0,
+              "h8_x114_w35": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_step": 0,
+              "h5_x114_w35": 0,
+              "h8_x114_w35": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 12
+        }
+      }
+    },
+    "gap_regression_clean": {
+      "n": 10,
+      "groups": {
+        "base": {
+          "passed": 5,
+          "fall": 5,
+          "stop": 0,
+          "drop": 4,
+          "clean_pass": 4,
+          "wall": 6,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 1,
+              "fall": 4,
+              "stop": 0,
+              "drop": 3,
+              "clean_pass": 1,
+              "wall": 4,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 4,
+              "fall": 1,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 3,
+              "wall": 2,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 0
+        },
+        "step": {
+          "passed": 6,
+          "fall": 4,
+          "stop": 0,
+          "drop": 1,
+          "clean_pass": 1,
+          "wall": 9,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 2,
+              "fall": 3,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 1,
+              "wall": 4,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 4,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 40.0
+        },
+        "fusion": {
+          "passed": 6,
+          "fall": 4,
+          "stop": 0,
+          "drop": 1,
+          "clean_pass": 2,
+          "wall": 8,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 3,
+              "fall": 2,
+              "stop": 0,
+              "drop": 0,
+              "clean_pass": 1,
+              "wall": 4,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 3,
+              "fall": 2,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 1,
+              "wall": 4,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 21.0
+        }
+      },
+      "paired": {
+        "fusion_vs_base": {
+          "passed": {
+            "gained": 2,
+            "lost": 1,
+            "net": 1,
+            "by_seed": {
+              "s1": 2,
+              "s2": -1
+            },
+            "by_course": {
+              "gap193_offset-92": 1,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 1,
+              "gap257_offset63": -1,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              2
+            ]
+          },
+          "fall": {
+            "gained": 1,
+            "lost": 2,
+            "net": -1,
+            "by_seed": {
+              "s1": -2,
+              "s2": 1
+            },
+            "by_course": {
+              "gap193_offset-92": -1,
+              "gap212_offset148": 0,
+              "gap237_offset-9": -1,
+              "gap257_offset63": 1,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              -2,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 3,
+            "net": -3,
+            "by_seed": {
+              "s1": -3,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": -1,
+              "gap212_offset148": 0,
+              "gap237_offset-9": -1,
+              "gap257_offset63": -1,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              -3,
+              -2
+            ]
+          },
+          "clean_pass": {
+            "gained": 0,
+            "lost": 2,
+            "net": -2,
+            "by_seed": {
+              "s1": 0,
+              "s2": -2
+            },
+            "by_course": {
+              "gap193_offset-92": -1,
+              "gap212_offset148": -1,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              -2,
+              -1
+            ]
+          },
+          "wall": {
+            "gained": 2,
+            "lost": 0,
+            "net": 2,
+            "by_seed": {
+              "s1": 0,
+              "s2": 2
+            },
+            "by_course": {
+              "gap193_offset-92": 1,
+              "gap212_offset148": 1,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              1,
+              2
+            ]
+          },
+          "pit": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 0,
+          "both_passed": {
+            "n": 4,
+            "shorter": 0,
+            "longer": 2,
+            "median_wall_delta_ms": 3.0
+          }
+        },
+        "fusion_vs_step": {
+          "passed": {
+            "gained": 1,
+            "lost": 1,
+            "net": 0,
+            "by_seed": {
+              "s1": 1,
+              "s2": -1
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 1,
+              "gap257_offset63": 0,
+              "gap283_offset-163": -1
+            },
+            "omit_one_course_net": [
+              -1,
+              1
+            ]
+          },
+          "fall": {
+            "gained": 1,
+            "lost": 1,
+            "net": 0,
+            "by_seed": {
+              "s1": -1,
+              "s2": 1
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": -1,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 1
+            },
+            "omit_one_course_net": [
+              -1,
+              1
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 1,
+            "lost": 1,
+            "net": 0,
+            "by_seed": {
+              "s1": -1,
+              "s2": 1
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 0,
+              "gap257_offset63": -1,
+              "gap283_offset-163": 1
+            },
+            "omit_one_course_net": [
+              -1,
+              1
+            ]
+          },
+          "clean_pass": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "by_seed": {
+              "s1": 0,
+              "s2": 1
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 1,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              1
+            ]
+          },
+          "wall": {
+            "gained": 0,
+            "lost": 1,
+            "net": -1,
+            "by_seed": {
+              "s1": 0,
+              "s2": -1
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": -1,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              0
+            ]
+          },
+          "pit": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 0,
+          "both_passed": {
+            "n": 5,
+            "shorter": 3,
+            "longer": 1,
+            "median_wall_delta_ms": -6
+          }
+        }
+      }
+    },
+    "gap_regression_combined": {
+      "n": 10,
+      "groups": {
+        "base": {
+          "passed": 4,
+          "fall": 5,
+          "stop": 0,
+          "drop": 1,
+          "clean_pass": 2,
+          "wall": 8,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 1,
+              "fall": 4,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 3,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0,
+              "clean_pass": 2,
+              "wall": 3,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 22.0
+        },
+        "step": {
+          "passed": 5,
+          "fall": 3,
+          "stop": 0,
+          "drop": 2,
+          "clean_pass": 1,
+          "wall": 9,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 3,
+              "fall": 2,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 2,
+              "fall": 1,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 1,
+              "wall": 4,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 22
+        },
+        "fusion": {
+          "passed": 5,
+          "fall": 5,
+          "stop": 0,
+          "drop": 2,
+          "clean_pass": 0,
+          "wall": 10,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 1,
+              "fall": 4,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 4,
+              "fall": 1,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 24
+        }
+      },
+      "paired": {
+        "fusion_vs_base": {
+          "passed": {
+            "gained": 2,
+            "lost": 1,
+            "net": 1,
+            "by_seed": {
+              "s1": 0,
+              "s2": 1
+            },
+            "by_course": {
+              "gap193_offset-92": 1,
+              "gap212_offset148": -1,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 1,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              2
+            ]
+          },
+          "fall": {
+            "gained": 1,
+            "lost": 1,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": -1,
+              "gap212_offset148": 1,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              1
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 2,
+            "lost": 1,
+            "net": 1,
+            "by_seed": {
+              "s1": 0,
+              "s2": 1
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 1,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              1
+            ]
+          },
+          "clean_pass": {
+            "gained": 0,
+            "lost": 2,
+            "net": -2,
+            "by_seed": {
+              "s1": 0,
+              "s2": -2
+            },
+            "by_course": {
+              "gap193_offset-92": -1,
+              "gap212_offset148": -1,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              -2,
+              -1
+            ]
+          },
+          "wall": {
+            "gained": 2,
+            "lost": 0,
+            "net": 2,
+            "by_seed": {
+              "s1": 0,
+              "s2": 2
+            },
+            "by_course": {
+              "gap193_offset-92": 1,
+              "gap212_offset148": 1,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              1,
+              2
+            ]
+          },
+          "pit": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 0,
+          "both_passed": {
+            "n": 3,
+            "shorter": 1,
+            "longer": 2,
+            "median_wall_delta_ms": 12
+          }
+        },
+        "fusion_vs_step": {
+          "passed": {
+            "gained": 2,
+            "lost": 2,
+            "net": 0,
+            "by_seed": {
+              "s1": -2,
+              "s2": 2
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": -1,
+              "gap237_offset-9": 1,
+              "gap257_offset63": 1,
+              "gap283_offset-163": -1
+            },
+            "omit_one_course_net": [
+              -1,
+              1
+            ]
+          },
+          "fall": {
+            "gained": 2,
+            "lost": 0,
+            "net": 2,
+            "by_seed": {
+              "s1": 2,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 1,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 1
+            },
+            "omit_one_course_net": [
+              1,
+              2
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 1,
+            "lost": 1,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 1,
+              "gap237_offset-9": 0,
+              "gap257_offset63": -1,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              1
+            ]
+          },
+          "clean_pass": {
+            "gained": 0,
+            "lost": 1,
+            "net": -1,
+            "by_seed": {
+              "s1": 0,
+              "s2": -1
+            },
+            "by_course": {
+              "gap193_offset-92": -1,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              0
+            ]
+          },
+          "wall": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "by_seed": {
+              "s1": 0,
+              "s2": 1
+            },
+            "by_course": {
+              "gap193_offset-92": 1,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              1
+            ]
+          },
+          "pit": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap193_offset-92": 0,
+              "gap212_offset148": 0,
+              "gap237_offset-9": 0,
+              "gap257_offset63": 0,
+              "gap283_offset-163": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 0,
+          "both_passed": {
+            "n": 3,
+            "shorter": 1,
+            "longer": 2,
+            "median_wall_delta_ms": 12
+          }
+        }
+      }
+    },
+    "gap_primary": {
+      "n": 20,
+      "groups": {
+        "base": {
+          "passed": 7,
+          "fall": 10,
+          "stop": 0,
+          "drop": 2,
+          "clean_pass": 0,
+          "wall": 20,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 2,
+              "fall": 6,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 0,
+              "wall": 10,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 5,
+              "fall": 4,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 0,
+              "wall": 10,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 26
+        },
+        "step": {
+          "passed": 8,
+          "fall": 10,
+          "stop": 0,
+          "drop": 4,
+          "clean_pass": 0,
+          "wall": 20,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 4,
+              "fall": 5,
+              "stop": 0,
+              "drop": 2,
+              "clean_pass": 0,
+              "wall": 10,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 4,
+              "fall": 5,
+              "stop": 0,
+              "drop": 2,
+              "clean_pass": 0,
+              "wall": 10,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 94.0
+        },
+        "fusion": {
+          "passed": 8,
+          "fall": 12,
+          "stop": 0,
+          "drop": 3,
+          "clean_pass": 1,
+          "wall": 19,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 5,
+              "fall": 5,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 1,
+              "wall": 9,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 3,
+              "fall": 7,
+              "stop": 0,
+              "drop": 2,
+              "clean_pass": 0,
+              "wall": 10,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 61.0
+        }
+      },
+      "paired": {
+        "fusion_vs_base": {
+          "passed": {
+            "gained": 3,
+            "lost": 2,
+            "net": 1,
+            "by_seed": {
+              "s1": 3,
+              "s2": -2
+            },
+            "by_course": {
+              "gap196_offset126": 1,
+              "gap218_offset-73": -1,
+              "gap241_offset54": 1,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              2
+            ]
+          },
+          "fall": {
+            "gained": 5,
+            "lost": 3,
+            "net": 2,
+            "by_seed": {
+              "s1": -1,
+              "s2": 3
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 2,
+              "gap241_offset54": -1,
+              "gap266_offset-137": 1,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              3
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 2,
+            "lost": 1,
+            "net": 1,
+            "by_seed": {
+              "s1": 0,
+              "s2": 1
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": -1,
+              "gap266_offset-137": 1,
+              "gap281_offset17": 1
+            },
+            "omit_one_course_net": [
+              0,
+              2
+            ]
+          },
+          "clean_pass": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "by_seed": {
+              "s1": 1,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 1,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              1
+            ]
+          },
+          "wall": {
+            "gained": 0,
+            "lost": 1,
+            "net": -1,
+            "by_seed": {
+              "s1": -1,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": -1,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              0
+            ]
+          },
+          "pit": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 0,
+          "both_passed": {
+            "n": 5,
+            "shorter": 1,
+            "longer": 4,
+            "median_wall_delta_ms": 78
+          }
+        },
+        "fusion_vs_step": {
+          "passed": {
+            "gained": 1,
+            "lost": 1,
+            "net": 0,
+            "by_seed": {
+              "s1": 1,
+              "s2": -1
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": -1,
+              "gap241_offset54": 1,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              1
+            ]
+          },
+          "fall": {
+            "gained": 3,
+            "lost": 1,
+            "net": 2,
+            "by_seed": {
+              "s1": 0,
+              "s2": 2
+            },
+            "by_course": {
+              "gap196_offset126": 1,
+              "gap218_offset-73": 2,
+              "gap241_offset54": -1,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              3
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 1,
+            "net": -1,
+            "by_seed": {
+              "s1": -1,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": -1,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              0
+            ]
+          },
+          "clean_pass": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "by_seed": {
+              "s1": 1,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 1,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              1
+            ]
+          },
+          "wall": {
+            "gained": 0,
+            "lost": 1,
+            "net": -1,
+            "by_seed": {
+              "s1": -1,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": -1,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              0
+            ]
+          },
+          "pit": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 0,
+          "both_passed": {
+            "n": 7,
+            "shorter": 2,
+            "longer": 5,
+            "median_wall_delta_ms": 6
+          }
+        }
+      }
+    },
+    "stairs_primary": {
+      "n": 8,
+      "groups": {
+        "base": {
+          "passed": 4,
+          "fall": 4,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 3,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 1,
+              "fall": 3,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "step": {
+          "passed": 4,
+          "fall": 4,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 3,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 1,
+              "fall": 3,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "fusion": {
+          "passed": 4,
+          "fall": 4,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 3,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 1,
+              "fall": 3,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        }
+      },
+      "paired": {
+        "fusion_vs_base": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 8
+        },
+        "fusion_vs_step": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 8
+        }
+      }
+    },
+    "flat_primary": {
+      "n": 4,
+      "groups": {
+        "base": {
+          "passed": 4,
+          "fall": 0,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 2,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 2,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "step": {
+          "passed": 4,
+          "fall": 0,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 2,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 2,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "fusion": {
+          "passed": 4,
+          "fall": 0,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 2,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 2,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        }
+      },
+      "paired": {
+        "fusion_vs_base": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0
+            },
+            "omit_one_course_net": null
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0
+            },
+            "omit_one_course_net": null
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0
+            },
+            "omit_one_course_net": null
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0
+            },
+            "omit_one_course_net": null
+          },
+          "identical": 4
+        },
+        "fusion_vs_step": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0
+            },
+            "omit_one_course_net": null
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0
+            },
+            "omit_one_course_net": null
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0
+            },
+            "omit_one_course_net": null
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0
+            },
+            "omit_one_course_net": null
+          },
+          "identical": 4
+        }
+      }
+    },
+    "nongap_primary": {
+      "n": 12,
+      "groups": {
+        "base": {
+          "passed": 8,
+          "fall": 4,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 5,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 3,
+              "fall": 3,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "step": {
+          "passed": 8,
+          "fall": 4,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 5,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 3,
+              "fall": 3,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "fusion": {
+          "passed": 8,
+          "fall": 4,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 5,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 3,
+              "fall": 3,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        }
+      },
+      "paired": {
+        "fusion_vs_base": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0,
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0,
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0,
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0,
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 12
+        },
+        "fusion_vs_step": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0,
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0,
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0,
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0,
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 12
+        }
+      }
+    },
+    "gap_primary_clean": {
+      "n": 10,
+      "groups": {
+        "base": {
+          "passed": 4,
+          "fall": 5,
+          "stop": 0,
+          "drop": 2,
+          "clean_pass": 0,
+          "wall": 10,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 1,
+              "fall": 3,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 3,
+              "fall": 2,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 25.0
+        },
+        "step": {
+          "passed": 6,
+          "fall": 4,
+          "stop": 0,
+          "drop": 3,
+          "clean_pass": 0,
+          "wall": 10,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 3,
+              "fall": 2,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 3,
+              "fall": 2,
+              "stop": 0,
+              "drop": 2,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 75.0
+        },
+        "fusion": {
+          "passed": 6,
+          "fall": 4,
+          "stop": 0,
+          "drop": 3,
+          "clean_pass": 1,
+          "wall": 9,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 3,
+              "fall": 2,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 1,
+              "wall": 4,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 3,
+              "fall": 2,
+              "stop": 0,
+              "drop": 2,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 39.0
+        }
+      },
+      "paired": {
+        "fusion_vs_base": {
+          "passed": {
+            "gained": 2,
+            "lost": 0,
+            "net": 2,
+            "by_seed": {
+              "s1": 2,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 1,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 1,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              1,
+              2
+            ]
+          },
+          "fall": {
+            "gained": 1,
+            "lost": 2,
+            "net": -1,
+            "by_seed": {
+              "s1": -1,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": -1,
+              "gap218_offset-73": 0,
+              "gap241_offset54": -1,
+              "gap266_offset-137": 1,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              -2,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 2,
+            "lost": 1,
+            "net": 1,
+            "by_seed": {
+              "s1": 0,
+              "s2": 1
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": -1,
+              "gap266_offset-137": 1,
+              "gap281_offset17": 1
+            },
+            "omit_one_course_net": [
+              0,
+              2
+            ]
+          },
+          "clean_pass": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "by_seed": {
+              "s1": 1,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 1,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              1
+            ]
+          },
+          "wall": {
+            "gained": 0,
+            "lost": 1,
+            "net": -1,
+            "by_seed": {
+              "s1": -1,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": -1,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              0
+            ]
+          },
+          "pit": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 0,
+          "both_passed": {
+            "n": 4,
+            "shorter": 1,
+            "longer": 3,
+            "median_wall_delta_ms": 40.0
+          }
+        },
+        "fusion_vs_step": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "clean_pass": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "by_seed": {
+              "s1": 1,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 1,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              1
+            ]
+          },
+          "wall": {
+            "gained": 0,
+            "lost": 1,
+            "net": -1,
+            "by_seed": {
+              "s1": -1,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": -1,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              0
+            ]
+          },
+          "pit": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 0,
+          "both_passed": {
+            "n": 6,
+            "shorter": 2,
+            "longer": 4,
+            "median_wall_delta_ms": 5.0
+          }
+        }
+      }
+    },
+    "gap_primary_combined": {
+      "n": 10,
+      "groups": {
+        "base": {
+          "passed": 3,
+          "fall": 5,
+          "stop": 0,
+          "drop": 0,
+          "clean_pass": 0,
+          "wall": 10,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 1,
+              "fall": 3,
+              "stop": 0,
+              "drop": 0,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 2,
+              "fall": 2,
+              "stop": 0,
+              "drop": 0,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 26
+        },
+        "step": {
+          "passed": 2,
+          "fall": 6,
+          "stop": 0,
+          "drop": 1,
+          "clean_pass": 0,
+          "wall": 10,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 1,
+              "fall": 3,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 1,
+              "fall": 3,
+              "stop": 0,
+              "drop": 0,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 136.0
+        },
+        "fusion": {
+          "passed": 2,
+          "fall": 8,
+          "stop": 0,
+          "drop": 0,
+          "clean_pass": 0,
+          "wall": 10,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 2,
+              "fall": 3,
+              "stop": 0,
+              "drop": 0,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 0,
+              "fall": 5,
+              "stop": 0,
+              "drop": 0,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 182.0
+        }
+      },
+      "paired": {
+        "fusion_vs_base": {
+          "passed": {
+            "gained": 1,
+            "lost": 2,
+            "net": -1,
+            "by_seed": {
+              "s1": 1,
+              "s2": -2
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": -1,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              0
+            ]
+          },
+          "fall": {
+            "gained": 4,
+            "lost": 1,
+            "net": 3,
+            "by_seed": {
+              "s1": 0,
+              "s2": 3
+            },
+            "by_course": {
+              "gap196_offset126": 1,
+              "gap218_offset-73": 2,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              1,
+              3
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "clean_pass": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "wall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "pit": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 0,
+          "both_passed": {
+            "n": 1,
+            "shorter": 0,
+            "longer": 1,
+            "median_wall_delta_ms": 114
+          }
+        },
+        "fusion_vs_step": {
+          "passed": {
+            "gained": 1,
+            "lost": 1,
+            "net": 0,
+            "by_seed": {
+              "s1": 1,
+              "s2": -1
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": -1,
+              "gap241_offset54": 1,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              1
+            ]
+          },
+          "fall": {
+            "gained": 3,
+            "lost": 1,
+            "net": 2,
+            "by_seed": {
+              "s1": 0,
+              "s2": 2
+            },
+            "by_course": {
+              "gap196_offset126": 1,
+              "gap218_offset-73": 2,
+              "gap241_offset54": -1,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              3
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 1,
+            "net": -1,
+            "by_seed": {
+              "s1": -1,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": -1,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              0
+            ]
+          },
+          "clean_pass": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "wall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "pit": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 0,
+          "both_passed": {
+            "n": 1,
+            "shorter": 0,
+            "longer": 1,
+            "median_wall_delta_ms": 156
+          }
+        }
+      }
+    },
+    "gap_noise": {
+      "n": 10,
+      "groups": {
+        "base": {
+          "passed": 4,
+          "fall": 6,
+          "stop": 0,
+          "drop": 2,
+          "clean_pass": 1,
+          "wall": 9,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 2,
+              "fall": 3,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 2,
+              "fall": 3,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 1,
+              "wall": 4,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 115.0
+        },
+        "step": {
+          "passed": 4,
+          "fall": 5,
+          "stop": 0,
+          "drop": 1,
+          "clean_pass": 0,
+          "wall": 10,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 1,
+              "fall": 3,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 3,
+              "fall": 2,
+              "stop": 0,
+              "drop": 0,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 58.0
+        },
+        "fusion": {
+          "passed": 4,
+          "fall": 5,
+          "stop": 0,
+          "drop": 1,
+          "clean_pass": 2,
+          "wall": 8,
+          "pit": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 2,
+              "fall": 3,
+              "stop": 0,
+              "drop": 1,
+              "clean_pass": 0,
+              "wall": 5,
+              "pit": 0
+            },
+            "s2": {
+              "passed": 2,
+              "fall": 2,
+              "stop": 0,
+              "drop": 0,
+              "clean_pass": 2,
+              "wall": 3,
+              "pit": 0
+            }
+          },
+          "median_wall_ms_on_pass": 55.0
+        }
+      },
+      "paired": {
+        "fusion_vs_base": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 1,
+            "net": -1,
+            "by_seed": {
+              "s1": 0,
+              "s2": -1
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": -1,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 1,
+            "net": -1,
+            "by_seed": {
+              "s1": 0,
+              "s2": -1
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": -1,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              -1,
+              0
+            ]
+          },
+          "clean_pass": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "by_seed": {
+              "s1": 0,
+              "s2": 1
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 1
+            },
+            "omit_one_course_net": [
+              0,
+              1
+            ]
+          },
+          "wall": {
+            "gained": 0,
+            "lost": 1,
+            "net": -1,
+            "by_seed": {
+              "s1": 0,
+              "s2": -1
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": -1
+            },
+            "omit_one_course_net": [
+              -1,
+              0
+            ]
+          },
+          "pit": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 0,
+          "both_passed": {
+            "n": 4,
+            "shorter": 2,
+            "longer": 1,
+            "median_wall_delta_ms": -20.0
+          }
+        },
+        "fusion_vs_step": {
+          "passed": {
+            "gained": 1,
+            "lost": 1,
+            "net": 0,
+            "by_seed": {
+              "s1": 1,
+              "s2": -1
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "clean_pass": {
+            "gained": 2,
+            "lost": 0,
+            "net": 2,
+            "by_seed": {
+              "s1": 0,
+              "s2": 2
+            },
+            "by_course": {
+              "gap196_offset126": 1,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 1
+            },
+            "omit_one_course_net": [
+              1,
+              2
+            ]
+          },
+          "wall": {
+            "gained": 0,
+            "lost": 2,
+            "net": -2,
+            "by_seed": {
+              "s1": 0,
+              "s2": -2
+            },
+            "by_course": {
+              "gap196_offset126": -1,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": -1
+            },
+            "omit_one_course_net": [
+              -2,
+              -1
+            ]
+          },
+          "pit": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "gap196_offset126": 0,
+              "gap218_offset-73": 0,
+              "gap241_offset54": 0,
+              "gap266_offset-137": 0,
+              "gap281_offset17": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 0,
+          "both_passed": {
+            "n": 3,
+            "shorter": 2,
+            "longer": 1,
+            "median_wall_delta_ms": -20
+          }
+        }
+      }
+    },
+    "stairs_noise": {
+      "n": 4,
+      "groups": {
+        "base": {
+          "passed": 2,
+          "fall": 2,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 1,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 1,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "step": {
+          "passed": 2,
+          "fall": 2,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 1,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 1,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "fusion": {
+          "passed": 2,
+          "fall": 2,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 1,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 1,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        }
+      },
+      "paired": {
+        "fusion_vs_base": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 4
+        },
+        "fusion_vs_step": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 4
+        }
+      }
+    },
+    "flat_noise": {
+      "n": 2,
+      "groups": {
+        "base": {
+          "passed": 2,
+          "fall": 0,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 1,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 1,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "step": {
+          "passed": 2,
+          "fall": 0,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 1,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 1,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "fusion": {
+          "passed": 2,
+          "fall": 0,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 1,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 1,
+              "fall": 0,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        }
+      },
+      "paired": {
+        "fusion_vs_base": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0
+            },
+            "omit_one_course_net": null
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0
+            },
+            "omit_one_course_net": null
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0
+            },
+            "omit_one_course_net": null
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0
+            },
+            "omit_one_course_net": null
+          },
+          "identical": 2
+        },
+        "fusion_vs_step": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0
+            },
+            "omit_one_course_net": null
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0
+            },
+            "omit_one_course_net": null
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0
+            },
+            "omit_one_course_net": null
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0
+            },
+            "omit_one_course_net": null
+          },
+          "identical": 2
+        }
+      }
+    },
+    "nongap_noise": {
+      "n": 6,
+      "groups": {
+        "base": {
+          "passed": 4,
+          "fall": 2,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 2,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 2,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "step": {
+          "passed": 4,
+          "fall": 2,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 2,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 2,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        },
+        "fusion": {
+          "passed": 4,
+          "fall": 2,
+          "stop": 0,
+          "drop": 0,
+          "by_seed": {
+            "s1": {
+              "passed": 2,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            },
+            "s2": {
+              "passed": 2,
+              "fall": 1,
+              "stop": 0,
+              "drop": 0
+            }
+          }
+        }
+      },
+      "paired": {
+        "fusion_vs_base": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0,
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0,
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0,
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0,
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 6
+        },
+        "fusion_vs_step": {
+          "passed": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0,
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "fall": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0,
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "stop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0,
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "drop": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "by_seed": {
+              "s1": 0,
+              "s2": 0
+            },
+            "by_course": {
+              "flat_fusion": 0,
+              "h5_x108_w34": 0,
+              "h8_x108_w34": 0
+            },
+            "omit_one_course_net": [
+              0,
+              0
+            ]
+          },
+          "identical": 6
+        }
+      }
+    }
+  }
+}

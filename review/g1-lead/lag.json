@@ -1,0 +1,628 @@
+{
+  "protocol": {
+    "matrix_sha256": "255a78f5b4581a94fc83b6f6f19f432d7807ff51c27922bd73e656b347d298b9",
+    "summary_sha256": "5213300a9a977ffda2436481075e44451614cae3a0f0186960dcaf2fd8105f32",
+    "script_sha256": "59c84984af887a4c73fe1a0643faac7d0017c052e8575e2e60e8c6025da41515",
+    "sensor_ms": 8,
+    "settings": {
+      "combined": {
+        "motor_tau_ms": 4,
+        "actuator_ms": 8
+      },
+      "motor8": {
+        "motor_tau_ms": 8,
+        "actuator_ms": 8
+      },
+      "actuator16": {
+        "motor_tau_ms": 4,
+        "actuator_ms": 16
+      }
+    }
+  },
+  "native_regenerated": 80,
+  "reference_checked": 40,
+  "ticks": 318090,
+  "lag_sha256": "3d37ea38b14b41266852d980783286359c07343e1d586038a67dcfdb23a239fc",
+  "stats": {
+    "combined": {
+      "fusion": {
+        "count": 10,
+        "passed": 2,
+        "clean_pass": 0,
+        "fall": 7,
+        "stop": 0,
+        "wall": 10,
+        "pit": 0
+      },
+      "plan": {
+        "count": 10,
+        "passed": 3,
+        "clean_pass": 0,
+        "fall": 6,
+        "stop": 0,
+        "wall": 10,
+        "pit": 0
+      },
+      "servo": {
+        "count": 10,
+        "passed": 3,
+        "clean_pass": 0,
+        "fall": 6,
+        "stop": 0,
+        "wall": 10,
+        "pit": 0
+      },
+      "lead": {
+        "count": 10,
+        "passed": 3,
+        "clean_pass": 0,
+        "fall": 6,
+        "stop": 0,
+        "wall": 10,
+        "pit": 0
+      }
+    },
+    "motor8": {
+      "fusion": {
+        "count": 10,
+        "passed": 3,
+        "clean_pass": 1,
+        "fall": 7,
+        "stop": 0,
+        "wall": 9,
+        "pit": 0
+      },
+      "plan": {
+        "count": 10,
+        "passed": 4,
+        "clean_pass": 0,
+        "fall": 2,
+        "stop": 0,
+        "wall": 10,
+        "pit": 0
+      },
+      "servo": {
+        "count": 10,
+        "passed": 3,
+        "clean_pass": 0,
+        "fall": 6,
+        "stop": 0,
+        "wall": 10,
+        "pit": 0
+      },
+      "lead": {
+        "count": 10,
+        "passed": 6,
+        "clean_pass": 0,
+        "fall": 3,
+        "stop": 0,
+        "wall": 10,
+        "pit": 0
+      }
+    },
+    "actuator16": {
+      "fusion": {
+        "count": 10,
+        "passed": 6,
+        "clean_pass": 1,
+        "fall": 4,
+        "stop": 0,
+        "wall": 9,
+        "pit": 0
+      },
+      "plan": {
+        "count": 10,
+        "passed": 4,
+        "clean_pass": 0,
+        "fall": 4,
+        "stop": 0,
+        "wall": 10,
+        "pit": 0
+      },
+      "servo": {
+        "count": 10,
+        "passed": 5,
+        "clean_pass": 1,
+        "fall": 5,
+        "stop": 0,
+        "wall": 9,
+        "pit": 0
+      },
+      "lead": {
+        "count": 10,
+        "passed": 5,
+        "clean_pass": 0,
+        "fall": 4,
+        "stop": 0,
+        "wall": 10,
+        "pit": 0
+      }
+    }
+  },
+  "paired": {
+    "combined": {
+      "lead_vs_plan": {
+        "passed": {
+          "gained": 0,
+          "lost": 0,
+          "gained_cases": [],
+          "lost_cases": []
+        },
+        "clean_pass": {
+          "gained": 0,
+          "lost": 0,
+          "gained_cases": [],
+          "lost_cases": []
+        },
+        "fall": {
+          "gained": 0,
+          "lost": 0,
+          "gained_cases": [],
+          "lost_cases": []
+        }
+      },
+      "servo_vs_fusion": {
+        "passed": {
+          "gained": 1,
+          "lost": 0,
+          "gained_cases": [
+            "s2/gap277_offset-64_v82_combined"
+          ],
+          "lost_cases": []
+        },
+        "clean_pass": {
+          "gained": 0,
+          "lost": 0,
+          "gained_cases": [],
+          "lost_cases": []
+        },
+        "fall": {
+          "gained": 0,
+          "lost": 1,
+          "gained_cases": [],
+          "lost_cases": [
+            "s1/gap277_offset-64_v82_combined"
+          ]
+        }
+      },
+      "lead_vs_fusion": {
+        "passed": {
+          "gained": 1,
+          "lost": 0,
+          "gained_cases": [
+            "s2/gap277_offset-64_v82_combined"
+          ],
+          "lost_cases": []
+        },
+        "clean_pass": {
+          "gained": 0,
+          "lost": 0,
+          "gained_cases": [],
+          "lost_cases": []
+        },
+        "fall": {
+          "gained": 0,
+          "lost": 1,
+          "gained_cases": [],
+          "lost_cases": [
+            "s2/gap202_offset-114_v83_combined"
+          ]
+        }
+      }
+    },
+    "motor8": {
+      "lead_vs_plan": {
+        "passed": {
+          "gained": 2,
+          "lost": 0,
+          "gained_cases": [
+            "s1/gap202_offset-114_v83_combined",
+            "s1/gap221_offset81_v78_combined"
+          ],
+          "lost_cases": []
+        },
+        "clean_pass": {
+          "gained": 0,
+          "lost": 0,
+          "gained_cases": [],
+          "lost_cases": []
+        },
+        "fall": {
+          "gained": 1,
+          "lost": 0,
+          "gained_cases": [
+            "s2/gap202_offset-114_v83_combined"
+          ],
+          "lost_cases": []
+        }
+      },
+      "servo_vs_fusion": {
+        "passed": {
+          "gained": 0,
+          "lost": 0,
+          "gained_cases": [],
+          "lost_cases": []
+        },
+        "clean_pass": {
+          "gained": 0,
+          "lost": 1,
+          "gained_cases": [],
+          "lost_cases": [
+            "s2/gap277_offset-64_v82_combined"
+          ]
+        },
+        "fall": {
+          "gained": 0,
+          "lost": 1,
+          "gained_cases": [],
+          "lost_cases": [
+            "s1/gap277_offset-64_v82_combined"
+          ]
+        }
+      },
+      "lead_vs_fusion": {
+        "passed": {
+          "gained": 3,
+          "lost": 0,
+          "gained_cases": [
+            "s1/gap221_offset81_v78_combined",
+            "s2/gap221_offset81_v78_combined",
+            "s2/gap239_offset-25_v81_combined"
+          ],
+          "lost_cases": []
+        },
+        "clean_pass": {
+          "gained": 0,
+          "lost": 1,
+          "gained_cases": [],
+          "lost_cases": [
+            "s2/gap277_offset-64_v82_combined"
+          ]
+        },
+        "fall": {
+          "gained": 0,
+          "lost": 4,
+          "gained_cases": [],
+          "lost_cases": [
+            "s1/gap221_offset81_v78_combined",
+            "s1/gap239_offset-25_v81_combined",
+            "s2/gap221_offset81_v78_combined",
+            "s2/gap239_offset-25_v81_combined"
+          ]
+        }
+      }
+    },
+    "actuator16": {
+      "lead_vs_plan": {
+        "passed": {
+          "gained": 1,
+          "lost": 0,
+          "gained_cases": [
+            "s1/gap221_offset81_v78_combined"
+          ],
+          "lost_cases": []
+        },
+        "clean_pass": {
+          "gained": 0,
+          "lost": 0,
+          "gained_cases": [],
+          "lost_cases": []
+        },
+        "fall": {
+          "gained": 0,
+          "lost": 0,
+          "gained_cases": [],
+          "lost_cases": []
+        }
+      },
+      "servo_vs_fusion": {
+        "passed": {
+          "gained": 0,
+          "lost": 1,
+          "gained_cases": [],
+          "lost_cases": [
+            "s2/gap239_offset-25_v81_combined"
+          ]
+        },
+        "clean_pass": {
+          "gained": 0,
+          "lost": 0,
+          "gained_cases": [],
+          "lost_cases": []
+        },
+        "fall": {
+          "gained": 1,
+          "lost": 0,
+          "gained_cases": [
+            "s2/gap239_offset-25_v81_combined"
+          ],
+          "lost_cases": []
+        }
+      },
+      "lead_vs_fusion": {
+        "passed": {
+          "gained": 0,
+          "lost": 1,
+          "gained_cases": [],
+          "lost_cases": [
+            "s1/gap277_offset-64_v82_combined"
+          ]
+        },
+        "clean_pass": {
+          "gained": 0,
+          "lost": 1,
+          "gained_cases": [],
+          "lost_cases": [
+            "s2/gap202_offset-114_v83_combined"
+          ]
+        },
+        "fall": {
+          "gained": 0,
+          "lost": 0,
+          "gained_cases": [],
+          "lost_cases": []
+        }
+      }
+    }
+  },
+  "vs_combined": {
+    "motor8": {
+      "fusion": {
+        "passed": {
+          "gained": 2,
+          "lost": 1,
+          "gained_cases": [
+            "s2/gap263_offset158_v79_combined",
+            "s2/gap277_offset-64_v82_combined"
+          ],
+          "lost_cases": [
+            "s1/gap221_offset81_v78_combined"
+          ]
+        },
+        "clean_pass": {
+          "gained": 1,
+          "lost": 0,
+          "gained_cases": [
+            "s2/gap277_offset-64_v82_combined"
+          ],
+          "lost_cases": []
+        },
+        "fall": {
+          "gained": 1,
+          "lost": 1,
+          "gained_cases": [
+            "s1/gap221_offset81_v78_combined"
+          ],
+          "lost_cases": [
+            "s2/gap263_offset158_v79_combined"
+          ]
+        }
+      },
+      "plan": {
+        "passed": {
+          "gained": 3,
+          "lost": 2,
+          "gained_cases": [
+            "s2/gap221_offset81_v78_combined",
+            "s2/gap239_offset-25_v81_combined",
+            "s2/gap263_offset158_v79_combined"
+          ],
+          "lost_cases": [
+            "s1/gap202_offset-114_v83_combined",
+            "s1/gap221_offset81_v78_combined"
+          ]
+        },
+        "clean_pass": {
+          "gained": 0,
+          "lost": 0,
+          "gained_cases": [],
+          "lost_cases": []
+        },
+        "fall": {
+          "gained": 0,
+          "lost": 4,
+          "gained_cases": [],
+          "lost_cases": [
+            "s1/gap239_offset-25_v81_combined",
+            "s2/gap221_offset81_v78_combined",
+            "s2/gap239_offset-25_v81_combined",
+            "s2/gap263_offset158_v79_combined"
+          ]
+        }
+      },
+      "servo": {
+        "passed": {
+          "gained": 1,
+          "lost": 1,
+          "gained_cases": [
+            "s2/gap263_offset158_v79_combined"
+          ],
+          "lost_cases": [
+            "s1/gap221_offset81_v78_combined"
+          ]
+        },
+        "clean_pass": {
+          "gained": 0,
+          "lost": 0,
+          "gained_cases": [],
+          "lost_cases": []
+        },
+        "fall": {
+          "gained": 1,
+          "lost": 1,
+          "gained_cases": [
+            "s1/gap221_offset81_v78_combined"
+          ],
+          "lost_cases": [
+            "s2/gap263_offset158_v79_combined"
+          ]
+        }
+      },
+      "lead": {
+        "passed": {
+          "gained": 3,
+          "lost": 0,
+          "gained_cases": [
+            "s2/gap221_offset81_v78_combined",
+            "s2/gap239_offset-25_v81_combined",
+            "s2/gap263_offset158_v79_combined"
+          ],
+          "lost_cases": []
+        },
+        "clean_pass": {
+          "gained": 0,
+          "lost": 0,
+          "gained_cases": [],
+          "lost_cases": []
+        },
+        "fall": {
+          "gained": 1,
+          "lost": 4,
+          "gained_cases": [
+            "s2/gap202_offset-114_v83_combined"
+          ],
+          "lost_cases": [
+            "s1/gap239_offset-25_v81_combined",
+            "s2/gap221_offset81_v78_combined",
+            "s2/gap239_offset-25_v81_combined",
+            "s2/gap263_offset158_v79_combined"
+          ]
+        }
+      }
+    },
+    "actuator16": {
+      "fusion": {
+        "passed": {
+          "gained": 4,
+          "lost": 0,
+          "gained_cases": [
+            "s1/gap277_offset-64_v82_combined",
+            "s2/gap202_offset-114_v83_combined",
+            "s2/gap221_offset81_v78_combined",
+            "s2/gap239_offset-25_v81_combined"
+          ],
+          "lost_cases": []
+        },
+        "clean_pass": {
+          "gained": 1,
+          "lost": 0,
+          "gained_cases": [
+            "s2/gap202_offset-114_v83_combined"
+          ],
+          "lost_cases": []
+        },
+        "fall": {
+          "gained": 1,
+          "lost": 4,
+          "gained_cases": [
+            "s2/gap277_offset-64_v82_combined"
+          ],
+          "lost_cases": [
+            "s1/gap277_offset-64_v82_combined",
+            "s2/gap202_offset-114_v83_combined",
+            "s2/gap221_offset81_v78_combined",
+            "s2/gap239_offset-25_v81_combined"
+          ]
+        }
+      },
+      "plan": {
+        "passed": {
+          "gained": 3,
+          "lost": 2,
+          "gained_cases": [
+            "s2/gap202_offset-114_v83_combined",
+            "s2/gap221_offset81_v78_combined",
+            "s2/gap239_offset-25_v81_combined"
+          ],
+          "lost_cases": [
+            "s1/gap221_offset81_v78_combined",
+            "s2/gap277_offset-64_v82_combined"
+          ]
+        },
+        "clean_pass": {
+          "gained": 0,
+          "lost": 0,
+          "gained_cases": [],
+          "lost_cases": []
+        },
+        "fall": {
+          "gained": 1,
+          "lost": 3,
+          "gained_cases": [
+            "s2/gap277_offset-64_v82_combined"
+          ],
+          "lost_cases": [
+            "s1/gap277_offset-64_v82_combined",
+            "s2/gap221_offset81_v78_combined",
+            "s2/gap239_offset-25_v81_combined"
+          ]
+        }
+      },
+      "servo": {
+        "passed": {
+          "gained": 3,
+          "lost": 1,
+          "gained_cases": [
+            "s1/gap277_offset-64_v82_combined",
+            "s2/gap202_offset-114_v83_combined",
+            "s2/gap221_offset81_v78_combined"
+          ],
+          "lost_cases": [
+            "s2/gap277_offset-64_v82_combined"
+          ]
+        },
+        "clean_pass": {
+          "gained": 1,
+          "lost": 0,
+          "gained_cases": [
+            "s2/gap202_offset-114_v83_combined"
+          ],
+          "lost_cases": []
+        },
+        "fall": {
+          "gained": 1,
+          "lost": 2,
+          "gained_cases": [
+            "s2/gap277_offset-64_v82_combined"
+          ],
+          "lost_cases": [
+            "s2/gap202_offset-114_v83_combined",
+            "s2/gap221_offset81_v78_combined"
+          ]
+        }
+      },
+      "lead": {
+        "passed": {
+          "gained": 3,
+          "lost": 1,
+          "gained_cases": [
+            "s2/gap202_offset-114_v83_combined",
+            "s2/gap221_offset81_v78_combined",
+            "s2/gap239_offset-25_v81_combined"
+          ],
+          "lost_cases": [
+            "s2/gap277_offset-64_v82_combined"
+          ]
+        },
+        "clean_pass": {
+          "gained": 0,
+          "lost": 0,
+          "gained_cases": [],
+          "lost_cases": []
+        },
+        "fall": {
+          "gained": 1,
+          "lost": 3,
+          "gained_cases": [
+            "s2/gap277_offset-64_v82_combined"
+          ],
+          "lost_cases": [
+            "s1/gap277_offset-64_v82_combined",
+            "s2/gap221_offset81_v78_combined",
+            "s2/gap239_offset-25_v81_combined"
+          ]
+        }
+      }
+    }
+  }
+}

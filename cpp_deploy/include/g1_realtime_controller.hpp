@@ -10,6 +10,7 @@
 #include <thread>
 #include <vector>
 
+#include "edge_history.hpp"
 #include "lock_free_double_buffer.hpp"
 #include "ort_c_api_min.h"
 
@@ -23,6 +24,7 @@ static constexpr int kCmd4dDim = 4;          // [vx, vy, wz, h_pelvis]
 static constexpr int kHeightScanDim = 63;    // 7 x 9 yaw-aligned height grid
 static constexpr int kBlindInputDim = kHistFlatDim + kCmd4dDim;                   // 934
 static constexpr int kPerceptiveInputDim = kHistFlatDim + kCmd4dDim + kHeightScanDim;  // 997
+static constexpr int kFusionInputDim = kPerceptiveInputDim + 2;  // 999, append [near, far]
 
 /**
  * @brief Internal 29-joint snapshot in policy order, not a serialized SDK2 message.
@@ -65,7 +67,7 @@ struct PolicyActionPacket {
 };
 
 struct PolicyObsPacket {
-  std::array<float, kPerceptiveInputDim> obs{};
+  std::array<float, kFusionInputDim> obs{};
   int active_dim{kBlindInputDim};
   uint64_t stamp_us{0};
 };
@@ -85,7 +87,10 @@ class PolicyRunner {
  public:
   virtual ~PolicyRunner() = default;
   virtual int input_dim() const noexcept = 0;
-  bool is_perceptive() const noexcept { return input_dim() == kPerceptiveInputDim; }
+  bool is_perceptive() const noexcept {
+    const int dim = input_dim();
+    return dim == kPerceptiveInputDim || dim == kFusionInputDim;
+  }
   virtual double infer(const float* obs_data, int obs_len, float* action_out) = 0;
 };
 
@@ -107,6 +112,8 @@ class OnnxPolicyRunner final : public PolicyRunner {
   double infer(const float* obs_data, int obs_len, float* action_out) override;
 
  private:
+  OnnxPolicyRunner() = default;  // Delegate so a failed model check still runs the destructor.
+  void validate_fusion_contract();
   void check_status(OrtStatus* status, const char* where);
 
   const OrtApi* api_{nullptr};
@@ -176,7 +183,8 @@ class G1RealtimeController {
   // Read from the control thread after each step. Valid when policy_seq != 0.
   uint64_t action_source_us() const noexcept { return action_source_us_; }
 
-  // Build exact term-major observation vector (exposed for bit-exact parity testing)
+  // Caller provides runner.input_dim() floats. Repacking reads the most recent
+  // sampled edge pair without advancing the temporal filter.
   void pack_observation(const G1LowState& state, const Command4D& cmd,
                         const std::array<float, kHeightScanDim>* height_scan,
                         float* out_obs) const noexcept;
@@ -209,6 +217,8 @@ class G1RealtimeController {
   uint64_t action_source_us_{0};
   uint64_t action_seq_{0};
   std::array<float, kNumJoints> last_good_q_{};
+  EdgeHistory edge_history_;
+  EdgeHistory::Edges latest_edges_ = EdgeHistory::kUnavailable;
 
   // Term-major 10-step history ring buffers (zero heap allocation)
   std::array<std::array<float, 3>, kHistoryLen> hist_g_{};

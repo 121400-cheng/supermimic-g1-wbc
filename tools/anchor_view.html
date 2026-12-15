@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G1 Anchor · 跨沟与恢复仿真记录</title>
+<style>
+:root{color-scheme:light;--deep:#102e44;--green:#007664;--rust:#a74026;--ink:#182f2d;--line:#d2dfe3;--gray:#536862;--paper:#f1f5f5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}header{background:var(--deep);color:white}main,.wrap{max-width:1216px;margin:auto;padding:0 clamp(16px,4vw,50px)}
+header .wrap{padding-top:25px;padding-bottom:34px}nav,.row,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px}nav{justify-content:space-between;font-size:13px;color:#bddcd1}nav strong,.id{font:600 13px/1.7 Consolas,monospace;letter-spacing:.1em}
+nav strong{color:#8de3df}.tag{color:#fcda90;border:1px solid #68735c;padding:2px 10px;border-radius:3px}
+h1{font-size:clamp(30px,4.8vw,51px);line-height:1.3;margin:25px 0 9px;letter-spacing:-.03em}header p{max-width:810px;color:#d5e7e1;font-size:16px}
+h2{font-size:clamp(21px,3vw,27px);line-height:1.35;margin:6px 0 12px}h3{font-size:17px;margin-bottom:9px}
+section{padding:31px 0;border-bottom:1px solid var(--line)}.id,.good{color:var(--green)}.bad{color:var(--rust)}.note,figcaption,small{color:var(--gray);font-size:13px}p+p,.note{margin-top:9px}
+button,select{color:var(--deep);background:#fff;border:1px solid #bdcdc5;font:inherit;border-radius:5px;padding:6px 12px;cursor:pointer;max-width:100%;min-width:0}
+button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}button:hover,select:hover{border-color:var(--green)}:focus-visible{outline:3px solid #df8733;outline-offset:2px}
+#tiles,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}#tiles{margin:21px 0 0}
+article{padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:8px;min-width:0}
+article b{display:block;font-size:clamp(22px,3vw,32px);line-height:1.35;margin:4px 0;letter-spacing:-.025em}
+.grid{grid-template-columns:1fr 1fr;margin:16px 0}.controls{margin:13px 0 8px}
+.scroll{overflow:auto;max-height:335px;scrollbar-color:#aabeb3 transparent}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;background:#fff;font-size:14px}
+th{position:sticky;top:0;background:#dfecef;color:#345953;z-index:1;font-weight:500}td,th{padding:8px 13px;border-bottom:1px solid #e5ebe7}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}td em{font-style:normal;font-weight:600}tr.highlight{background:#ecf6ef}
+.track{width:23%;min-width:100px}.track div{display:flex;height:9px;background:#e0e8e2;border-radius:3px;overflow:hidden}
+.track i{background:#338775}.track i:first-child{background:#0d574d}.track i:last-child{background:#bd5c3e}
+#caseChart{width:100%;display:block}.box{margin:14px 0;border-left:3px solid #1c826e;padding:12px 16px;background:#e9f2ec}.heat{border-color:#b9502a;background:#f8ede4}
+figure{margin:18px 0 10px}img{display:block;width:100%;height:auto;border-radius:6px;background:#e5ebe6}figcaption{margin:8px 0}
+a{color:#075d55;text-underline-offset:4px}#links{display:flex;gap:10px 18px;flex-wrap:wrap;margin:13px 0 24px}details{margin-top:14px}summary{cursor:pointer;color:#15584c;font-weight:600}footer{font-size:13px;padding:22px 0 45px;overflow-wrap:anywhere}
+@media(max-width:840px){#tiles{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.controls{gap:6px}article{padding:13px}button,select{font-size:14px}td,th{padding:7px 9px}.note{font-size:13px}}
+@media(max-width:390px){#tiles{gap:6px}article{padding:10px}#tiles small{font-size:12px}header p{font-size:15px}}
+</style></head>
+<body><header><div class="wrap">
+<nav><strong>SUPERMIMIC　/　G1 ANCHOR</strong><span>软件在环　·　500 Hz　·　两组策略种子</span><span class="tag">实验分支　未切换部署</span></nav>
+<h1>先准备，再确认，跨沟更稳吗？</h1>
+<p>长窗预警先准备轨迹，短窗预警核对脚侧、时刻和地形后才发令。逐场查看哪些触壁被避开、哪些跌倒仍然发生，以及哪里出现了新的失败。</p>
+</div></header>
+<main>
+<div id="tiles"></div>
+<section><div class="id">01 / MATCHED RUNS</div><h2>同场对照</h2>
+<p>切换链路，看九种控制方案遇到同一条沟、同一个策略种子时的结果。每行的通过数包含无碰通过。</p>
+<div class="controls" id="groups"></div>
+<div class="scroll" style="max-height:none"><table><thead><tr><th>方案</th><th>场次</th><th>通过</th><th>无碰通过</th><th class="track">无碰 / 触碰通过 / 跌倒</th><th>跌倒</th><th>触壁</th><th>计划</th><th>同沟拦截</th><th>预案可用</th><th>已确认</th><th>选中预案</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="note">灰色表示其余未通过场次。主试验等六组共用五条路线，共 60 个场景与种子组合。历史回归和平地楼梯单列。</p>
+<div class="controls"><select id="pair" aria-label="控制方案对照"></select><select id="filter" aria-label="通过变化"><option value="all">全部场次</option><option value="up">新通过</option><option value="down">新增失败</option><option value="fall">新增跌倒</option></select><span id="delta" aria-live="polite"></span></div>
+<div class="scroll"><table><thead><tr><th>场景与种子</th><th>参考</th><th>候选</th><th>修正收包时长</th><th>确认 / 抑制</th><th>实调时延的计划</th></tr></thead><tbody id="log"></tbody></table></div></section>
+<section><div class="id">02 / FIRST CONTACT</div><h2>把时间对齐到同一次触壁</h2>
+<p id="alarm"></p><p id="first" class="box"></p>
+<div class="controls"><select id="example" aria-label="匹配触壁事件"></select><select id="compare" aria-label="物理截面对照"></select></div>
+<div class="grid"><article><h3>沟沿截面净空　<span class="note">mm</span></h3><svg id="caseChart" viewBox="0 0 460 223" role="img" aria-label="参考触壁前 32 到 2 毫秒的净空"></svg><p id="legend"></p></article>
+<article><h3>同脚修正与最终结果</h3><div id="event"></div></article></div>
+<p class="note">固定 Relay 的首次自适应预警及随后 40–120 ms 内同脚首次触壁。横轴为相对触壁时间。七个足底胶囊均未跨到这道竖直面时显示空缺，不计入净空增量。避免触壁从两种预警中最早的一次起算，持续到参考触壁后 120 ms。</p>
+<div class="scroll"><table><thead><tr><th>同场对照</th><th>可比截面</th><th>净空 Δ</th><th>脚中心前移 Δ</th><th>骨盆升高 Δ</th><th>收包提前 Δ</th><th>持续避碰 得 / 失</th></tr></thead><tbody id="stages"></tbody></table></div>
+<p class="note">每个量独立计算配对中位数。净空、前移和骨盆位置取参考触壁前 2 ms，前移沿场地纵轴。提前量只比较同脚且触壁前均收到修正的场次。</p></section>
+<section><div class="id">03 / DECISION</div><h2>拆开确认规则和预计算轨迹</h2>
+<p>单看 Short 与 Confirm，两者同时改变了触发规则和候选集。追加 120 场同路线仿真，逐项分解这些改动。</p>
+<div class="scroll"><table><thead><tr><th>新增改动</th><th>通过 / 60</th><th>无碰通过</th><th>跌倒</th><th>新增通过 / 失败</th><th>物理记录相同</th></tr></thead><tbody id="split"></tbody></table></div>
+<p class="note">通过、无碰通过和跌倒按整场统计，最后两列分别与上一行逐场比较。预案和当前轨迹使用相同的角度与速度约束。</p>
+<h3>四条新路线上的独立复验</h3>
+<p>把精简求解的 Lite 放到首沟宽 226、244、258 和 272 mm 的路线，沿用两组策略种子，每种方案运行 24 场。表中得失为 Lite 相对该行方案的通过变化。</p>
+<div class="scroll"><table><thead><tr><th>方案</th><th>主链路</th><th>抖动</th><th>动态加排队</th><th>总通过</th><th>无碰通过</th><th>跌倒</th><th>Lite 得 / 失</th></tr></thead><tbody id="replica"></tbody></table></div>
+<p class="box" id="criterion"></p>
+<h3>两次新增失败，从哪一步开始分岔？</h3>
+<p id="traceStats"></p>
+<div class="controls"><select id="traces" aria-label="复验路线及种子"></select><select id="ms" aria-label="分歧后观测时长"><option value="120">分歧后 120 ms</option><option value="300">分歧后 300 ms</option><option value="600" selected>分歧后 600 ms</option></select></div>
+<div class="scroll"><table><thead><tr><th>方案</th><th>整场结果</th><th>首处分歧</th><th>决策变化</th><th>触壁 ms</th><th>骨盆横移 mm</th><th>峰值倾角 °</th></tr></thead><tbody id="divergence"></tbody></table></div>
+<p class="note">每行单独比较两套控制，在同一时刻截取等长窗口。分歧前至决策时刻的姿态逐字节一致。触壁对两脚取并集，横移保留符号。缺少完整窗口或未出现决策差异时留空。首个不同的规划判断可能被后续规则拦截，无法单独解释整场结局。</p>
+<div class="grid"><article><h3>骨盆姿态与支撑预测</h3><div class="scroll"><table><thead><tr><th>历史留出</th><th>静态</th><th>角速度外推</th><th>预测模型</th></tr></thead><tbody id="pose"></tbody></table></div><p class="note">骨盆朝上方向的平均角误差。各行按有完整未来标签的报警计算。</p></article>
+<article><h3>计划与收包时延</h3><div id="transport"></div><p class="note">四种控制均只获得 8 ms 的名义延迟。策略首次生效与单个纠偏包抵达使用不同的物理时间戳。</p></article></div></section>
+<section><div class="id">04 / TRANSPORT</div><h2>动态执行器叠加排队和传输延迟</h2>
+<div class="controls"><select aria-label="传输条件" id="link"></select><span class="note">两组配对分别固定和启用骨盆姿态预测</span></div>
+<div class="scroll"><table><thead><tr><th>方案</th><th>通过</th><th>无碰通过</th><th>跌倒</th><th>预算实调 / 计划</th><th>独立安装 / 修正包</th><th>固定误差</th><th>采用误差</th></tr></thead><tbody id="stress"></tbody></table></div>
+<p class="note">额外 120 场沿用五条路线和同一个推理调度模板。误差为实际安装的独立纠偏包上，名义值和锁定值与真实到达时延的平均绝对差。未安装的包不计入误差。</p>
+<div class="box heat" id="timing"></div></section>
+<section><div class="id">05 / HANDOFF</div><h2>退出平衡控制后，还能站多久？</h2>
+<p>对成功完成初始接管的 28 个状态，比较三种站姿。10 秒后分别切到阻尼或零驱动力，记录首次失稳时刻。</p>
+<div class="scroll"><table><thead><tr><th>站姿</th><th>主动存活</th><th>稳态 Στ²</th><th>5–10 秒机械绝对功</th><th>阻尼下失稳</th><th>零驱动下失稳</th></tr></thead><tbody id="holds"></tbody></table></div>
+<p id="effort" class="note"></p><div class="box heat" id="warning"></div></section>
+<section><div class="id">06 / REPLAY</div><h2>同一组控制器的两种结局</h2><figure>
+<img id="preview" width="1108" height="468" loading="eager" alt="左至右分别是 Tide、Confirm、Anchor 的同步仿真，两幕分别展示新增通过和新增失败" src="comparison.gif">
+<figcaption>从主试验事后选择一得一失。两幕均采用动态执行器与推理排队。第一幕 Tide 横向偏移超限，第二幕 Anchor 横向偏移超限。三路共用同场景物理时钟，结束较早的轨迹停留在末帧。10 帧每秒。</figcaption></figure></section>
+<section><div class="id">07 / EVIDENCE</div><h2>核对记录</h2><div id="audit"></div><div id="links"></div></section>
+<footer>SuperMimic　·　G1 Anchor　/　MuJoCo 闭环软件在环　/　尚无目标真机测量</footer>
+</main>
+<script>
+"use strict";
+const D=__ANCHOR_DATA__;
+const $=k=>document.getElementById(k), put=(k,h)=>$(k).innerHTML=h, fmt=(v,n=2)=>v==null?"—":v.toFixed(n), delta=(v,n=2)=>v==null?"—":(v>0?"+":"")+fmt(v,n);
+const row=(a,c="")=>'<tr class="'+c+'">'+a.map(t=>"<td>"+t+"</td>").join("")+"</tr>", option=(x,n)=>'<option value="'+x+'">'+n+'</option>';
+const titles={relay:"Relay · 旁路",tide:"Tide · 历史对照",reach:"Reach · 上轮",reserve:"Reserve · 净空保护",short:"Short · 短窗",confirm:"Confirm · 双阶段",orient:"Orient · 姿态与支撑",queue:"Queue · 时延估计",anchor:"Anchor · 联合控制"};
+const name=k=>titles[k].split(" ·")[0], label=k=>k.split("_vs_").reverse().map(name).join(" → ");
+const G={gaps:"新双沟",primary:"主试验",clean:"理想",noise:"感知退化",jitter:"执行抖动",dynamic:"动态执行器",both:"动态加排队",regression:"历史回归",nongap:"平地与楼梯"};
+const outcome=r=>r.clean_pass?"无碰通过":r.passed?"通过":r.fall?"跌倒":r.stop?"急停":"未通过", col=r=>'<span class="'+(r.passed?"good":"bad")+'">'+outcome(r)+'</span>';
+const A=D.stats.gaps.arms,E=D.edge,U=E.arms.anchor,H=D.hold;
+const cards=[["只用短窗",A.short.passed+"/60","跌倒 "+A.short.fall+" 场"],["双阶段确认",A.confirm.passed+"/60","跌倒 "+A.confirm.fall+" 场"],["双阶段加时延估计",A.queue.passed+"/60","无碰通过 "+A.queue.clean_pass+" 场"],["联合控制",A.anchor.passed+"/60","持续避碰 "+U.clear_120+" / "+E.matched+" 次"]];
+put("tiles",cards.map(([a,b,c])=>'<article><small>'+a+'</small><b>'+b+'</b><small>'+c+'</small></article>').join(""));
+let group="gaps";
+put("groups",Object.entries(G).map(([k,v])=>'<button data-group="'+k+'" aria-pressed="false">'+v+'</button>').join(""));
+put("pair",Object.keys(D.stats.gaps.pairs).map(k=>option(k,label(k))).join("")); $("pair").value="anchor_vs_tide";
+function groups(){
+ for(const b of document.querySelectorAll("[data-group]"))b.setAttribute("aria-pressed",String(group===b.dataset.group));
+ const s=D.stats[group],pct=n=>'<i style="width:'+100*n/s.n+'%"></i>';
+ put("scores",Object.entries(s.arms).map(([k,r])=>row([titles[k],s.n,"<em>"+r.passed+"</em>",r.clean_pass,'<div>'+[r.clean_pass,r.passed-r.clean_pass,r.fall].map(pct).join("")+'</div>',r.fall,r.wall,r.plans,r.blocked,r.prepared,r.confirmations,r.warmed],k==="queue"?"highlight":"")).join(""));
+ for(const c of document.querySelectorAll("#scores td:nth-child(5)"))c.className="track";
+ const pair=$("pair").value,[a,b]=pair.split("_vs_"),f=$("filter").value,rows=D.results.filter(r=>group==="gaps"?!["regression","nongap"].includes(r.group):r.group===group);
+ const items=rows.filter(x=>x.actor.slice(0,-3)===a).map(x=>[x,rows.find(y=>y.actor===b+x.actor.slice(-3)&&y.case===x.case)]);
+ const match=items.filter(([x,y])=>f==="up"?x.passed&&!y.passed:f==="down"?!x.passed&&y.passed:f==="fall"?x.fall&&!y.fall:true);
+ const s2=s.pairs[pair];
+ put("delta","新增通过 "+s2.gains+"　新增失败 "+s2.losses+"　当前 "+match.length+" 场");
+ put("log",match.map(([x,y])=>row([x.case+" · "+x.actor.slice(-2),col(y),col(x),x.active_ms+" ms",x.confirmations+" / "+x.suppressed,x.lagged])).join("")||'<tr><td colspan="6">没有符合条件的场次</td></tr>');
+}
+for(const b of document.querySelectorAll("[data-group]"))b.onclick=()=>{group=b.dataset.group;groups()};
+$("filter").onchange=$("pair").onchange=groups;groups();
+const alerts=E.alerts;
+put("alarm","旁路记录中，两种预警同时命中 "+alerts.both+" 次同脚触壁，长窗预警中位提前 "+alerts.median_earlier_ms+" ms。长窗共报 "+alerts.early.alarms+" 次，命中 "+alerts.early.hits+" 次。"+E.matched+" 场符合首次自适应预警的物理对照条件。");
+put("first","首次短窗预警 "+alerts.adaptive.first+" 场。Anchor 确认 "+U.confirmed+" 场，其中 "+U.correct+" 场对应目标时间窗内的同脚触壁。"+U.clear_120+" 场持续避碰，最终通过 "+D.follow.anchor.passed+" 场，跌倒 "+D.follow.anchor.fall+" 场。");
+put("example",D.points.map((r,i)=>option(i,r.case+" · "+r.seed)).join(""));
+put("compare",Object.keys(E.pairs).map(k=>option(k,label(k))).join(""));$("compare").value="anchor_vs_tide";
+function chart(){
+ const r=D.points[+$("example").value],[b,a]=$("compare").value.split("_vs_"),arms=[a,b];
+ const colors=["#a34022","#007363"],series=arms.map(k=>r.arms[k].trace||[]),all=series.flat().filter(v=>v!=null);
+ const lo=Math.min(-1,...all)-1,hi=Math.max(1,...all)+1, X=i=>48+i*26,Y=v=>12+174*(hi-v)/(hi-lo);
+ let h="";
+ for(const v of [hi,0,lo]){const y=Y(v);h+='<path stroke="'+(v===0?"#728a83":"#d6e3de")+'" d="M48 '+y+'H444"/><text x="40" text-anchor="end" y="'+(y+4)+'">'+fmt(v,1)+'</text>'}
+ for(let i=0;i<16;i+=3)h+='<text x="'+X(i)+'" text-anchor="middle" y="211">'+(-32+i*2)+'</text>';
+ for(const [n,s] of series.entries()){
+  for(let i=0;i<s.length;i++)if(s[i]!=null){
+   if(i&&s[i-1]!=null)h+='<line stroke="'+colors[n]+'" stroke-width="2.5" x1="'+X(i-1)+'" y1="'+Y(s[i-1])+'" x2="'+X(i)+'" y2="'+Y(s[i])+'"/>';
+   h+='<circle fill="'+colors[n]+'" cx="'+X(i)+'" cy="'+Y(s[i])+'" r="3"><title>'+name(arms[n])+" · "+(-32+2*i)+" ms　"+fmt(s[i])+' mm</title></circle>'
+  }
+ }
+ if(!all.length)h+='<text x="242" y="72" text-anchor="middle">两组均无有效截面</text>';
+ put("caseChart",'<g font-size="13" fill="#52655c">'+h+'</g>');
+ put("legend",arms.map((k,i)=>'<strong style="color:'+colors[i]+'">'+name(k)+'</strong>').join("　/　")+"　<span class='note'>相对时间 ms</span>");
+ let m="<p>参考触壁 "+r.onset_ms+" ms · "+(r.foot?"右脚":"左脚")+" · 首次自适应预警 "+r.pulse_ms+" ms</p>";
+ for(const k of arms){
+  const v=r.arms[k],u=v.control,w=v.window,t=v.section;
+  m+='<p><strong>'+name(k)+'</strong>　'+col(v)+'　'+(t.edge_mm==null?"缺截面":fmt(t.edge_mm)+" mm")+'</p><small>'+
+    (u?"计划 "+u.t_ms+" ms　"+(u.lead_ms?"提前 "+u.lead_ms+" ms 收到":"触壁前未收到"):"无同脚有效计划")+"<br>"+
+    (!w.complete_120ms?"记录不足":w.clear_since_alert_120ms?"持续避开同脚触壁":"观察窗内同脚触壁")+"</small>"
+ }
+ const g=r.arms.anchor.gate, reason={ready:"匹配",absent:"无可用预案",opposite:"脚侧不符",stale:"预案过期或过近",eta:"预计时刻冲突",epoch:"地形变化",late:"可执行时间不足",rapid:"关节速度过快"};
+ m+="<p class='note'>Anchor 初次确认　"+reason[g.reason]+(g.prime_age?" · 间隔 "+g.prime_age+" ms · 预计触壁时间差 "+delta(g.discrepancy,1)+" ms":"")+"</p>";
+ put("event",m);
+}
+$("example").onchange=$("compare").onchange=chart;chart();
+put("stages",["reserve_vs_reach","short_vs_reserve","confirm_vs_short","orient_vs_confirm","queue_vs_confirm","anchor_vs_queue","anchor_vs_tide"].map(k=>{
+ const r=E.pairs[k];return row([label(k),r.paired_edge_count,delta(r.median_delta_edge_mm)+" mm",delta(r.physical.fore_mm.median)+" mm",delta(r.physical.pelvis_z_mm.median)+" mm",delta(r.receipt.median_gain_ms,0)+" ms",r.clear_120_gain+" / "+r.clear_120_loss])}).join(""));
+const ab={short:"仅短窗",gate:"加双阶段确认",lite:"精简确认时的候选集",confirm:"允许采用预计算的轨迹"};
+put("split",Object.entries(ab).map(([k,t])=>{const a=D.split[k];return row([t,a.passed,a.clean_pass,a.fall,k==="short"?"—":a.gains+" / "+a.losses,a.identical??"—"])}).join(""));
+put("replica",Object.entries(D.replication.all).map(([k,x])=>row([k==="lite"?"Lite":name(k),...["primary","jitter","both"].map(g=>D.replication[g][k].passed+"/8"),x.passed+"/"+x.n,x.clean_pass,x.fall,k==="lite"?"—":x.lite_gains+" / "+x.lite_losses],k==="lite"?"highlight":"")).join(""));
+put("criterion","预设条件要求 Lite 比 Short 和 Confirm 都多通过，且跌倒次数不高于任一方案。结果"+(D.criterion?"达标":"未达标")+"。这组数据只验证路线变化，没有引入新策略或真机数据。");
+const ts=D.trace_stats.all;
+put("traceStats","复验后追加 Gate 单独检验确认规则。Gate 通过 "+ts.gate.passed+"/24，跌倒 "+ts.gate.fall+" 场。动态加排队的两次新增失败中，226 mm 路线的右脚修正因缺少预案被拦截，244 mm 路线在精简候选后改变了净空保护判断。");
+put("traces",D.traces.map((r,i)=>option(i,(r.outcome.short==="通过"&&r.outcome.lite==="跌倒"?"新增跌倒 · ":"")+r.case+" · "+r.seed)).join(""));
+$("traces").value=String(D.traces.findIndex(r=>r.outcome.short==="通过"&&r.outcome.lite==="跌倒"));
+function showTrace(){
+ const r=D.traces[+$("traces").value], ms=$("ms").value;
+ function decision(v){
+   if(v.trigger<0)return ["未触发","已确认","无预案","脚侧冲突","过期","时刻偏差","地形变更","余时不足","关节过快"][v.gate];
+   if(v.skip)return ["","输入无效","高度不足","无解","正在执行","同沟锁定"][v.skip];
+   return (v.veto?"保护回退 ":"候选 ")+(v.candidate%100);
+ }
+ put("divergence",[["short","gate"],["gate","lite"],["lite","confirm"]].map(([a,b])=>{
+   const e=r.diff[b],title=k=>k[0].toUpperCase()+k.slice(1),pair=fn=>fn(a)+" → "+fn(b);
+   const cell=fn=>e?fn(e.before)+" → "+fn(e.after):"—";
+   const win=fn=>cell(v=>v.after[ms]?fn(v.after[ms]):"—");
+   return row([pair(title),pair(k=>r.outcome[k]),e?e.ms+" ms":"一致",cell(decision),win(v=>v.wall_ms),win(v=>delta(v.shift_mm[1],1)),win(v=>fmt(v.peak_tilt_deg,1))],r.outcome[a]!==r.outcome[b]?"highlight":"");
+ }).join(""));
+}
+$("traces").onchange=$("ms").onchange=showTrace;showTrace();
+put("pose",Object.entries({alarm:"全部预警",first:"首次预警",later:"后续预警"}).map(([k,t])=>row([t,...["static","gyro","body"].map(a=>fmt(D.body[k][a].mean)+"°")])).join(""));
+put("transport",["policy","correction_locked"].map((k,i)=>{const v=D.lag[k];return "<p>历史执行抖动 · "+(i?"独立纠偏包":"策略首次生效")+"<br><strong>"+fmt(v.fixed.mae_ms)+" → "+fmt(v.estimate.mae_ms)+" ms</strong>　"+v.n+" 次</p>"}).join(""));
+put("link",Object.entries({all:"全部链路",jitter:"12 ± 4 ms 抖动",late:"12 ms 恒定",slow:"16 ms 恒定"}).map(([k,t])=>option(k,t)).join(""));
+function stress(){put("stress",Object.entries(D.stress[$("link").value]).map(([k,v])=>row([name(k),v.passed+"/"+v.n,v.clean_pass,v.fall,v.adjusted+" / "+v.starts,v.received+" / "+v.sent,fmt(v.nominal_mae_ms)+" ms",fmt(v.locked_mae_ms)+" ms"])).join(""))}
+$("link").onchange=stress;stress();put("timing",D.timing);
+put("holds",Object.entries({normal:"原站姿",rise:"缓慢伸膝",fold:"降低站姿"}).map(([k,t])=>{const v=H.by_mode[k],f=H.by_mode[k==="normal"?"free":k+"_free"];return row([t,v.survived+"/"+v.n,fmt(v.steady_nm2.median)+" (N·m)²",fmt(v.work_abs_j.median)+" J",v.withdrawal_ms.median+" ms",f.withdrawal_ms.median+" ms"])}).join(""));
+put("effort","伸膝后关节力矩平方和的配对中位降幅为 "+fmt(H.rise.all.steady_nm2_reduction_pct.median,1)+"%。起身过程增加机械做功，尚无真实耗电记录。表中各项为中位数或存活计数。");
+put("warning","主动接管后退出的 168 个分支均在两秒内失稳。零驱动力为仿真近似。主试验 "+D.failed+" 项判据未达标，保留原部署控制器。");
+put("audit",D.audit.episodes+" 场主试验，"+D.audit.ticks.toLocaleString("en-US")+" 个控制周期。全量重跑一致，"+D.audit.historical_matches+" 个历史基准一致。另有 120 场确认机制分解、96 场新路线复验、24 场追加确认对照、120 场链路压力与 203 场接管实验。");
+put("links",D.files.map(k=>'<a href="'+k+'">'+k+'</a>').join(""));
+</script></body></html>

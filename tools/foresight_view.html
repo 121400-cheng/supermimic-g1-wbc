@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G1 Foresight · 触壁前，来得及抬脚吗？</title>
+<style>
+:root{--ink:#122837;--dim:#496374;--line:#d7e0e2;--sea:#056779;--rust:#9a4026;--lime:#9ee6dc;--bg:#f2f5f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.62 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1140px,93%);margin:auto}.row,nav,.links,.tabs,label{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.row,nav{justify-content:space-between}a{color:var(--sea);text-underline-offset:4px}
+header{background:#14263b;color:#fff}nav{padding:16px 0;border-bottom:1px solid #3d5663}nav a{text-decoration:none;color:#d3e6e8;font-size:14px}.brand,.eyebrow{font:700 13px/1.5 Consolas,monospace;letter-spacing:.095em;color:var(--sea)}.brand{color:var(--lime)}
+.hero,.pair{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:28px}.hero{padding:34px 0}.hero p{color:#d4e2e6;max-width:550px;margin:14px 0}.pair{align-items:stretch;gap:14px}.pair>*,.hero>*{min-width:0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3.6vw,44px);line-height:1.25;letter-spacing:-.03em}h2{font-size:clamp(21px,2.4vw,27px)}h3{font-size:17px}section{margin:32px 0;scroll-margin:15px}
+.badge,.good,.bad{display:inline-block;border-radius:5px;background:#304e57;color:#ffdb9d;padding:4px 10px;font-size:14px}
+.good{color:var(--sea);background:#e1f3eb}.bad{color:var(--rust);background:#ffebe0}.graphic{padding:14px 19px 19px;border-radius:12px;background:#223e56}
+.graphic div{display:grid;grid-template-columns:100px 1fr 62px;gap:9px;align-items:center;font-size:14px;margin-top:10px}.graphic b{text-align:right}
+.track{display:block;background:#46616d;border-radius:8px;height:9px;overflow:hidden}.track i{display:block;height:100%;background:var(--lime)}
+.tabs{gap:4px;border-radius:9px;background:#dfe8e9;padding:4px}button,select{cursor:pointer;font:inherit;font-size:14px;border:1px solid #b7cdd1;border-radius:7px;color:inherit;padding:7px 12px;background:white}
+.tabs button{border:0;background:transparent}.tabs [aria-pressed=true]{background:var(--ink);color:white}button:hover,select:hover{box-shadow:0 0 0 1px #128675}
+:focus-visible{outline:3px solid #d68915;outline-offset:2px}label{font-size:14px;gap:6px;max-width:100%}select{max-width:100%}
+.panel,.scroll,figure{margin:13px 0 0;border-radius:12px;border:1px solid var(--line);background:white;overflow:hidden}.panel{padding:18px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin:14px 0}
+.tile{padding:14px 10px 14px 0}.tile b,.tile strong{display:block}.tile strong{color:var(--sea);font-size:14px}.tile b{font-size:30px;margin:2px 0}
+small,.note,figcaption{font-size:14px;color:var(--dim)}.note{margin-top:7px}.tile>small{display:block}.tile b small{font-size:17px;color:var(--dim)}.scroll{overflow-x:auto}.panel .scroll{border-radius:7px}
+table{width:100%;text-align:right;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:10px 13px}th{background:#e6edef;color:var(--dim);font-weight:500}th:first-child,td:first-child{text-align:left;font-weight:600}tr:last-child td{border:0}
+.current{background:#dbf3e9;box-shadow:inset 3px 0 var(--sea)}.ref{background:#eff4fa}
+svg,img{display:block;width:100%;height:auto}#plot{margin-top:14px;overflow:visible}input[type=range]{accent-color:var(--sea);width:100%;margin:10px 0}
+output{display:block;font-size:14px;font-weight:600}.legend{display:flex;flex-wrap:wrap;gap:20px;font-size:13px;font-weight:bold;color:var(--sea);margin-top:10px}.legend span:last-child{color:var(--rust)}
+figcaption{padding:12px 16px}.links a{background:white;padding:7px 12px;border:1px solid var(--line);border-radius:6px;overflow-wrap:anywhere}
+footer{padding:16px 0 28px;border-top:1px solid var(--line);font-size:13px;overflow-wrap:anywhere;color:var(--dim)}
+@media(max-width:820px){.hero,.pair{grid-template-columns:1fr;gap:8px}.hero{padding:22px 0}.graphic{margin-top:12px}.pair{gap:0}.tiles{grid-template-columns:1fr 1fr}.tile b{font-size:24px}.tile{padding:9px 3px 9px 0}}
+@media(max-width:480px){.tabs{gap:2px}.tabs button{padding:6px 8px}section{margin:24px 0}.panel{padding:12px}.graphic{padding:12px}.graphic div{grid-template-columns:93px 1fr 55px}.links{gap:6px}small,.tile small{font-size:13px}th,td{padding:8px 10px}}
+#results>.row{gap:8px}.panel h3{margin-bottom:7px}.hero h1{max-width:14em}
+#headline div:last-child i{background:#ffd69d}.track i{border-radius:4px}
+#pairing span{white-space:nowrap}#gif{background:#112832}
+.bars{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;height:136px;margin-top:16px;align-items:end}
+.bin{display:flex;flex-direction:column;justify-content:end;align-items:center;color:var(--dim);font-size:12px}.bin i{display:block;background:var(--sea);width:min(26px,85%);border-radius:4px 4px 0 0}.bin b{color:var(--ink)}
+#headline div:nth-child(3) i{background:#ffcd8b}#headline div:last-child i{background:#94bdff}
+</style></head>
+<body><header><div class="wrap">
+<nav><span class="brand">G1 / FORESIGHT</span><div class="row"><a href="#results">配对结果</a><a href="#gates">接触事件</a><a href="#drive">执行器</a><a href="#timing">接收时钟</a><a href="#log">逐场记录</a><a href="#demo">回放</a></div></nav>
+<div class="hero"><div><h1>触壁前，来得及抬脚吗？</h1>
+<p>提前 16–40 ms 预测触壁，再按指令年龄补偿腿部目标。492 场仿真显示，联合方案在主试验多通过 1 场，加上学习残差反而少通过 2 场。</p>
+<span class="badge">软件在环研究 · 未通过筛选 · 保留默认策略</span></div>
+<div class="graphic"><strong>主试验通过数 · 传感与执行各延迟 8 ms</strong><section id="headline" style="margin:0"></section></div></div>
+</div></header>
+<main class="wrap">
+<noscript>请启用 JavaScript 或直接打开 <a href="scores.csv">完整评分表</a>。</noscript>
+<section id="results"><div class="row"><div><span class="eyebrow">01 / MATCHED RUNS</span><h2>六组配对控制</h2></div>
+<div class="tabs"><button data-group="primary">主试验</button><button data-group="clean">理想</button><button data-group="noise">感知退化</button><button data-group="dynamic">动态执行器</button><button data-group="jitter">传输抖动</button><button data-group="both">双重压力</button><button data-group="regression">历史回归</button><button data-group="nongap">平地与楼梯</button></div></div>
+<p class="note" id="scope"></p>
+<p class="note">Relay 仅记录预警。Cadence 沿用碰后卸载与预瞄。Predict 提前抬脚，Lead 补偿执行器时延。Joint 合并两者，Foresight 再加事件触发的关节残差。</p><div class="panel"><div class="row"><label>配对视角<select id="pair"></select></label><span id="pairing"></span></div>
+<div class="tiles" id="tiles"></div><p id="shared" class="note"></p></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th>策略</th><th>通过</th><th>无碰通过</th><th>跌倒</th><th>停机</th><th>恢复 / 触壁</th><th>抬脚 ms</th><th>超前 ms</th><th>残差 ms</th><th>请求超限 ms</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="note">恢复要求首碰后 300 ms 内连续 50 ms 有支撑、无触壁或触底、骨盆倾角低于 18°，且未跌倒或停机。三项修正时长按接收包内投影前的分量累计，可能重叠。请求超限按任一关节超限累计。</p></section>
+<section id="gates"><span class="eyebrow">02 / CONTACT FORECAST</span><h2>预警能否在触壁前送达？</h2>
+<p class="note">固定用 Relay 旁路预警打分，避免抬脚改变待预测事件。以同脚首次触壁为目标，间隔不超过 40 ms 合并。提前 16–40 ms 发送才算命中。短事件跨度不超过 10 ms。</p>
+<div class="pair"><div class="panel"><h3>命中事件的预警提前量 · ms</h3><div class="bars" id="hist"></div><p class="note" id="histnote"></p></div>
+<div class="panel"><h3>新双沟 · 理想、组合、感知退化共 30 场</h3><p id="accuracy" class="note"></p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>条件</th><th>预警</th><th>命中 / 事件</th><th>短事件</th><th>提前送达</th></tr></thead><tbody id="det"></tbody></table></div></div></div>
+<details class="panel"><summary>查看历史留出集的短碰撞专项训练</summary><p class="note">同一条路线只进入一个分组。以下使用校准集 F1 选阈值，所有候选都在旧路线留出集评分。基线漏掉的 23 次短碰撞中有 22 次正确脚分数过低，1 次未通过两拍确认。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>训练方式</th><th>预警</th><th>误报</th><th>命中 / 事件</th><th>短事件</th></tr></thead><tbody id="shorts"></tbody></table></div></details></section>
+<section id="toe"><span class="eyebrow">02 B / FOOT GEOMETRY</span><h2>指令送达后，脚尖抬高了多少？</h2>
+<p class="note">在五条新路线、六种链路中，选取第一条预警与 Relay 同脚触壁匹配的轨迹。双方在发送时的位姿历史一致。按每脚七个碰撞胶囊前端的最低点重算足尖高度，比较基准触壁前 2 ms 的高度差。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>抬脚策略</th><th>膝关节峰值</th><th>相对 Relay 高度差中位数</th><th>相近时刻仍触壁</th><th>全部 60 场通过</th><th>跌倒</th></tr></thead><tbody id="rise"></tbody></table></div>
+<p id="riseNote" class="note"></p></section>
+<section id="drive"><span class="eyebrow">03 / ACTUATOR DELAY</span><h2>估计时延更准，走得更稳吗？</h2>
+<div class="panel"><h3>独立膝关节台架 · 44 条历史目标</h3><p class="note">与同一模型去掉传输延迟后的输出对齐，数值为角度均方根误差，单位 mrad。后两种方法按 20 ms 目标差分外推，只用于台架。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>传输条件</th><th>无补偿</th><th>主方案 Lead</th><th>差分固定</th><th>差分在线</th></tr></thead><tbody id="loads"></tbody></table></div></div>
+<div class="panel"><h3>机器人闭环 · 90 场时延预算复核</h3><p class="note">实际传输 12 ± 4 ms。保留主控制器，分别用固定 8 ms、标称 12 ms、延后 6 ms 返回的包龄滚动估计。每格 10 场，含主试验抖动组复现。括号内为跌倒数。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>方案</th><th>固定 8 ms</th><th>固定 12 ms</th><th>回执估计</th><th>估计误差变化 ms</th></tr></thead><tbody id="linktest"></tbody></table></div></div>
+<div class="panel"><h3>两次加入残差后丢掉的通过</h3><p class="note">Joint → Foresight。首个包含残差请求的包送达前，两臂位姿逐字节相同。时间均从仿真开始计算，单位 ms。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>工况</th><th>预警</th><th>残差送达</th><th>首次姿态差异</th><th>Foresight 首碰</th><th>首次残差 mrad</th></tr></thead><tbody id="timeline"></tbody></table></div></div></section>
+<section id="timing"><span class="eyebrow">04 / TIMEOUT</span><h2>旧动作停用了，机器人还能站住吗？</h2>
+<p class="note">独立于主矩阵。接收线程从 1.600 s 起停顿 54 ms，继续仿真锁存阻尼后的 800 ms。每组 24 场。驱动线程也卡住时，独立保护仍会失效。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>超时检查位置</th><th>峰值包龄 ms</th><th>累计超龄 ms</th><th>400 ms 内失稳</th><th>800 ms 内失稳</th><th>骨盆峰值倾角中位数</th></tr></thead><tbody id="clocks"></tbody></table></div></section>
+<section id="log"><div class="row"><div><span class="eyebrow">05 / TRIAL LOG</span><h2>逐场对照</h2></div>
+<label>通过变化<select id="filter"><option value="all">全部场次</option><option value="changed">有变化</option><option value="up">改善</option><option value="down">退化</option></select></label></div>
+<p class="note" id="reading"></p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>路线 · 种子</th><th>链路</th><th>结果</th><th>横移峰值 cm</th><th>触壁 ms</th><th>预警命中</th><th>抬脚 ms</th><th>超前 ms</th><th>残差 ms</th></tr></thead><tbody id="logrows"></tbody></table></div></section>
+<section id="demo"><span class="eyebrow">06 / REPLAY</span><h2>同步回放</h2><figure><img id="gif" alt="Relay、Predict 和 Foresight 在两组双沟的同步回放" width="1108" height="468" src="comparison.gif">
+<figcaption>事后选择相反案例。第一段 272 mm 感知退化 s1 中只有 Foresight 通过，超前补偿早于首次预警，无法将结果单独归功于抬脚。第二段 206 mm 理想链路 s2 中只有 Relay 通过。触壁取自物理记录，预警按发送时刻、偏置按接收时刻记录。</figcaption></figure></section>
+<section><h2>实验附件</h2><div class="links" id="links"></div></section>
+<footer id="proof"></footer></main>
+<script>
+"use strict";
+const data=@@DATA@@;
+const $=id=>document.getElementById(id);
+const names={relay:"Relay",cadence:"Cadence",predict:"Predict",compensate:"Lead",combined:"Joint",foresight:"Foresight"};
+const titles={primary:"五条新路线、两个种子，传感与执行各 8 ms，电机时间常数 4 ms。",noise:"组合扰动叠加噪声、丢测和遮挡。",dynamic:"组合扰动叠加动态执行器。",clean:"无传输延迟，补偿与学习残差均旁路。",jitter:"执行传输 12 ± 4 ms，控制器仍按 8 ms 估计。",both:"组合扰动同时叠加动态执行器与历史推理耗时。",regression:"五个旧工况各两个种子。",nongap:"平地和 6 cm 楼梯，各三种链路和两个种子。"};
+const profiles={combined:"组合扰动",clean:"理想",noise:"感知退化"};
+const row=(cells,c="")=>'<tr class="'+c+'"><td>'+cells.join("</td><td>")+"</td></tr>";
+const pct=v=>v==null?"—":(100*v).toFixed(1)+"%";
+const outcome=r=>r.stop?"停机":r.fall?"跌倒":!r.passed?"未通过":r.scene!=="gap"?"通过":r.clean_pass?"无碰通过":"接触通过";
+const paired=v=>v[1]+" → "+v[0];
+$("headline").innerHTML=["relay","predict","combined","foresight"].map(a=>{
+ const p=data.stats.primary.arms[a].passed;
+ return '<div><span>'+names[a]+'</span><span class="track"><i style="width:'+10*p+'%"></i></span><b>'+p+' / 10</b></div>';
+}).join("");
+for(const key of Object.keys(data.stats.primary.pairs)){
+ const [a,b]=key.split("_vs_");$("pair").add(new Option(names[b]+" → "+names[a],key));
+}
+$("pair").value="combined_vs_relay";
+let group="primary";
+function update(){
+ const key=$("pair").value,[a,b]=key.split("_vs_"),s=data.stats[group],p=s.pairs[key],n=s.n,gap=group!=="nongap";
+ const style=k=>k===a?"current":k===b?"ref":"";
+ for(const btn of document.querySelectorAll("[data-group]"))btn.setAttribute("aria-pressed",String(btn.dataset.group===group));
+ $("scope").textContent=titles[group]+"浅蓝行为参照，绿色行为当前方案。";
+ $("pairing").innerHTML='<span class="good">改善 '+p.gains+' 场</span> <span class="bad">退化 '+p.losses+' 场</span>';
+ $("tiles").innerHTML=Object.entries({passed:"通过",clean_pass:"无碰通过",fall:"跌倒",active:"实际干预"}).map(([k,label])=>{
+  const skip=!gap&&k==="clean_pass";
+  return '<div class="tile"><strong>'+label+'</strong><b>'+(skip?"—":s.arms[a][k]+' <small>/ '+n+'</small>')+'</b><small>'+(skip?'仅统计双沟':names[b]+"　"+s.arms[b][k]+" 场")+'</small></div>';
+ }).join("");
+ $("shared").textContent=gap?(p.same?"首碰及之前姿态完全一致的 "+p.same+" 对，短时恢复 "+paired(p.restored)+" 场，最终通过 "+paired(p.passed)+" 场。双方均记录完整 300 ms 的 "+p.full+" 对，窗口内累计触壁 "+paired(p.wall)+" ms，力矩请求超限 "+paired(p.clip)+" ms。":"没有首碰姿态历史一致的配对。"):"逐步姿态、物理日志和伺服报告一致的有 "+p.identical+" / "+n+" 场。";
+ $("scores").innerHTML=data.arms.map(k=>{const r=s.arms[k];return row([names[k],r.passed,gap?r.clean_pass:"—",r.fall,r.stop,r.wall?r.restored+" / "+r.wall:"—",r.lifts_ms,r.leads_ms,r.residuals_ms,r.clip_ms],style(k))}).join("");
+
+ const rows=data.rows.filter(r=>r.group===group),filter=$("filter").value;
+ const right=new Map(rows.filter(r=>r.actor.slice(0,-3)===a).map(r=>[r.case+r.actor.slice(-3),r]));
+ let count=0;
+ $("logrows").innerHTML=rows.filter(r=>r.actor.slice(0,-3)===b).map(x=>{
+  const y=right.get(x.case+x.actor.slice(-3)),diff=+y.passed-x.passed;
+  if(filter==="changed"&&!diff||filter==="up"&&diff!==1||filter==="down"&&diff!==-1)return "";
+  count++;
+  const pair=f=>f(x)+" → "+f(y),place=gap?x.course.replace("gap","").replace("_offset"," / ")+" · v"+x.case.split("_v")[1].split("_")[0]:x.scene==="flat"?"平地":"6 cm 楼梯";
+  const tag=diff?'<span class="'+(diff>0?"good":"bad")+'">'+pair(outcome)+'</span>':pair(outcome);
+  return row([place+" · "+x.actor.slice(-2),profiles[x.profile],tag,pair(r=>(100*r.max_lateral_m).toFixed(2)),pair(r=>r.wall_ms),pair(r=>r.predicted+"/"+r.alerts),pair(r=>r.lifts_ms),pair(r=>r.leads_ms),pair(r=>r.residuals_ms)]);
+ }).join("")||'<tr><td colspan="9">没有匹配的场次</td></tr>';
+ $("reading").textContent=names[b]+" → "+names[a]+"，显示 "+count+" / "+n+" 场。"+(gap?"双沟路线标为首沟宽 / 偏移量，单位 mm，v 后为目标速度，单位 cm/s。":"平地和楼梯只核对策略是否干扰常规步行。");
+}
+for(const btn of document.querySelectorAll("[data-group]"))btn.onclick=()=>{group=btn.dataset.group;update()};
+$("pair").onchange=$("filter").onchange=update;
+const shadow=data.stats.new.arms.relay;
+const rise=data.rise;
+$("rise").innerHTML=row(["原始斜坡","6 mrad",rise.median_base_mm.toFixed(3)+" mm",data.toe.nearby+" / "+rise.matched,rise.old_pass,rise.old_fall])+row(["预警后 6 ms 达峰","6 mrad",rise.median_early_mm.toFixed(3)+" mm",rise.nearby+" / "+rise.matched,rise.passed,rise.fall]);
+$("riseNote").textContent="同脚触壁相差不超过 10 ms 视为相近。提前起效后有 "+rise.higher+" / "+rise.matched+" 对的足尖比原始斜坡更高。60 场中救回 "+rise.gains+" 场，丢掉 "+rise.losses+" 场。此项复用已观察的路线，只用于定位。";
+$("hist").innerHTML=data.histogram.map((v,i)=>'<div class="bin"><b>'+v+'</b><i style="height:'+84*v/Math.max(1,...data.histogram)+'px"></i><span>'+(16+i*2)+'</span></div>').join("");
+$("histnote").textContent="发送提前量中位数 "+shadow.lead_median_ms+" ms。提前送达要求预警包在接触前至少 4 ms 到达，不代表机械动作完成。";
+$("accuracy").textContent="报警精确率 "+pct(shadow.forecast_precision)+"，事件召回率 "+pct(shadow.forecast_recall)+"。"+shadow.forecast_false+" 次误报。";
+$("det").innerHTML=Object.entries({clean:"理想",primary:"组合",noise:"感知退化",new:"合计"}).map(([k,v])=>{const r=data.stats[k].arms.relay;return row([v,r.alerts,r.predicted+" / "+r.events,r.brief_hit+" / "+r.brief,r.slack],k==="new"?"current":"")}).join("");
+$("shorts").innerHTML=Object.entries({baseline:"冻结模型",equal_event:"事件均衡",short4:"短事件四倍",multi:"多时间窗",short4_multi:"四倍加多时间窗"}).map(([k,v])=>{const r=data.short[k];return row([v,r.alarms,r.false,r.detected+" / "+r.events,r.short_detected+" / "+r.short_events])}).join("");
+$("loads").innerHTML=Object.entries({fixed8:"固定 8 ms",jitter:"12 ± 4 ms",step:"4 → 16 → 4 ms"}).map(([k,v])=>row([v,...["delayed","lead","fixed","ack"].map(a=>data.ack[k].heldout[a].reference_rmse_mrad.toFixed(3))])).join("");
+$("linktest").innerHTML=Object.entries(data.link).map(([a,v])=>row([names[a],...["8","12","ack"].map(k=>v[k].passed+"（"+v[k].fall+"）"),v["8"].mae_ms.toFixed(2)+" → "+v.ack.mae_ms.toFixed(2)])).join("");
+$("timeline").innerHTML=data.changes.map(r=>row([r.case+" · "+r.seed,r.pulse_ms,r.first_component_rx_ms,r.first_pose_difference_ms,r.first_wall_ms,r.amount_mrad.toFixed(3)])).join("");
+$("clocks").innerHTML=Object.entries({receiver:"接收线程",drive:"驱动侧独立轮询"}).map(([k,v])=>{const r=data.watch[k];return row([v,r.peak_hold_ms,r.over_age_ms,r.failed_within_ms["400"]+" / "+r.n,r.failed_within_ms["800"]+" / "+r.n,r.median_max_pelvis_tilt_deg.toFixed(1)+"°"])}).join("");
+$("links").innerHTML=data.files.map(k=>'<a download href="'+k+'">'+k+'</a>').join("");
+$("proof").textContent="独立复跑核对 "+data.audit.ticks.toLocaleString("zh-CN")+" 个物理步，匹配 "+data.audit.historical_matches+" 条历史对照。原始实验 SHA-256 "+data.audit.summary_sha256;
+update();
+</script></body></html>

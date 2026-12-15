@@ -1,0 +1,5788 @@
+{
+  "summary_sha256": "742f33fb34c2e0e7aff45ba774704e343268517f811185302bb81fcce4ab120f",
+  "matrix_sha256": "d99d5cb72b56964e56b2b6d433ff529fd109fb135e81740e72e7710830cc3e72",
+  "contact_sha256": "2393aae8ef1817ede03964cc01fe6bf4ad14fb714a7eecfc65515e8fda5b5fb7",
+  "source_sha256": "ff54c05eae03848e3367a448d266849d31f89d8d7c27cc6123f7b5e55db573b6",
+  "wall_threshold": 0.65,
+  "arms": {
+    "relay": {
+      "primary": {
+        "episodes": 20,
+        "posted": 5509,
+        "fallback": 0,
+        "scored": 5489,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 10978,
+        "tp": 107,
+        "fp": 47,
+        "fn": 89,
+        "tn": 10735,
+        "precision": 0.6948051948051948,
+        "recall": 0.5459183673469388,
+        "fpr": 0.004359117046930068,
+        "triggers_on_release": 28,
+        "events": {
+          "total": 72,
+          "with_decision": 64,
+          "with_primary": 64,
+          "hit": 36,
+          "median_delay_ms": 12.0,
+          "p95_delay_ms": 78,
+          "posted": {
+            "hit": 36,
+            "median_delay_ms": 12.0,
+            "p95_delay_ms": 78
+          },
+          "adopted": {
+            "hit": 36,
+            "median_delay_ms": 12.0,
+            "p95_delay_ms": 78
+          },
+          "applied": {
+            "hit": 34,
+            "median_delay_ms": 17.0,
+            "p95_delay_ms": 86
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 10978,
+            "tp": 108,
+            "fp": 46,
+            "fn": 93,
+            "tn": 10731,
+            "precision": 0.7012987012987013,
+            "recall": 0.5373134328358209,
+            "fpr": 0.0042683492623178994,
+            "triggers_on_release": 27
+          },
+          "posted": {
+            "foot_slots": 10978,
+            "tp": 107,
+            "fp": 47,
+            "fn": 89,
+            "tn": 10735,
+            "precision": 0.6948051948051948,
+            "recall": 0.5459183673469388,
+            "fpr": 0.004359117046930068,
+            "triggers_on_release": 28
+          },
+          "adopted": {
+            "foot_slots": 10978,
+            "tp": 107,
+            "fp": 47,
+            "fn": 89,
+            "tn": 10735,
+            "precision": 0.6948051948051948,
+            "recall": 0.5459183673469388,
+            "fpr": 0.004359117046930068,
+            "triggers_on_release": 28
+          },
+          "applied": {
+            "foot_slots": 10976,
+            "tp": 101,
+            "fp": 53,
+            "fn": 91,
+            "tn": 10731,
+            "precision": 0.6558441558441559,
+            "recall": 0.5260416666666666,
+            "fpr": 0.004914688427299703,
+            "triggers_on_release": 34
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 10978,
+          "tp": 79,
+          "fp": 65,
+          "fn": 106,
+          "tn": 10728,
+          "precision": 0.5486111111111112,
+          "recall": 0.42702702702702705,
+          "fpr": 0.006022421940146391,
+          "triggers_on_release": 79
+        },
+        "support": {
+          "foot_slots": 10978,
+          "tp": 6261,
+          "fp": 208,
+          "fn": 170,
+          "tn": 4339,
+          "precision": 0.9678466532694389,
+          "recall": 0.9735655419063909,
+          "fpr": 0.04574444688805806,
+          "triggers_on_release": 28
+        }
+      },
+      "noise": {
+        "episodes": 10,
+        "posted": 2940,
+        "fallback": 0,
+        "scored": 2930,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 5860,
+        "tp": 44,
+        "fp": 23,
+        "fn": 44,
+        "tn": 5749,
+        "precision": 0.6567164179104478,
+        "recall": 0.5,
+        "fpr": 0.003984753984753985,
+        "triggers_on_release": 9,
+        "events": {
+          "total": 25,
+          "with_decision": 19,
+          "with_primary": 19,
+          "hit": 12,
+          "median_delay_ms": 23.0,
+          "p95_delay_ms": 112,
+          "posted": {
+            "hit": 12,
+            "median_delay_ms": 23.0,
+            "p95_delay_ms": 112
+          },
+          "adopted": {
+            "hit": 12,
+            "median_delay_ms": 23.0,
+            "p95_delay_ms": 112
+          },
+          "applied": {
+            "hit": 11,
+            "median_delay_ms": 28.0,
+            "p95_delay_ms": 120
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 5860,
+            "tp": 43,
+            "fp": 24,
+            "fn": 47,
+            "tn": 5746,
+            "precision": 0.6417910447761194,
+            "recall": 0.4777777777777778,
+            "fpr": 0.004159445407279029,
+            "triggers_on_release": 9
+          },
+          "posted": {
+            "foot_slots": 5860,
+            "tp": 44,
+            "fp": 23,
+            "fn": 44,
+            "tn": 5749,
+            "precision": 0.6567164179104478,
+            "recall": 0.5,
+            "fpr": 0.003984753984753985,
+            "triggers_on_release": 9
+          },
+          "adopted": {
+            "foot_slots": 5860,
+            "tp": 44,
+            "fp": 23,
+            "fn": 44,
+            "tn": 5749,
+            "precision": 0.6567164179104478,
+            "recall": 0.5,
+            "fpr": 0.003984753984753985,
+            "triggers_on_release": 9
+          },
+          "applied": {
+            "foot_slots": 5860,
+            "tp": 36,
+            "fp": 31,
+            "fn": 49,
+            "tn": 5744,
+            "precision": 0.5373134328358209,
+            "recall": 0.4235294117647059,
+            "fpr": 0.005367965367965368,
+            "triggers_on_release": 19
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 5860,
+          "tp": 26,
+          "fp": 29,
+          "fn": 35,
+          "tn": 5770,
+          "precision": 0.4727272727272727,
+          "recall": 0.4262295081967213,
+          "fpr": 0.005000862217623728,
+          "triggers_on_release": 26
+        },
+        "support": {
+          "foot_slots": 5860,
+          "tp": 3411,
+          "fp": 107,
+          "fn": 115,
+          "tn": 2227,
+          "precision": 0.9695849914724275,
+          "recall": 0.9673851389676688,
+          "fpr": 0.04584404455869751,
+          "triggers_on_release": 10
+        }
+      },
+      "nongap": {
+        "episodes": 12,
+        "posted": 3563,
+        "fallback": 0,
+        "scored": 3551,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 7102,
+        "tp": 0,
+        "fp": 16,
+        "fn": 0,
+        "tn": 7086,
+        "precision": 0.0,
+        "recall": null,
+        "fpr": 0.002252886510842016,
+        "triggers_on_release": 0,
+        "events": {
+          "total": 0,
+          "with_decision": 0,
+          "with_primary": 0,
+          "hit": 0,
+          "median_delay_ms": null,
+          "p95_delay_ms": null,
+          "posted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "adopted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "applied": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 7102,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "tn": 7086,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.002252886510842016,
+            "triggers_on_release": 0
+          },
+          "posted": {
+            "foot_slots": 7102,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "tn": 7086,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.002252886510842016,
+            "triggers_on_release": 0
+          },
+          "adopted": {
+            "foot_slots": 7102,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "tn": 7086,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.002252886510842016,
+            "triggers_on_release": 0
+          },
+          "applied": {
+            "foot_slots": 7100,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "tn": 7084,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.0022535211267605635,
+            "triggers_on_release": 0
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 7102,
+          "tp": 0,
+          "fp": 27,
+          "fn": 0,
+          "tn": 7075,
+          "precision": 0.0,
+          "recall": null,
+          "fpr": 0.0038017459870459025,
+          "triggers_on_release": 0
+        },
+        "support": {
+          "foot_slots": 7102,
+          "tp": 4432,
+          "fp": 116,
+          "fn": 144,
+          "tn": 2410,
+          "precision": 0.9744942832014072,
+          "recall": 0.9685314685314685,
+          "fpr": 0.04592240696753761,
+          "triggers_on_release": 0
+        }
+      },
+      "regression": {
+        "episodes": 6,
+        "posted": 1254,
+        "fallback": 0,
+        "scored": 1248,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 2496,
+        "tp": 72,
+        "fp": 23,
+        "fn": 23,
+        "tn": 2378,
+        "precision": 0.7578947368421053,
+        "recall": 0.7578947368421053,
+        "fpr": 0.009579341940857976,
+        "triggers_on_release": 10,
+        "events": {
+          "total": 25,
+          "with_decision": 23,
+          "with_primary": 23,
+          "hit": 15,
+          "median_delay_ms": 12.0,
+          "p95_delay_ms": 52,
+          "posted": {
+            "hit": 15,
+            "median_delay_ms": 12.0,
+            "p95_delay_ms": 52
+          },
+          "adopted": {
+            "hit": 15,
+            "median_delay_ms": 12.0,
+            "p95_delay_ms": 52
+          },
+          "applied": {
+            "hit": 14,
+            "median_delay_ms": 26.0,
+            "p95_delay_ms": 70
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 2496,
+            "tp": 61,
+            "fp": 34,
+            "fn": 27,
+            "tn": 2374,
+            "precision": 0.6421052631578947,
+            "recall": 0.6931818181818182,
+            "fpr": 0.014119601328903655,
+            "triggers_on_release": 19
+          },
+          "posted": {
+            "foot_slots": 2496,
+            "tp": 72,
+            "fp": 23,
+            "fn": 23,
+            "tn": 2378,
+            "precision": 0.7578947368421053,
+            "recall": 0.7578947368421053,
+            "fpr": 0.009579341940857976,
+            "triggers_on_release": 10
+          },
+          "adopted": {
+            "foot_slots": 2496,
+            "tp": 72,
+            "fp": 23,
+            "fn": 23,
+            "tn": 2378,
+            "precision": 0.7578947368421053,
+            "recall": 0.7578947368421053,
+            "fpr": 0.009579341940857976,
+            "triggers_on_release": 10
+          },
+          "applied": {
+            "foot_slots": 2494,
+            "tp": 59,
+            "fp": 36,
+            "fn": 25,
+            "tn": 2374,
+            "precision": 0.6210526315789474,
+            "recall": 0.7023809523809523,
+            "fpr": 0.014937759336099586,
+            "triggers_on_release": 21
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 2496,
+          "tp": 47,
+          "fp": 19,
+          "fn": 21,
+          "tn": 2409,
+          "precision": 0.7121212121212122,
+          "recall": 0.6911764705882353,
+          "fpr": 0.007825370675453048,
+          "triggers_on_release": 47
+        },
+        "support": {
+          "foot_slots": 2496,
+          "tp": 1380,
+          "fp": 32,
+          "fn": 49,
+          "tn": 1035,
+          "precision": 0.9773371104815864,
+          "recall": 0.9657102869139258,
+          "fpr": 0.02999062792877226,
+          "triggers_on_release": 1
+        }
+      },
+      "holdout_gap": {
+        "episodes": 30,
+        "posted": 8449,
+        "fallback": 0,
+        "scored": 8419,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 16838,
+        "tp": 151,
+        "fp": 70,
+        "fn": 133,
+        "tn": 16484,
+        "precision": 0.6832579185520362,
+        "recall": 0.5316901408450704,
+        "fpr": 0.00422858523619669,
+        "triggers_on_release": 37,
+        "events": {
+          "total": 97,
+          "with_decision": 83,
+          "with_primary": 83,
+          "hit": 48,
+          "median_delay_ms": 15.0,
+          "p95_delay_ms": 78,
+          "posted": {
+            "hit": 48,
+            "median_delay_ms": 15.0,
+            "p95_delay_ms": 78
+          },
+          "adopted": {
+            "hit": 48,
+            "median_delay_ms": 15.0,
+            "p95_delay_ms": 78
+          },
+          "applied": {
+            "hit": 45,
+            "median_delay_ms": 18.0,
+            "p95_delay_ms": 110
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 16838,
+            "tp": 151,
+            "fp": 70,
+            "fn": 140,
+            "tn": 16477,
+            "precision": 0.6832579185520362,
+            "recall": 0.5189003436426117,
+            "fpr": 0.004230374085937028,
+            "triggers_on_release": 36
+          },
+          "posted": {
+            "foot_slots": 16838,
+            "tp": 151,
+            "fp": 70,
+            "fn": 133,
+            "tn": 16484,
+            "precision": 0.6832579185520362,
+            "recall": 0.5316901408450704,
+            "fpr": 0.00422858523619669,
+            "triggers_on_release": 37
+          },
+          "adopted": {
+            "foot_slots": 16838,
+            "tp": 151,
+            "fp": 70,
+            "fn": 133,
+            "tn": 16484,
+            "precision": 0.6832579185520362,
+            "recall": 0.5316901408450704,
+            "fpr": 0.00422858523619669,
+            "triggers_on_release": 37
+          },
+          "applied": {
+            "foot_slots": 16836,
+            "tp": 137,
+            "fp": 84,
+            "fn": 140,
+            "tn": 16475,
+            "precision": 0.6199095022624435,
+            "recall": 0.49458483754512633,
+            "fpr": 0.0050727700948124885,
+            "triggers_on_release": 53
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 16838,
+          "tp": 105,
+          "fp": 94,
+          "fn": 141,
+          "tn": 16498,
+          "precision": 0.5276381909547738,
+          "recall": 0.4268292682926829,
+          "fpr": 0.005665380906460945,
+          "triggers_on_release": 105
+        },
+        "support": {
+          "foot_slots": 16838,
+          "tp": 9672,
+          "fp": 315,
+          "fn": 285,
+          "tn": 6566,
+          "precision": 0.9684589966957045,
+          "recall": 0.9713769207592649,
+          "fpr": 0.04577822990844354,
+          "triggers_on_release": 38
+        }
+      },
+      "all": {
+        "episodes": 48,
+        "posted": 13266,
+        "fallback": 0,
+        "scored": 13218,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 26436,
+        "tp": 223,
+        "fp": 109,
+        "fn": 156,
+        "tn": 25948,
+        "precision": 0.6716867469879518,
+        "recall": 0.5883905013192612,
+        "fpr": 0.004183136968952681,
+        "triggers_on_release": 47,
+        "events": {
+          "total": 122,
+          "with_decision": 106,
+          "with_primary": 106,
+          "hit": 63,
+          "median_delay_ms": 14.0,
+          "p95_delay_ms": 76,
+          "posted": {
+            "hit": 63,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 76
+          },
+          "adopted": {
+            "hit": 63,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 76
+          },
+          "applied": {
+            "hit": 59,
+            "median_delay_ms": 20.0,
+            "p95_delay_ms": 110
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 26436,
+            "tp": 212,
+            "fp": 120,
+            "fn": 167,
+            "tn": 25937,
+            "precision": 0.6385542168674698,
+            "recall": 0.5593667546174143,
+            "fpr": 0.004605288406186438,
+            "triggers_on_release": 55
+          },
+          "posted": {
+            "foot_slots": 26436,
+            "tp": 223,
+            "fp": 109,
+            "fn": 156,
+            "tn": 25948,
+            "precision": 0.6716867469879518,
+            "recall": 0.5883905013192612,
+            "fpr": 0.004183136968952681,
+            "triggers_on_release": 47
+          },
+          "adopted": {
+            "foot_slots": 26436,
+            "tp": 223,
+            "fp": 109,
+            "fn": 156,
+            "tn": 25948,
+            "precision": 0.6716867469879518,
+            "recall": 0.5883905013192612,
+            "fpr": 0.004183136968952681,
+            "triggers_on_release": 47
+          },
+          "applied": {
+            "foot_slots": 26430,
+            "tp": 196,
+            "fp": 136,
+            "fn": 165,
+            "tn": 25933,
+            "precision": 0.5903614457831325,
+            "recall": 0.5429362880886427,
+            "fpr": 0.005216924316237677,
+            "triggers_on_release": 74
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 26436,
+          "tp": 152,
+          "fp": 140,
+          "fn": 162,
+          "tn": 25982,
+          "precision": 0.5205479452054794,
+          "recall": 0.4840764331210191,
+          "fpr": 0.0053594671158410535,
+          "triggers_on_release": 152
+        },
+        "support": {
+          "foot_slots": 26436,
+          "tp": 15484,
+          "fp": 463,
+          "fn": 478,
+          "tn": 10011,
+          "precision": 0.970966325954725,
+          "recall": 0.9700538779601554,
+          "fpr": 0.04420469734580867,
+          "triggers_on_release": 39
+        }
+      }
+    },
+    "unload": {
+      "primary": {
+        "episodes": 20,
+        "posted": 5504,
+        "fallback": 0,
+        "scored": 5484,
+        "active": 164,
+        "deferred": 0,
+        "foot_slots": 10968,
+        "tp": 94,
+        "fp": 44,
+        "fn": 105,
+        "tn": 10725,
+        "precision": 0.6811594202898551,
+        "recall": 0.4723618090452261,
+        "fpr": 0.0040858018386108275,
+        "triggers_on_release": 26,
+        "events": {
+          "total": 68,
+          "with_decision": 60,
+          "with_primary": 60,
+          "hit": 35,
+          "median_delay_ms": 14.0,
+          "p95_delay_ms": 122,
+          "posted": {
+            "hit": 35,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 122
+          },
+          "adopted": {
+            "hit": 35,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 122
+          },
+          "applied": {
+            "hit": 33,
+            "median_delay_ms": 18.0,
+            "p95_delay_ms": 130
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 10968,
+            "tp": 95,
+            "fp": 43,
+            "fn": 105,
+            "tn": 10725,
+            "precision": 0.6884057971014492,
+            "recall": 0.475,
+            "fpr": 0.003993313521545319,
+            "triggers_on_release": 26
+          },
+          "posted": {
+            "foot_slots": 10968,
+            "tp": 94,
+            "fp": 44,
+            "fn": 105,
+            "tn": 10725,
+            "precision": 0.6811594202898551,
+            "recall": 0.4723618090452261,
+            "fpr": 0.0040858018386108275,
+            "triggers_on_release": 26
+          },
+          "adopted": {
+            "foot_slots": 10968,
+            "tp": 94,
+            "fp": 44,
+            "fn": 105,
+            "tn": 10725,
+            "precision": 0.6811594202898551,
+            "recall": 0.4723618090452261,
+            "fpr": 0.0040858018386108275,
+            "triggers_on_release": 26
+          },
+          "applied": {
+            "foot_slots": 10964,
+            "tp": 89,
+            "fp": 49,
+            "fn": 105,
+            "tn": 10721,
+            "precision": 0.644927536231884,
+            "recall": 0.4587628865979381,
+            "fpr": 0.0045496750232126276,
+            "triggers_on_release": 31
+          }
+        },
+        "active_window": {
+          "foot_slots": 328,
+          "tp": 82,
+          "fp": 40,
+          "fn": 29,
+          "tn": 177,
+          "precision": 0.6721311475409836,
+          "recall": 0.7387387387387387,
+          "fpr": 0.18433179723502305,
+          "triggers_on_release": 23
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 10968,
+          "tp": 76,
+          "fp": 67,
+          "fn": 93,
+          "tn": 10732,
+          "precision": 0.5314685314685315,
+          "recall": 0.44970414201183434,
+          "fpr": 0.006204278173904991,
+          "triggers_on_release": 76
+        },
+        "support": {
+          "foot_slots": 10968,
+          "tp": 6286,
+          "fp": 203,
+          "fn": 170,
+          "tn": 4309,
+          "precision": 0.9687162891046386,
+          "recall": 0.9736679058240396,
+          "fpr": 0.04499113475177305,
+          "triggers_on_release": 24
+        }
+      },
+      "noise": {
+        "episodes": 10,
+        "posted": 2990,
+        "fallback": 0,
+        "scored": 2980,
+        "active": 66,
+        "deferred": 0,
+        "foot_slots": 5960,
+        "tp": 36,
+        "fp": 22,
+        "fn": 50,
+        "tn": 5852,
+        "precision": 0.6206896551724138,
+        "recall": 0.4186046511627907,
+        "fpr": 0.003745318352059925,
+        "triggers_on_release": 10,
+        "events": {
+          "total": 29,
+          "with_decision": 24,
+          "with_primary": 24,
+          "hit": 14,
+          "median_delay_ms": 21.0,
+          "p95_delay_ms": 102,
+          "posted": {
+            "hit": 14,
+            "median_delay_ms": 21.0,
+            "p95_delay_ms": 102
+          },
+          "adopted": {
+            "hit": 14,
+            "median_delay_ms": 21.0,
+            "p95_delay_ms": 102
+          },
+          "applied": {
+            "hit": 14,
+            "median_delay_ms": 28.0,
+            "p95_delay_ms": 110
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 5960,
+            "tp": 41,
+            "fp": 17,
+            "fn": 54,
+            "tn": 5848,
+            "precision": 0.7068965517241379,
+            "recall": 0.43157894736842106,
+            "fpr": 0.002898550724637681,
+            "triggers_on_release": 4
+          },
+          "posted": {
+            "foot_slots": 5960,
+            "tp": 36,
+            "fp": 22,
+            "fn": 50,
+            "tn": 5852,
+            "precision": 0.6206896551724138,
+            "recall": 0.4186046511627907,
+            "fpr": 0.003745318352059925,
+            "triggers_on_release": 10
+          },
+          "adopted": {
+            "foot_slots": 5960,
+            "tp": 36,
+            "fp": 22,
+            "fn": 50,
+            "tn": 5852,
+            "precision": 0.6206896551724138,
+            "recall": 0.4186046511627907,
+            "fpr": 0.003745318352059925,
+            "triggers_on_release": 10
+          },
+          "applied": {
+            "foot_slots": 5954,
+            "tp": 38,
+            "fp": 20,
+            "fn": 52,
+            "tn": 5844,
+            "precision": 0.6551724137931034,
+            "recall": 0.4222222222222222,
+            "fpr": 0.0034106412005457027,
+            "triggers_on_release": 9
+          }
+        },
+        "active_window": {
+          "foot_slots": 132,
+          "tp": 33,
+          "fp": 15,
+          "fn": 16,
+          "tn": 68,
+          "precision": 0.6875,
+          "recall": 0.673469387755102,
+          "fpr": 0.18072289156626506,
+          "triggers_on_release": 8
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 5960,
+          "tp": 28,
+          "fp": 33,
+          "fn": 44,
+          "tn": 5855,
+          "precision": 0.45901639344262296,
+          "recall": 0.3888888888888889,
+          "fpr": 0.005604619565217391,
+          "triggers_on_release": 28
+        },
+        "support": {
+          "foot_slots": 5960,
+          "tp": 3472,
+          "fp": 102,
+          "fn": 118,
+          "tn": 2268,
+          "precision": 0.9714605484051483,
+          "recall": 0.9671309192200557,
+          "fpr": 0.043037974683544304,
+          "triggers_on_release": 16
+        }
+      },
+      "nongap": {
+        "episodes": 12,
+        "posted": 3563,
+        "fallback": 0,
+        "scored": 3551,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 7102,
+        "tp": 0,
+        "fp": 16,
+        "fn": 0,
+        "tn": 7086,
+        "precision": 0.0,
+        "recall": null,
+        "fpr": 0.002252886510842016,
+        "triggers_on_release": 0,
+        "events": {
+          "total": 0,
+          "with_decision": 0,
+          "with_primary": 0,
+          "hit": 0,
+          "median_delay_ms": null,
+          "p95_delay_ms": null,
+          "posted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "adopted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "applied": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 7102,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "tn": 7086,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.002252886510842016,
+            "triggers_on_release": 0
+          },
+          "posted": {
+            "foot_slots": 7102,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "tn": 7086,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.002252886510842016,
+            "triggers_on_release": 0
+          },
+          "adopted": {
+            "foot_slots": 7102,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "tn": 7086,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.002252886510842016,
+            "triggers_on_release": 0
+          },
+          "applied": {
+            "foot_slots": 7100,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "tn": 7084,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.0022535211267605635,
+            "triggers_on_release": 0
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 7102,
+          "tp": 0,
+          "fp": 27,
+          "fn": 0,
+          "tn": 7075,
+          "precision": 0.0,
+          "recall": null,
+          "fpr": 0.0038017459870459025,
+          "triggers_on_release": 0
+        },
+        "support": {
+          "foot_slots": 7102,
+          "tp": 4432,
+          "fp": 116,
+          "fn": 144,
+          "tn": 2410,
+          "precision": 0.9744942832014072,
+          "recall": 0.9685314685314685,
+          "fpr": 0.04592240696753761,
+          "triggers_on_release": 0
+        }
+      },
+      "regression": {
+        "episodes": 6,
+        "posted": 1524,
+        "fallback": 0,
+        "scored": 1518,
+        "active": 56,
+        "deferred": 0,
+        "foot_slots": 3036,
+        "tp": 41,
+        "fp": 21,
+        "fn": 23,
+        "tn": 2951,
+        "precision": 0.6612903225806451,
+        "recall": 0.640625,
+        "fpr": 0.0070659488559892325,
+        "triggers_on_release": 11,
+        "events": {
+          "total": 21,
+          "with_decision": 19,
+          "with_primary": 19,
+          "hit": 12,
+          "median_delay_ms": 9.0,
+          "p95_delay_ms": 74,
+          "posted": {
+            "hit": 12,
+            "median_delay_ms": 9.0,
+            "p95_delay_ms": 74
+          },
+          "adopted": {
+            "hit": 12,
+            "median_delay_ms": 9.0,
+            "p95_delay_ms": 74
+          },
+          "applied": {
+            "hit": 10,
+            "median_delay_ms": 21.0,
+            "p95_delay_ms": 82
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 3036,
+            "tp": 40,
+            "fp": 22,
+            "fn": 27,
+            "tn": 2947,
+            "precision": 0.6451612903225806,
+            "recall": 0.5970149253731343,
+            "fpr": 0.00740990232401482,
+            "triggers_on_release": 9
+          },
+          "posted": {
+            "foot_slots": 3036,
+            "tp": 41,
+            "fp": 21,
+            "fn": 23,
+            "tn": 2951,
+            "precision": 0.6612903225806451,
+            "recall": 0.640625,
+            "fpr": 0.0070659488559892325,
+            "triggers_on_release": 11
+          },
+          "adopted": {
+            "foot_slots": 3036,
+            "tp": 41,
+            "fp": 21,
+            "fn": 23,
+            "tn": 2951,
+            "precision": 0.6612903225806451,
+            "recall": 0.640625,
+            "fpr": 0.0070659488559892325,
+            "triggers_on_release": 11
+          },
+          "applied": {
+            "foot_slots": 3036,
+            "tp": 36,
+            "fp": 26,
+            "fn": 24,
+            "tn": 2950,
+            "precision": 0.5806451612903226,
+            "recall": 0.6,
+            "fpr": 0.008736559139784945,
+            "triggers_on_release": 14
+          }
+        },
+        "active_window": {
+          "foot_slots": 112,
+          "tp": 35,
+          "fp": 15,
+          "fn": 6,
+          "tn": 56,
+          "precision": 0.7,
+          "recall": 0.8536585365853658,
+          "fpr": 0.2112676056338028,
+          "triggers_on_release": 10
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 3036,
+          "tp": 40,
+          "fp": 13,
+          "fn": 20,
+          "tn": 2963,
+          "precision": 0.7547169811320755,
+          "recall": 0.6666666666666666,
+          "fpr": 0.004368279569892473,
+          "triggers_on_release": 40
+        },
+        "support": {
+          "foot_slots": 3036,
+          "tp": 1736,
+          "fp": 48,
+          "fn": 66,
+          "tn": 1186,
+          "precision": 0.9730941704035875,
+          "recall": 0.9633740288568258,
+          "fpr": 0.03889789303079417,
+          "triggers_on_release": 1
+        }
+      },
+      "holdout_gap": {
+        "episodes": 30,
+        "posted": 8494,
+        "fallback": 0,
+        "scored": 8464,
+        "active": 230,
+        "deferred": 0,
+        "foot_slots": 16928,
+        "tp": 130,
+        "fp": 66,
+        "fn": 155,
+        "tn": 16577,
+        "precision": 0.6632653061224489,
+        "recall": 0.45614035087719296,
+        "fpr": 0.0039656311962987445,
+        "triggers_on_release": 36,
+        "events": {
+          "total": 97,
+          "with_decision": 84,
+          "with_primary": 84,
+          "hit": 49,
+          "median_delay_ms": 18.0,
+          "p95_delay_ms": 102,
+          "posted": {
+            "hit": 49,
+            "median_delay_ms": 18.0,
+            "p95_delay_ms": 102
+          },
+          "adopted": {
+            "hit": 49,
+            "median_delay_ms": 18.0,
+            "p95_delay_ms": 102
+          },
+          "applied": {
+            "hit": 47,
+            "median_delay_ms": 22.0,
+            "p95_delay_ms": 110
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 16928,
+            "tp": 136,
+            "fp": 60,
+            "fn": 159,
+            "tn": 16573,
+            "precision": 0.6938775510204082,
+            "recall": 0.4610169491525424,
+            "fpr": 0.003607286719172729,
+            "triggers_on_release": 30
+          },
+          "posted": {
+            "foot_slots": 16928,
+            "tp": 130,
+            "fp": 66,
+            "fn": 155,
+            "tn": 16577,
+            "precision": 0.6632653061224489,
+            "recall": 0.45614035087719296,
+            "fpr": 0.0039656311962987445,
+            "triggers_on_release": 36
+          },
+          "adopted": {
+            "foot_slots": 16928,
+            "tp": 130,
+            "fp": 66,
+            "fn": 155,
+            "tn": 16577,
+            "precision": 0.6632653061224489,
+            "recall": 0.45614035087719296,
+            "fpr": 0.0039656311962987445,
+            "triggers_on_release": 36
+          },
+          "applied": {
+            "foot_slots": 16918,
+            "tp": 127,
+            "fp": 69,
+            "fn": 157,
+            "tn": 16565,
+            "precision": 0.6479591836734694,
+            "recall": 0.4471830985915493,
+            "fpr": 0.004148130335457497,
+            "triggers_on_release": 40
+          }
+        },
+        "active_window": {
+          "foot_slots": 460,
+          "tp": 115,
+          "fp": 55,
+          "fn": 45,
+          "tn": 245,
+          "precision": 0.6764705882352942,
+          "recall": 0.71875,
+          "fpr": 0.18333333333333332,
+          "triggers_on_release": 31
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 16928,
+          "tp": 104,
+          "fp": 100,
+          "fn": 137,
+          "tn": 16587,
+          "precision": 0.5098039215686274,
+          "recall": 0.4315352697095436,
+          "fpr": 0.005992688919518188,
+          "triggers_on_release": 104
+        },
+        "support": {
+          "foot_slots": 16928,
+          "tp": 9758,
+          "fp": 305,
+          "fn": 288,
+          "tn": 6577,
+          "precision": 0.9696909470336877,
+          "recall": 0.9713318733824408,
+          "fpr": 0.04431851206044755,
+          "triggers_on_release": 40
+        }
+      },
+      "all": {
+        "episodes": 48,
+        "posted": 13581,
+        "fallback": 0,
+        "scored": 13533,
+        "active": 286,
+        "deferred": 0,
+        "foot_slots": 27066,
+        "tp": 171,
+        "fp": 103,
+        "fn": 178,
+        "tn": 26614,
+        "precision": 0.6240875912408759,
+        "recall": 0.4899713467048711,
+        "fpr": 0.003855223266085264,
+        "triggers_on_release": 47,
+        "events": {
+          "total": 118,
+          "with_decision": 103,
+          "with_primary": 103,
+          "hit": 61,
+          "median_delay_ms": 16.0,
+          "p95_delay_ms": 94,
+          "posted": {
+            "hit": 61,
+            "median_delay_ms": 16.0,
+            "p95_delay_ms": 94
+          },
+          "adopted": {
+            "hit": 61,
+            "median_delay_ms": 16.0,
+            "p95_delay_ms": 94
+          },
+          "applied": {
+            "hit": 57,
+            "median_delay_ms": 22.0,
+            "p95_delay_ms": 110
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 27066,
+            "tp": 176,
+            "fp": 98,
+            "fn": 186,
+            "tn": 26606,
+            "precision": 0.6423357664233577,
+            "recall": 0.4861878453038674,
+            "fpr": 0.003669862192929898,
+            "triggers_on_release": 39
+          },
+          "posted": {
+            "foot_slots": 27066,
+            "tp": 171,
+            "fp": 103,
+            "fn": 178,
+            "tn": 26614,
+            "precision": 0.6240875912408759,
+            "recall": 0.4899713467048711,
+            "fpr": 0.003855223266085264,
+            "triggers_on_release": 47
+          },
+          "adopted": {
+            "foot_slots": 27066,
+            "tp": 171,
+            "fp": 103,
+            "fn": 178,
+            "tn": 26614,
+            "precision": 0.6240875912408759,
+            "recall": 0.4899713467048711,
+            "fpr": 0.003855223266085264,
+            "triggers_on_release": 47
+          },
+          "applied": {
+            "foot_slots": 27054,
+            "tp": 163,
+            "fp": 111,
+            "fn": 181,
+            "tn": 26599,
+            "precision": 0.5948905109489051,
+            "recall": 0.4738372093023256,
+            "fpr": 0.004155746911269188,
+            "triggers_on_release": 54
+          }
+        },
+        "active_window": {
+          "foot_slots": 572,
+          "tp": 150,
+          "fp": 70,
+          "fn": 51,
+          "tn": 301,
+          "precision": 0.6818181818181818,
+          "recall": 0.746268656716418,
+          "fpr": 0.18867924528301888,
+          "triggers_on_release": 41
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 27066,
+          "tp": 144,
+          "fp": 140,
+          "fn": 157,
+          "tn": 26625,
+          "precision": 0.5070422535211268,
+          "recall": 0.47840531561461797,
+          "fpr": 0.005230711750420325,
+          "triggers_on_release": 144
+        },
+        "support": {
+          "foot_slots": 27066,
+          "tp": 15926,
+          "fp": 469,
+          "fn": 498,
+          "tn": 10173,
+          "precision": 0.9713937175968284,
+          "recall": 0.9696785192401364,
+          "fpr": 0.04407066340913362,
+          "triggers_on_release": 41
+        }
+      }
+    },
+    "balance": {
+      "primary": {
+        "episodes": 20,
+        "posted": 5512,
+        "fallback": 0,
+        "scored": 5492,
+        "active": 59,
+        "deferred": 0,
+        "foot_slots": 10984,
+        "tp": 103,
+        "fp": 46,
+        "fn": 91,
+        "tn": 10744,
+        "precision": 0.6912751677852349,
+        "recall": 0.5309278350515464,
+        "fpr": 0.004263206672845227,
+        "triggers_on_release": 26,
+        "events": {
+          "total": 71,
+          "with_decision": 62,
+          "with_primary": 62,
+          "hit": 34,
+          "median_delay_ms": 12.0,
+          "p95_delay_ms": 78,
+          "posted": {
+            "hit": 34,
+            "median_delay_ms": 12.0,
+            "p95_delay_ms": 78
+          },
+          "adopted": {
+            "hit": 34,
+            "median_delay_ms": 12.0,
+            "p95_delay_ms": 78
+          },
+          "applied": {
+            "hit": 31,
+            "median_delay_ms": 18.0,
+            "p95_delay_ms": 78
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 10984,
+            "tp": 108,
+            "fp": 41,
+            "fn": 94,
+            "tn": 10741,
+            "precision": 0.7248322147651006,
+            "recall": 0.5346534653465347,
+            "fpr": 0.0038026340196624002,
+            "triggers_on_release": 21
+          },
+          "posted": {
+            "foot_slots": 10984,
+            "tp": 103,
+            "fp": 46,
+            "fn": 91,
+            "tn": 10744,
+            "precision": 0.6912751677852349,
+            "recall": 0.5309278350515464,
+            "fpr": 0.004263206672845227,
+            "triggers_on_release": 26
+          },
+          "adopted": {
+            "foot_slots": 10984,
+            "tp": 103,
+            "fp": 46,
+            "fn": 91,
+            "tn": 10744,
+            "precision": 0.6912751677852349,
+            "recall": 0.5309278350515464,
+            "fpr": 0.004263206672845227,
+            "triggers_on_release": 26
+          },
+          "applied": {
+            "foot_slots": 10978,
+            "tp": 102,
+            "fp": 47,
+            "fn": 95,
+            "tn": 10734,
+            "precision": 0.6845637583892618,
+            "recall": 0.5177664974619289,
+            "fpr": 0.004359521380205918,
+            "triggers_on_release": 26
+          }
+        },
+        "active_window": {
+          "foot_slots": 118,
+          "tp": 18,
+          "fp": 9,
+          "fn": 9,
+          "tn": 82,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "fpr": 0.0989010989010989,
+          "triggers_on_release": 1
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 10984,
+          "tp": 80,
+          "fp": 65,
+          "fn": 102,
+          "tn": 10737,
+          "precision": 0.5517241379310345,
+          "recall": 0.43956043956043955,
+          "fpr": 0.006017404184410294,
+          "triggers_on_release": 80
+        },
+        "support": {
+          "foot_slots": 10984,
+          "tp": 6282,
+          "fp": 201,
+          "fn": 165,
+          "tn": 4336,
+          "precision": 0.968995835261453,
+          "recall": 0.9744067007910656,
+          "fpr": 0.04430240246859158,
+          "triggers_on_release": 22
+        }
+      },
+      "noise": {
+        "episodes": 10,
+        "posted": 3071,
+        "fallback": 0,
+        "scored": 3061,
+        "active": 52,
+        "deferred": 0,
+        "foot_slots": 6122,
+        "tp": 39,
+        "fp": 23,
+        "fn": 57,
+        "tn": 6003,
+        "precision": 0.6290322580645161,
+        "recall": 0.40625,
+        "fpr": 0.003816793893129771,
+        "triggers_on_release": 11,
+        "events": {
+          "total": 27,
+          "with_decision": 22,
+          "with_primary": 22,
+          "hit": 13,
+          "median_delay_ms": 18.0,
+          "p95_delay_ms": 108,
+          "posted": {
+            "hit": 13,
+            "median_delay_ms": 18.0,
+            "p95_delay_ms": 108
+          },
+          "adopted": {
+            "hit": 13,
+            "median_delay_ms": 18.0,
+            "p95_delay_ms": 108
+          },
+          "applied": {
+            "hit": 12,
+            "median_delay_ms": 23.0,
+            "p95_delay_ms": 116
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 6122,
+            "tp": 39,
+            "fp": 23,
+            "fn": 66,
+            "tn": 5994,
+            "precision": 0.6290322580645161,
+            "recall": 0.37142857142857144,
+            "fpr": 0.003822502908426126,
+            "triggers_on_release": 9
+          },
+          "posted": {
+            "foot_slots": 6122,
+            "tp": 39,
+            "fp": 23,
+            "fn": 57,
+            "tn": 6003,
+            "precision": 0.6290322580645161,
+            "recall": 0.40625,
+            "fpr": 0.003816793893129771,
+            "triggers_on_release": 11
+          },
+          "adopted": {
+            "foot_slots": 6122,
+            "tp": 39,
+            "fp": 23,
+            "fn": 57,
+            "tn": 6003,
+            "precision": 0.6290322580645161,
+            "recall": 0.40625,
+            "fpr": 0.003816793893129771,
+            "triggers_on_release": 11
+          },
+          "applied": {
+            "foot_slots": 6122,
+            "tp": 34,
+            "fp": 28,
+            "fn": 66,
+            "tn": 5994,
+            "precision": 0.5483870967741935,
+            "recall": 0.34,
+            "fpr": 0.004649618067087346,
+            "triggers_on_release": 18
+          }
+        },
+        "active_window": {
+          "foot_slots": 104,
+          "tp": 14,
+          "fp": 9,
+          "fn": 5,
+          "tn": 76,
+          "precision": 0.6086956521739131,
+          "recall": 0.7368421052631579,
+          "fpr": 0.10588235294117647,
+          "triggers_on_release": 3
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 6122,
+          "tp": 27,
+          "fp": 14,
+          "fn": 44,
+          "tn": 6037,
+          "precision": 0.6585365853658537,
+          "recall": 0.38028169014084506,
+          "fpr": 0.0023136671624524874,
+          "triggers_on_release": 27
+        },
+        "support": {
+          "foot_slots": 6122,
+          "tp": 3570,
+          "fp": 121,
+          "fn": 122,
+          "tn": 2309,
+          "precision": 0.9672175562178271,
+          "recall": 0.9669555796316359,
+          "fpr": 0.04979423868312757,
+          "triggers_on_release": 15
+        }
+      },
+      "nongap": {
+        "episodes": 12,
+        "posted": 3563,
+        "fallback": 0,
+        "scored": 3551,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 7102,
+        "tp": 0,
+        "fp": 16,
+        "fn": 0,
+        "tn": 7086,
+        "precision": 0.0,
+        "recall": null,
+        "fpr": 0.002252886510842016,
+        "triggers_on_release": 0,
+        "events": {
+          "total": 0,
+          "with_decision": 0,
+          "with_primary": 0,
+          "hit": 0,
+          "median_delay_ms": null,
+          "p95_delay_ms": null,
+          "posted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "adopted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "applied": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 7102,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "tn": 7086,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.002252886510842016,
+            "triggers_on_release": 0
+          },
+          "posted": {
+            "foot_slots": 7102,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "tn": 7086,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.002252886510842016,
+            "triggers_on_release": 0
+          },
+          "adopted": {
+            "foot_slots": 7102,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "tn": 7086,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.002252886510842016,
+            "triggers_on_release": 0
+          },
+          "applied": {
+            "foot_slots": 7100,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "tn": 7084,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.0022535211267605635,
+            "triggers_on_release": 0
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 7102,
+          "tp": 0,
+          "fp": 27,
+          "fn": 0,
+          "tn": 7075,
+          "precision": 0.0,
+          "recall": null,
+          "fpr": 0.0038017459870459025,
+          "triggers_on_release": 0
+        },
+        "support": {
+          "foot_slots": 7102,
+          "tp": 4432,
+          "fp": 116,
+          "fn": 144,
+          "tn": 2410,
+          "precision": 0.9744942832014072,
+          "recall": 0.9685314685314685,
+          "fpr": 0.04592240696753761,
+          "triggers_on_release": 0
+        }
+      },
+      "regression": {
+        "episodes": 6,
+        "posted": 1407,
+        "fallback": 0,
+        "scored": 1401,
+        "active": 29,
+        "deferred": 0,
+        "foot_slots": 2802,
+        "tp": 51,
+        "fp": 34,
+        "fn": 37,
+        "tn": 2680,
+        "precision": 0.6,
+        "recall": 0.5795454545454546,
+        "fpr": 0.012527634487840826,
+        "triggers_on_release": 19,
+        "events": {
+          "total": 25,
+          "with_decision": 22,
+          "with_primary": 22,
+          "hit": 14,
+          "median_delay_ms": 18.0,
+          "p95_delay_ms": 178,
+          "posted": {
+            "hit": 14,
+            "median_delay_ms": 18.0,
+            "p95_delay_ms": 178
+          },
+          "adopted": {
+            "hit": 14,
+            "median_delay_ms": 18.0,
+            "p95_delay_ms": 178
+          },
+          "applied": {
+            "hit": 15,
+            "median_delay_ms": 26.0,
+            "p95_delay_ms": 106
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 2802,
+            "tp": 50,
+            "fp": 35,
+            "fn": 33,
+            "tn": 2684,
+            "precision": 0.5882352941176471,
+            "recall": 0.6024096385542169,
+            "fpr": 0.012872379551305628,
+            "triggers_on_release": 18
+          },
+          "posted": {
+            "foot_slots": 2802,
+            "tp": 51,
+            "fp": 34,
+            "fn": 37,
+            "tn": 2680,
+            "precision": 0.6,
+            "recall": 0.5795454545454546,
+            "fpr": 0.012527634487840826,
+            "triggers_on_release": 19
+          },
+          "adopted": {
+            "foot_slots": 2802,
+            "tp": 51,
+            "fp": 34,
+            "fn": 37,
+            "tn": 2680,
+            "precision": 0.6,
+            "recall": 0.5795454545454546,
+            "fpr": 0.012527634487840826,
+            "triggers_on_release": 19
+          },
+          "applied": {
+            "foot_slots": 2802,
+            "tp": 51,
+            "fp": 34,
+            "fn": 37,
+            "tn": 2680,
+            "precision": 0.6,
+            "recall": 0.5795454545454546,
+            "fpr": 0.012527634487840826,
+            "triggers_on_release": 18
+          }
+        },
+        "active_window": {
+          "foot_slots": 58,
+          "tp": 5,
+          "fp": 6,
+          "fn": 6,
+          "tn": 41,
+          "precision": 0.45454545454545453,
+          "recall": 0.45454545454545453,
+          "fpr": 0.1276595744680851,
+          "triggers_on_release": 6
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 2802,
+          "tp": 43,
+          "fp": 25,
+          "fn": 38,
+          "tn": 2696,
+          "precision": 0.6323529411764706,
+          "recall": 0.5308641975308642,
+          "fpr": 0.009187798603454611,
+          "triggers_on_release": 43
+        },
+        "support": {
+          "foot_slots": 2802,
+          "tp": 1536,
+          "fp": 51,
+          "fn": 65,
+          "tn": 1150,
+          "precision": 0.9678638941398866,
+          "recall": 0.9594003747657714,
+          "fpr": 0.042464612822647796,
+          "triggers_on_release": 1
+        }
+      },
+      "holdout_gap": {
+        "episodes": 30,
+        "posted": 8583,
+        "fallback": 0,
+        "scored": 8553,
+        "active": 111,
+        "deferred": 0,
+        "foot_slots": 17106,
+        "tp": 142,
+        "fp": 69,
+        "fn": 148,
+        "tn": 16747,
+        "precision": 0.6729857819905213,
+        "recall": 0.4896551724137931,
+        "fpr": 0.004103235014272122,
+        "triggers_on_release": 37,
+        "events": {
+          "total": 98,
+          "with_decision": 84,
+          "with_primary": 84,
+          "hit": 47,
+          "median_delay_ms": 14.0,
+          "p95_delay_ms": 78,
+          "posted": {
+            "hit": 47,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 78
+          },
+          "adopted": {
+            "hit": 47,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 78
+          },
+          "applied": {
+            "hit": 43,
+            "median_delay_ms": 18.0,
+            "p95_delay_ms": 78
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 17106,
+            "tp": 147,
+            "fp": 64,
+            "fn": 160,
+            "tn": 16735,
+            "precision": 0.6966824644549763,
+            "recall": 0.4788273615635179,
+            "fpr": 0.0038097505803916898,
+            "triggers_on_release": 30
+          },
+          "posted": {
+            "foot_slots": 17106,
+            "tp": 142,
+            "fp": 69,
+            "fn": 148,
+            "tn": 16747,
+            "precision": 0.6729857819905213,
+            "recall": 0.4896551724137931,
+            "fpr": 0.004103235014272122,
+            "triggers_on_release": 37
+          },
+          "adopted": {
+            "foot_slots": 17106,
+            "tp": 142,
+            "fp": 69,
+            "fn": 148,
+            "tn": 16747,
+            "precision": 0.6729857819905213,
+            "recall": 0.4896551724137931,
+            "fpr": 0.004103235014272122,
+            "triggers_on_release": 37
+          },
+          "applied": {
+            "foot_slots": 17100,
+            "tp": 136,
+            "fp": 75,
+            "fn": 161,
+            "tn": 16728,
+            "precision": 0.6445497630331753,
+            "recall": 0.45791245791245794,
+            "fpr": 0.004463488662738797,
+            "triggers_on_release": 44
+          }
+        },
+        "active_window": {
+          "foot_slots": 222,
+          "tp": 32,
+          "fp": 18,
+          "fn": 14,
+          "tn": 158,
+          "precision": 0.64,
+          "recall": 0.6956521739130435,
+          "fpr": 0.10227272727272728,
+          "triggers_on_release": 4
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 17106,
+          "tp": 107,
+          "fp": 79,
+          "fn": 146,
+          "tn": 16774,
+          "precision": 0.5752688172043011,
+          "recall": 0.42292490118577075,
+          "fpr": 0.004687592713463478,
+          "triggers_on_release": 107
+        },
+        "support": {
+          "foot_slots": 17106,
+          "tp": 9852,
+          "fp": 322,
+          "fn": 287,
+          "tn": 6645,
+          "precision": 0.9683506978572832,
+          "recall": 0.9716934608935792,
+          "fpr": 0.04621788431175542,
+          "triggers_on_release": 37
+        }
+      },
+      "all": {
+        "episodes": 48,
+        "posted": 13553,
+        "fallback": 0,
+        "scored": 13505,
+        "active": 140,
+        "deferred": 0,
+        "foot_slots": 27010,
+        "tp": 193,
+        "fp": 119,
+        "fn": 185,
+        "tn": 26513,
+        "precision": 0.6185897435897436,
+        "recall": 0.5105820105820106,
+        "fpr": 0.0044683088014418745,
+        "triggers_on_release": 56,
+        "events": {
+          "total": 123,
+          "with_decision": 106,
+          "with_primary": 106,
+          "hit": 61,
+          "median_delay_ms": 16.0,
+          "p95_delay_ms": 94,
+          "posted": {
+            "hit": 61,
+            "median_delay_ms": 16.0,
+            "p95_delay_ms": 94
+          },
+          "adopted": {
+            "hit": 61,
+            "median_delay_ms": 16.0,
+            "p95_delay_ms": 94
+          },
+          "applied": {
+            "hit": 58,
+            "median_delay_ms": 20.0,
+            "p95_delay_ms": 104
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 27010,
+            "tp": 197,
+            "fp": 115,
+            "fn": 193,
+            "tn": 26505,
+            "precision": 0.6314102564102564,
+            "recall": 0.5051282051282051,
+            "fpr": 0.004320060105184072,
+            "triggers_on_release": 48
+          },
+          "posted": {
+            "foot_slots": 27010,
+            "tp": 193,
+            "fp": 119,
+            "fn": 185,
+            "tn": 26513,
+            "precision": 0.6185897435897436,
+            "recall": 0.5105820105820106,
+            "fpr": 0.0044683088014418745,
+            "triggers_on_release": 56
+          },
+          "adopted": {
+            "foot_slots": 27010,
+            "tp": 193,
+            "fp": 119,
+            "fn": 185,
+            "tn": 26513,
+            "precision": 0.6185897435897436,
+            "recall": 0.5105820105820106,
+            "fpr": 0.0044683088014418745,
+            "triggers_on_release": 56
+          },
+          "applied": {
+            "foot_slots": 27002,
+            "tp": 187,
+            "fp": 125,
+            "fn": 198,
+            "tn": 26492,
+            "precision": 0.5993589743589743,
+            "recall": 0.4857142857142857,
+            "fpr": 0.004696246759589736,
+            "triggers_on_release": 62
+          }
+        },
+        "active_window": {
+          "foot_slots": 280,
+          "tp": 37,
+          "fp": 24,
+          "fn": 20,
+          "tn": 199,
+          "precision": 0.6065573770491803,
+          "recall": 0.6491228070175439,
+          "fpr": 0.10762331838565023,
+          "triggers_on_release": 10
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 27010,
+          "tp": 150,
+          "fp": 131,
+          "fn": 184,
+          "tn": 26545,
+          "precision": 0.5338078291814946,
+          "recall": 0.4491017964071856,
+          "fpr": 0.0049107812265707,
+          "triggers_on_release": 150
+        },
+        "support": {
+          "foot_slots": 27010,
+          "tp": 15820,
+          "fp": 489,
+          "fn": 496,
+          "tn": 10205,
+          "precision": 0.9700165552762279,
+          "recall": 0.9696003922530032,
+          "fpr": 0.04572657564989714,
+          "triggers_on_release": 38
+        }
+      }
+    },
+    "rebound": {
+      "primary": {
+        "episodes": 20,
+        "posted": 5512,
+        "fallback": 0,
+        "scored": 5492,
+        "active": 173,
+        "deferred": 0,
+        "foot_slots": 10984,
+        "tp": 102,
+        "fp": 45,
+        "fn": 91,
+        "tn": 10746,
+        "precision": 0.6938775510204082,
+        "recall": 0.5284974093264249,
+        "fpr": 0.004170141784820684,
+        "triggers_on_release": 22,
+        "events": {
+          "total": 70,
+          "with_decision": 62,
+          "with_primary": 62,
+          "hit": 36,
+          "median_delay_ms": 14.0,
+          "p95_delay_ms": 90,
+          "posted": {
+            "hit": 36,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 90
+          },
+          "adopted": {
+            "hit": 36,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 90
+          },
+          "applied": {
+            "hit": 32,
+            "median_delay_ms": 18.0,
+            "p95_delay_ms": 98
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 10984,
+            "tp": 106,
+            "fp": 41,
+            "fn": 91,
+            "tn": 10746,
+            "precision": 0.7210884353741497,
+            "recall": 0.5380710659898477,
+            "fpr": 0.0038008714193010105,
+            "triggers_on_release": 19
+          },
+          "posted": {
+            "foot_slots": 10984,
+            "tp": 102,
+            "fp": 45,
+            "fn": 91,
+            "tn": 10746,
+            "precision": 0.6938775510204082,
+            "recall": 0.5284974093264249,
+            "fpr": 0.004170141784820684,
+            "triggers_on_release": 22
+          },
+          "adopted": {
+            "foot_slots": 10984,
+            "tp": 102,
+            "fp": 45,
+            "fn": 91,
+            "tn": 10746,
+            "precision": 0.6938775510204082,
+            "recall": 0.5284974093264249,
+            "fpr": 0.004170141784820684,
+            "triggers_on_release": 22
+          },
+          "applied": {
+            "foot_slots": 10982,
+            "tp": 98,
+            "fp": 49,
+            "fn": 94,
+            "tn": 10741,
+            "precision": 0.6666666666666666,
+            "recall": 0.5104166666666666,
+            "fpr": 0.004541241890639481,
+            "triggers_on_release": 27
+          }
+        },
+        "active_window": {
+          "foot_slots": 346,
+          "tp": 76,
+          "fp": 43,
+          "fn": 29,
+          "tn": 198,
+          "precision": 0.6386554621848739,
+          "recall": 0.7238095238095238,
+          "fpr": 0.17842323651452283,
+          "triggers_on_release": 20
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 10984,
+          "tp": 86,
+          "fp": 62,
+          "fn": 95,
+          "tn": 10741,
+          "precision": 0.581081081081081,
+          "recall": 0.47513812154696133,
+          "fpr": 0.00573914653337036,
+          "triggers_on_release": 86
+        },
+        "support": {
+          "foot_slots": 10984,
+          "tp": 6309,
+          "fp": 187,
+          "fn": 163,
+          "tn": 4325,
+          "precision": 0.9712130541871922,
+          "recall": 0.9748145859085291,
+          "fpr": 0.04144503546099291,
+          "triggers_on_release": 24
+        }
+      },
+      "noise": {
+        "episodes": 10,
+        "posted": 2982,
+        "fallback": 0,
+        "scored": 2972,
+        "active": 88,
+        "deferred": 0,
+        "foot_slots": 5944,
+        "tp": 43,
+        "fp": 25,
+        "fn": 47,
+        "tn": 5829,
+        "precision": 0.6323529411764706,
+        "recall": 0.4777777777777778,
+        "fpr": 0.004270584215920738,
+        "triggers_on_release": 12,
+        "events": {
+          "total": 29,
+          "with_decision": 25,
+          "with_primary": 25,
+          "hit": 14,
+          "median_delay_ms": 25.0,
+          "p95_delay_ms": 134,
+          "posted": {
+            "hit": 14,
+            "median_delay_ms": 25.0,
+            "p95_delay_ms": 134
+          },
+          "adopted": {
+            "hit": 14,
+            "median_delay_ms": 25.0,
+            "p95_delay_ms": 134
+          },
+          "applied": {
+            "hit": 14,
+            "median_delay_ms": 27.0,
+            "p95_delay_ms": 110
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 5944,
+            "tp": 44,
+            "fp": 24,
+            "fn": 54,
+            "tn": 5822,
+            "precision": 0.6470588235294118,
+            "recall": 0.4489795918367347,
+            "fpr": 0.004105371193978789,
+            "triggers_on_release": 10
+          },
+          "posted": {
+            "foot_slots": 5944,
+            "tp": 43,
+            "fp": 25,
+            "fn": 47,
+            "tn": 5829,
+            "precision": 0.6323529411764706,
+            "recall": 0.4777777777777778,
+            "fpr": 0.004270584215920738,
+            "triggers_on_release": 12
+          },
+          "adopted": {
+            "foot_slots": 5944,
+            "tp": 43,
+            "fp": 25,
+            "fn": 47,
+            "tn": 5829,
+            "precision": 0.6323529411764706,
+            "recall": 0.4777777777777778,
+            "fpr": 0.004270584215920738,
+            "triggers_on_release": 12
+          },
+          "applied": {
+            "foot_slots": 5942,
+            "tp": 44,
+            "fp": 24,
+            "fn": 49,
+            "tn": 5825,
+            "precision": 0.6470588235294118,
+            "recall": 0.4731182795698925,
+            "fpr": 0.0041032655154727305,
+            "triggers_on_release": 12
+          }
+        },
+        "active_window": {
+          "foot_slots": 176,
+          "tp": 40,
+          "fp": 16,
+          "fn": 16,
+          "tn": 104,
+          "precision": 0.7142857142857143,
+          "recall": 0.7142857142857143,
+          "fpr": 0.13333333333333333,
+          "triggers_on_release": 7
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 5944,
+          "tp": 31,
+          "fp": 29,
+          "fn": 46,
+          "tn": 5838,
+          "precision": 0.5166666666666667,
+          "recall": 0.4025974025974026,
+          "fpr": 0.004942900971535708,
+          "triggers_on_release": 31
+        },
+        "support": {
+          "foot_slots": 5944,
+          "tp": 3464,
+          "fp": 101,
+          "fn": 117,
+          "tn": 2262,
+          "precision": 0.9716690042075736,
+          "recall": 0.9673275621334823,
+          "fpr": 0.04274227676682184,
+          "triggers_on_release": 14
+        }
+      },
+      "nongap": {
+        "episodes": 12,
+        "posted": 3563,
+        "fallback": 0,
+        "scored": 3551,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 7102,
+        "tp": 0,
+        "fp": 16,
+        "fn": 0,
+        "tn": 7086,
+        "precision": 0.0,
+        "recall": null,
+        "fpr": 0.002252886510842016,
+        "triggers_on_release": 0,
+        "events": {
+          "total": 0,
+          "with_decision": 0,
+          "with_primary": 0,
+          "hit": 0,
+          "median_delay_ms": null,
+          "p95_delay_ms": null,
+          "posted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "adopted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "applied": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 7102,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "tn": 7086,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.002252886510842016,
+            "triggers_on_release": 0
+          },
+          "posted": {
+            "foot_slots": 7102,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "tn": 7086,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.002252886510842016,
+            "triggers_on_release": 0
+          },
+          "adopted": {
+            "foot_slots": 7102,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "tn": 7086,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.002252886510842016,
+            "triggers_on_release": 0
+          },
+          "applied": {
+            "foot_slots": 7100,
+            "tp": 0,
+            "fp": 16,
+            "fn": 0,
+            "tn": 7084,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.0022535211267605635,
+            "triggers_on_release": 0
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 7102,
+          "tp": 0,
+          "fp": 27,
+          "fn": 0,
+          "tn": 7075,
+          "precision": 0.0,
+          "recall": null,
+          "fpr": 0.0038017459870459025,
+          "triggers_on_release": 0
+        },
+        "support": {
+          "foot_slots": 7102,
+          "tp": 4432,
+          "fp": 116,
+          "fn": 144,
+          "tn": 2410,
+          "precision": 0.9744942832014072,
+          "recall": 0.9685314685314685,
+          "fpr": 0.04592240696753761,
+          "triggers_on_release": 0
+        }
+      },
+      "regression": {
+        "episodes": 6,
+        "posted": 1528,
+        "fallback": 0,
+        "scored": 1522,
+        "active": 68,
+        "deferred": 0,
+        "foot_slots": 3044,
+        "tp": 39,
+        "fp": 30,
+        "fn": 21,
+        "tn": 2954,
+        "precision": 0.5652173913043478,
+        "recall": 0.65,
+        "fpr": 0.010053619302949061,
+        "triggers_on_release": 15,
+        "events": {
+          "total": 19,
+          "with_decision": 18,
+          "with_primary": 18,
+          "hit": 12,
+          "median_delay_ms": 10.0,
+          "p95_delay_ms": 32,
+          "posted": {
+            "hit": 12,
+            "median_delay_ms": 10.0,
+            "p95_delay_ms": 32
+          },
+          "adopted": {
+            "hit": 12,
+            "median_delay_ms": 10.0,
+            "p95_delay_ms": 32
+          },
+          "applied": {
+            "hit": 11,
+            "median_delay_ms": 22.0,
+            "p95_delay_ms": 52
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 3044,
+            "tp": 43,
+            "fp": 26,
+            "fn": 30,
+            "tn": 2945,
+            "precision": 0.6231884057971014,
+            "recall": 0.589041095890411,
+            "fpr": 0.008751262201279031,
+            "triggers_on_release": 7
+          },
+          "posted": {
+            "foot_slots": 3044,
+            "tp": 39,
+            "fp": 30,
+            "fn": 21,
+            "tn": 2954,
+            "precision": 0.5652173913043478,
+            "recall": 0.65,
+            "fpr": 0.010053619302949061,
+            "triggers_on_release": 15
+          },
+          "adopted": {
+            "foot_slots": 3044,
+            "tp": 39,
+            "fp": 30,
+            "fn": 21,
+            "tn": 2954,
+            "precision": 0.5652173913043478,
+            "recall": 0.65,
+            "fpr": 0.010053619302949061,
+            "triggers_on_release": 15
+          },
+          "applied": {
+            "foot_slots": 3044,
+            "tp": 42,
+            "fp": 27,
+            "fn": 31,
+            "tn": 2944,
+            "precision": 0.6086956521739131,
+            "recall": 0.5753424657534246,
+            "fpr": 0.009087849209020532,
+            "triggers_on_release": 10
+          }
+        },
+        "active_window": {
+          "foot_slots": 136,
+          "tp": 31,
+          "fp": 21,
+          "fn": 5,
+          "tn": 79,
+          "precision": 0.5961538461538461,
+          "recall": 0.8611111111111112,
+          "fpr": 0.21,
+          "triggers_on_release": 13
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 3044,
+          "tp": 40,
+          "fp": 17,
+          "fn": 26,
+          "tn": 2961,
+          "precision": 0.7017543859649122,
+          "recall": 0.6060606060606061,
+          "fpr": 0.005708529214237743,
+          "triggers_on_release": 40
+        },
+        "support": {
+          "foot_slots": 3044,
+          "tp": 1733,
+          "fp": 44,
+          "fn": 72,
+          "tn": 1195,
+          "precision": 0.9752391671356219,
+          "recall": 0.9601108033240997,
+          "fpr": 0.03551251008878128,
+          "triggers_on_release": 1
+        }
+      },
+      "holdout_gap": {
+        "episodes": 30,
+        "posted": 8494,
+        "fallback": 0,
+        "scored": 8464,
+        "active": 261,
+        "deferred": 0,
+        "foot_slots": 16928,
+        "tp": 145,
+        "fp": 70,
+        "fn": 138,
+        "tn": 16575,
+        "precision": 0.6744186046511628,
+        "recall": 0.5123674911660777,
+        "fpr": 0.004205467107239411,
+        "triggers_on_release": 34,
+        "events": {
+          "total": 99,
+          "with_decision": 87,
+          "with_primary": 87,
+          "hit": 50,
+          "median_delay_ms": 18.0,
+          "p95_delay_ms": 102,
+          "posted": {
+            "hit": 50,
+            "median_delay_ms": 18.0,
+            "p95_delay_ms": 102
+          },
+          "adopted": {
+            "hit": 50,
+            "median_delay_ms": 18.0,
+            "p95_delay_ms": 102
+          },
+          "applied": {
+            "hit": 46,
+            "median_delay_ms": 22.0,
+            "p95_delay_ms": 98
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 16928,
+            "tp": 150,
+            "fp": 65,
+            "fn": 145,
+            "tn": 16568,
+            "precision": 0.6976744186046512,
+            "recall": 0.5084745762711864,
+            "fpr": 0.003907893945770457,
+            "triggers_on_release": 29
+          },
+          "posted": {
+            "foot_slots": 16928,
+            "tp": 145,
+            "fp": 70,
+            "fn": 138,
+            "tn": 16575,
+            "precision": 0.6744186046511628,
+            "recall": 0.5123674911660777,
+            "fpr": 0.004205467107239411,
+            "triggers_on_release": 34
+          },
+          "adopted": {
+            "foot_slots": 16928,
+            "tp": 145,
+            "fp": 70,
+            "fn": 138,
+            "tn": 16575,
+            "precision": 0.6744186046511628,
+            "recall": 0.5123674911660777,
+            "fpr": 0.004205467107239411,
+            "triggers_on_release": 34
+          },
+          "applied": {
+            "foot_slots": 16924,
+            "tp": 142,
+            "fp": 73,
+            "fn": 143,
+            "tn": 16566,
+            "precision": 0.6604651162790698,
+            "recall": 0.4982456140350877,
+            "fpr": 0.004387282889596731,
+            "triggers_on_release": 39
+          }
+        },
+        "active_window": {
+          "foot_slots": 522,
+          "tp": 116,
+          "fp": 59,
+          "fn": 45,
+          "tn": 302,
+          "precision": 0.6628571428571428,
+          "recall": 0.7204968944099379,
+          "fpr": 0.1634349030470914,
+          "triggers_on_release": 27
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 16928,
+          "tp": 117,
+          "fp": 91,
+          "fn": 141,
+          "tn": 16579,
+          "precision": 0.5625,
+          "recall": 0.45348837209302323,
+          "fpr": 0.005458908218356329,
+          "triggers_on_release": 117
+        },
+        "support": {
+          "foot_slots": 16928,
+          "tp": 9773,
+          "fp": 288,
+          "fn": 280,
+          "tn": 6587,
+          "precision": 0.9713746148494186,
+          "recall": 0.9721476176265791,
+          "fpr": 0.04189090909090909,
+          "triggers_on_release": 38
+        }
+      },
+      "all": {
+        "episodes": 48,
+        "posted": 13585,
+        "fallback": 0,
+        "scored": 13537,
+        "active": 329,
+        "deferred": 0,
+        "foot_slots": 27074,
+        "tp": 184,
+        "fp": 116,
+        "fn": 159,
+        "tn": 26615,
+        "precision": 0.6133333333333333,
+        "recall": 0.5364431486880467,
+        "fpr": 0.004339530881747784,
+        "triggers_on_release": 49,
+        "events": {
+          "total": 118,
+          "with_decision": 105,
+          "with_primary": 105,
+          "hit": 62,
+          "median_delay_ms": 14.0,
+          "p95_delay_ms": 90,
+          "posted": {
+            "hit": 62,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 90
+          },
+          "adopted": {
+            "hit": 62,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 90
+          },
+          "applied": {
+            "hit": 57,
+            "median_delay_ms": 22.0,
+            "p95_delay_ms": 98
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 27074,
+            "tp": 193,
+            "fp": 107,
+            "fn": 175,
+            "tn": 26599,
+            "precision": 0.6433333333333333,
+            "recall": 0.5244565217391305,
+            "fpr": 0.004006590279337976,
+            "triggers_on_release": 36
+          },
+          "posted": {
+            "foot_slots": 27074,
+            "tp": 184,
+            "fp": 116,
+            "fn": 159,
+            "tn": 26615,
+            "precision": 0.6133333333333333,
+            "recall": 0.5364431486880467,
+            "fpr": 0.004339530881747784,
+            "triggers_on_release": 49
+          },
+          "adopted": {
+            "foot_slots": 27074,
+            "tp": 184,
+            "fp": 116,
+            "fn": 159,
+            "tn": 26615,
+            "precision": 0.6133333333333333,
+            "recall": 0.5364431486880467,
+            "fpr": 0.004339530881747784,
+            "triggers_on_release": 49
+          },
+          "applied": {
+            "foot_slots": 27068,
+            "tp": 184,
+            "fp": 116,
+            "fn": 174,
+            "tn": 26594,
+            "precision": 0.6133333333333333,
+            "recall": 0.5139664804469274,
+            "fpr": 0.004342942718083115,
+            "triggers_on_release": 49
+          }
+        },
+        "active_window": {
+          "foot_slots": 658,
+          "tp": 147,
+          "fp": 80,
+          "fn": 50,
+          "tn": 381,
+          "precision": 0.6475770925110133,
+          "recall": 0.7461928934010152,
+          "fpr": 0.1735357917570499,
+          "triggers_on_release": 40
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 27074,
+          "tp": 157,
+          "fp": 135,
+          "fn": 167,
+          "tn": 26615,
+          "precision": 0.5376712328767124,
+          "recall": 0.4845679012345679,
+          "fpr": 0.005046728971962617,
+          "triggers_on_release": 157
+        },
+        "support": {
+          "foot_slots": 27074,
+          "tp": 15938,
+          "fp": 448,
+          "fn": 496,
+          "tn": 10192,
+          "precision": 0.9726595874527035,
+          "recall": 0.9698186686138494,
+          "fpr": 0.042105263157894736,
+          "triggers_on_release": 39
+        }
+      }
+    },
+    "timed_relay": {
+      "primary": {
+        "episodes": 20,
+        "posted": 5561,
+        "fallback": 0,
+        "scored": 5541,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 11082,
+        "tp": 77,
+        "fp": 53,
+        "fn": 159,
+        "tn": 10793,
+        "precision": 0.5923076923076923,
+        "recall": 0.326271186440678,
+        "fpr": 0.004886594136087037,
+        "triggers_on_release": 19,
+        "events": {
+          "total": 87,
+          "with_decision": 69,
+          "with_primary": 69,
+          "hit": 31,
+          "median_delay_ms": 12.0,
+          "p95_delay_ms": 116,
+          "posted": {
+            "hit": 31,
+            "median_delay_ms": 12.0,
+            "p95_delay_ms": 116
+          },
+          "adopted": {
+            "hit": 30,
+            "median_delay_ms": 15.0,
+            "p95_delay_ms": 144
+          },
+          "applied": {
+            "hit": 23,
+            "median_delay_ms": 16.0,
+            "p95_delay_ms": 112
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 11082,
+            "tp": 69,
+            "fp": 61,
+            "fn": 162,
+            "tn": 10790,
+            "precision": 0.5307692307692308,
+            "recall": 0.2987012987012987,
+            "fpr": 0.005621601695696249,
+            "triggers_on_release": 24
+          },
+          "posted": {
+            "foot_slots": 11082,
+            "tp": 77,
+            "fp": 53,
+            "fn": 159,
+            "tn": 10793,
+            "precision": 0.5923076923076923,
+            "recall": 0.326271186440678,
+            "fpr": 0.004886594136087037,
+            "triggers_on_release": 19
+          },
+          "adopted": {
+            "foot_slots": 11076,
+            "tp": 75,
+            "fp": 54,
+            "fn": 158,
+            "tn": 10789,
+            "precision": 0.5813953488372093,
+            "recall": 0.3218884120171674,
+            "fpr": 0.0049801715392419075,
+            "triggers_on_release": 21
+          },
+          "applied": {
+            "foot_slots": 11076,
+            "tp": 68,
+            "fp": 61,
+            "fn": 166,
+            "tn": 10781,
+            "precision": 0.5271317829457365,
+            "recall": 0.2905982905982906,
+            "fpr": 0.005626268216196274,
+            "triggers_on_release": 29
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 11082,
+          "tp": 81,
+          "fp": 75,
+          "fn": 122,
+          "tn": 10804,
+          "precision": 0.5192307692307693,
+          "recall": 0.39901477832512317,
+          "fpr": 0.006894015994117106,
+          "triggers_on_release": 81
+        },
+        "support": {
+          "foot_slots": 11082,
+          "tp": 6255,
+          "fp": 267,
+          "fn": 230,
+          "tn": 4330,
+          "precision": 0.9590616375344986,
+          "recall": 0.9645335389360061,
+          "fpr": 0.05808135740700457,
+          "triggers_on_release": 44
+        }
+      },
+      "noise": {
+        "episodes": 10,
+        "posted": 2365,
+        "fallback": 250,
+        "scored": 2105,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 4210,
+        "tp": 24,
+        "fp": 27,
+        "fn": 39,
+        "tn": 4120,
+        "precision": 0.47058823529411764,
+        "recall": 0.38095238095238093,
+        "fpr": 0.0065107306486616836,
+        "triggers_on_release": 8,
+        "events": {
+          "total": 33,
+          "with_decision": 28,
+          "with_primary": 26,
+          "hit": 12,
+          "median_delay_ms": 16.0,
+          "p95_delay_ms": 104,
+          "posted": {
+            "hit": 12,
+            "median_delay_ms": 16.0,
+            "p95_delay_ms": 104
+          },
+          "adopted": {
+            "hit": 11,
+            "median_delay_ms": 22.0,
+            "p95_delay_ms": 108
+          },
+          "applied": {
+            "hit": 9,
+            "median_delay_ms": 30.0,
+            "p95_delay_ms": 114
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 4210,
+            "tp": 25,
+            "fp": 26,
+            "fn": 40,
+            "tn": 4119,
+            "precision": 0.49019607843137253,
+            "recall": 0.38461538461538464,
+            "fpr": 0.006272617611580217,
+            "triggers_on_release": 6
+          },
+          "posted": {
+            "foot_slots": 4210,
+            "tp": 24,
+            "fp": 27,
+            "fn": 39,
+            "tn": 4120,
+            "precision": 0.47058823529411764,
+            "recall": 0.38095238095238093,
+            "fpr": 0.0065107306486616836,
+            "triggers_on_release": 8
+          },
+          "adopted": {
+            "foot_slots": 4194,
+            "tp": 21,
+            "fp": 29,
+            "fn": 48,
+            "tn": 4096,
+            "precision": 0.42,
+            "recall": 0.30434782608695654,
+            "fpr": 0.00703030303030303,
+            "triggers_on_release": 10
+          },
+          "applied": {
+            "foot_slots": 4194,
+            "tp": 19,
+            "fp": 31,
+            "fn": 44,
+            "tn": 4100,
+            "precision": 0.38,
+            "recall": 0.30158730158730157,
+            "fpr": 0.007504236262406197,
+            "triggers_on_release": 13
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 4210,
+          "tp": 34,
+          "fp": 27,
+          "fn": 42,
+          "tn": 4107,
+          "precision": 0.5573770491803278,
+          "recall": 0.4473684210526316,
+          "fpr": 0.006531204644412192,
+          "triggers_on_release": 34
+        },
+        "support": {
+          "foot_slots": 4210,
+          "tp": 2413,
+          "fp": 130,
+          "fn": 111,
+          "tn": 1556,
+          "precision": 0.9488792764451436,
+          "recall": 0.9560221870047544,
+          "fpr": 0.0771055753262159,
+          "triggers_on_release": 15
+        }
+      },
+      "nongap": {
+        "episodes": 12,
+        "posted": 3840,
+        "fallback": 0,
+        "scored": 3828,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 7656,
+        "tp": 0,
+        "fp": 18,
+        "fn": 0,
+        "tn": 7638,
+        "precision": 0.0,
+        "recall": null,
+        "fpr": 0.0023510971786833857,
+        "triggers_on_release": 0,
+        "events": {
+          "total": 0,
+          "with_decision": 0,
+          "with_primary": 0,
+          "hit": 0,
+          "median_delay_ms": null,
+          "p95_delay_ms": null,
+          "posted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "adopted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "applied": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 7656,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 7638,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.0023510971786833857,
+            "triggers_on_release": 0
+          },
+          "posted": {
+            "foot_slots": 7656,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 7638,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.0023510971786833857,
+            "triggers_on_release": 0
+          },
+          "adopted": {
+            "foot_slots": 7656,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 7638,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.0023510971786833857,
+            "triggers_on_release": 0
+          },
+          "applied": {
+            "foot_slots": 7656,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 7638,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.0023510971786833857,
+            "triggers_on_release": 0
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 7656,
+          "tp": 0,
+          "fp": 16,
+          "fn": 0,
+          "tn": 7640,
+          "precision": 0.0,
+          "recall": null,
+          "fpr": 0.0020898641588296763,
+          "triggers_on_release": 0
+        },
+        "support": {
+          "foot_slots": 7656,
+          "tp": 4841,
+          "fp": 177,
+          "fn": 149,
+          "tn": 2489,
+          "precision": 0.9647269828616979,
+          "recall": 0.9701402805611222,
+          "fpr": 0.06639159789947487,
+          "triggers_on_release": 0
+        }
+      },
+      "regression": {
+        "episodes": 6,
+        "posted": 1713,
+        "fallback": 0,
+        "scored": 1707,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 3414,
+        "tp": 26,
+        "fp": 17,
+        "fn": 24,
+        "tn": 3347,
+        "precision": 0.6046511627906976,
+        "recall": 0.52,
+        "fpr": 0.005053507728894174,
+        "triggers_on_release": 7,
+        "events": {
+          "total": 24,
+          "with_decision": 21,
+          "with_primary": 21,
+          "hit": 13,
+          "median_delay_ms": 14.0,
+          "p95_delay_ms": 90,
+          "posted": {
+            "hit": 13,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 90
+          },
+          "adopted": {
+            "hit": 11,
+            "median_delay_ms": 20.0,
+            "p95_delay_ms": 96
+          },
+          "applied": {
+            "hit": 9,
+            "median_delay_ms": 26.0,
+            "p95_delay_ms": 104
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 3414,
+            "tp": 28,
+            "fp": 15,
+            "fn": 30,
+            "tn": 3341,
+            "precision": 0.6511627906976745,
+            "recall": 0.4827586206896552,
+            "fpr": 0.004469606674612634,
+            "triggers_on_release": 4
+          },
+          "posted": {
+            "foot_slots": 3414,
+            "tp": 26,
+            "fp": 17,
+            "fn": 24,
+            "tn": 3347,
+            "precision": 0.6046511627906976,
+            "recall": 0.52,
+            "fpr": 0.005053507728894174,
+            "triggers_on_release": 7
+          },
+          "adopted": {
+            "foot_slots": 3412,
+            "tp": 23,
+            "fp": 20,
+            "fn": 33,
+            "tn": 3336,
+            "precision": 0.5348837209302325,
+            "recall": 0.4107142857142857,
+            "fpr": 0.0059594755661501785,
+            "triggers_on_release": 10
+          },
+          "applied": {
+            "foot_slots": 3412,
+            "tp": 24,
+            "fp": 19,
+            "fn": 33,
+            "tn": 3336,
+            "precision": 0.5581395348837209,
+            "recall": 0.42105263157894735,
+            "fpr": 0.005663189269746647,
+            "triggers_on_release": 12
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 3414,
+          "tp": 32,
+          "fp": 26,
+          "fn": 25,
+          "tn": 3331,
+          "precision": 0.5517241379310345,
+          "recall": 0.5614035087719298,
+          "fpr": 0.0077450104259755735,
+          "triggers_on_release": 32
+        },
+        "support": {
+          "foot_slots": 3414,
+          "tp": 1951,
+          "fp": 80,
+          "fn": 76,
+          "tn": 1307,
+          "precision": 0.9606105366814377,
+          "recall": 0.96250616674889,
+          "fpr": 0.05767844268204758,
+          "triggers_on_release": 4
+        }
+      },
+      "holdout_gap": {
+        "episodes": 30,
+        "posted": 7926,
+        "fallback": 250,
+        "scored": 7646,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 15292,
+        "tp": 101,
+        "fp": 80,
+        "fn": 198,
+        "tn": 14913,
+        "precision": 0.5580110497237569,
+        "recall": 0.3377926421404682,
+        "fpr": 0.005335823384245981,
+        "triggers_on_release": 27,
+        "events": {
+          "total": 120,
+          "with_decision": 97,
+          "with_primary": 95,
+          "hit": 43,
+          "median_delay_ms": 14.0,
+          "p95_delay_ms": 104,
+          "posted": {
+            "hit": 43,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 104
+          },
+          "adopted": {
+            "hit": 41,
+            "median_delay_ms": 18.0,
+            "p95_delay_ms": 108
+          },
+          "applied": {
+            "hit": 32,
+            "median_delay_ms": 17.0,
+            "p95_delay_ms": 114
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 15292,
+            "tp": 94,
+            "fp": 87,
+            "fn": 202,
+            "tn": 14909,
+            "precision": 0.5193370165745856,
+            "recall": 0.31756756756756754,
+            "fpr": 0.005801547079221126,
+            "triggers_on_release": 30
+          },
+          "posted": {
+            "foot_slots": 15292,
+            "tp": 101,
+            "fp": 80,
+            "fn": 198,
+            "tn": 14913,
+            "precision": 0.5580110497237569,
+            "recall": 0.3377926421404682,
+            "fpr": 0.005335823384245981,
+            "triggers_on_release": 27
+          },
+          "adopted": {
+            "foot_slots": 15270,
+            "tp": 96,
+            "fp": 83,
+            "fn": 206,
+            "tn": 14885,
+            "precision": 0.5363128491620112,
+            "recall": 0.31788079470198677,
+            "fpr": 0.005545163014430786,
+            "triggers_on_release": 31
+          },
+          "applied": {
+            "foot_slots": 15270,
+            "tp": 87,
+            "fp": 92,
+            "fn": 210,
+            "tn": 14881,
+            "precision": 0.4860335195530726,
+            "recall": 0.29292929292929293,
+            "fpr": 0.006144393241167435,
+            "triggers_on_release": 42
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 15292,
+          "tp": 115,
+          "fp": 102,
+          "fn": 164,
+          "tn": 14911,
+          "precision": 0.5299539170506913,
+          "recall": 0.4121863799283154,
+          "fpr": 0.006794111769799507,
+          "triggers_on_release": 115
+        },
+        "support": {
+          "foot_slots": 15292,
+          "tp": 8668,
+          "fp": 397,
+          "fn": 341,
+          "tn": 5886,
+          "precision": 0.9562051847766133,
+          "recall": 0.9621489621489622,
+          "fpr": 0.06318637593506286,
+          "triggers_on_release": 59
+        }
+      },
+      "all": {
+        "episodes": 48,
+        "posted": 13479,
+        "fallback": 250,
+        "scored": 13181,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 26362,
+        "tp": 127,
+        "fp": 115,
+        "fn": 222,
+        "tn": 25898,
+        "precision": 0.5247933884297521,
+        "recall": 0.3638968481375358,
+        "fpr": 0.004420866489832007,
+        "triggers_on_release": 34,
+        "events": {
+          "total": 144,
+          "with_decision": 118,
+          "with_primary": 116,
+          "hit": 56,
+          "median_delay_ms": 14.0,
+          "p95_delay_ms": 104,
+          "posted": {
+            "hit": 56,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 104
+          },
+          "adopted": {
+            "hit": 52,
+            "median_delay_ms": 19.0,
+            "p95_delay_ms": 108
+          },
+          "applied": {
+            "hit": 41,
+            "median_delay_ms": 20.0,
+            "p95_delay_ms": 112
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 26362,
+            "tp": 122,
+            "fp": 120,
+            "fn": 232,
+            "tn": 25888,
+            "precision": 0.5041322314049587,
+            "recall": 0.3446327683615819,
+            "fpr": 0.004613964933866502,
+            "triggers_on_release": 34
+          },
+          "posted": {
+            "foot_slots": 26362,
+            "tp": 127,
+            "fp": 115,
+            "fn": 222,
+            "tn": 25898,
+            "precision": 0.5247933884297521,
+            "recall": 0.3638968481375358,
+            "fpr": 0.004420866489832007,
+            "triggers_on_release": 34
+          },
+          "adopted": {
+            "foot_slots": 26338,
+            "tp": 119,
+            "fp": 121,
+            "fn": 239,
+            "tn": 25859,
+            "precision": 0.49583333333333335,
+            "recall": 0.3324022346368715,
+            "fpr": 0.004657428791377983,
+            "triggers_on_release": 41
+          },
+          "applied": {
+            "foot_slots": 26338,
+            "tp": 111,
+            "fp": 129,
+            "fn": 243,
+            "tn": 25855,
+            "precision": 0.4625,
+            "recall": 0.3135593220338983,
+            "fpr": 0.004964593596059113,
+            "triggers_on_release": 54
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 26362,
+          "tp": 147,
+          "fp": 144,
+          "fn": 189,
+          "tn": 25882,
+          "precision": 0.5051546391752577,
+          "recall": 0.4375,
+          "fpr": 0.005532928609851687,
+          "triggers_on_release": 147
+        },
+        "support": {
+          "foot_slots": 26362,
+          "tp": 15460,
+          "fp": 654,
+          "fn": 566,
+          "tn": 9682,
+          "precision": 0.9594141740101775,
+          "recall": 0.964682391114439,
+          "fpr": 0.06327399380804953,
+          "triggers_on_release": 63
+        }
+      }
+    },
+    "timed": {
+      "primary": {
+        "episodes": 20,
+        "posted": 5458,
+        "fallback": 0,
+        "scored": 5438,
+        "active": 179,
+        "deferred": 0,
+        "foot_slots": 10876,
+        "tp": 79,
+        "fp": 74,
+        "fn": 153,
+        "tn": 10570,
+        "precision": 0.5163398692810458,
+        "recall": 0.34051724137931033,
+        "fpr": 0.0069522735813603905,
+        "triggers_on_release": 28,
+        "events": {
+          "total": 94,
+          "with_decision": 78,
+          "with_primary": 78,
+          "hit": 35,
+          "median_delay_ms": 12.0,
+          "p95_delay_ms": 66,
+          "posted": {
+            "hit": 35,
+            "median_delay_ms": 12.0,
+            "p95_delay_ms": 66
+          },
+          "adopted": {
+            "hit": 33,
+            "median_delay_ms": 16.0,
+            "p95_delay_ms": 70
+          },
+          "applied": {
+            "hit": 28,
+            "median_delay_ms": 18.0,
+            "p95_delay_ms": 78
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 10876,
+            "tp": 78,
+            "fp": 75,
+            "fn": 155,
+            "tn": 10568,
+            "precision": 0.5098039215686274,
+            "recall": 0.33476394849785407,
+            "fpr": 0.007046885276707695,
+            "triggers_on_release": 26
+          },
+          "posted": {
+            "foot_slots": 10876,
+            "tp": 79,
+            "fp": 74,
+            "fn": 153,
+            "tn": 10570,
+            "precision": 0.5163398692810458,
+            "recall": 0.34051724137931033,
+            "fpr": 0.0069522735813603905,
+            "triggers_on_release": 28
+          },
+          "adopted": {
+            "foot_slots": 10872,
+            "tp": 81,
+            "fp": 72,
+            "fn": 158,
+            "tn": 10561,
+            "precision": 0.5294117647058824,
+            "recall": 0.3389121338912134,
+            "fpr": 0.006771372143327377,
+            "triggers_on_release": 27
+          },
+          "applied": {
+            "foot_slots": 10870,
+            "tp": 72,
+            "fp": 81,
+            "fn": 168,
+            "tn": 10549,
+            "precision": 0.47058823529411764,
+            "recall": 0.3,
+            "fpr": 0.007619943555973659,
+            "triggers_on_release": 38
+          }
+        },
+        "active_window": {
+          "foot_slots": 358,
+          "tp": 71,
+          "fp": 54,
+          "fn": 22,
+          "tn": 211,
+          "precision": 0.568,
+          "recall": 0.7634408602150538,
+          "fpr": 0.2037735849056604,
+          "triggers_on_release": 22
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 10876,
+          "tp": 80,
+          "fp": 86,
+          "fn": 148,
+          "tn": 10562,
+          "precision": 0.4819277108433735,
+          "recall": 0.3508771929824561,
+          "fpr": 0.008076634109691961,
+          "triggers_on_release": 80
+        },
+        "support": {
+          "foot_slots": 10876,
+          "tp": 6065,
+          "fp": 264,
+          "fn": 243,
+          "tn": 4304,
+          "precision": 0.958287249170485,
+          "recall": 0.9614774889029803,
+          "fpr": 0.05779334500875657,
+          "triggers_on_release": 47
+        }
+      },
+      "noise": {
+        "episodes": 10,
+        "posted": 2348,
+        "fallback": 250,
+        "scored": 2088,
+        "active": 91,
+        "deferred": 0,
+        "foot_slots": 4176,
+        "tp": 20,
+        "fp": 21,
+        "fn": 41,
+        "tn": 4094,
+        "precision": 0.4878048780487805,
+        "recall": 0.32786885245901637,
+        "fpr": 0.005103280680437424,
+        "triggers_on_release": 5,
+        "events": {
+          "total": 34,
+          "with_decision": 28,
+          "with_primary": 26,
+          "hit": 11,
+          "median_delay_ms": 16.0,
+          "p95_delay_ms": 104,
+          "posted": {
+            "hit": 11,
+            "median_delay_ms": 16.0,
+            "p95_delay_ms": 104
+          },
+          "adopted": {
+            "hit": 9,
+            "median_delay_ms": 26.0,
+            "p95_delay_ms": 110
+          },
+          "applied": {
+            "hit": 8,
+            "median_delay_ms": 27.0,
+            "p95_delay_ms": 118
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 4176,
+            "tp": 18,
+            "fp": 23,
+            "fn": 39,
+            "tn": 4096,
+            "precision": 0.43902439024390244,
+            "recall": 0.3157894736842105,
+            "fpr": 0.005583879582422918,
+            "triggers_on_release": 4
+          },
+          "posted": {
+            "foot_slots": 4176,
+            "tp": 20,
+            "fp": 21,
+            "fn": 41,
+            "tn": 4094,
+            "precision": 0.4878048780487805,
+            "recall": 0.32786885245901637,
+            "fpr": 0.005103280680437424,
+            "triggers_on_release": 5
+          },
+          "adopted": {
+            "foot_slots": 4164,
+            "tp": 20,
+            "fp": 21,
+            "fn": 40,
+            "tn": 4083,
+            "precision": 0.4878048780487805,
+            "recall": 0.3333333333333333,
+            "fpr": 0.005116959064327485,
+            "triggers_on_release": 6
+          },
+          "applied": {
+            "foot_slots": 4158,
+            "tp": 18,
+            "fp": 23,
+            "fn": 44,
+            "tn": 4073,
+            "precision": 0.43902439024390244,
+            "recall": 0.2903225806451613,
+            "fpr": 0.005615234375,
+            "triggers_on_release": 9
+          }
+        },
+        "active_window": {
+          "foot_slots": 182,
+          "tp": 20,
+          "fp": 21,
+          "fn": 14,
+          "tn": 127,
+          "precision": 0.4878048780487805,
+          "recall": 0.5882352941176471,
+          "fpr": 0.14189189189189189,
+          "triggers_on_release": 5
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 4176,
+          "tp": 38,
+          "fp": 23,
+          "fn": 38,
+          "tn": 4077,
+          "precision": 0.6229508196721312,
+          "recall": 0.5,
+          "fpr": 0.005609756097560975,
+          "triggers_on_release": 38
+        },
+        "support": {
+          "foot_slots": 4176,
+          "tp": 2412,
+          "fp": 126,
+          "fn": 110,
+          "tn": 1528,
+          "precision": 0.950354609929078,
+          "recall": 0.9563838223632039,
+          "fpr": 0.0761789600967352,
+          "triggers_on_release": 12
+        }
+      },
+      "nongap": {
+        "episodes": 12,
+        "posted": 3840,
+        "fallback": 0,
+        "scored": 3828,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 7656,
+        "tp": 0,
+        "fp": 18,
+        "fn": 0,
+        "tn": 7638,
+        "precision": 0.0,
+        "recall": null,
+        "fpr": 0.0023510971786833857,
+        "triggers_on_release": 0,
+        "events": {
+          "total": 0,
+          "with_decision": 0,
+          "with_primary": 0,
+          "hit": 0,
+          "median_delay_ms": null,
+          "p95_delay_ms": null,
+          "posted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "adopted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "applied": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 7656,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 7638,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.0023510971786833857,
+            "triggers_on_release": 0
+          },
+          "posted": {
+            "foot_slots": 7656,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 7638,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.0023510971786833857,
+            "triggers_on_release": 0
+          },
+          "adopted": {
+            "foot_slots": 7656,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 7638,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.0023510971786833857,
+            "triggers_on_release": 0
+          },
+          "applied": {
+            "foot_slots": 7656,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 7638,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.0023510971786833857,
+            "triggers_on_release": 0
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 7656,
+          "tp": 0,
+          "fp": 16,
+          "fn": 0,
+          "tn": 7640,
+          "precision": 0.0,
+          "recall": null,
+          "fpr": 0.0020898641588296763,
+          "triggers_on_release": 0
+        },
+        "support": {
+          "foot_slots": 7656,
+          "tp": 4841,
+          "fp": 177,
+          "fn": 149,
+          "tn": 2489,
+          "precision": 0.9647269828616979,
+          "recall": 0.9701402805611222,
+          "fpr": 0.06639159789947487,
+          "triggers_on_release": 0
+        }
+      },
+      "regression": {
+        "episodes": 6,
+        "posted": 1828,
+        "fallback": 0,
+        "scored": 1822,
+        "active": 49,
+        "deferred": 0,
+        "foot_slots": 3644,
+        "tp": 19,
+        "fp": 14,
+        "fn": 34,
+        "tn": 3577,
+        "precision": 0.5757575757575758,
+        "recall": 0.3584905660377358,
+        "fpr": 0.003898635477582846,
+        "triggers_on_release": 4,
+        "events": {
+          "total": 22,
+          "with_decision": 20,
+          "with_primary": 20,
+          "hit": 10,
+          "median_delay_ms": 17.0,
+          "p95_delay_ms": 34,
+          "posted": {
+            "hit": 10,
+            "median_delay_ms": 17.0,
+            "p95_delay_ms": 34
+          },
+          "adopted": {
+            "hit": 8,
+            "median_delay_ms": 23.0,
+            "p95_delay_ms": 42
+          },
+          "applied": {
+            "hit": 6,
+            "median_delay_ms": 23.0,
+            "p95_delay_ms": 50
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 3644,
+            "tp": 18,
+            "fp": 15,
+            "fn": 31,
+            "tn": 3580,
+            "precision": 0.5454545454545454,
+            "recall": 0.3673469387755102,
+            "fpr": 0.004172461752433936,
+            "triggers_on_release": 3
+          },
+          "posted": {
+            "foot_slots": 3644,
+            "tp": 19,
+            "fp": 14,
+            "fn": 34,
+            "tn": 3577,
+            "precision": 0.5757575757575758,
+            "recall": 0.3584905660377358,
+            "fpr": 0.003898635477582846,
+            "triggers_on_release": 4
+          },
+          "adopted": {
+            "foot_slots": 3644,
+            "tp": 16,
+            "fp": 17,
+            "fn": 36,
+            "tn": 3575,
+            "precision": 0.48484848484848486,
+            "recall": 0.3076923076923077,
+            "fpr": 0.004732739420935412,
+            "triggers_on_release": 8
+          },
+          "applied": {
+            "foot_slots": 3642,
+            "tp": 14,
+            "fp": 19,
+            "fn": 35,
+            "tn": 3574,
+            "precision": 0.42424242424242425,
+            "recall": 0.2857142857142857,
+            "fpr": 0.0052880601168939605,
+            "triggers_on_release": 11
+          }
+        },
+        "active_window": {
+          "foot_slots": 98,
+          "tp": 19,
+          "fp": 12,
+          "fn": 6,
+          "tn": 61,
+          "precision": 0.6129032258064516,
+          "recall": 0.76,
+          "fpr": 0.1643835616438356,
+          "triggers_on_release": 4
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 3644,
+          "tp": 24,
+          "fp": 31,
+          "fn": 24,
+          "tn": 3565,
+          "precision": 0.43636363636363634,
+          "recall": 0.5,
+          "fpr": 0.008620689655172414,
+          "triggers_on_release": 24
+        },
+        "support": {
+          "foot_slots": 3644,
+          "tp": 2087,
+          "fp": 90,
+          "fn": 79,
+          "tn": 1388,
+          "precision": 0.958658704639412,
+          "recall": 0.9635272391505079,
+          "fpr": 0.06089309878213803,
+          "triggers_on_release": 9
+        }
+      },
+      "holdout_gap": {
+        "episodes": 30,
+        "posted": 7806,
+        "fallback": 250,
+        "scored": 7526,
+        "active": 270,
+        "deferred": 0,
+        "foot_slots": 15052,
+        "tp": 99,
+        "fp": 95,
+        "fn": 194,
+        "tn": 14664,
+        "precision": 0.5103092783505154,
+        "recall": 0.3378839590443686,
+        "fpr": 0.0064367504573480585,
+        "triggers_on_release": 33,
+        "events": {
+          "total": 128,
+          "with_decision": 106,
+          "with_primary": 104,
+          "hit": 46,
+          "median_delay_ms": 15.0,
+          "p95_delay_ms": 76,
+          "posted": {
+            "hit": 46,
+            "median_delay_ms": 15.0,
+            "p95_delay_ms": 76
+          },
+          "adopted": {
+            "hit": 42,
+            "median_delay_ms": 18.0,
+            "p95_delay_ms": 72
+          },
+          "applied": {
+            "hit": 36,
+            "median_delay_ms": 19.0,
+            "p95_delay_ms": 78
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 15052,
+            "tp": 96,
+            "fp": 98,
+            "fn": 194,
+            "tn": 14664,
+            "precision": 0.4948453608247423,
+            "recall": 0.3310344827586207,
+            "fpr": 0.006638666847310662,
+            "triggers_on_release": 30
+          },
+          "posted": {
+            "foot_slots": 15052,
+            "tp": 99,
+            "fp": 95,
+            "fn": 194,
+            "tn": 14664,
+            "precision": 0.5103092783505154,
+            "recall": 0.3378839590443686,
+            "fpr": 0.0064367504573480585,
+            "triggers_on_release": 33
+          },
+          "adopted": {
+            "foot_slots": 15036,
+            "tp": 101,
+            "fp": 93,
+            "fn": 198,
+            "tn": 14644,
+            "precision": 0.520618556701031,
+            "recall": 0.3377926421404682,
+            "fpr": 0.0063106466716428035,
+            "triggers_on_release": 33
+          },
+          "applied": {
+            "foot_slots": 15028,
+            "tp": 90,
+            "fp": 104,
+            "fn": 212,
+            "tn": 14622,
+            "precision": 0.4639175257731959,
+            "recall": 0.2980132450331126,
+            "fpr": 0.0070623387206301775,
+            "triggers_on_release": 47
+          }
+        },
+        "active_window": {
+          "foot_slots": 540,
+          "tp": 91,
+          "fp": 75,
+          "fn": 36,
+          "tn": 338,
+          "precision": 0.5481927710843374,
+          "recall": 0.7165354330708661,
+          "fpr": 0.18159806295399517,
+          "triggers_on_release": 27
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 15052,
+          "tp": 118,
+          "fp": 109,
+          "fn": 186,
+          "tn": 14639,
+          "precision": 0.5198237885462555,
+          "recall": 0.3881578947368421,
+          "fpr": 0.0073908326552752915,
+          "triggers_on_release": 118
+        },
+        "support": {
+          "foot_slots": 15052,
+          "tp": 8477,
+          "fp": 390,
+          "fn": 353,
+          "tn": 5832,
+          "precision": 0.9560166911018383,
+          "recall": 0.9600226500566251,
+          "fpr": 0.0626808100289296,
+          "triggers_on_release": 59
+        }
+      },
+      "all": {
+        "episodes": 48,
+        "posted": 13474,
+        "fallback": 250,
+        "scored": 13176,
+        "active": 319,
+        "deferred": 0,
+        "foot_slots": 26352,
+        "tp": 118,
+        "fp": 127,
+        "fn": 228,
+        "tn": 25879,
+        "precision": 0.4816326530612245,
+        "recall": 0.34104046242774566,
+        "fpr": 0.004883488425747904,
+        "triggers_on_release": 37,
+        "events": {
+          "total": 150,
+          "with_decision": 126,
+          "with_primary": 124,
+          "hit": 56,
+          "median_delay_ms": 16.0,
+          "p95_delay_ms": 76,
+          "posted": {
+            "hit": 56,
+            "median_delay_ms": 16.0,
+            "p95_delay_ms": 76
+          },
+          "adopted": {
+            "hit": 50,
+            "median_delay_ms": 19.0,
+            "p95_delay_ms": 72
+          },
+          "applied": {
+            "hit": 42,
+            "median_delay_ms": 19.0,
+            "p95_delay_ms": 78
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 26352,
+            "tp": 114,
+            "fp": 131,
+            "fn": 225,
+            "tn": 25882,
+            "precision": 0.46530612244897956,
+            "recall": 0.336283185840708,
+            "fpr": 0.005035943566678199,
+            "triggers_on_release": 33
+          },
+          "posted": {
+            "foot_slots": 26352,
+            "tp": 118,
+            "fp": 127,
+            "fn": 228,
+            "tn": 25879,
+            "precision": 0.4816326530612245,
+            "recall": 0.34104046242774566,
+            "fpr": 0.004883488425747904,
+            "triggers_on_release": 37
+          },
+          "adopted": {
+            "foot_slots": 26336,
+            "tp": 117,
+            "fp": 128,
+            "fn": 234,
+            "tn": 25857,
+            "precision": 0.4775510204081633,
+            "recall": 0.3333333333333333,
+            "fpr": 0.004925918799307293,
+            "triggers_on_release": 41
+          },
+          "applied": {
+            "foot_slots": 26326,
+            "tp": 104,
+            "fp": 141,
+            "fn": 247,
+            "tn": 25834,
+            "precision": 0.42448979591836733,
+            "recall": 0.2962962962962963,
+            "fpr": 0.0054282964388835415,
+            "triggers_on_release": 58
+          }
+        },
+        "active_window": {
+          "foot_slots": 638,
+          "tp": 110,
+          "fp": 87,
+          "fn": 42,
+          "tn": 399,
+          "precision": 0.5583756345177665,
+          "recall": 0.7236842105263158,
+          "fpr": 0.17901234567901234,
+          "triggers_on_release": 31
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 26352,
+          "tp": 142,
+          "fp": 156,
+          "fn": 210,
+          "tn": 25844,
+          "precision": 0.47651006711409394,
+          "recall": 0.4034090909090909,
+          "fpr": 0.006,
+          "triggers_on_release": 142
+        },
+        "support": {
+          "foot_slots": 26352,
+          "tp": 15405,
+          "fp": 657,
+          "fn": 581,
+          "tn": 9709,
+          "precision": 0.9590960029884199,
+          "recall": 0.9636556987363943,
+          "fpr": 0.06338028169014084,
+          "triggers_on_release": 68
+        }
+      }
+    },
+    "stress_relay": {
+      "primary": {
+        "episodes": 20,
+        "posted": 2562,
+        "fallback": 165,
+        "scored": 2377,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 4754,
+        "tp": 31,
+        "fp": 29,
+        "fn": 55,
+        "tn": 4639,
+        "precision": 0.5166666666666667,
+        "recall": 0.36046511627906974,
+        "fpr": 0.006212510711225364,
+        "triggers_on_release": 14,
+        "events": {
+          "total": 29,
+          "with_decision": 24,
+          "with_primary": 22,
+          "hit": 12,
+          "median_delay_ms": 11.0,
+          "p95_delay_ms": 114,
+          "posted": {
+            "hit": 12,
+            "median_delay_ms": 11.0,
+            "p95_delay_ms": 114
+          },
+          "adopted": {
+            "hit": 12,
+            "median_delay_ms": 12.0,
+            "p95_delay_ms": 132
+          },
+          "applied": {
+            "hit": 12,
+            "median_delay_ms": 12.0,
+            "p95_delay_ms": 132
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 4754,
+            "tp": 31,
+            "fp": 29,
+            "fn": 56,
+            "tn": 4638,
+            "precision": 0.5166666666666667,
+            "recall": 0.3563218390804598,
+            "fpr": 0.006213841868437969,
+            "triggers_on_release": 14
+          },
+          "posted": {
+            "foot_slots": 4754,
+            "tp": 31,
+            "fp": 29,
+            "fn": 55,
+            "tn": 4639,
+            "precision": 0.5166666666666667,
+            "recall": 0.36046511627906974,
+            "fpr": 0.006212510711225364,
+            "triggers_on_release": 14
+          },
+          "adopted": {
+            "foot_slots": 4728,
+            "tp": 32,
+            "fp": 26,
+            "fn": 54,
+            "tn": 4616,
+            "precision": 0.5517241379310345,
+            "recall": 0.37209302325581395,
+            "fpr": 0.005601034037052995,
+            "triggers_on_release": 14
+          },
+          "applied": {
+            "foot_slots": 4728,
+            "tp": 32,
+            "fp": 26,
+            "fn": 54,
+            "tn": 4616,
+            "precision": 0.5517241379310345,
+            "recall": 0.37209302325581395,
+            "fpr": 0.005601034037052995,
+            "triggers_on_release": 14
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 4754,
+          "tp": 27,
+          "fp": 17,
+          "fn": 46,
+          "tn": 4664,
+          "precision": 0.6136363636363636,
+          "recall": 0.3698630136986301,
+          "fpr": 0.003631702627643666,
+          "triggers_on_release": 27
+        },
+        "support": {
+          "foot_slots": 4754,
+          "tp": 2739,
+          "fp": 134,
+          "fn": 92,
+          "tn": 1789,
+          "precision": 0.9533588583362339,
+          "recall": 0.9675026492405511,
+          "fpr": 0.06968278731149245,
+          "triggers_on_release": 17
+        }
+      },
+      "noise": {
+        "episodes": 10,
+        "posted": 567,
+        "fallback": 418,
+        "scored": 139,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 278,
+        "tp": 3,
+        "fp": 0,
+        "fn": 2,
+        "tn": 273,
+        "precision": 1.0,
+        "recall": 0.6,
+        "fpr": 0.0,
+        "triggers_on_release": 0,
+        "events": {
+          "total": 5,
+          "with_decision": 3,
+          "with_primary": 2,
+          "hit": 2,
+          "median_delay_ms": 19.0,
+          "p95_delay_ms": 20,
+          "posted": {
+            "hit": 2,
+            "median_delay_ms": 19.0,
+            "p95_delay_ms": 20
+          },
+          "adopted": {
+            "hit": 2,
+            "median_delay_ms": 24.0,
+            "p95_delay_ms": 26
+          },
+          "applied": {
+            "hit": 2,
+            "median_delay_ms": 53.0,
+            "p95_delay_ms": 76
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 278,
+            "tp": 3,
+            "fp": 0,
+            "fn": 2,
+            "tn": 273,
+            "precision": 1.0,
+            "recall": 0.6,
+            "fpr": 0.0,
+            "triggers_on_release": 0
+          },
+          "posted": {
+            "foot_slots": 278,
+            "tp": 3,
+            "fp": 0,
+            "fn": 2,
+            "tn": 273,
+            "precision": 1.0,
+            "recall": 0.6,
+            "fpr": 0.0,
+            "triggers_on_release": 0
+          },
+          "adopted": {
+            "foot_slots": 248,
+            "tp": 2,
+            "fp": 1,
+            "fn": 3,
+            "tn": 242,
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "fpr": 0.00411522633744856,
+            "triggers_on_release": 1
+          },
+          "applied": {
+            "foot_slots": 248,
+            "tp": 2,
+            "fp": 1,
+            "fn": 4,
+            "tn": 241,
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333,
+            "fpr": 0.004132231404958678,
+            "triggers_on_release": 1
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 278,
+          "tp": 1,
+          "fp": 1,
+          "fn": 4,
+          "tn": 272,
+          "precision": 0.5,
+          "recall": 0.2,
+          "fpr": 0.003663003663003663,
+          "triggers_on_release": 1
+        },
+        "support": {
+          "foot_slots": 278,
+          "tp": 178,
+          "fp": 22,
+          "fn": 6,
+          "tn": 72,
+          "precision": 0.89,
+          "recall": 0.967391304347826,
+          "fpr": 0.23404255319148937,
+          "triggers_on_release": 0
+        }
+      },
+      "nongap": {
+        "episodes": 12,
+        "posted": 2441,
+        "fallback": 29,
+        "scored": 2400,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 4800,
+        "tp": 0,
+        "fp": 18,
+        "fn": 0,
+        "tn": 4782,
+        "precision": 0.0,
+        "recall": null,
+        "fpr": 0.00375,
+        "triggers_on_release": 0,
+        "events": {
+          "total": 0,
+          "with_decision": 0,
+          "with_primary": 0,
+          "hit": 0,
+          "median_delay_ms": null,
+          "p95_delay_ms": null,
+          "posted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "adopted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "applied": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 4800,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 4782,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.00375,
+            "triggers_on_release": 0
+          },
+          "posted": {
+            "foot_slots": 4800,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 4782,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.00375,
+            "triggers_on_release": 0
+          },
+          "adopted": {
+            "foot_slots": 4792,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 4774,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.0037562604340567614,
+            "triggers_on_release": 0
+          },
+          "applied": {
+            "foot_slots": 4792,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 4774,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.0037562604340567614,
+            "triggers_on_release": 0
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 4800,
+          "tp": 0,
+          "fp": 22,
+          "fn": 0,
+          "tn": 4778,
+          "precision": 0.0,
+          "recall": null,
+          "fpr": 0.004583333333333333,
+          "triggers_on_release": 0
+        },
+        "support": {
+          "foot_slots": 4800,
+          "tp": 2953,
+          "fp": 110,
+          "fn": 110,
+          "tn": 1627,
+          "precision": 0.9640874959190336,
+          "recall": 0.9640874959190336,
+          "fpr": 0.06332757628094415,
+          "triggers_on_release": 0
+        }
+      },
+      "regression": {
+        "episodes": 6,
+        "posted": 131,
+        "fallback": 92,
+        "scored": 33,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 66,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 66,
+        "precision": null,
+        "recall": null,
+        "fpr": 0.0,
+        "triggers_on_release": 0,
+        "events": {
+          "total": 0,
+          "with_decision": 0,
+          "with_primary": 0,
+          "hit": 0,
+          "median_delay_ms": null,
+          "p95_delay_ms": null,
+          "posted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "adopted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "applied": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 66,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 66,
+            "precision": null,
+            "recall": null,
+            "fpr": 0.0,
+            "triggers_on_release": 0
+          },
+          "posted": {
+            "foot_slots": 66,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 66,
+            "precision": null,
+            "recall": null,
+            "fpr": 0.0,
+            "triggers_on_release": 0
+          },
+          "adopted": {
+            "foot_slots": 54,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 54,
+            "precision": null,
+            "recall": null,
+            "fpr": 0.0,
+            "triggers_on_release": 0
+          },
+          "applied": {
+            "foot_slots": 54,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 54,
+            "precision": null,
+            "recall": null,
+            "fpr": 0.0,
+            "triggers_on_release": 0
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 66,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 66,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "triggers_on_release": 0
+        },
+        "support": {
+          "foot_slots": 66,
+          "tp": 59,
+          "fp": 7,
+          "fn": 0,
+          "tn": 0,
+          "precision": 0.8939393939393939,
+          "recall": 1.0,
+          "fpr": 1.0,
+          "triggers_on_release": 0
+        }
+      },
+      "holdout_gap": {
+        "episodes": 30,
+        "posted": 3129,
+        "fallback": 583,
+        "scored": 2516,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 5032,
+        "tp": 34,
+        "fp": 29,
+        "fn": 57,
+        "tn": 4912,
+        "precision": 0.5396825396825397,
+        "recall": 0.37362637362637363,
+        "fpr": 0.005869257235377454,
+        "triggers_on_release": 14,
+        "events": {
+          "total": 34,
+          "with_decision": 27,
+          "with_primary": 24,
+          "hit": 14,
+          "median_delay_ms": 14.0,
+          "p95_delay_ms": 114,
+          "posted": {
+            "hit": 14,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 114
+          },
+          "adopted": {
+            "hit": 14,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 132
+          },
+          "applied": {
+            "hit": 14,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 132
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 5032,
+            "tp": 34,
+            "fp": 29,
+            "fn": 58,
+            "tn": 4911,
+            "precision": 0.5396825396825397,
+            "recall": 0.3695652173913043,
+            "fpr": 0.005870445344129555,
+            "triggers_on_release": 14
+          },
+          "posted": {
+            "foot_slots": 5032,
+            "tp": 34,
+            "fp": 29,
+            "fn": 57,
+            "tn": 4912,
+            "precision": 0.5396825396825397,
+            "recall": 0.37362637362637363,
+            "fpr": 0.005869257235377454,
+            "triggers_on_release": 14
+          },
+          "adopted": {
+            "foot_slots": 4976,
+            "tp": 34,
+            "fp": 27,
+            "fn": 57,
+            "tn": 4858,
+            "precision": 0.5573770491803278,
+            "recall": 0.37362637362637363,
+            "fpr": 0.005527123848515865,
+            "triggers_on_release": 15
+          },
+          "applied": {
+            "foot_slots": 4976,
+            "tp": 34,
+            "fp": 27,
+            "fn": 58,
+            "tn": 4857,
+            "precision": 0.5573770491803278,
+            "recall": 0.3695652173913043,
+            "fpr": 0.005528255528255528,
+            "triggers_on_release": 15
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 5032,
+          "tp": 28,
+          "fp": 18,
+          "fn": 50,
+          "tn": 4936,
+          "precision": 0.6086956521739131,
+          "recall": 0.358974358974359,
+          "fpr": 0.0036334275333064193,
+          "triggers_on_release": 28
+        },
+        "support": {
+          "foot_slots": 5032,
+          "tp": 2917,
+          "fp": 156,
+          "fn": 98,
+          "tn": 1861,
+          "precision": 0.9492352749755939,
+          "recall": 0.9674958540630182,
+          "fpr": 0.07734258800198314,
+          "triggers_on_release": 17
+        }
+      },
+      "all": {
+        "episodes": 48,
+        "posted": 5701,
+        "fallback": 704,
+        "scored": 4949,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 9898,
+        "tp": 34,
+        "fp": 47,
+        "fn": 57,
+        "tn": 9760,
+        "precision": 0.41975308641975306,
+        "recall": 0.37362637362637363,
+        "fpr": 0.004792495156520853,
+        "triggers_on_release": 14,
+        "events": {
+          "total": 34,
+          "with_decision": 27,
+          "with_primary": 24,
+          "hit": 14,
+          "median_delay_ms": 14.0,
+          "p95_delay_ms": 114,
+          "posted": {
+            "hit": 14,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 114
+          },
+          "adopted": {
+            "hit": 14,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 132
+          },
+          "applied": {
+            "hit": 14,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 132
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 9898,
+            "tp": 34,
+            "fp": 47,
+            "fn": 58,
+            "tn": 9759,
+            "precision": 0.41975308641975306,
+            "recall": 0.3695652173913043,
+            "fpr": 0.004792983887415868,
+            "triggers_on_release": 14
+          },
+          "posted": {
+            "foot_slots": 9898,
+            "tp": 34,
+            "fp": 47,
+            "fn": 57,
+            "tn": 9760,
+            "precision": 0.41975308641975306,
+            "recall": 0.37362637362637363,
+            "fpr": 0.004792495156520853,
+            "triggers_on_release": 14
+          },
+          "adopted": {
+            "foot_slots": 9822,
+            "tp": 34,
+            "fp": 45,
+            "fn": 57,
+            "tn": 9686,
+            "precision": 0.43037974683544306,
+            "recall": 0.37362637362637363,
+            "fpr": 0.004624396259377248,
+            "triggers_on_release": 15
+          },
+          "applied": {
+            "foot_slots": 9822,
+            "tp": 34,
+            "fp": 45,
+            "fn": 58,
+            "tn": 9685,
+            "precision": 0.43037974683544306,
+            "recall": 0.3695652173913043,
+            "fpr": 0.0046248715313463515,
+            "triggers_on_release": 15
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 9898,
+          "tp": 28,
+          "fp": 40,
+          "fn": 50,
+          "tn": 9780,
+          "precision": 0.4117647058823529,
+          "recall": 0.358974358974359,
+          "fpr": 0.004073319755600814,
+          "triggers_on_release": 28
+        },
+        "support": {
+          "foot_slots": 9898,
+          "tp": 5929,
+          "fp": 273,
+          "fn": 208,
+          "tn": 3488,
+          "precision": 0.9559819413092551,
+          "recall": 0.9661072185106729,
+          "fpr": 0.07258707790481254,
+          "triggers_on_release": 17
+        }
+      }
+    },
+    "stress": {
+      "primary": {
+        "episodes": 20,
+        "posted": 2556,
+        "fallback": 165,
+        "scored": 2371,
+        "active": 74,
+        "deferred": 0,
+        "foot_slots": 4742,
+        "tp": 35,
+        "fp": 24,
+        "fn": 36,
+        "tn": 4647,
+        "precision": 0.5932203389830508,
+        "recall": 0.49295774647887325,
+        "fpr": 0.005138086062941554,
+        "triggers_on_release": 11,
+        "events": {
+          "total": 25,
+          "with_decision": 22,
+          "with_primary": 20,
+          "hit": 13,
+          "median_delay_ms": 12.0,
+          "p95_delay_ms": 162,
+          "posted": {
+            "hit": 13,
+            "median_delay_ms": 12.0,
+            "p95_delay_ms": 162
+          },
+          "adopted": {
+            "hit": 13,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 178
+          },
+          "applied": {
+            "hit": 13,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 178
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 4742,
+            "tp": 35,
+            "fp": 24,
+            "fn": 37,
+            "tn": 4646,
+            "precision": 0.5932203389830508,
+            "recall": 0.4861111111111111,
+            "fpr": 0.005139186295503212,
+            "triggers_on_release": 11
+          },
+          "posted": {
+            "foot_slots": 4742,
+            "tp": 35,
+            "fp": 24,
+            "fn": 36,
+            "tn": 4647,
+            "precision": 0.5932203389830508,
+            "recall": 0.49295774647887325,
+            "fpr": 0.005138086062941554,
+            "triggers_on_release": 11
+          },
+          "adopted": {
+            "foot_slots": 4720,
+            "tp": 34,
+            "fp": 25,
+            "fn": 34,
+            "tn": 4627,
+            "precision": 0.576271186440678,
+            "recall": 0.5,
+            "fpr": 0.005374032674118658,
+            "triggers_on_release": 15
+          },
+          "applied": {
+            "foot_slots": 4720,
+            "tp": 34,
+            "fp": 25,
+            "fn": 34,
+            "tn": 4627,
+            "precision": 0.576271186440678,
+            "recall": 0.5,
+            "fpr": 0.005374032674118658,
+            "triggers_on_release": 15
+          }
+        },
+        "active_window": {
+          "foot_slots": 148,
+          "tp": 33,
+          "fp": 20,
+          "fn": 10,
+          "tn": 85,
+          "precision": 0.6226415094339622,
+          "recall": 0.7674418604651163,
+          "fpr": 0.19047619047619047,
+          "triggers_on_release": 11
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 4742,
+          "tp": 24,
+          "fp": 20,
+          "fn": 44,
+          "tn": 4654,
+          "precision": 0.5454545454545454,
+          "recall": 0.35294117647058826,
+          "fpr": 0.004278990158322636,
+          "triggers_on_release": 24
+        },
+        "support": {
+          "foot_slots": 4742,
+          "tp": 2783,
+          "fp": 112,
+          "fn": 84,
+          "tn": 1763,
+          "precision": 0.9613126079447323,
+          "recall": 0.9707010812696198,
+          "fpr": 0.05973333333333333,
+          "triggers_on_release": 13
+        }
+      },
+      "noise": {
+        "episodes": 10,
+        "posted": 567,
+        "fallback": 418,
+        "scored": 139,
+        "active": 6,
+        "deferred": 0,
+        "foot_slots": 278,
+        "tp": 3,
+        "fp": 1,
+        "fn": 3,
+        "tn": 271,
+        "precision": 0.75,
+        "recall": 0.5,
+        "fpr": 0.003676470588235294,
+        "triggers_on_release": 1,
+        "events": {
+          "total": 6,
+          "with_decision": 4,
+          "with_primary": 3,
+          "hit": 2,
+          "median_delay_ms": 19.0,
+          "p95_delay_ms": 20,
+          "posted": {
+            "hit": 2,
+            "median_delay_ms": 19.0,
+            "p95_delay_ms": 20
+          },
+          "adopted": {
+            "hit": 2,
+            "median_delay_ms": 24.0,
+            "p95_delay_ms": 26
+          },
+          "applied": {
+            "hit": 2,
+            "median_delay_ms": 53.0,
+            "p95_delay_ms": 76
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 278,
+            "tp": 4,
+            "fp": 0,
+            "fn": 1,
+            "tn": 273,
+            "precision": 1.0,
+            "recall": 0.8,
+            "fpr": 0.0,
+            "triggers_on_release": 0
+          },
+          "posted": {
+            "foot_slots": 278,
+            "tp": 3,
+            "fp": 1,
+            "fn": 3,
+            "tn": 271,
+            "precision": 0.75,
+            "recall": 0.5,
+            "fpr": 0.003676470588235294,
+            "triggers_on_release": 1
+          },
+          "adopted": {
+            "foot_slots": 248,
+            "tp": 3,
+            "fp": 0,
+            "fn": 3,
+            "tn": 242,
+            "precision": 1.0,
+            "recall": 0.5,
+            "fpr": 0.0,
+            "triggers_on_release": 0
+          },
+          "applied": {
+            "foot_slots": 248,
+            "tp": 2,
+            "fp": 1,
+            "fn": 4,
+            "tn": 241,
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333,
+            "fpr": 0.004132231404958678,
+            "triggers_on_release": 1
+          }
+        },
+        "active_window": {
+          "foot_slots": 12,
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "tn": 7,
+          "precision": 0.75,
+          "recall": 0.75,
+          "fpr": 0.125,
+          "triggers_on_release": 1
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 278,
+          "tp": 2,
+          "fp": 1,
+          "fn": 5,
+          "tn": 270,
+          "precision": 0.6666666666666666,
+          "recall": 0.2857142857142857,
+          "fpr": 0.0036900369003690036,
+          "triggers_on_release": 2
+        },
+        "support": {
+          "foot_slots": 278,
+          "tp": 179,
+          "fp": 23,
+          "fn": 6,
+          "tn": 70,
+          "precision": 0.8861386138613861,
+          "recall": 0.9675675675675676,
+          "fpr": 0.24731182795698925,
+          "triggers_on_release": 0
+        }
+      },
+      "nongap": {
+        "episodes": 12,
+        "posted": 2441,
+        "fallback": 29,
+        "scored": 2400,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 4800,
+        "tp": 0,
+        "fp": 18,
+        "fn": 0,
+        "tn": 4782,
+        "precision": 0.0,
+        "recall": null,
+        "fpr": 0.00375,
+        "triggers_on_release": 0,
+        "events": {
+          "total": 0,
+          "with_decision": 0,
+          "with_primary": 0,
+          "hit": 0,
+          "median_delay_ms": null,
+          "p95_delay_ms": null,
+          "posted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "adopted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "applied": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 4800,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 4782,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.00375,
+            "triggers_on_release": 0
+          },
+          "posted": {
+            "foot_slots": 4800,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 4782,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.00375,
+            "triggers_on_release": 0
+          },
+          "adopted": {
+            "foot_slots": 4792,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 4774,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.0037562604340567614,
+            "triggers_on_release": 0
+          },
+          "applied": {
+            "foot_slots": 4792,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 4774,
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 0.0037562604340567614,
+            "triggers_on_release": 0
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 4800,
+          "tp": 0,
+          "fp": 22,
+          "fn": 0,
+          "tn": 4778,
+          "precision": 0.0,
+          "recall": null,
+          "fpr": 0.004583333333333333,
+          "triggers_on_release": 0
+        },
+        "support": {
+          "foot_slots": 4800,
+          "tp": 2953,
+          "fp": 110,
+          "fn": 110,
+          "tn": 1627,
+          "precision": 0.9640874959190336,
+          "recall": 0.9640874959190336,
+          "fpr": 0.06332757628094415,
+          "triggers_on_release": 0
+        }
+      },
+      "regression": {
+        "episodes": 6,
+        "posted": 131,
+        "fallback": 92,
+        "scored": 33,
+        "active": 0,
+        "deferred": 0,
+        "foot_slots": 66,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 66,
+        "precision": null,
+        "recall": null,
+        "fpr": 0.0,
+        "triggers_on_release": 0,
+        "events": {
+          "total": 0,
+          "with_decision": 0,
+          "with_primary": 0,
+          "hit": 0,
+          "median_delay_ms": null,
+          "p95_delay_ms": null,
+          "posted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "adopted": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          },
+          "applied": {
+            "hit": 0,
+            "median_delay_ms": null,
+            "p95_delay_ms": null
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 66,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 66,
+            "precision": null,
+            "recall": null,
+            "fpr": 0.0,
+            "triggers_on_release": 0
+          },
+          "posted": {
+            "foot_slots": 66,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 66,
+            "precision": null,
+            "recall": null,
+            "fpr": 0.0,
+            "triggers_on_release": 0
+          },
+          "adopted": {
+            "foot_slots": 54,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 54,
+            "precision": null,
+            "recall": null,
+            "fpr": 0.0,
+            "triggers_on_release": 0
+          },
+          "applied": {
+            "foot_slots": 54,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 54,
+            "precision": null,
+            "recall": null,
+            "fpr": 0.0,
+            "triggers_on_release": 0
+          }
+        },
+        "active_window": {
+          "foot_slots": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "triggers_on_release": 0
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 66,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 66,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "triggers_on_release": 0
+        },
+        "support": {
+          "foot_slots": 66,
+          "tp": 59,
+          "fp": 7,
+          "fn": 0,
+          "tn": 0,
+          "precision": 0.8939393939393939,
+          "recall": 1.0,
+          "fpr": 1.0,
+          "triggers_on_release": 0
+        }
+      },
+      "holdout_gap": {
+        "episodes": 30,
+        "posted": 3123,
+        "fallback": 583,
+        "scored": 2510,
+        "active": 80,
+        "deferred": 0,
+        "foot_slots": 5020,
+        "tp": 38,
+        "fp": 25,
+        "fn": 39,
+        "tn": 4918,
+        "precision": 0.6031746031746031,
+        "recall": 0.4935064935064935,
+        "fpr": 0.0050576572931418165,
+        "triggers_on_release": 12,
+        "events": {
+          "total": 31,
+          "with_decision": 26,
+          "with_primary": 23,
+          "hit": 15,
+          "median_delay_ms": 16.0,
+          "p95_delay_ms": 162,
+          "posted": {
+            "hit": 15,
+            "median_delay_ms": 16.0,
+            "p95_delay_ms": 162
+          },
+          "adopted": {
+            "hit": 15,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 178
+          },
+          "applied": {
+            "hit": 15,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 178
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 5020,
+            "tp": 39,
+            "fp": 24,
+            "fn": 38,
+            "tn": 4919,
+            "precision": 0.6190476190476191,
+            "recall": 0.5064935064935064,
+            "fpr": 0.004855351001416144,
+            "triggers_on_release": 11
+          },
+          "posted": {
+            "foot_slots": 5020,
+            "tp": 38,
+            "fp": 25,
+            "fn": 39,
+            "tn": 4918,
+            "precision": 0.6031746031746031,
+            "recall": 0.4935064935064935,
+            "fpr": 0.0050576572931418165,
+            "triggers_on_release": 12
+          },
+          "adopted": {
+            "foot_slots": 4968,
+            "tp": 37,
+            "fp": 25,
+            "fn": 37,
+            "tn": 4869,
+            "precision": 0.5967741935483871,
+            "recall": 0.5,
+            "fpr": 0.005108295872496935,
+            "triggers_on_release": 15
+          },
+          "applied": {
+            "foot_slots": 4968,
+            "tp": 36,
+            "fp": 26,
+            "fn": 38,
+            "tn": 4868,
+            "precision": 0.5806451612903226,
+            "recall": 0.4864864864864865,
+            "fpr": 0.0053126277073968125,
+            "triggers_on_release": 16
+          }
+        },
+        "active_window": {
+          "foot_slots": 160,
+          "tp": 36,
+          "fp": 21,
+          "fn": 11,
+          "tn": 92,
+          "precision": 0.631578947368421,
+          "recall": 0.7659574468085106,
+          "fpr": 0.18584070796460178,
+          "triggers_on_release": 12
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 5020,
+          "tp": 26,
+          "fp": 21,
+          "fn": 49,
+          "tn": 4924,
+          "precision": 0.5531914893617021,
+          "recall": 0.3466666666666667,
+          "fpr": 0.004246713852376138,
+          "triggers_on_release": 26
+        },
+        "support": {
+          "foot_slots": 5020,
+          "tp": 2962,
+          "fp": 135,
+          "fn": 90,
+          "tn": 1833,
+          "precision": 0.9564094284791734,
+          "recall": 0.9705111402359109,
+          "fpr": 0.06859756097560976,
+          "triggers_on_release": 13
+        }
+      },
+      "all": {
+        "episodes": 48,
+        "posted": 5695,
+        "fallback": 704,
+        "scored": 4943,
+        "active": 80,
+        "deferred": 0,
+        "foot_slots": 9886,
+        "tp": 38,
+        "fp": 43,
+        "fn": 39,
+        "tn": 9766,
+        "precision": 0.4691358024691358,
+        "recall": 0.4935064935064935,
+        "fpr": 0.004383729228259761,
+        "triggers_on_release": 12,
+        "events": {
+          "total": 31,
+          "with_decision": 26,
+          "with_primary": 23,
+          "hit": 15,
+          "median_delay_ms": 16.0,
+          "p95_delay_ms": 162,
+          "posted": {
+            "hit": 15,
+            "median_delay_ms": 16.0,
+            "p95_delay_ms": 162
+          },
+          "adopted": {
+            "hit": 15,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 178
+          },
+          "applied": {
+            "hit": 15,
+            "median_delay_ms": 14.0,
+            "p95_delay_ms": 178
+          }
+        },
+        "at": {
+          "sensor": {
+            "foot_slots": 9886,
+            "tp": 39,
+            "fp": 42,
+            "fn": 38,
+            "tn": 9767,
+            "precision": 0.48148148148148145,
+            "recall": 0.5064935064935064,
+            "fpr": 0.004281782036904883,
+            "triggers_on_release": 11
+          },
+          "posted": {
+            "foot_slots": 9886,
+            "tp": 38,
+            "fp": 43,
+            "fn": 39,
+            "tn": 9766,
+            "precision": 0.4691358024691358,
+            "recall": 0.4935064935064935,
+            "fpr": 0.004383729228259761,
+            "triggers_on_release": 12
+          },
+          "adopted": {
+            "foot_slots": 9814,
+            "tp": 37,
+            "fp": 43,
+            "fn": 37,
+            "tn": 9697,
+            "precision": 0.4625,
+            "recall": 0.5,
+            "fpr": 0.004414784394250513,
+            "triggers_on_release": 15
+          },
+          "applied": {
+            "foot_slots": 9814,
+            "tp": 36,
+            "fp": 44,
+            "fn": 38,
+            "tn": 9696,
+            "precision": 0.45,
+            "recall": 0.4864864864864865,
+            "fpr": 0.004517453798767967,
+            "triggers_on_release": 16
+          }
+        },
+        "active_window": {
+          "foot_slots": 160,
+          "tp": 36,
+          "fp": 21,
+          "fn": 11,
+          "tn": 92,
+          "precision": 0.631578947368421,
+          "recall": 0.7659574468085106,
+          "fpr": 0.18584070796460178,
+          "triggers_on_release": 12
+        },
+        "pit_labels": 0,
+        "release": {
+          "foot_slots": 9886,
+          "tp": 26,
+          "fp": 43,
+          "fn": 49,
+          "tn": 9768,
+          "precision": 0.37681159420289856,
+          "recall": 0.3466666666666667,
+          "fpr": 0.004382835592702069,
+          "triggers_on_release": 26
+        },
+        "support": {
+          "foot_slots": 9886,
+          "tp": 5974,
+          "fp": 252,
+          "fn": 200,
+          "tn": 3460,
+          "precision": 0.9595245743655637,
+          "recall": 0.9676060900550697,
+          "fpr": 0.06788793103448276,
+          "triggers_on_release": 13
+        }
+      }
+    }
+  },
+  "scope": "Frozen observer. No Rebound refit. Primary and noise are new gap trials. Nongap combines stairs and flat. Regression can overlap observer training and is separate. Repeated arms have different trajectories and must not be pooled as independent data.",
+  "scoring": "Posted counts include startup and fallback. Scored counts successful primary posts from slot 2, including completed inference later discarded by the scheduler. Align the packet decision to tick (slot-1)*10 and use the preceding post-step CSV record. Exclude fallback posts, not a current primary post while a fallback is still held. Each packet scores two feet. Wall threshold is inclusive. Release and support use 0.5 scores. Pit output disabled. Active means posted peak correction >0, both feet scored, before adoption or transport. at.* rescored the same alarms at sensor, dispatch, adoption and first application, excluding unavailable or initial states at each clock. Undefined rates use null.",
+  "events": "Same-foot wall contacts separated by at most 40 ms form one event. The denominator includes all impacts, even between decisions or during fallback. A hit needs a threshold alarm on the contacting foot while an actual wall sample is present. with_decision counts contacts with at least one 50 Hz boundary, with_primary requires a scored post. Delay from first actual contact, conditional on hit. Additional clocks score alarms at dispatch, controller admission and first physical application. These are not proofs of corrective action or recovery."
+}

@@ -1,0 +1,4756 @@
+{
+  "source_sha256": {
+    "tools/foresight_watch.py": "36ca44ab17acd633325a44dd8851b2a20024c51b4f6639ee49d7731ce5988259",
+    "tools/foresight_watch/drive.hpp": "2826ada990483fe401eb26933735c5ca91bd1908007d3a172747466259568c07",
+    "tools/foresight_watch/fixture.hpp": "0dc34b6f0f6fc6e12ba4aff913fb45fd80894e488d5b3efae0a6da4a80cd96e2",
+    "tools/foresight_watch/probe.cpp": "e86a8729e6bc3cb7bc4220b5edf7186b3a036f41217acb817f4b6738bb6031be",
+    "tools/cadence_watch/watch.hpp": "a30c35bc958dff51b2ea7f5cb0bc35ee170fb323cef4fab5e71b5d451032f486",
+    "tools/cadence_watch.py": "47bc698812d1b90046f0faf7ad6aca8c87501e2bee8d1a25ff20474b6777ea3c",
+    "tools/pivot_live.py": "9448d62b2fd1f5cf15f0f50753ecf32761da1e0754fda053a82f6cbf0a0e2ff1"
+  },
+  "inputs": {
+    "review/g1-pivot/live.csv.gz": "df8feaab231eb28b9f38bf7d702b20df6dce191eebab2b57fcd4821b3cb0c32d",
+    "review/g1-cadence/watch.json": "d773b76954123c6bf14370a6e9d0e0371a0401a209ce688551d209cc6ad05aa3"
+  },
+  "probe_sha256": "d7ec90f621e13daf6857c53a688f589a72748065ee439722aeebe08cfa9a19a7",
+  "clock": {
+    "rows": 35119,
+    "shared_clock_matches": 12,
+    "baseline_total": {
+      "active_ns": 70235926399,
+      "over_age_writes": 23,
+      "over_age_ns": 40054249,
+      "peak_hold_ns": 88975288
+    },
+    "corners": [
+      {
+        "estimated_offset_ns": -8000000,
+        "sync_residual_ns": -250000,
+        "drift_ppm": -100,
+        "stop_episodes": [
+          9
+        ],
+        "added_stops": 0,
+        "no_prior_exposure_stops": 0,
+        "censored_ns": 43152807,
+        "episodes": [
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6968014361,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40140023
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 2331,
+            "accepted": 1151,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 2300026371,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40045044
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967974952,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40072538
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 4505,
+            "accepted": 2238,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 4473998223,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40075602
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967965703,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42002324
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967979526,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40416608
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 4747,
+            "accepted": 2359,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 4716049078,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42017323
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967979693,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42039050
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967977785,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 46122475
+          },
+          {
+            "reason": "expired_hold",
+            "stop_ns": 2989000000,
+            "polls": 2990,
+            "accepted": 1468,
+            "rejected": 0,
+            "censored_ns": 43152807,
+            "active_ns": 2958863025,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 56901442
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6968005143,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 46018380
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967939732,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42024685
+          }
+        ],
+        "active_ns": 70192773592,
+        "over_age_writes": 0,
+        "over_age_ns": 0,
+        "peak_hold_ns": 56901442
+      },
+      {
+        "estimated_offset_ns": -8000000,
+        "sync_residual_ns": -250000,
+        "drift_ppm": 100,
+        "stop_episodes": [
+          9
+        ],
+        "added_stops": 0,
+        "no_prior_exposure_stops": 0,
+        "censored_ns": 42152807,
+        "episodes": [
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6968014361,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40140023
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 2331,
+            "accepted": 1151,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 2300026371,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40045044
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967974952,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40072538
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 4505,
+            "accepted": 2238,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 4473998223,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40075602
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967965703,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42002324
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967979526,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40416608
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 4747,
+            "accepted": 2359,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 4716049078,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42017323
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967979693,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42039050
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967977785,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 46122475
+          },
+          {
+            "reason": "expired_hold",
+            "stop_ns": 2990000000,
+            "polls": 2991,
+            "accepted": 1468,
+            "rejected": 0,
+            "censored_ns": 42152807,
+            "active_ns": 2959863025,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 57901442
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6968005143,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 46018380
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967939732,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42024685
+          }
+        ],
+        "active_ns": 70193773592,
+        "over_age_writes": 0,
+        "over_age_ns": 0,
+        "peak_hold_ns": 57901442
+      },
+      {
+        "estimated_offset_ns": -8000000,
+        "sync_residual_ns": 250000,
+        "drift_ppm": -100,
+        "stop_episodes": [
+          9
+        ],
+        "added_stops": 0,
+        "no_prior_exposure_stops": 0,
+        "censored_ns": 42152807,
+        "episodes": [
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6968014361,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40140023
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 2331,
+            "accepted": 1151,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 2300026371,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40045044
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967974952,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40072538
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 4505,
+            "accepted": 2238,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 4473998223,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40075602
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967965703,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42002324
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967979526,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40416608
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 4747,
+            "accepted": 2359,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 4716049078,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42017323
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967979693,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42039050
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967977785,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 46122475
+          },
+          {
+            "reason": "expired_hold",
+            "stop_ns": 2990000000,
+            "polls": 2991,
+            "accepted": 1468,
+            "rejected": 0,
+            "censored_ns": 42152807,
+            "active_ns": 2959863025,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 57901442
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6968005143,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 46018380
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967939732,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42024685
+          }
+        ],
+        "active_ns": 70193773592,
+        "over_age_writes": 0,
+        "over_age_ns": 0,
+        "peak_hold_ns": 57901442
+      },
+      {
+        "estimated_offset_ns": -8000000,
+        "sync_residual_ns": 250000,
+        "drift_ppm": 100,
+        "stop_episodes": [
+          9
+        ],
+        "added_stops": 0,
+        "no_prior_exposure_stops": 0,
+        "censored_ns": 42152807,
+        "episodes": [
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6968014361,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40140023
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 2331,
+            "accepted": 1151,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 2300026371,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40045044
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967974952,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40072538
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 4505,
+            "accepted": 2238,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 4473998223,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40075602
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967965703,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42002324
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967979526,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40416608
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 4747,
+            "accepted": 2359,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 4716049078,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42017323
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967979693,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42039050
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967977785,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 46122475
+          },
+          {
+            "reason": "expired_hold",
+            "stop_ns": 2990000000,
+            "polls": 2991,
+            "accepted": 1468,
+            "rejected": 0,
+            "censored_ns": 42152807,
+            "active_ns": 2959863025,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 57901442
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6968005143,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 46018380
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967939732,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42024685
+          }
+        ],
+        "active_ns": 70193773592,
+        "over_age_writes": 0,
+        "over_age_ns": 0,
+        "peak_hold_ns": 57901442
+      },
+      {
+        "estimated_offset_ns": 8000000,
+        "sync_residual_ns": -250000,
+        "drift_ppm": -100,
+        "stop_episodes": [
+          9
+        ],
+        "added_stops": 0,
+        "no_prior_exposure_stops": 0,
+        "censored_ns": 43152807,
+        "episodes": [
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6968014361,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40140023
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 2331,
+            "accepted": 1151,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 2300026371,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40045044
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967974952,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40072538
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 4505,
+            "accepted": 2238,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 4473998223,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40075602
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967965703,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42002324
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967979526,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40416608
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 4747,
+            "accepted": 2359,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 4716049078,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42017323
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967979693,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42039050
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967977785,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 46122475
+          },
+          {
+            "reason": "expired_hold",
+            "stop_ns": 2989000000,
+            "polls": 2990,
+            "accepted": 1468,
+            "rejected": 0,
+            "censored_ns": 43152807,
+            "active_ns": 2958863025,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 56901442
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6968005143,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 46018380
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967939732,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42024685
+          }
+        ],
+        "active_ns": 70192773592,
+        "over_age_writes": 0,
+        "over_age_ns": 0,
+        "peak_hold_ns": 56901442
+      },
+      {
+        "estimated_offset_ns": 8000000,
+        "sync_residual_ns": -250000,
+        "drift_ppm": 100,
+        "stop_episodes": [
+          9
+        ],
+        "added_stops": 0,
+        "no_prior_exposure_stops": 0,
+        "censored_ns": 42152807,
+        "episodes": [
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6968014361,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40140023
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 2331,
+            "accepted": 1151,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 2300026371,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40045044
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967974952,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40072538
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 4505,
+            "accepted": 2238,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 4473998223,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40075602
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967965703,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42002324
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967979526,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40416608
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 4747,
+            "accepted": 2359,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 4716049078,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42017323
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967979693,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42039050
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967977785,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 46122475
+          },
+          {
+            "reason": "expired_hold",
+            "stop_ns": 2990000000,
+            "polls": 2991,
+            "accepted": 1468,
+            "rejected": 0,
+            "censored_ns": 42152807,
+            "active_ns": 2959863025,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 57901442
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6968005143,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 46018380
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967939732,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42024685
+          }
+        ],
+        "active_ns": 70193773592,
+        "over_age_writes": 0,
+        "over_age_ns": 0,
+        "peak_hold_ns": 57901442
+      },
+      {
+        "estimated_offset_ns": 8000000,
+        "sync_residual_ns": 250000,
+        "drift_ppm": -100,
+        "stop_episodes": [
+          9
+        ],
+        "added_stops": 0,
+        "no_prior_exposure_stops": 0,
+        "censored_ns": 42152807,
+        "episodes": [
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6968014361,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40140023
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 2331,
+            "accepted": 1151,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 2300026371,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40045044
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967974952,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40072538
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 4505,
+            "accepted": 2238,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 4473998223,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40075602
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967965703,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42002324
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967979526,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40416608
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 4747,
+            "accepted": 2359,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 4716049078,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42017323
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967979693,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42039050
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967977785,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 46122475
+          },
+          {
+            "reason": "expired_hold",
+            "stop_ns": 2990000000,
+            "polls": 2991,
+            "accepted": 1468,
+            "rejected": 0,
+            "censored_ns": 42152807,
+            "active_ns": 2959863025,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 57901442
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6968005143,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 46018380
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967939732,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42024685
+          }
+        ],
+        "active_ns": 70193773592,
+        "over_age_writes": 0,
+        "over_age_ns": 0,
+        "peak_hold_ns": 57901442
+      },
+      {
+        "estimated_offset_ns": 8000000,
+        "sync_residual_ns": 250000,
+        "drift_ppm": 100,
+        "stop_episodes": [
+          9
+        ],
+        "added_stops": 0,
+        "no_prior_exposure_stops": 0,
+        "censored_ns": 42152807,
+        "episodes": [
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6968014361,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40140023
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 2331,
+            "accepted": 1151,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 2300026371,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40045044
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967974952,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40072538
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 4505,
+            "accepted": 2238,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 4473998223,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40075602
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967965703,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42002324
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967979526,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 40416608
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 4747,
+            "accepted": 2359,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 4716049078,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42017323
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967979693,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42039050
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967977785,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 46122475
+          },
+          {
+            "reason": "expired_hold",
+            "stop_ns": 2990000000,
+            "polls": 2991,
+            "accepted": 1468,
+            "rejected": 0,
+            "censored_ns": 42152807,
+            "active_ns": 2959863025,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 57901442
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6968005143,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 46018380
+          },
+          {
+            "reason": "none",
+            "stop_ns": null,
+            "polls": 6999,
+            "accepted": 3485,
+            "rejected": 0,
+            "censored_ns": 0,
+            "active_ns": 6967939732,
+            "over_age_writes": 0,
+            "over_age_ns": 0,
+            "peak_hold_ns": 42024685
+          }
+        ],
+        "active_ns": 70193773592,
+        "over_age_writes": 0,
+        "over_age_ns": 0,
+        "peak_hold_ns": 57901442
+      }
+    ],
+    "phase_sweep": {
+      "period_ns": 2000000,
+      "step_ns": 20000,
+      "over_age_runs": 0,
+      "stops_ns": [
+        2990000000,
+        2990020000,
+        2990040000,
+        2990060000,
+        2990080000,
+        2990100000,
+        2990120000,
+        2990140000,
+        2990160000,
+        2990180000,
+        2990200000,
+        2990220000,
+        2990240000,
+        2990260000,
+        2990280000,
+        2990300000,
+        2990320000,
+        2990340000,
+        2990360000,
+        2990380000,
+        2990400000,
+        2990420000,
+        2990440000,
+        2990460000,
+        2990480000,
+        2990500000,
+        2990520000,
+        2990540000,
+        2990560000,
+        2990580000,
+        2990600000,
+        2990620000,
+        2990640000,
+        2990660000,
+        2990680000,
+        2990700000,
+        2990720000,
+        2990740000,
+        2990760000,
+        2990780000,
+        2990800000,
+        2990820000,
+        2990840000,
+        2990860000,
+        2990880000,
+        2990900000,
+        2990920000,
+        2990940000,
+        2990960000,
+        2990980000,
+        2991000000,
+        2991020000,
+        2991040000,
+        2991060000,
+        2991080000,
+        2991100000,
+        2991120000,
+        2991140000,
+        2991160000,
+        2991180000,
+        2991200000,
+        2991220000,
+        2991240000,
+        2991260000,
+        2991280000,
+        2991300000,
+        2991320000,
+        2991340000,
+        2991360000,
+        2991380000,
+        2991400000,
+        2991420000,
+        2991440000,
+        2991460000,
+        2991480000,
+        2991500000,
+        2991520000,
+        2991540000,
+        2991560000,
+        2991580000,
+        2989600000,
+        2989620000,
+        2989640000,
+        2989660000,
+        2989680000,
+        2989700000,
+        2989720000,
+        2989740000,
+        2989760000,
+        2989780000,
+        2989800000,
+        2989820000,
+        2989840000,
+        2989860000,
+        2989880000,
+        2989900000,
+        2989920000,
+        2989940000,
+        2989960000,
+        2989980000
+      ],
+      "peak_hold_ns": 59481442
+    }
+  },
+  "faults": {
+    "cases": {
+      "nominal": {
+        "shared_poll": {
+          "reason": "none",
+          "stop_ns": null,
+          "polls": 201,
+          "accepted": 91,
+          "rejected": 0,
+          "censored_ns": 0,
+          "active_ns": 180000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 36000000
+        },
+        "independent": {
+          "reason": "none",
+          "stop_ns": null,
+          "polls": 201,
+          "accepted": 91,
+          "rejected": 0,
+          "censored_ns": 0,
+          "active_ns": 180000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 36000000
+        }
+      },
+      "producer_stall_54ms": {
+        "shared_poll": {
+          "reason": "expired_hold",
+          "stop_ns": 122000000,
+          "polls": 123,
+          "accepted": 40,
+          "rejected": 0,
+          "censored_ns": 78000000,
+          "active_ns": 102000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 58000000
+        },
+        "independent": {
+          "reason": "expired_hold",
+          "stop_ns": 122000000,
+          "polls": 123,
+          "accepted": 40,
+          "rejected": 0,
+          "censored_ns": 78000000,
+          "active_ns": 102000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 58000000
+        }
+      },
+      "drop_8ms": {
+        "shared_poll": {
+          "reason": "none",
+          "stop_ns": null,
+          "polls": 201,
+          "accepted": 87,
+          "rejected": 0,
+          "censored_ns": 0,
+          "active_ns": 180000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 44000000
+        },
+        "independent": {
+          "reason": "none",
+          "stop_ns": null,
+          "polls": 201,
+          "accepted": 87,
+          "rejected": 0,
+          "censored_ns": 0,
+          "active_ns": 180000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 44000000
+        }
+      },
+      "drop_50ms": {
+        "shared_poll": {
+          "reason": "expired_hold",
+          "stop_ns": 122000000,
+          "polls": 123,
+          "accepted": 40,
+          "rejected": 0,
+          "censored_ns": 78000000,
+          "active_ns": 102000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 58000000
+        },
+        "independent": {
+          "reason": "expired_hold",
+          "stop_ns": 122000000,
+          "polls": 123,
+          "accepted": 40,
+          "rejected": 0,
+          "censored_ns": 78000000,
+          "active_ns": 102000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 58000000
+        }
+      },
+      "reorder": {
+        "shared_poll": {
+          "reason": "none",
+          "stop_ns": null,
+          "polls": 201,
+          "accepted": 90,
+          "rejected": 1,
+          "censored_ns": 0,
+          "active_ns": 180000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 38000000
+        },
+        "independent": {
+          "reason": "none",
+          "stop_ns": null,
+          "polls": 201,
+          "accepted": 90,
+          "rejected": 1,
+          "censored_ns": 0,
+          "active_ns": 180000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 38000000
+        }
+      },
+      "duplicate": {
+        "shared_poll": {
+          "reason": "none",
+          "stop_ns": null,
+          "polls": 201,
+          "accepted": 91,
+          "rejected": 1,
+          "censored_ns": 0,
+          "active_ns": 180000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 36000000
+        },
+        "independent": {
+          "reason": "none",
+          "stop_ns": null,
+          "polls": 201,
+          "accepted": 91,
+          "rejected": 1,
+          "censored_ns": 0,
+          "active_ns": 180000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 36000000
+        }
+      },
+      "restamp": {
+        "shared_poll": {
+          "reason": "restamped",
+          "stop_ns": 102000000,
+          "polls": 103,
+          "accepted": 41,
+          "rejected": 0,
+          "censored_ns": 98000000,
+          "active_ns": 82000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 36000000
+        },
+        "independent": {
+          "reason": "restamped",
+          "stop_ns": 102000000,
+          "polls": 103,
+          "accepted": 41,
+          "rejected": 0,
+          "censored_ns": 98000000,
+          "active_ns": 82000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 36000000
+        }
+      },
+      "source_reversal": {
+        "shared_poll": {
+          "reason": "time_reversal",
+          "stop_ns": 100000000,
+          "polls": 101,
+          "accepted": 40,
+          "rejected": 0,
+          "censored_ns": 100000000,
+          "active_ns": 80000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 36000000
+        },
+        "independent": {
+          "reason": "time_reversal",
+          "stop_ns": 100000000,
+          "polls": 101,
+          "accepted": 40,
+          "rejected": 0,
+          "censored_ns": 100000000,
+          "active_ns": 80000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 36000000
+        }
+      },
+      "future_send": {
+        "shared_poll": {
+          "reason": "invalid_time",
+          "stop_ns": 100000000,
+          "polls": 101,
+          "accepted": 40,
+          "rejected": 0,
+          "censored_ns": 100000000,
+          "active_ns": 80000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 36000000
+        },
+        "independent": {
+          "reason": "invalid_time",
+          "stop_ns": 100000000,
+          "polls": 101,
+          "accepted": 40,
+          "rejected": 0,
+          "censored_ns": 100000000,
+          "active_ns": 80000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 36000000
+        }
+      },
+      "receiver_clock_jump_back": {
+        "shared_poll": {
+          "reason": "none",
+          "stop_ns": null,
+          "polls": 201,
+          "accepted": 91,
+          "rejected": 0,
+          "censored_ns": 0,
+          "active_ns": 180000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 36000000
+        },
+        "independent": {
+          "reason": "none",
+          "stop_ns": null,
+          "polls": 201,
+          "accepted": 91,
+          "rejected": 0,
+          "censored_ns": 0,
+          "active_ns": 180000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 36000000
+        }
+      },
+      "receiver_stall_54ms": {
+        "shared_poll": {
+          "reason": "expired_hold",
+          "stop_ns": 154000000,
+          "polls": 101,
+          "accepted": 40,
+          "rejected": 0,
+          "censored_ns": 46000000,
+          "active_ns": 134000000,
+          "over_age_writes": 0,
+          "over_age_ns": 30000000,
+          "peak_hold_ns": 90000000
+        },
+        "independent": {
+          "reason": "expired_hold",
+          "stop_ns": 122000000,
+          "polls": 123,
+          "accepted": 40,
+          "rejected": 0,
+          "censored_ns": 78000000,
+          "active_ns": 102000000,
+          "over_age_writes": 0,
+          "over_age_ns": 0,
+          "peak_hold_ns": 58000000
+        }
+      }
+    },
+    "drive_also_stalled": {
+      "reason": "expired_hold",
+      "stop_ns": 154000000,
+      "polls": 101,
+      "accepted": 40,
+      "rejected": 0,
+      "censored_ns": 46000000,
+      "active_ns": 134000000,
+      "over_age_writes": 0,
+      "over_age_ns": 30000000,
+      "peak_hold_ns": 90000000
+    },
+    "offset_residual_plus_5ms": {
+      "reason": "expired_hold",
+      "stop_ns": 126000000,
+      "polls": 127,
+      "accepted": 40,
+      "rejected": 0,
+      "censored_ns": 74000000,
+      "active_ns": 106000000,
+      "over_age_writes": 0,
+      "over_age_ns": 2000000,
+      "peak_hold_ns": 62000000
+    },
+    "excessive_uncertainty_30ms": {
+      "reason": "expired_hold",
+      "stop_ns": 33000000,
+      "polls": 34,
+      "accepted": 7,
+      "rejected": 0,
+      "censored_ns": 167000000,
+      "active_ns": 13000000,
+      "over_age_writes": 0,
+      "over_age_ns": 0,
+      "peak_hold_ns": 29000000
+    },
+    "expired_anchor": {
+      "reason": "sync_expired",
+      "stop_ns": 8000000000,
+      "polls": 8001,
+      "accepted": 0,
+      "rejected": 0,
+      "censored_ns": 0,
+      "active_ns": 0,
+      "over_age_writes": 0,
+      "over_age_ns": 0,
+      "peak_hold_ns": 0
+    }
+  },
+  "threaded": [
+    {
+      "reason": "expired_hold",
+      "receiver_wake_ns": 85110680,
+      "poll_ns": [
+        37084,
+        1114991,
+        2098391,
+        3077368,
+        4083299,
+        5095599,
+        6091250,
+        7076794,
+        8069826,
+        9078467,
+        10102328,
+        11104476,
+        12082903,
+        13089401,
+        14069686,
+        15148616,
+        16099915,
+        17094953,
+        18093566,
+        19098563,
+        20096111,
+        21107874,
+        22104040,
+        23090173,
+        24096174,
+        25095253,
+        26102155,
+        27107607,
+        28088434,
+        29087434,
+        30089612,
+        31105892,
+        32088919,
+        33083733,
+        34064663,
+        35062835,
+        36076878,
+        37072092,
+        38062003,
+        39078901,
+        40091385,
+        41086075,
+        42073929
+      ],
+      "age_ns": 58073929,
+      "accepted": true,
+      "before_wake": true,
+      "exposure_ns": 0
+    },
+    {
+      "reason": "expired_hold",
+      "receiver_wake_ns": 85110423,
+      "poll_ns": [
+        8448,
+        1085921,
+        2055311,
+        3078265,
+        4067544,
+        5117653,
+        6087162,
+        7066841,
+        8074485,
+        9077755,
+        10079944,
+        11088810,
+        12079157,
+        13081124,
+        14073461,
+        15072969,
+        16085692,
+        17069985,
+        18072194,
+        19098620,
+        20111067,
+        21080073,
+        22079567,
+        23069603,
+        24076818,
+        25105099,
+        26089703,
+        27078329,
+        28076062,
+        29083800,
+        30098649,
+        31080983,
+        32078431,
+        33080120,
+        34076757,
+        35102179,
+        36106226,
+        37096797,
+        38090903,
+        39083331,
+        40076689,
+        41077300,
+        42079960
+      ],
+      "age_ns": 58079960,
+      "accepted": true,
+      "before_wake": true,
+      "exposure_ns": 0
+    },
+    {
+      "reason": "expired_hold",
+      "receiver_wake_ns": 85117361,
+      "poll_ns": [
+        35389,
+        1081778,
+        2076927,
+        3081070,
+        4078895,
+        5081106,
+        6073423,
+        7073441,
+        8085573,
+        9078216,
+        10098009,
+        11086505,
+        12080514,
+        13091000,
+        14080202,
+        15078174,
+        16083861,
+        17090126,
+        18087548,
+        19086920,
+        20093058,
+        21078527,
+        22083558,
+        23091484,
+        24073000,
+        25066525,
+        26073241,
+        27074009,
+        28068833,
+        29071911,
+        30090262,
+        31085936,
+        32079503,
+        33097325,
+        34089181,
+        35077589,
+        36064368,
+        37077979,
+        38079992,
+        39085520,
+        40086507,
+        41159461,
+        42078302
+      ],
+      "age_ns": 58078302,
+      "accepted": true,
+      "before_wake": true,
+      "exposure_ns": 0
+    },
+    {
+      "reason": "expired_hold",
+      "receiver_wake_ns": 85111918,
+      "poll_ns": [
+        3931,
+        1074439,
+        2066413,
+        3086079,
+        4077279,
+        5094489,
+        6081645,
+        7081205,
+        8073671,
+        9074930,
+        10071209,
+        11064189,
+        12074484,
+        13072752,
+        14072451,
+        15076214,
+        16079646,
+        17076933,
+        18076960,
+        19086842,
+        20081840,
+        21072382,
+        22075253,
+        23068592,
+        24069367,
+        25079702,
+        26086014,
+        27075272,
+        28070670,
+        29069434,
+        30067379,
+        31066686,
+        32062934,
+        33073760,
+        34087145,
+        35101166,
+        36084449,
+        37081431,
+        38079108,
+        39067143,
+        40075446,
+        41075236,
+        42065609
+      ],
+      "age_ns": 58065609,
+      "accepted": true,
+      "before_wake": true,
+      "exposure_ns": 0
+    },
+    {
+      "reason": "expired_hold",
+      "receiver_wake_ns": 85087383,
+      "poll_ns": [
+        11524,
+        1083781,
+        2070864,
+        3072399,
+        4129115,
+        5068524,
+        6064521,
+        7074449,
+        8075866,
+        9085691,
+        10090812,
+        11087826,
+        12161387,
+        13079930,
+        14066846,
+        15067640,
+        16074097,
+        17068730,
+        18070664,
+        19098571,
+        20087294,
+        21072830,
+        22062920,
+        23062161,
+        24065964,
+        25068203,
+        26070840,
+        27071900,
+        28072158,
+        29082755,
+        30082143,
+        31064600,
+        32071103,
+        33067660,
+        34076638,
+        35074435,
+        36073914,
+        37070141,
+        38075518,
+        39078624,
+        40076561,
+        41075116,
+        42077797
+      ],
+      "age_ns": 58077797,
+      "accepted": true,
+      "before_wake": true,
+      "exposure_ns": 0
+    },
+    {
+      "reason": "expired_hold",
+      "receiver_wake_ns": 85092779,
+      "poll_ns": [
+        18647,
+        1135164,
+        2077822,
+        3064435,
+        4090009,
+        5084267,
+        6073517,
+        7066432,
+        8069684,
+        9082209,
+        10073615,
+        11076548,
+        12068595,
+        13076857,
+        14087788,
+        15067648,
+        16081170,
+        17092675,
+        18078097,
+        19073089,
+        20069066,
+        21079660,
+        22074788,
+        23065490,
+        24078825,
+        25078681,
+        26072451,
+        27074588,
+        28071746,
+        29067406,
+        30062389,
+        31063661,
+        32063725,
+        33075890,
+        34091148,
+        35090178,
+        36081817,
+        37077425,
+        38063195,
+        39064640,
+        40063818,
+        41063861,
+        42068636
+      ],
+      "age_ns": 58068636,
+      "accepted": true,
+      "before_wake": true,
+      "exposure_ns": 0
+    },
+    {
+      "reason": "expired_hold",
+      "receiver_wake_ns": 85088918,
+      "poll_ns": [
+        27083,
+        1069908,
+        2077963,
+        3080415,
+        4066774,
+        5075955,
+        6091435,
+        7065649,
+        8067984,
+        9078440,
+        10088472,
+        11088819,
+        12084332,
+        13077672,
+        14067934,
+        15067911,
+        16076088,
+        17074776,
+        18074349,
+        19083011,
+        20073377,
+        21082042,
+        22076301,
+        23073930,
+        24077150,
+        25076567,
+        26073933,
+        27076420,
+        28071140,
+        29081352,
+        30148475,
+        31069870,
+        32070594,
+        33067317,
+        34065381,
+        35079712,
+        36077734,
+        37075171,
+        38081455,
+        39089778,
+        40071492,
+        41077465,
+        42078269
+      ],
+      "age_ns": 58078269,
+      "accepted": true,
+      "before_wake": true,
+      "exposure_ns": 0
+    },
+    {
+      "reason": "expired_hold",
+      "receiver_wake_ns": 85096734,
+      "poll_ns": [
+        20869,
+        1072859,
+        2066263,
+        3077410,
+        4100516,
+        5115124,
+        6074557,
+        7097740,
+        8087172,
+        9077264,
+        10090455,
+        11083979,
+        12084722,
+        13100574,
+        14074855,
+        15076055,
+        16081315,
+        17095900,
+        18081268,
+        19070681,
+        20084444,
+        21073834,
+        22069360,
+        23066346,
+        24102288,
+        25086126,
+        26086371,
+        27085456,
+        28080602,
+        29083180,
+        30075611,
+        31076553,
+        32068455,
+        33074299,
+        34082515,
+        35080197,
+        36075593,
+        37074093,
+        38073000,
+        39070551,
+        40077413,
+        41075468,
+        42071811
+      ],
+      "age_ns": 58071811,
+      "accepted": true,
+      "before_wake": true,
+      "exposure_ns": 0
+    }
+  ],
+  "physical": {
+    "summary_sha256": "b12347fa71602cd48f1493e72b68be6ad9089b1be2ed394a7e084876297f5aee",
+    "matrix_sha256": "832c86e1567619a1417287cd27e7738f4b3d763e727c5eb0ca9981dfdcf3f991",
+    "control_meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+    "modes": {
+      "receiver": {
+        "n": 24,
+        "failed_within_ms": {
+          "100": 0,
+          "200": 0,
+          "400": 0,
+          "800": 22
+        },
+        "median_failure_ms_among_failed": 534.0,
+        "median_max_pelvis_tilt_deg": 46.81015203,
+        "over_age_ms": 528,
+        "peak_hold_ms": 82
+      },
+      "drive": {
+        "n": 24,
+        "failed_within_ms": {
+          "100": 0,
+          "200": 0,
+          "400": 0,
+          "800": 21
+        },
+        "median_failure_ms_among_failed": 562,
+        "median_max_pelvis_tilt_deg": 51.58623971,
+        "over_age_ms": 0,
+        "peak_hold_ms": 58
+      }
+    },
+    "episodes": [
+      {
+        "actor": "relay_s1",
+        "case": "gap201_offset78_v82_combined",
+        "group": "primary",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 456,
+          "max_pelvis_tilt_deg": 35.64160724,
+          "min_pelvis_height_m": 0.2522375545,
+          "saturated_joint_ticks": 7,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7669049924,
+              "tilt_deg": 6.772479485,
+              "torso_deg": 1.334250153,
+              "x_m": 1.181625436,
+              "y_m": 0.06336603906
+            },
+            "100": {
+              "pelvis_height_m": 0.7317835518,
+              "tilt_deg": 4.727775692,
+              "torso_deg": 4.354394737,
+              "x_m": 1.274274612,
+              "y_m": 0.08044880305
+            },
+            "200": {
+              "pelvis_height_m": 0.6379540017,
+              "tilt_deg": 1.792675486,
+              "torso_deg": 10.52851979,
+              "x_m": 1.38454715,
+              "y_m": 0.1070595505
+            },
+            "400": {
+              "pelvis_height_m": 0.3950661168,
+              "tilt_deg": 3.123338601,
+              "torso_deg": 23.94398175,
+              "x_m": 1.622491902,
+              "y_m": 0.2181433666
+            },
+            "800": {
+              "pelvis_height_m": 0.2522897778,
+              "tilt_deg": 35.0763261,
+              "torso_deg": 17.92102407,
+              "x_m": 1.51421343,
+              "y_m": 0.3551171929
+            }
+          },
+          "csv_sha256": "97bb6b9e30932cb8f5c5c83f3dbd009a75eaefd1f49737cbb5494a19e41b9e50",
+          "pose_sha256": "0ef0d1a5fdeb15ee7317a418a9090676cfc4914bdb69431ede49fb72b132c442",
+          "shared_prefix_sha256": "c86160493a067333c12f1848b1ed786e5c43eb8f1d2df07e8e31e92e945e5261"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 496,
+          "max_pelvis_tilt_deg": 39.86541322,
+          "min_pelvis_height_m": 0.3427464364,
+          "saturated_joint_ticks": 1,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7644195484,
+              "tilt_deg": 5.660712088,
+              "torso_deg": 2.507396082,
+              "x_m": 1.161486056,
+              "y_m": 0.06242422169
+            },
+            "100": {
+              "pelvis_height_m": 0.7354850182,
+              "tilt_deg": 3.761435984,
+              "torso_deg": 3.013606338,
+              "x_m": 1.25082414,
+              "y_m": 0.07811165831
+            },
+            "200": {
+              "pelvis_height_m": 0.6470393727,
+              "tilt_deg": 1.666381916,
+              "torso_deg": 7.824202808,
+              "x_m": 1.355127303,
+              "y_m": 0.1017998429
+            },
+            "400": {
+              "pelvis_height_m": 0.4200492741,
+              "tilt_deg": 5.574692667,
+              "torso_deg": 19.53370396,
+              "x_m": 1.587846399,
+              "y_m": 0.2053504609
+            },
+            "800": {
+              "pelvis_height_m": 0.3427464364,
+              "tilt_deg": 39.86541322,
+              "torso_deg": 34.68373715,
+              "x_m": 1.566623059,
+              "y_m": 0.3110052563
+            }
+          },
+          "csv_sha256": "5759d6589d2cfa78a92b8fee62462c6f44bd8a051484b6ab10f06168cba7a52b",
+          "pose_sha256": "a1dcc69322133437ea347d0010bd83c021db25a7eb64af3413684ba939aa684d",
+          "shared_prefix_sha256": "c86160493a067333c12f1848b1ed786e5c43eb8f1d2df07e8e31e92e945e5261"
+        }
+      },
+      {
+        "actor": "relay_s1",
+        "case": "gap201_offset78_v82_combined_dynamic",
+        "group": "dynamic",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 482,
+          "max_pelvis_tilt_deg": 34.72138526,
+          "min_pelvis_height_m": 0.2511164937,
+          "saturated_joint_ticks": 11,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7645010681,
+              "tilt_deg": 6.293051842,
+              "torso_deg": 2.403989503,
+              "x_m": 1.18249867,
+              "y_m": 0.06410151928
+            },
+            "100": {
+              "pelvis_height_m": 0.732499291,
+              "tilt_deg": 4.404452453,
+              "torso_deg": 3.91636907,
+              "x_m": 1.274535378,
+              "y_m": 0.07922908023
+            },
+            "200": {
+              "pelvis_height_m": 0.6401691859,
+              "tilt_deg": 2.09994619,
+              "torso_deg": 9.604102619,
+              "x_m": 1.382208651,
+              "y_m": 0.1019083727
+            },
+            "400": {
+              "pelvis_height_m": 0.4079388792,
+              "tilt_deg": 1.825194513,
+              "torso_deg": 24.03638725,
+              "x_m": 1.616896348,
+              "y_m": 0.2057990835
+            },
+            "800": {
+              "pelvis_height_m": 0.2511164937,
+              "tilt_deg": 34.72138526,
+              "torso_deg": 12.38970449,
+              "x_m": 1.507129589,
+              "y_m": 0.3586153935
+            }
+          },
+          "csv_sha256": "00230805e98ef0bb27ad063b13594e05c65df099db1d63b24b0091e7530eff99",
+          "pose_sha256": "49a08ae80ae7c1640277a3e7eabfe5f493933047fc885d2a98623bf9a45dcb35",
+          "shared_prefix_sha256": "662084cbd39cdc3e712f6eb470332e730cb188c76daee07040410df26b81a662"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": null,
+          "max_pelvis_tilt_deg": 37.77121794,
+          "min_pelvis_height_m": 0.4038994215,
+          "saturated_joint_ticks": 0,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7613122921,
+              "tilt_deg": 5.247535108,
+              "torso_deg": 3.652535101,
+              "x_m": 1.162249885,
+              "y_m": 0.06317427927
+            },
+            "100": {
+              "pelvis_height_m": 0.7347943427,
+              "tilt_deg": 3.515950746,
+              "torso_deg": 3.383237503,
+              "x_m": 1.251411785,
+              "y_m": 0.07701048086
+            },
+            "200": {
+              "pelvis_height_m": 0.6486407912,
+              "tilt_deg": 1.737249222,
+              "torso_deg": 7.307795839,
+              "x_m": 1.354129713,
+              "y_m": 0.09736078956
+            },
+            "400": {
+              "pelvis_height_m": 0.4321078764,
+              "tilt_deg": 7.197595343,
+              "torso_deg": 21.25434642,
+              "x_m": 1.591182166,
+              "y_m": 0.1940600947
+            },
+            "800": {
+              "pelvis_height_m": 0.4038994215,
+              "tilt_deg": 37.77121794,
+              "torso_deg": 46.16946597,
+              "x_m": 1.703848282,
+              "y_m": 0.3330810624
+            }
+          },
+          "csv_sha256": "27c9c70da677ccbe145538bdf4ecea37f6c8cf7db49398923d16b6960420d477",
+          "pose_sha256": "e3f77d82972bd8e15087f06634c0e99c840739bee7873f78be16a664e59f5446",
+          "shared_prefix_sha256": "662084cbd39cdc3e712f6eb470332e730cb188c76daee07040410df26b81a662"
+        }
+      },
+      {
+        "actor": "relay_s1",
+        "case": "gap217_offset-117_v79_combined",
+        "group": "primary",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 620,
+          "max_pelvis_tilt_deg": 112.7917547,
+          "min_pelvis_height_m": 0.1036034717,
+          "saturated_joint_ticks": 61,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7268001301,
+              "tilt_deg": 7.442770374,
+              "torso_deg": 7.957981223,
+              "x_m": 1.107342308,
+              "y_m": 0.09659203708
+            },
+            "100": {
+              "pelvis_height_m": 0.7112510017,
+              "tilt_deg": 13.94585275,
+              "torso_deg": 10.01748577,
+              "x_m": 1.168425257,
+              "y_m": 0.09465556857
+            },
+            "200": {
+              "pelvis_height_m": 0.6644352706,
+              "tilt_deg": 23.45010192,
+              "torso_deg": 12.20353316,
+              "x_m": 1.232779155,
+              "y_m": 0.0932780256
+            },
+            "400": {
+              "pelvis_height_m": 0.5310046332,
+              "tilt_deg": 43.55375608,
+              "torso_deg": 20.54641636,
+              "x_m": 1.398991974,
+              "y_m": 0.09251837325
+            },
+            "800": {
+              "pelvis_height_m": 0.106346692,
+              "tilt_deg": 112.5030104,
+              "torso_deg": 91.43555267,
+              "x_m": 1.910888922,
+              "y_m": 0.07958450146
+            }
+          },
+          "csv_sha256": "32bd82fcecc9365dc3b59d8967ea23cb851adb674278674965bf2c44d4ab4beb",
+          "pose_sha256": "34147f065b20e6cde329274f63d4f0ee7d4fffbbd1bff91f0ec5418a95f1ec5d",
+          "shared_prefix_sha256": "ce2a2c6b4c630f1afb20e6f849bd8928067fa5b44578e336eef08ba4f0c9918f"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 550,
+          "max_pelvis_tilt_deg": 98.76148225,
+          "min_pelvis_height_m": 0.1464946833,
+          "saturated_joint_ticks": 128,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7247762814,
+              "tilt_deg": 5.926636877,
+              "torso_deg": 7.319655311,
+              "x_m": 1.088395188,
+              "y_m": 0.09712089416
+            },
+            "100": {
+              "pelvis_height_m": 0.7060338873,
+              "tilt_deg": 13.16904737,
+              "torso_deg": 9.716818801,
+              "x_m": 1.155173262,
+              "y_m": 0.09827691794
+            },
+            "200": {
+              "pelvis_height_m": 0.6545275484,
+              "tilt_deg": 21.58165218,
+              "torso_deg": 11.77104642,
+              "x_m": 1.220151033,
+              "y_m": 0.1009788758
+            },
+            "400": {
+              "pelvis_height_m": 0.4808797356,
+              "tilt_deg": 38.9847196,
+              "torso_deg": 15.81566038,
+              "x_m": 1.400687658,
+              "y_m": 0.1126459996
+            },
+            "800": {
+              "pelvis_height_m": 0.1464946833,
+              "tilt_deg": 98.76148225,
+              "torso_deg": 74.20111717,
+              "x_m": 1.909509034,
+              "y_m": 0.1543151785
+            }
+          },
+          "csv_sha256": "f74d9e07006e271d21f92aeda1511ef9d59007b2abe24239baf10dc6cc2b044f",
+          "pose_sha256": "288a6e48309dbf41dd6d3a887ff07ee419586c51d52ab91bcf0269c03e9c8a11",
+          "shared_prefix_sha256": "ce2a2c6b4c630f1afb20e6f849bd8928067fa5b44578e336eef08ba4f0c9918f"
+        }
+      },
+      {
+        "actor": "relay_s1",
+        "case": "gap217_offset-117_v79_combined_dynamic",
+        "group": "dynamic",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 640,
+          "max_pelvis_tilt_deg": 76.59006623,
+          "min_pelvis_height_m": 0.2079238756,
+          "saturated_joint_ticks": 134,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7341968108,
+              "tilt_deg": 9.072634249,
+              "torso_deg": 9.239493273,
+              "x_m": 1.10915832,
+              "y_m": 0.09206642519
+            },
+            "100": {
+              "pelvis_height_m": 0.7224177097,
+              "tilt_deg": 14.37777304,
+              "torso_deg": 10.90910818,
+              "x_m": 1.172197361,
+              "y_m": 0.09218207657
+            },
+            "200": {
+              "pelvis_height_m": 0.6589245203,
+              "tilt_deg": 23.27481907,
+              "torso_deg": 10.76145188,
+              "x_m": 1.241688749,
+              "y_m": 0.0923781524
+            },
+            "400": {
+              "pelvis_height_m": 0.4986824911,
+              "tilt_deg": 35.39605894,
+              "torso_deg": 12.86064744,
+              "x_m": 1.4249069,
+              "y_m": 0.07809273521
+            },
+            "800": {
+              "pelvis_height_m": 0.2079238756,
+              "tilt_deg": 76.59006623,
+              "torso_deg": 51.67463725,
+              "x_m": 1.904051645,
+              "y_m": 0.02642173412
+            }
+          },
+          "csv_sha256": "34ef72681540c2a3f127f02e7f7f898b6fb67d555c9056ede8186b9c0374eb81",
+          "pose_sha256": "5fd4cb3ae213f8c8d2599e40fe4f5596d36db42d22c871130fbb59ab7f6cc65c",
+          "shared_prefix_sha256": "cd12e6be4cfbdcc1368afda9a73522db8f1a02d4cc98f39df41835d2df85b0ac"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 562,
+          "max_pelvis_tilt_deg": 81.25431227,
+          "min_pelvis_height_m": 0.2009076214,
+          "saturated_joint_ticks": 153,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7280852218,
+              "tilt_deg": 7.631083361,
+              "torso_deg": 8.505691189,
+              "x_m": 1.092975261,
+              "y_m": 0.09285887466
+            },
+            "100": {
+              "pelvis_height_m": 0.712910249,
+              "tilt_deg": 13.57537228,
+              "torso_deg": 10.41835706,
+              "x_m": 1.161571464,
+              "y_m": 0.09530417702
+            },
+            "200": {
+              "pelvis_height_m": 0.6489328849,
+              "tilt_deg": 21.55393282,
+              "torso_deg": 10.49811148,
+              "x_m": 1.237070672,
+              "y_m": 0.1005850024
+            },
+            "400": {
+              "pelvis_height_m": 0.4744573999,
+              "tilt_deg": 35.71435836,
+              "torso_deg": 13.35521517,
+              "x_m": 1.429919787,
+              "y_m": 0.09736377078
+            },
+            "800": {
+              "pelvis_height_m": 0.2009076214,
+              "tilt_deg": 81.25431227,
+              "torso_deg": 62.58815814,
+              "x_m": 1.880123727,
+              "y_m": 0.1346842229
+            }
+          },
+          "csv_sha256": "3bfa9910ae21f261da3b9de48905d3824c75cb79179d4ef58794d56264e5b120",
+          "pose_sha256": "9c7d7d2d508fb59ca33797843e66bf9d8ca40970661f3915e1f00a02e8a9c66b",
+          "shared_prefix_sha256": "cd12e6be4cfbdcc1368afda9a73522db8f1a02d4cc98f39df41835d2df85b0ac"
+        }
+      },
+      {
+        "actor": "relay_s1",
+        "case": "gap242_offset36_v81_combined",
+        "group": "primary",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 530,
+          "max_pelvis_tilt_deg": 39.70628222,
+          "min_pelvis_height_m": 0.2474576507,
+          "saturated_joint_ticks": 34,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7635620311,
+              "tilt_deg": 4.296480878,
+              "torso_deg": 1.23823766,
+              "x_m": 1.159016148,
+              "y_m": 0.0537955689
+            },
+            "100": {
+              "pelvis_height_m": 0.7381231806,
+              "tilt_deg": 2.547004093,
+              "torso_deg": 3.856135546,
+              "x_m": 1.249593066,
+              "y_m": 0.07100072331
+            },
+            "200": {
+              "pelvis_height_m": 0.6479527352,
+              "tilt_deg": 3.300540341,
+              "torso_deg": 9.709548633,
+              "x_m": 1.353959303,
+              "y_m": 0.09362728671
+            },
+            "400": {
+              "pelvis_height_m": 0.4091725962,
+              "tilt_deg": 3.046712127,
+              "torso_deg": 22.32132868,
+              "x_m": 1.5802562,
+              "y_m": 0.2024477007
+            },
+            "800": {
+              "pelvis_height_m": 0.2474576507,
+              "tilt_deg": 38.01937215,
+              "torso_deg": 16.5476461,
+              "x_m": 1.477220718,
+              "y_m": 0.4400413218
+            }
+          },
+          "csv_sha256": "354b415ee4efb47d8aa027ba0260292f702d1e6915ddbb89438f340bfd818a41",
+          "pose_sha256": "a2848623c89454f6e079889436e5e4b0d6c495ae02a609123a5a1cfc3da1aa07",
+          "shared_prefix_sha256": "cd9ffe39ed025adb7eb4d505b484716cb8e65cbd327074b475ace8f3c1c16bd2"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 562,
+          "max_pelvis_tilt_deg": 62.87178489,
+          "min_pelvis_height_m": 0.2035093419,
+          "saturated_joint_ticks": 65,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7587216772,
+              "tilt_deg": 3.547498386,
+              "torso_deg": 2.690251937,
+              "x_m": 1.13914455,
+              "y_m": 0.05235467861
+            },
+            "100": {
+              "pelvis_height_m": 0.737242194,
+              "tilt_deg": 1.670268117,
+              "torso_deg": 2.386356995,
+              "x_m": 1.227364313,
+              "y_m": 0.06815149256
+            },
+            "200": {
+              "pelvis_height_m": 0.6519524996,
+              "tilt_deg": 3.892045731,
+              "torso_deg": 6.743004822,
+              "x_m": 1.328480307,
+              "y_m": 0.08949704449
+            },
+            "400": {
+              "pelvis_height_m": 0.4373714118,
+              "tilt_deg": 15.36422105,
+              "torso_deg": 15.54352729,
+              "x_m": 1.559052275,
+              "y_m": 0.1875542578
+            },
+            "800": {
+              "pelvis_height_m": 0.2035093419,
+              "tilt_deg": 62.87178489,
+              "torso_deg": 40.26149356,
+              "x_m": 1.933632569,
+              "y_m": 0.3840794151
+            }
+          },
+          "csv_sha256": "a256c7eb442c4cb5df24fb6592f335e1357c635a9538e492b6438d6a8cf1b407",
+          "pose_sha256": "03387912411b27c44f1e6236ccb2e4fca669636bf170e247f9e367654b1c8cce",
+          "shared_prefix_sha256": "cd9ffe39ed025adb7eb4d505b484716cb8e65cbd327074b475ace8f3c1c16bd2"
+        }
+      },
+      {
+        "actor": "relay_s1",
+        "case": "gap242_offset36_v81_combined_dynamic",
+        "group": "dynamic",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 492,
+          "max_pelvis_tilt_deg": 38.72984929,
+          "min_pelvis_height_m": 0.2425999782,
+          "saturated_joint_ticks": 74,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7618084136,
+              "tilt_deg": 4.22918757,
+              "torso_deg": 1.910320295,
+              "x_m": 1.159989751,
+              "y_m": 0.05840136122
+            },
+            "100": {
+              "pelvis_height_m": 0.7353614351,
+              "tilt_deg": 2.018032689,
+              "torso_deg": 3.140934777,
+              "x_m": 1.251231419,
+              "y_m": 0.07484363246
+            },
+            "200": {
+              "pelvis_height_m": 0.6435312526,
+              "tilt_deg": 4.050315462,
+              "torso_deg": 9.201054677,
+              "x_m": 1.356481489,
+              "y_m": 0.09696772521
+            },
+            "400": {
+              "pelvis_height_m": 0.4035993453,
+              "tilt_deg": 4.984873888,
+              "torso_deg": 21.05416304,
+              "x_m": 1.578798042,
+              "y_m": 0.2110971618
+            },
+            "800": {
+              "pelvis_height_m": 0.2425999782,
+              "tilt_deg": 33.77755944,
+              "torso_deg": 9.442910476,
+              "x_m": 1.48760704,
+              "y_m": 0.4664801064
+            }
+          },
+          "csv_sha256": "3efb66533fe5dd85cab7fa9bc5f7a8c917f0dddafbd794a7a8f2f956e474edc4",
+          "pose_sha256": "1578d20f7747dd2b7f1beed5ee421ca6c422a1c31a037f4c5d5e5b884a402c70",
+          "shared_prefix_sha256": "756ca23d02d8292d24544b22ea4f77370a704475ef42b527a22505aee968d6f6"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 738,
+          "max_pelvis_tilt_deg": 50.98582595,
+          "min_pelvis_height_m": 0.2863437679,
+          "saturated_joint_ticks": 3,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7572311001,
+              "tilt_deg": 3.639855482,
+              "torso_deg": 3.548838433,
+              "x_m": 1.140118473,
+              "y_m": 0.05713457489
+            },
+            "100": {
+              "pelvis_height_m": 0.7350824566,
+              "tilt_deg": 1.30344599,
+              "torso_deg": 1.939613787,
+              "x_m": 1.228960106,
+              "y_m": 0.07264461047
+            },
+            "200": {
+              "pelvis_height_m": 0.6489992233,
+              "tilt_deg": 4.386792402,
+              "torso_deg": 6.025784116,
+              "x_m": 1.330995441,
+              "y_m": 0.09342077818
+            },
+            "400": {
+              "pelvis_height_m": 0.4314622516,
+              "tilt_deg": 8.043723965,
+              "torso_deg": 16.69969337,
+              "x_m": 1.555896943,
+              "y_m": 0.2046812748
+            },
+            "800": {
+              "pelvis_height_m": 0.2863437679,
+              "tilt_deg": 50.98582595,
+              "torso_deg": 24.90343245,
+              "x_m": 1.787804317,
+              "y_m": 0.5120718905
+            }
+          },
+          "csv_sha256": "ccfe9262d39ed6742a576edb65f7a82a2c40a4daa10af0a5baf8adf827b3e571",
+          "pose_sha256": "6bce8879520834952aaf40e74c8b1fd5d4162d39a75c615fb1e00ca8f3b51a98",
+          "shared_prefix_sha256": "756ca23d02d8292d24544b22ea4f77370a704475ef42b527a22505aee968d6f6"
+        }
+      },
+      {
+        "actor": "relay_s1",
+        "case": "gap261_offset-101_v80_combined",
+        "group": "primary",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 704,
+          "max_pelvis_tilt_deg": 94.38115456,
+          "min_pelvis_height_m": 0.1702606482,
+          "saturated_joint_ticks": 42,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7194348235,
+              "tilt_deg": 7.747190723,
+              "torso_deg": 8.824901256,
+              "x_m": 1.141218435,
+              "y_m": 0.07864420228
+            },
+            "100": {
+              "pelvis_height_m": 0.6890927,
+              "tilt_deg": 13.18790794,
+              "torso_deg": 10.65150006,
+              "x_m": 1.208180665,
+              "y_m": 0.07789960641
+            },
+            "200": {
+              "pelvis_height_m": 0.6395027945,
+              "tilt_deg": 26.46157329,
+              "torso_deg": 15.37940278,
+              "x_m": 1.274051399,
+              "y_m": 0.07210295738
+            },
+            "400": {
+              "pelvis_height_m": 0.4152259074,
+              "tilt_deg": 34.15584563,
+              "torso_deg": 24.5811495,
+              "x_m": 1.460170241,
+              "y_m": 0.0602756478
+            },
+            "800": {
+              "pelvis_height_m": 0.1702606482,
+              "tilt_deg": 94.38115456,
+              "torso_deg": 106.2035927,
+              "x_m": 1.738933179,
+              "y_m": 0.1939743233
+            }
+          },
+          "csv_sha256": "dc8020ea142f85bda8393f99cff552f9fa8fb9dc3fb200f843cb471a931201fa",
+          "pose_sha256": "899c146e416bb12ca74fe9b1d5353ded97d9c622bf26f20e95a62e61f8ccbf0a",
+          "shared_prefix_sha256": "c14b1b90a400069bcbddf58f74dd65fff4259fb4aa285086e3acfac8778be883"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 594,
+          "max_pelvis_tilt_deg": 109.5867074,
+          "min_pelvis_height_m": 0.1294731084,
+          "saturated_joint_ticks": 72,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7190111125,
+              "tilt_deg": 6.120400566,
+              "torso_deg": 8.100994133,
+              "x_m": 1.121451685,
+              "y_m": 0.07946453656
+            },
+            "100": {
+              "pelvis_height_m": 0.6977218461,
+              "tilt_deg": 13.90234193,
+              "torso_deg": 11.25171934,
+              "x_m": 1.19073658,
+              "y_m": 0.07837139047
+            },
+            "200": {
+              "pelvis_height_m": 0.6491155545,
+              "tilt_deg": 25.33150403,
+              "torso_deg": 14.84437272,
+              "x_m": 1.25408923,
+              "y_m": 0.07963299855
+            },
+            "400": {
+              "pelvis_height_m": 0.5051393159,
+              "tilt_deg": 47.35653661,
+              "torso_deg": 27.69355496,
+              "x_m": 1.411960983,
+              "y_m": 0.0874067388
+            },
+            "800": {
+              "pelvis_height_m": 0.1461413657,
+              "tilt_deg": 108.9398361,
+              "torso_deg": 95.73325276,
+              "x_m": 1.871822607,
+              "y_m": 0.16400618
+            }
+          },
+          "csv_sha256": "559757e45bb8abd553c8d90e08cbe66e10689b40c3418c9c9c81429b259f9b50",
+          "pose_sha256": "6f2696fe1673589278356a493e2104a7030ab30ee7bba30b26c6dce47a2f8018",
+          "shared_prefix_sha256": "c14b1b90a400069bcbddf58f74dd65fff4259fb4aa285086e3acfac8778be883"
+        }
+      },
+      {
+        "actor": "relay_s1",
+        "case": "gap261_offset-101_v80_combined_dynamic",
+        "group": "dynamic",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 678,
+          "max_pelvis_tilt_deg": 89.83827936,
+          "min_pelvis_height_m": 0.1779957201,
+          "saturated_joint_ticks": 52,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7237354899,
+              "tilt_deg": 9.11287794,
+              "torso_deg": 10.0064989,
+              "x_m": 1.137502983,
+              "y_m": 0.07442507383
+            },
+            "100": {
+              "pelvis_height_m": 0.6930318852,
+              "tilt_deg": 13.37412873,
+              "torso_deg": 11.78803731,
+              "x_m": 1.2027828,
+              "y_m": 0.07487583736
+            },
+            "200": {
+              "pelvis_height_m": 0.5827700914,
+              "tilt_deg": 16.04980179,
+              "torso_deg": 12.30356778,
+              "x_m": 1.281864655,
+              "y_m": 0.07849160425
+            },
+            "400": {
+              "pelvis_height_m": 0.3813246352,
+              "tilt_deg": 26.94347875,
+              "torso_deg": 34.80392166,
+              "x_m": 1.483814965,
+              "y_m": 0.03018383009
+            },
+            "800": {
+              "pelvis_height_m": 0.1779957201,
+              "tilt_deg": 89.83827936,
+              "torso_deg": 103.9501266,
+              "x_m": 1.784094657,
+              "y_m": 0.1284942357
+            }
+          },
+          "csv_sha256": "6a03b2c9a43b7ffa4b1ba5ad8b7cb514f0aca244e3491969738fb404d053f214",
+          "pose_sha256": "2eae60a4955f149b3eea0a44321269e4f31ef3aea070f92885f7905a4ca9b7ef",
+          "shared_prefix_sha256": "c4172e7d212ce6d559d0e6e770b5d41896e56dcdad3efec3134c23dc6bbc1cb4"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": null,
+          "max_pelvis_tilt_deg": 68.15081723,
+          "min_pelvis_height_m": 0.1789160589,
+          "saturated_joint_ticks": 157,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.719850813,
+              "tilt_deg": 7.59009217,
+              "torso_deg": 9.144536223,
+              "x_m": 1.121372514,
+              "y_m": 0.075626901
+            },
+            "100": {
+              "pelvis_height_m": 0.6947405679,
+              "tilt_deg": 13.95832649,
+              "torso_deg": 11.91847634,
+              "x_m": 1.191565101,
+              "y_m": 0.07600516324
+            },
+            "200": {
+              "pelvis_height_m": 0.637336672,
+              "tilt_deg": 25.98400366,
+              "torso_deg": 15.58720562,
+              "x_m": 1.259957067,
+              "y_m": 0.07806659319
+            },
+            "400": {
+              "pelvis_height_m": 0.4072883733,
+              "tilt_deg": 43.48869327,
+              "torso_deg": 21.56322476,
+              "x_m": 1.437976099,
+              "y_m": 0.09322945546
+            },
+            "800": {
+              "pelvis_height_m": 0.1806515316,
+              "tilt_deg": 66.75725833,
+              "torso_deg": 42.98927277,
+              "x_m": 1.67192322,
+              "y_m": 0.1686151724
+            }
+          },
+          "csv_sha256": "389c42c0ddef770fd5edd8416e34f4d8ef4ed2ade6b4cfe1695cdf3be61cbd06",
+          "pose_sha256": "83f9a3d85378dd21f6bc7d910d538f7b0449d88661b23c90e4b5f344e4dfb2fb",
+          "shared_prefix_sha256": "c4172e7d212ce6d559d0e6e770b5d41896e56dcdad3efec3134c23dc6bbc1cb4"
+        }
+      },
+      {
+        "actor": "relay_s1",
+        "case": "gap274_offset126_v83_combined",
+        "group": "primary",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 468,
+          "max_pelvis_tilt_deg": 27.78264771,
+          "min_pelvis_height_m": 0.2851923011,
+          "saturated_joint_ticks": 1,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7594069328,
+              "tilt_deg": 6.140632787,
+              "torso_deg": 2.328250287,
+              "x_m": 1.199888456,
+              "y_m": 0.04185954435
+            },
+            "100": {
+              "pelvis_height_m": 0.72487762,
+              "tilt_deg": 4.377935238,
+              "torso_deg": 5.010124643,
+              "x_m": 1.292765731,
+              "y_m": 0.04979951445
+            },
+            "200": {
+              "pelvis_height_m": 0.633589709,
+              "tilt_deg": 3.606175485,
+              "torso_deg": 11.36503817,
+              "x_m": 1.400150611,
+              "y_m": 0.06566023011
+            },
+            "400": {
+              "pelvis_height_m": 0.4096438102,
+              "tilt_deg": 1.654097063,
+              "torso_deg": 27.52500194,
+              "x_m": 1.636134292,
+              "y_m": 0.1556892044
+            },
+            "800": {
+              "pelvis_height_m": 0.2851923011,
+              "tilt_deg": 27.78264771,
+              "torso_deg": 11.97257837,
+              "x_m": 1.556705584,
+              "y_m": 0.2559509992
+            }
+          },
+          "csv_sha256": "9da650182e3d8cd97e7c910cf9d9fb49277760fae6b0694b8e4b931c5c124a46",
+          "pose_sha256": "dd3f83054ab4466631682bb5559a525318507d7b8684f6281acf5882376b408d",
+          "shared_prefix_sha256": "ab7bd1db60e974e1e1657496233426a8e067fc86109237f06c9e0b54910f3eb3"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 528,
+          "max_pelvis_tilt_deg": 32.17723476,
+          "min_pelvis_height_m": 0.3546781455,
+          "saturated_joint_ticks": 7,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7569253776,
+              "tilt_deg": 4.954037905,
+              "torso_deg": 3.934742925,
+              "x_m": 1.179453469,
+              "y_m": 0.04349952746
+            },
+            "100": {
+              "pelvis_height_m": 0.7281985718,
+              "tilt_deg": 3.089292972,
+              "torso_deg": 3.633585444,
+              "x_m": 1.268659278,
+              "y_m": 0.0502741013
+            },
+            "200": {
+              "pelvis_height_m": 0.6377311918,
+              "tilt_deg": 3.852955801,
+              "torso_deg": 8.46237746,
+              "x_m": 1.371192655,
+              "y_m": 0.06533441737
+            },
+            "400": {
+              "pelvis_height_m": 0.4483272883,
+              "tilt_deg": 5.337509652,
+              "torso_deg": 16.16428894,
+              "x_m": 1.56866838,
+              "y_m": 0.1510361922
+            },
+            "800": {
+              "pelvis_height_m": 0.3546781455,
+              "tilt_deg": 32.17723476,
+              "torso_deg": 31.31145165,
+              "x_m": 1.574886959,
+              "y_m": 0.2969524857
+            }
+          },
+          "csv_sha256": "91210a1df6b14c276be4cb91508d48ca6a33fa23519b4b1a3cc49cfa648b5965",
+          "pose_sha256": "e49d67a285a4426ab9857667ea84cf0e3b399047a4ac5dbb9343fe31c1e3fdd2",
+          "shared_prefix_sha256": "ab7bd1db60e974e1e1657496233426a8e067fc86109237f06c9e0b54910f3eb3"
+        }
+      },
+      {
+        "actor": "relay_s1",
+        "case": "gap274_offset126_v83_combined_dynamic",
+        "group": "dynamic",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 488,
+          "max_pelvis_tilt_deg": 43.2699103,
+          "min_pelvis_height_m": 0.2115462682,
+          "saturated_joint_ticks": 3,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7587363793,
+              "tilt_deg": 5.829235958,
+              "torso_deg": 2.557406088,
+              "x_m": 1.204826608,
+              "y_m": 0.04666054142
+            },
+            "100": {
+              "pelvis_height_m": 0.7253653313,
+              "tilt_deg": 3.84768621,
+              "torso_deg": 3.279691245,
+              "x_m": 1.296765785,
+              "y_m": 0.05631035812
+            },
+            "200": {
+              "pelvis_height_m": 0.6318696336,
+              "tilt_deg": 3.869303317,
+              "torso_deg": 9.207134649,
+              "x_m": 1.402560775,
+              "y_m": 0.0748974408
+            },
+            "400": {
+              "pelvis_height_m": 0.4063750646,
+              "tilt_deg": 3.546754789,
+              "torso_deg": 23.47524779,
+              "x_m": 1.635496082,
+              "y_m": 0.1765171149
+            },
+            "800": {
+              "pelvis_height_m": 0.2115462682,
+              "tilt_deg": 43.2699103,
+              "torso_deg": 14.75798205,
+              "x_m": 1.524232828,
+              "y_m": 0.3414182279
+            }
+          },
+          "csv_sha256": "1a26888d55aa545c3f5b2aa1e78cd57c42d0bd222010dc490408f91e33bb8a63",
+          "pose_sha256": "193f6b45ab738d1c752b049dcdf672e586e5cec47e436ca8b4b1c27c7b4a1c80",
+          "shared_prefix_sha256": "4bff77bd45bdb30c0a00da178792b894cb8c1fbf15ccaaa8ed9eac22792d7057"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 502,
+          "max_pelvis_tilt_deg": 40.53186651,
+          "min_pelvis_height_m": 0.3151516466,
+          "saturated_joint_ticks": 6,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7560071081,
+              "tilt_deg": 4.755910667,
+              "torso_deg": 4.574364956,
+              "x_m": 1.184990863,
+              "y_m": 0.04786882904
+            },
+            "100": {
+              "pelvis_height_m": 0.7284259579,
+              "tilt_deg": 2.620155187,
+              "torso_deg": 2.294259673,
+              "x_m": 1.273399786,
+              "y_m": 0.05639204286
+            },
+            "200": {
+              "pelvis_height_m": 0.6372487918,
+              "tilt_deg": 4.439200608,
+              "torso_deg": 6.31929362,
+              "x_m": 1.374683125,
+              "y_m": 0.07361448124
+            },
+            "400": {
+              "pelvis_height_m": 0.4341742574,
+              "tilt_deg": 2.577349202,
+              "torso_deg": 14.45554986,
+              "x_m": 1.578381986,
+              "y_m": 0.1697120995
+            },
+            "800": {
+              "pelvis_height_m": 0.3151516466,
+              "tilt_deg": 40.53186651,
+              "torso_deg": 30.81581048,
+              "x_m": 1.575886876,
+              "y_m": 0.3917617303
+            }
+          },
+          "csv_sha256": "d959012fb60841ffa3ca802fb5cde08df6df766c27280b6c3c2ab4f2611969da",
+          "pose_sha256": "7e41491ca478c2efdbbd41e3efb7f998a389de05a2f880386428e97722131618",
+          "shared_prefix_sha256": "4bff77bd45bdb30c0a00da178792b894cb8c1fbf15ccaaa8ed9eac22792d7057"
+        }
+      },
+      {
+        "actor": "relay_s1",
+        "case": "h6_x102_w32_v58_combined",
+        "group": "nongap",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 612,
+          "max_pelvis_tilt_deg": 42.18469884,
+          "min_pelvis_height_m": 0.3883697307,
+          "saturated_joint_ticks": 96,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7685279464,
+              "tilt_deg": 7.427400322,
+              "torso_deg": 3.879942275,
+              "x_m": 0.8343779018,
+              "y_m": 0.09017283506
+            },
+            "100": {
+              "pelvis_height_m": 0.7302009428,
+              "tilt_deg": 7.492835111,
+              "torso_deg": 3.452452952,
+              "x_m": 0.8966641735,
+              "y_m": 0.1039417015
+            },
+            "200": {
+              "pelvis_height_m": 0.6870619019,
+              "tilt_deg": 10.93521914,
+              "torso_deg": 3.674132713,
+              "x_m": 0.9560743567,
+              "y_m": 0.1186252519
+            },
+            "400": {
+              "pelvis_height_m": 0.5607162582,
+              "tilt_deg": 17.8487383,
+              "torso_deg": 9.556964973,
+              "x_m": 1.099051506,
+              "y_m": 0.1766898619
+            },
+            "800": {
+              "pelvis_height_m": 0.3883697307,
+              "tilt_deg": 42.18469884,
+              "torso_deg": 13.24115256,
+              "x_m": 1.395366402,
+              "y_m": 0.2715154502
+            }
+          },
+          "csv_sha256": "1aa6c92f3f94cc0dfe6f1c4697ecbc2a2d4d757873f40e3f81fd15203dad1d83",
+          "pose_sha256": "2dfd9669eb44f460174f54213bb283211b9cda8950d54f46c443dab71c28f36b",
+          "shared_prefix_sha256": "e762e4cfd456ac55e6e03a34fa81c22e8fe32331e4a4a7e895cb2fc4f17e8fee"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 656,
+          "max_pelvis_tilt_deg": 38.04083823,
+          "min_pelvis_height_m": 0.4115977018,
+          "saturated_joint_ticks": 32,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7738851625,
+              "tilt_deg": 7.903303995,
+              "torso_deg": 4.730217239,
+              "x_m": 0.820407895,
+              "y_m": 0.08836687162
+            },
+            "100": {
+              "pelvis_height_m": 0.7358483092,
+              "tilt_deg": 6.562616986,
+              "torso_deg": 3.773872041,
+              "x_m": 0.8817634449,
+              "y_m": 0.1024810418
+            },
+            "200": {
+              "pelvis_height_m": 0.69134764,
+              "tilt_deg": 9.541424591,
+              "torso_deg": 3.955315936,
+              "x_m": 0.9406574787,
+              "y_m": 0.1172784832
+            },
+            "400": {
+              "pelvis_height_m": 0.5715710856,
+              "tilt_deg": 15.99369902,
+              "torso_deg": 11.86580724,
+              "x_m": 1.072937332,
+              "y_m": 0.1781376926
+            },
+            "800": {
+              "pelvis_height_m": 0.4115977018,
+              "tilt_deg": 38.04083823,
+              "torso_deg": 17.60575714,
+              "x_m": 1.338164297,
+              "y_m": 0.2808501973
+            }
+          },
+          "csv_sha256": "b1c57e137cb060ba86c511346313c16bf118c1f0a43de78603743688fcab0f5a",
+          "pose_sha256": "ae25952d1eb2815ac44d7687130900d03e305d69be14aca6ae063f9bfdcaedf7",
+          "shared_prefix_sha256": "e762e4cfd456ac55e6e03a34fa81c22e8fe32331e4a4a7e895cb2fc4f17e8fee"
+        }
+      },
+      {
+        "actor": "relay_s1",
+        "case": "flat_cadence_v72_combined",
+        "group": "nongap",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 532,
+          "max_pelvis_tilt_deg": 48.21227546,
+          "min_pelvis_height_m": 0.2851069482,
+          "saturated_joint_ticks": 0,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7336147664,
+              "tilt_deg": 5.994031599,
+              "torso_deg": 0.7119565084,
+              "x_m": 1.070744347,
+              "y_m": 0.004096222168
+            },
+            "100": {
+              "pelvis_height_m": 0.6897941178,
+              "tilt_deg": 3.839093086,
+              "torso_deg": 3.312596065,
+              "x_m": 1.145656774,
+              "y_m": 0.009471980196
+            },
+            "200": {
+              "pelvis_height_m": 0.6269709911,
+              "tilt_deg": 4.105002957,
+              "torso_deg": 7.862509598,
+              "x_m": 1.231437404,
+              "y_m": 0.01474829255
+            },
+            "400": {
+              "pelvis_height_m": 0.4485433205,
+              "tilt_deg": 6.976842445,
+              "torso_deg": 19.83961417,
+              "x_m": 1.431320252,
+              "y_m": 0.02982451494
+            },
+            "800": {
+              "pelvis_height_m": 0.2851069482,
+              "tilt_deg": 48.21227546,
+              "torso_deg": 19.01258039,
+              "x_m": 1.711852545,
+              "y_m": 0.004117072932
+            }
+          },
+          "csv_sha256": "aff59d3b69a189bbc7d17fc997b947f37037a1d260b1e12f7ed6fc50b7229703",
+          "pose_sha256": "1b1776155e04c2aada45acb215c1a3a3e291106caef8c123307f95c5edfe409a",
+          "shared_prefix_sha256": "5f10a701757ad76ef442f14ff1c53845aa05f4fa291574c218bbb75f19c60492"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 616,
+          "max_pelvis_tilt_deg": 48.45608372,
+          "min_pelvis_height_m": 0.2796295309,
+          "saturated_joint_ticks": 10,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7335737896,
+              "tilt_deg": 5.709553084,
+              "torso_deg": 1.178294745,
+              "x_m": 1.053643115,
+              "y_m": 0.00536921712
+            },
+            "100": {
+              "pelvis_height_m": 0.6963317381,
+              "tilt_deg": 4.112996929,
+              "torso_deg": 1.506831172,
+              "x_m": 1.126066533,
+              "y_m": 0.008840870838
+            },
+            "200": {
+              "pelvis_height_m": 0.6335335714,
+              "tilt_deg": 4.785567853,
+              "torso_deg": 4.799448324,
+              "x_m": 1.208169567,
+              "y_m": 0.0135608307
+            },
+            "400": {
+              "pelvis_height_m": 0.4606727915,
+              "tilt_deg": 7.124576306,
+              "torso_deg": 14.75047406,
+              "x_m": 1.407238879,
+              "y_m": 0.02817628304
+            },
+            "800": {
+              "pelvis_height_m": 0.2796295309,
+              "tilt_deg": 48.45608372,
+              "torso_deg": 8.728798933,
+              "x_m": 1.726419615,
+              "y_m": -0.02404341896
+            }
+          },
+          "csv_sha256": "71930e4d9f2861935f3b11237a849b94f8a7552df0512ba77d71851bb2ec0eb4",
+          "pose_sha256": "27498eedb0ba29804e06c842216e6a2b8457cdea8df6138398f083a1dda47e72",
+          "shared_prefix_sha256": "5f10a701757ad76ef442f14ff1c53845aa05f4fa291574c218bbb75f19c60492"
+        }
+      },
+      {
+        "actor": "relay_s2",
+        "case": "gap201_offset78_v82_combined",
+        "group": "primary",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": null,
+          "max_pelvis_tilt_deg": 22.36462607,
+          "min_pelvis_height_m": 0.3889769184,
+          "saturated_joint_ticks": 19,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7262203524,
+              "tilt_deg": 2.404251125,
+              "torso_deg": 8.80180834,
+              "x_m": 1.138168124,
+              "y_m": 0.06904013119
+            },
+            "100": {
+              "pelvis_height_m": 0.7090348306,
+              "tilt_deg": 2.804571857,
+              "torso_deg": 8.717738733,
+              "x_m": 1.215340424,
+              "y_m": 0.07425590269
+            },
+            "200": {
+              "pelvis_height_m": 0.6297809303,
+              "tilt_deg": 6.537946703,
+              "torso_deg": 10.73003354,
+              "x_m": 1.304702901,
+              "y_m": 0.08162293889
+            },
+            "400": {
+              "pelvis_height_m": 0.4686278756,
+              "tilt_deg": 5.949767422,
+              "torso_deg": 27.99352036,
+              "x_m": 1.494480956,
+              "y_m": 0.1355736321
+            },
+            "800": {
+              "pelvis_height_m": 0.3889769184,
+              "tilt_deg": 22.36462607,
+              "torso_deg": 19.45760195,
+              "x_m": 1.649120996,
+              "y_m": 0.3213477115
+            }
+          },
+          "csv_sha256": "9c4ef2cdaa653be14810bd509adaccda2725455cf3056d3aa88da05473f92b7c",
+          "pose_sha256": "346d7dbe3a6931288e2ccedc36a6853fad7b2eab4ae777b8e035485615d339aa",
+          "shared_prefix_sha256": "c8afb72310cab0ae50dce18e51e1e2145c506a476309314eb613571be45af654"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 704,
+          "max_pelvis_tilt_deg": 45.857931,
+          "min_pelvis_height_m": 0.2479213529,
+          "saturated_joint_ticks": 66,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7207485903,
+              "tilt_deg": 2.618172413,
+              "torso_deg": 9.102586696,
+              "x_m": 1.120523384,
+              "y_m": 0.06871502802
+            },
+            "100": {
+              "pelvis_height_m": 0.7014640165,
+              "tilt_deg": 3.249540305,
+              "torso_deg": 9.667193379,
+              "x_m": 1.19983009,
+              "y_m": 0.07301965269
+            },
+            "200": {
+              "pelvis_height_m": 0.6271961871,
+              "tilt_deg": 5.370469469,
+              "torso_deg": 12.09219301,
+              "x_m": 1.293251427,
+              "y_m": 0.07845642954
+            },
+            "400": {
+              "pelvis_height_m": 0.4652735085,
+              "tilt_deg": 11.04075026,
+              "torso_deg": 31.83945693,
+              "x_m": 1.534249779,
+              "y_m": 0.1082310709
+            },
+            "800": {
+              "pelvis_height_m": 0.2479213529,
+              "tilt_deg": 45.857931,
+              "torso_deg": 5.080722535,
+              "x_m": 1.900300406,
+              "y_m": 0.2463771537
+            }
+          },
+          "csv_sha256": "301527fe0f786f6483adbb0f0e700eeb6b8a46f1ec51de2bb18d82bd90cd7d44",
+          "pose_sha256": "0af12615c6eda2cb39974625428e2c59838ecac4da6f3d6627d560ddcfb26600",
+          "shared_prefix_sha256": "c8afb72310cab0ae50dce18e51e1e2145c506a476309314eb613571be45af654"
+        }
+      },
+      {
+        "actor": "relay_s2",
+        "case": "gap201_offset78_v82_combined_dynamic",
+        "group": "dynamic",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 692,
+          "max_pelvis_tilt_deg": 45.4080286,
+          "min_pelvis_height_m": 0.2337355404,
+          "saturated_joint_ticks": 20,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7251574765,
+              "tilt_deg": 2.688427734,
+              "torso_deg": 9.014983386,
+              "x_m": 1.136217672,
+              "y_m": 0.06591957308
+            },
+            "100": {
+              "pelvis_height_m": 0.707350025,
+              "tilt_deg": 2.78974022,
+              "torso_deg": 9.120857586,
+              "x_m": 1.215185903,
+              "y_m": 0.07094617184
+            },
+            "200": {
+              "pelvis_height_m": 0.6332008623,
+              "tilt_deg": 4.919236962,
+              "torso_deg": 11.56865151,
+              "x_m": 1.3088614,
+              "y_m": 0.07737727188
+            },
+            "400": {
+              "pelvis_height_m": 0.4754807598,
+              "tilt_deg": 9.445481637,
+              "torso_deg": 29.91569311,
+              "x_m": 1.532123079,
+              "y_m": 0.1146325454
+            },
+            "800": {
+              "pelvis_height_m": 0.2337355404,
+              "tilt_deg": 45.4080286,
+              "torso_deg": 13.9465908,
+              "x_m": 1.879140547,
+              "y_m": 0.2689997819
+            }
+          },
+          "csv_sha256": "aaadcb04ba1f12d09526bc1eaae409494ed375fef1910410d8f4b2c93fe53e6d",
+          "pose_sha256": "4c965139e180069313750e73f6d27a1d38c85dee7578bb3be8035331839dd275",
+          "shared_prefix_sha256": "bae44b00c3f9a3aec88d235c9660e278ab9ee1bc04cd93a349b818273ce8a3fb"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 688,
+          "max_pelvis_tilt_deg": 50.45233231,
+          "min_pelvis_height_m": 0.2355496245,
+          "saturated_joint_ticks": 80,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7200100277,
+              "tilt_deg": 2.94566092,
+              "torso_deg": 9.298326149,
+              "x_m": 1.118311473,
+              "y_m": 0.065700456
+            },
+            "100": {
+              "pelvis_height_m": 0.7002373404,
+              "tilt_deg": 3.448563689,
+              "torso_deg": 10.03485836,
+              "x_m": 1.199520868,
+              "y_m": 0.0696898842
+            },
+            "200": {
+              "pelvis_height_m": 0.6253577427,
+              "tilt_deg": 5.689324639,
+              "torso_deg": 12.52283957,
+              "x_m": 1.295179368,
+              "y_m": 0.07470878458
+            },
+            "400": {
+              "pelvis_height_m": 0.4628606909,
+              "tilt_deg": 12.94341933,
+              "torso_deg": 30.81428028,
+              "x_m": 1.539618663,
+              "y_m": 0.1033320225
+            },
+            "800": {
+              "pelvis_height_m": 0.2355496245,
+              "tilt_deg": 50.45233231,
+              "torso_deg": 10.17372634,
+              "x_m": 1.915781419,
+              "y_m": 0.2288121561
+            }
+          },
+          "csv_sha256": "d1302652caf2686a0888b7a0bf8aa18c7516a776ad576f225b13228b2291e968",
+          "pose_sha256": "4277937efc1470426811eedd7fbb193f80883dfec8087c595607e939924c9606",
+          "shared_prefix_sha256": "bae44b00c3f9a3aec88d235c9660e278ab9ee1bc04cd93a349b818273ce8a3fb"
+        }
+      },
+      {
+        "actor": "relay_s2",
+        "case": "gap217_offset-117_v79_combined",
+        "group": "primary",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 464,
+          "max_pelvis_tilt_deg": 57.15549254,
+          "min_pelvis_height_m": 0.2211868325,
+          "saturated_joint_ticks": 125,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7136716401,
+              "tilt_deg": 7.897841192,
+              "torso_deg": 5.649639372,
+              "x_m": 1.130432683,
+              "y_m": 0.04981006888
+            },
+            "100": {
+              "pelvis_height_m": 0.652224123,
+              "tilt_deg": 8.142502901,
+              "torso_deg": 3.937191607,
+              "x_m": 1.232832049,
+              "y_m": 0.05479986457
+            },
+            "200": {
+              "pelvis_height_m": 0.5389926267,
+              "tilt_deg": 12.93291433,
+              "torso_deg": 5.701651017,
+              "x_m": 1.344639745,
+              "y_m": 0.05623539679
+            },
+            "400": {
+              "pelvis_height_m": 0.4220550888,
+              "tilt_deg": 17.69758483,
+              "torso_deg": 16.76301974,
+              "x_m": 1.606933644,
+              "y_m": 0.09476153619
+            },
+            "800": {
+              "pelvis_height_m": 0.2211868325,
+              "tilt_deg": 57.15549254,
+              "torso_deg": 27.82811991,
+              "x_m": 1.930138896,
+              "y_m": 0.002198953969
+            }
+          },
+          "csv_sha256": "acd3a2ee6472541a645c16285adc703b5d062435fb0cabcd0f3025a9f0a7b3b1",
+          "pose_sha256": "b80075ec869f077f5baf031969ba2c3e87519a2e59ec0a46697d67ec8facfb6e",
+          "shared_prefix_sha256": "e17db6595e820c57bcb6130f5cbe8bcc3584269c5044f10e8f12ceb75d82a312"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 514,
+          "max_pelvis_tilt_deg": 52.18665347,
+          "min_pelvis_height_m": 0.2360141665,
+          "saturated_joint_ticks": 108,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7167309814,
+              "tilt_deg": 7.003675491,
+              "torso_deg": 6.627788513,
+              "x_m": 1.107117004,
+              "y_m": 0.05084004339
+            },
+            "100": {
+              "pelvis_height_m": 0.6621587712,
+              "tilt_deg": 6.684432266,
+              "torso_deg": 4.57294096,
+              "x_m": 1.204376921,
+              "y_m": 0.05495856043
+            },
+            "200": {
+              "pelvis_height_m": 0.5496845082,
+              "tilt_deg": 11.16072635,
+              "torso_deg": 6.477044673,
+              "x_m": 1.312535587,
+              "y_m": 0.05534598179
+            },
+            "400": {
+              "pelvis_height_m": 0.4395046071,
+              "tilt_deg": 11.85900482,
+              "torso_deg": 20.23429936,
+              "x_m": 1.558083218,
+              "y_m": 0.09362410727
+            },
+            "800": {
+              "pelvis_height_m": 0.2360141665,
+              "tilt_deg": 52.18665347,
+              "torso_deg": 12.5190086,
+              "x_m": 1.872170264,
+              "y_m": -0.01399823979
+            }
+          },
+          "csv_sha256": "b7c42015a7e1ae90051786223fba2a46e3bd45d0c3f4ff42c4c9f2bf0c060d32",
+          "pose_sha256": "0e3706320b8fb45b67fe18f7557f6c37258518d67801124c58348fec96a78dda",
+          "shared_prefix_sha256": "e17db6595e820c57bcb6130f5cbe8bcc3584269c5044f10e8f12ceb75d82a312"
+        }
+      },
+      {
+        "actor": "relay_s2",
+        "case": "gap217_offset-117_v79_combined_dynamic",
+        "group": "dynamic",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 474,
+          "max_pelvis_tilt_deg": 56.77207845,
+          "min_pelvis_height_m": 0.2186550386,
+          "saturated_joint_ticks": 133,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7182854781,
+              "tilt_deg": 7.751341869,
+              "torso_deg": 5.128294594,
+              "x_m": 1.12369138,
+              "y_m": 0.05348580903
+            },
+            "100": {
+              "pelvis_height_m": 0.6585464291,
+              "tilt_deg": 7.511542471,
+              "torso_deg": 3.601677839,
+              "x_m": 1.223615745,
+              "y_m": 0.05877204334
+            },
+            "200": {
+              "pelvis_height_m": 0.5448530789,
+              "tilt_deg": 12.22436357,
+              "torso_deg": 5.73453411,
+              "x_m": 1.333203619,
+              "y_m": 0.06036292315
+            },
+            "400": {
+              "pelvis_height_m": 0.4284671725,
+              "tilt_deg": 16.27189394,
+              "torso_deg": 17.81587476,
+              "x_m": 1.589138577,
+              "y_m": 0.1009532471
+            },
+            "800": {
+              "pelvis_height_m": 0.2186550386,
+              "tilt_deg": 56.77207845,
+              "torso_deg": 20.61932542,
+              "x_m": 1.89547748,
+              "y_m": 0.01314569481
+            }
+          },
+          "csv_sha256": "4fabcb0b1e0faa4689db838b71ee86a636ba290df830b6cf00b5584287f14f3b",
+          "pose_sha256": "e1f697f7307e380df86e5073c55c69f1d275465bedba9cb833a7ac4ab0248543",
+          "shared_prefix_sha256": "673501b5c6a77bf4599b0104eedb178e6f664cc54738551c3db2af3d99b86f8d"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 522,
+          "max_pelvis_tilt_deg": 50.11559369,
+          "min_pelvis_height_m": 0.2444794829,
+          "saturated_joint_ticks": 102,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7209923192,
+              "tilt_deg": 6.923577473,
+              "torso_deg": 6.149430482,
+              "x_m": 1.101016158,
+              "y_m": 0.05446570185
+            },
+            "100": {
+              "pelvis_height_m": 0.6682948306,
+              "tilt_deg": 6.236881096,
+              "torso_deg": 4.080245746,
+              "x_m": 1.195867969,
+              "y_m": 0.05891990427
+            },
+            "200": {
+              "pelvis_height_m": 0.556192666,
+              "tilt_deg": 10.40230993,
+              "torso_deg": 6.307510246,
+              "x_m": 1.30229078,
+              "y_m": 0.0596011713
+            },
+            "400": {
+              "pelvis_height_m": 0.4447736134,
+              "tilt_deg": 11.09588154,
+              "torso_deg": 20.77203018,
+              "x_m": 1.540987677,
+              "y_m": 0.1003320373
+            },
+            "800": {
+              "pelvis_height_m": 0.2444794829,
+              "tilt_deg": 50.11559369,
+              "torso_deg": 9.672528979,
+              "x_m": 1.843357563,
+              "y_m": 0.003230995268
+            }
+          },
+          "csv_sha256": "036d72f6c5424da2ae24c7250ac2786a5d4966bcb54d3af527ce1cdf63b5e90c",
+          "pose_sha256": "5aef93812e6796c279702b0374b0b63b72209f3674514d98a0cf8bef579386f2",
+          "shared_prefix_sha256": "673501b5c6a77bf4599b0104eedb178e6f664cc54738551c3db2af3d99b86f8d"
+        }
+      },
+      {
+        "actor": "relay_s2",
+        "case": "gap242_offset36_v81_combined",
+        "group": "primary",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 678,
+          "max_pelvis_tilt_deg": 57.08637796,
+          "min_pelvis_height_m": 0.2253455742,
+          "saturated_joint_ticks": 70,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7066910076,
+              "tilt_deg": 1.261173996,
+              "torso_deg": 8.670013475,
+              "x_m": 1.128875048,
+              "y_m": 0.04340906326
+            },
+            "100": {
+              "pelvis_height_m": 0.6640103281,
+              "tilt_deg": 1.606487511,
+              "torso_deg": 11.16277083,
+              "x_m": 1.228170511,
+              "y_m": 0.04207207498
+            },
+            "200": {
+              "pelvis_height_m": 0.5513167613,
+              "tilt_deg": 2.632181993,
+              "torso_deg": 15.11138403,
+              "x_m": 1.333253978,
+              "y_m": 0.04486633745
+            },
+            "400": {
+              "pelvis_height_m": 0.4545842932,
+              "tilt_deg": 15.55214596,
+              "torso_deg": 27.00643727,
+              "x_m": 1.545607518,
+              "y_m": 0.07617816332
+            },
+            "800": {
+              "pelvis_height_m": 0.2253455742,
+              "tilt_deg": 57.08637796,
+              "torso_deg": 18.89791638,
+              "x_m": 1.840200405,
+              "y_m": 0.2530717654
+            }
+          },
+          "csv_sha256": "53294338dbf05bd2322b7f35160545ead5c4f3f9b73992982727da2c7d672318",
+          "pose_sha256": "4376db24206d0dd9e941d9469b1da5018ca5b55ec79757e7fca3e806e54d9fa1",
+          "shared_prefix_sha256": "c15c7bb71b8bb9ee9d420f907dffe90fb0636697ef1f5b197b75a013119d4190"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 608,
+          "max_pelvis_tilt_deg": 64.84884158,
+          "min_pelvis_height_m": 0.2138958733,
+          "saturated_joint_ticks": 115,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7074781102,
+              "tilt_deg": 1.45756566,
+              "torso_deg": 8.243014605,
+              "x_m": 1.105765043,
+              "y_m": 0.04371362866
+            },
+            "100": {
+              "pelvis_height_m": 0.6640641618,
+              "tilt_deg": 1.440152087,
+              "torso_deg": 10.72441822,
+              "x_m": 1.204786878,
+              "y_m": 0.04161431578
+            },
+            "200": {
+              "pelvis_height_m": 0.5499866421,
+              "tilt_deg": 3.988413562,
+              "torso_deg": 13.93940176,
+              "x_m": 1.311851716,
+              "y_m": 0.03864949123
+            },
+            "400": {
+              "pelvis_height_m": 0.3987279337,
+              "tilt_deg": 26.99972941,
+              "torso_deg": 8.776177124,
+              "x_m": 1.473693151,
+              "y_m": 0.07492280015
+            },
+            "800": {
+              "pelvis_height_m": 0.2138958733,
+              "tilt_deg": 64.84884158,
+              "torso_deg": 27.3319933,
+              "x_m": 1.702981239,
+              "y_m": 0.2644684165
+            }
+          },
+          "csv_sha256": "a17c96cb855013873b652ee83399270725742747618dd8db01ee8afbc35432ae",
+          "pose_sha256": "c83a4dc298eea13d19c06a418001f0c73460e7951657f3a6ef5a1425cdac29a4",
+          "shared_prefix_sha256": "c15c7bb71b8bb9ee9d420f907dffe90fb0636697ef1f5b197b75a013119d4190"
+        }
+      },
+      {
+        "actor": "relay_s2",
+        "case": "gap242_offset36_v81_combined_dynamic",
+        "group": "dynamic",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 650,
+          "max_pelvis_tilt_deg": 65.31803742,
+          "min_pelvis_height_m": 0.2138367481,
+          "saturated_joint_ticks": 75,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7050675157,
+              "tilt_deg": 1.632273955,
+              "torso_deg": 8.716604193,
+              "x_m": 1.131030949,
+              "y_m": 0.04808970822
+            },
+            "100": {
+              "pelvis_height_m": 0.6620186896,
+              "tilt_deg": 2.400107482,
+              "torso_deg": 11.60479322,
+              "x_m": 1.232539263,
+              "y_m": 0.04624593423
+            },
+            "200": {
+              "pelvis_height_m": 0.5480448369,
+              "tilt_deg": 4.29185415,
+              "torso_deg": 15.408431,
+              "x_m": 1.338426518,
+              "y_m": 0.04866795727
+            },
+            "400": {
+              "pelvis_height_m": 0.4482842936,
+              "tilt_deg": 19.7830806,
+              "torso_deg": 22.29873505,
+              "x_m": 1.543695284,
+              "y_m": 0.0758422369
+            },
+            "800": {
+              "pelvis_height_m": 0.2138367481,
+              "tilt_deg": 65.31803742,
+              "torso_deg": 25.59243388,
+              "x_m": 1.839764258,
+              "y_m": 0.2494646523
+            }
+          },
+          "csv_sha256": "81fa3b4d1e7d4acb531daef64975837e721ed52d09b62eb4ad1bb1d2952533f0",
+          "pose_sha256": "46e7cab0930c09f806b6c344883ad94377278b8bbbc5a47001eba041664cb9d2",
+          "shared_prefix_sha256": "294792729d42eb471981ae67c74b8f743cc5c8eee8394b04453bc5c6e15ad34b"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 608,
+          "max_pelvis_tilt_deg": 64.9831378,
+          "min_pelvis_height_m": 0.2135879288,
+          "saturated_joint_ticks": 114,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7057719312,
+              "tilt_deg": 1.682307479,
+              "torso_deg": 8.105348604,
+              "x_m": 1.106588195,
+              "y_m": 0.04859726426
+            },
+            "100": {
+              "pelvis_height_m": 0.661701245,
+              "tilt_deg": 2.199174593,
+              "torso_deg": 10.88787906,
+              "x_m": 1.207315492,
+              "y_m": 0.04608904654
+            },
+            "200": {
+              "pelvis_height_m": 0.5467807071,
+              "tilt_deg": 4.902847663,
+              "torso_deg": 14.25630191,
+              "x_m": 1.314403172,
+              "y_m": 0.04364422237
+            },
+            "400": {
+              "pelvis_height_m": 0.3952380176,
+              "tilt_deg": 27.73300578,
+              "torso_deg": 8.499300213,
+              "x_m": 1.477098266,
+              "y_m": 0.07519703085
+            },
+            "800": {
+              "pelvis_height_m": 0.2135879288,
+              "tilt_deg": 64.9831378,
+              "torso_deg": 27.79392974,
+              "x_m": 1.722289749,
+              "y_m": 0.2421696033
+            }
+          },
+          "csv_sha256": "c30b1f22946dccfb5019ab1cf9a0ef42357270ee198594b9d238722c2d6cf38f",
+          "pose_sha256": "8630362039e265b1cede867168dda5b3a9f024968c2cf5350fd9d7785217a7df",
+          "shared_prefix_sha256": "294792729d42eb471981ae67c74b8f743cc5c8eee8394b04453bc5c6e15ad34b"
+        }
+      },
+      {
+        "actor": "relay_s2",
+        "case": "gap261_offset-101_v80_combined",
+        "group": "primary",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 446,
+          "max_pelvis_tilt_deg": 86.91444026,
+          "min_pelvis_height_m": 0.1531634871,
+          "saturated_joint_ticks": 49,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7018560568,
+              "tilt_deg": 8.305884581,
+              "torso_deg": 5.868002812,
+              "x_m": 1.161195664,
+              "y_m": 0.04082966218
+            },
+            "100": {
+              "pelvis_height_m": 0.6351681776,
+              "tilt_deg": 10.18238418,
+              "torso_deg": 4.082334218,
+              "x_m": 1.271659135,
+              "y_m": 0.04316677828
+            },
+            "200": {
+              "pelvis_height_m": 0.5273643362,
+              "tilt_deg": 15.53151456,
+              "torso_deg": 4.580433349,
+              "x_m": 1.388705077,
+              "y_m": 0.04290984817
+            },
+            "400": {
+              "pelvis_height_m": 0.4082783978,
+              "tilt_deg": 25.85715412,
+              "torso_deg": 10.373209,
+              "x_m": 1.668995756,
+              "y_m": 0.06639747442
+            },
+            "800": {
+              "pelvis_height_m": 0.1531634871,
+              "tilt_deg": 86.91444026,
+              "torso_deg": 62.54977525,
+              "x_m": 2.037205957,
+              "y_m": -0.004566619529
+            }
+          },
+          "csv_sha256": "b6c6a6193b9e0f8a5a96e83b3b8eda9ce9445eb4c2bd23c95d4761dcb3baed28",
+          "pose_sha256": "eda72dc1d1f5aeb7d08c82d6f1b7a38b9cc76d83f43c421af015ce492005f7c7",
+          "shared_prefix_sha256": "976a50ac11546da192ce5fa9978856b8fd98ec36cf1ab4b54974b803163cb862"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 488,
+          "max_pelvis_tilt_deg": 71.0955354,
+          "min_pelvis_height_m": 0.1886708007,
+          "saturated_joint_ticks": 109,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7062800807,
+              "tilt_deg": 7.447444338,
+              "torso_deg": 6.729937417,
+              "x_m": 1.135624489,
+              "y_m": 0.04241942742
+            },
+            "100": {
+              "pelvis_height_m": 0.6458439259,
+              "tilt_deg": 8.130699498,
+              "torso_deg": 4.755422845,
+              "x_m": 1.240678263,
+              "y_m": 0.04431752402
+            },
+            "200": {
+              "pelvis_height_m": 0.5355426956,
+              "tilt_deg": 13.49826333,
+              "torso_deg": 5.909128535,
+              "x_m": 1.353877805,
+              "y_m": 0.04335962703
+            },
+            "400": {
+              "pelvis_height_m": 0.4289507541,
+              "tilt_deg": 17.31400923,
+              "torso_deg": 15.70849478,
+              "x_m": 1.616729777,
+              "y_m": 0.07293571084
+            },
+            "800": {
+              "pelvis_height_m": 0.1886708007,
+              "tilt_deg": 71.0955354,
+              "torso_deg": 41.18913924,
+              "x_m": 1.983560032,
+              "y_m": -0.03001186928
+            }
+          },
+          "csv_sha256": "b6328060cf99b5aa358644f60be7baaef6cbb80a757419f61bf958ed02c15b20",
+          "pose_sha256": "e4eb5e9fd0574607d0564d8fb07f28056482959dffe5b279504e46dbc992c0e8",
+          "shared_prefix_sha256": "976a50ac11546da192ce5fa9978856b8fd98ec36cf1ab4b54974b803163cb862"
+        }
+      },
+      {
+        "actor": "relay_s2",
+        "case": "gap261_offset-101_v80_combined_dynamic",
+        "group": "dynamic",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 482,
+          "max_pelvis_tilt_deg": 61.66043071,
+          "min_pelvis_height_m": 0.2168004635,
+          "saturated_joint_ticks": 87,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.71623098,
+              "tilt_deg": 7.649978383,
+              "torso_deg": 4.155963227,
+              "x_m": 1.138922276,
+              "y_m": 0.04345011002
+            },
+            "100": {
+              "pelvis_height_m": 0.6526087532,
+              "tilt_deg": 7.597445706,
+              "torso_deg": 2.807011996,
+              "x_m": 1.241142697,
+              "y_m": 0.04697745361
+            },
+            "200": {
+              "pelvis_height_m": 0.5398046564,
+              "tilt_deg": 13.29114488,
+              "torso_deg": 4.165346118,
+              "x_m": 1.349188903,
+              "y_m": 0.04608643524
+            },
+            "400": {
+              "pelvis_height_m": 0.4342637028,
+              "tilt_deg": 18.05331154,
+              "torso_deg": 12.77390952,
+              "x_m": 1.600137621,
+              "y_m": 0.08327958142
+            },
+            "800": {
+              "pelvis_height_m": 0.2168004635,
+              "tilt_deg": 61.66043071,
+              "torso_deg": 35.27149802,
+              "x_m": 1.945842029,
+              "y_m": 0.008195322222
+            }
+          },
+          "csv_sha256": "84c8b554209501cb4d950e44ba3b49d19bddcb9bb1dcc6a5c4532f8e1ff3db8a",
+          "pose_sha256": "63ef743c7f487087b972efb734619ccb4e8412e66db47ae21d735e01fd33704b",
+          "shared_prefix_sha256": "a08480bbc5a818c460d0375e53eb99174dbabf27b7869252294a18f1ce4597ef"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 530,
+          "max_pelvis_tilt_deg": 56.95195396,
+          "min_pelvis_height_m": 0.2241049108,
+          "saturated_joint_ticks": 83,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7199628035,
+              "tilt_deg": 7.060498448,
+              "torso_deg": 5.180503118,
+              "x_m": 1.115427097,
+              "y_m": 0.04478724829
+            },
+            "100": {
+              "pelvis_height_m": 0.6633071717,
+              "tilt_deg": 6.160608199,
+              "torso_deg": 3.054343721,
+              "x_m": 1.212520891,
+              "y_m": 0.04800933447
+            },
+            "200": {
+              "pelvis_height_m": 0.5523223854,
+              "tilt_deg": 11.30569985,
+              "torso_deg": 4.806453958,
+              "x_m": 1.319017365,
+              "y_m": 0.04673859968
+            },
+            "400": {
+              "pelvis_height_m": 0.4508632595,
+              "tilt_deg": 12.86159427,
+              "torso_deg": 16.03845805,
+              "x_m": 1.552556085,
+              "y_m": 0.08539539831
+            },
+            "800": {
+              "pelvis_height_m": 0.2241049108,
+              "tilt_deg": 56.95195396,
+              "torso_deg": 18.95566313,
+              "x_m": 1.893109005,
+              "y_m": -0.001907714858
+            }
+          },
+          "csv_sha256": "9726f11dc7d9a8efc7b457fd94aef050715bae9b0e2d8fcb8988966923049722",
+          "pose_sha256": "6cf38f0e1acf3d36db7f9b3600b2a4c95afd1035c344120794d87e15458207cb",
+          "shared_prefix_sha256": "a08480bbc5a818c460d0375e53eb99174dbabf27b7869252294a18f1ce4597ef"
+        }
+      },
+      {
+        "actor": "relay_s2",
+        "case": "gap274_offset126_v83_combined",
+        "group": "primary",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 570,
+          "max_pelvis_tilt_deg": 30.46181019,
+          "min_pelvis_height_m": 0.4212560555,
+          "saturated_joint_ticks": 0,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7309707599,
+              "tilt_deg": 1.97000511,
+              "torso_deg": 11.26749451,
+              "x_m": 1.154377725,
+              "y_m": 0.05328078091
+            },
+            "100": {
+              "pelvis_height_m": 0.7159333273,
+              "tilt_deg": 1.574871198,
+              "torso_deg": 11.28779918,
+              "x_m": 1.241975241,
+              "y_m": 0.06103318258
+            },
+            "200": {
+              "pelvis_height_m": 0.6345850332,
+              "tilt_deg": 5.83460648,
+              "torso_deg": 13.58381958,
+              "x_m": 1.338589152,
+              "y_m": 0.07706026721
+            },
+            "400": {
+              "pelvis_height_m": 0.4562393687,
+              "tilt_deg": 7.630454188,
+              "torso_deg": 29.71024119,
+              "x_m": 1.566631591,
+              "y_m": 0.1420956729
+            },
+            "800": {
+              "pelvis_height_m": 0.4212560555,
+              "tilt_deg": 30.46181019,
+              "torso_deg": 46.56428909,
+              "x_m": 1.726528068,
+              "y_m": 0.1859618084
+            }
+          },
+          "csv_sha256": "00289f6aab09955ac37630504ec5fb74f9b86e512f599d83082b16121029ad69",
+          "pose_sha256": "7d1d1a0c41faf9aff3ba0325989d6b8ba062d55642c5b61e1f0efcc8bc124a44",
+          "shared_prefix_sha256": "09bbd6566e730a38d9c4428f5134cddeadcea0642b39e06fd8fcb14ebda5c3e9"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 500,
+          "max_pelvis_tilt_deg": 64.78396387,
+          "min_pelvis_height_m": 0.1623598603,
+          "saturated_joint_ticks": 29,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7238955011,
+              "tilt_deg": 2.107557228,
+              "torso_deg": 12.02847782,
+              "x_m": 1.134504228,
+              "y_m": 0.05352133209
+            },
+            "100": {
+              "pelvis_height_m": 0.709325257,
+              "tilt_deg": 1.959198373,
+              "torso_deg": 12.53185478,
+              "x_m": 1.222111604,
+              "y_m": 0.06058307285
+            },
+            "200": {
+              "pelvis_height_m": 0.6373602827,
+              "tilt_deg": 4.878866842,
+              "torso_deg": 15.49465335,
+              "x_m": 1.320250528,
+              "y_m": 0.07488155538
+            },
+            "400": {
+              "pelvis_height_m": 0.4605171764,
+              "tilt_deg": 13.34562585,
+              "torso_deg": 30.74897863,
+              "x_m": 1.572205129,
+              "y_m": 0.1219965471
+            },
+            "800": {
+              "pelvis_height_m": 0.1623598603,
+              "tilt_deg": 64.78396387,
+              "torso_deg": 38.28651698,
+              "x_m": 2.001634393,
+              "y_m": 0.2128388182
+            }
+          },
+          "csv_sha256": "232dbd9e155d5f08ec23ae570fd4fc1efe11932933a7cd0e1703c85eab7a24bf",
+          "pose_sha256": "7eef0aafa8d992fecb043389241339987c98fa922ff553ea13719544b957dadf",
+          "shared_prefix_sha256": "09bbd6566e730a38d9c4428f5134cddeadcea0642b39e06fd8fcb14ebda5c3e9"
+        }
+      },
+      {
+        "actor": "relay_s2",
+        "case": "gap274_offset126_v83_combined_dynamic",
+        "group": "dynamic",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 584,
+          "max_pelvis_tilt_deg": 34.71836938,
+          "min_pelvis_height_m": 0.4183916696,
+          "saturated_joint_ticks": 0,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7295292328,
+              "tilt_deg": 2.137341705,
+              "torso_deg": 11.10469655,
+              "x_m": 1.15290037,
+              "y_m": 0.05753873174
+            },
+            "100": {
+              "pelvis_height_m": 0.714672139,
+              "tilt_deg": 1.856089826,
+              "torso_deg": 11.09592071,
+              "x_m": 1.241468729,
+              "y_m": 0.06634445002
+            },
+            "200": {
+              "pelvis_height_m": 0.6327819691,
+              "tilt_deg": 5.551607165,
+              "torso_deg": 13.39874804,
+              "x_m": 1.339267799,
+              "y_m": 0.08363973886
+            },
+            "400": {
+              "pelvis_height_m": 0.453852162,
+              "tilt_deg": 8.830137542,
+              "torso_deg": 29.29001035,
+              "x_m": 1.567880188,
+              "y_m": 0.1527473993
+            },
+            "800": {
+              "pelvis_height_m": 0.4183916696,
+              "tilt_deg": 34.71836938,
+              "torso_deg": 46.91509466,
+              "x_m": 1.734626757,
+              "y_m": 0.1872146805
+            }
+          },
+          "csv_sha256": "46fbeb67c4c39222d6c1c14fc0725ae1be8bdd4bf5816b6b4585b6e60a5473c1",
+          "pose_sha256": "8e498c57fc3ae4ffa4ca973aac21ad2108f96af1c4e74c751c3c1b6712068799",
+          "shared_prefix_sha256": "4e8456fb2aeff4ad6fe749619d25ca7006bece914d62adbfecec90d1f42a87e8"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 504,
+          "max_pelvis_tilt_deg": 69.05531125,
+          "min_pelvis_height_m": 0.1519815656,
+          "saturated_joint_ticks": 33,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7224107506,
+              "tilt_deg": 2.314043802,
+              "torso_deg": 11.88295727,
+              "x_m": 1.132890418,
+              "y_m": 0.05755587835
+            },
+            "100": {
+              "pelvis_height_m": 0.707837791,
+              "tilt_deg": 2.252817843,
+              "torso_deg": 12.37926821,
+              "x_m": 1.221424696,
+              "y_m": 0.06552972068
+            },
+            "200": {
+              "pelvis_height_m": 0.6353158669,
+              "tilt_deg": 4.941790767,
+              "torso_deg": 15.34808186,
+              "x_m": 1.320700307,
+              "y_m": 0.08110386148
+            },
+            "400": {
+              "pelvis_height_m": 0.4579685073,
+              "tilt_deg": 14.52578525,
+              "torso_deg": 30.54311731,
+              "x_m": 1.57445922,
+              "y_m": 0.1322438957
+            },
+            "800": {
+              "pelvis_height_m": 0.1519815656,
+              "tilt_deg": 69.05531125,
+              "torso_deg": 42.47399913,
+              "x_m": 2.003335372,
+              "y_m": 0.2126903185
+            }
+          },
+          "csv_sha256": "972515d772542af03b8f040982943d61670a3dba9551f1674ad08e596166a6ce",
+          "pose_sha256": "5f43a8d3f99cd01d2e688782a7f7257d75a2b330776da295aaf6ccb95474f197",
+          "shared_prefix_sha256": "4e8456fb2aeff4ad6fe749619d25ca7006bece914d62adbfecec90d1f42a87e8"
+        }
+      },
+      {
+        "actor": "relay_s2",
+        "case": "h6_x102_w32_v58_combined",
+        "group": "nongap",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": null,
+          "max_pelvis_tilt_deg": 21.34726819,
+          "min_pelvis_height_m": 0.4288925127,
+          "saturated_joint_ticks": 0,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.753183639,
+              "tilt_deg": 7.330865673,
+              "torso_deg": 5.048344077,
+              "x_m": 0.7736506216,
+              "y_m": 0.08230550222
+            },
+            "100": {
+              "pelvis_height_m": 0.7059388771,
+              "tilt_deg": 4.70656446,
+              "torso_deg": 4.067784578,
+              "x_m": 0.8345630327,
+              "y_m": 0.09840651135
+            },
+            "200": {
+              "pelvis_height_m": 0.6462194547,
+              "tilt_deg": 3.005859193,
+              "torso_deg": 8.767998017,
+              "x_m": 0.9071014466,
+              "y_m": 0.1199703076
+            },
+            "400": {
+              "pelvis_height_m": 0.513445197,
+              "tilt_deg": 5.745711442,
+              "torso_deg": 26.58300995,
+              "x_m": 1.077559889,
+              "y_m": 0.2034360179
+            },
+            "800": {
+              "pelvis_height_m": 0.4288925127,
+              "tilt_deg": 21.34726819,
+              "torso_deg": 13.85055648,
+              "x_m": 1.051627729,
+              "y_m": 0.3231196117
+            }
+          },
+          "csv_sha256": "7ee8161864945b379e4b6309b8b1c396062033a7d45b8e6e6cb766f1eeb09906",
+          "pose_sha256": "cd60c341bdd04cac624de4702a5b07c56500f2053ae283d4d8f4749c0915a1f6",
+          "shared_prefix_sha256": "7530c6d000d3b2f6f96b9c0406b1fa4eb219234a8c19bc081ca0ebb51b375699"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": null,
+          "max_pelvis_tilt_deg": 17.50552032,
+          "min_pelvis_height_m": 0.4031293289,
+          "saturated_joint_ticks": 0,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7567436403,
+              "tilt_deg": 7.48414553,
+              "torso_deg": 6.294446455,
+              "x_m": 0.7604709937,
+              "y_m": 0.08107789165
+            },
+            "100": {
+              "pelvis_height_m": 0.7127994439,
+              "tilt_deg": 4.504664185,
+              "torso_deg": 4.1463668,
+              "x_m": 0.8173514894,
+              "y_m": 0.09645803374
+            },
+            "200": {
+              "pelvis_height_m": 0.6516789591,
+              "tilt_deg": 2.312102722,
+              "torso_deg": 8.211334639,
+              "x_m": 0.8874858823,
+              "y_m": 0.1171985373
+            },
+            "400": {
+              "pelvis_height_m": 0.5183007676,
+              "tilt_deg": 5.179813954,
+              "torso_deg": 27.24740737,
+              "x_m": 1.050658075,
+              "y_m": 0.1985055214
+            },
+            "800": {
+              "pelvis_height_m": 0.4031293289,
+              "tilt_deg": 17.50552032,
+              "torso_deg": 18.92424603,
+              "x_m": 0.9710070436,
+              "y_m": 0.3413326937
+            }
+          },
+          "csv_sha256": "9b4b87d52bcc2fcc28ef07e1afb4ff4d9c31e44cff50346b2b608ae85e266dc6",
+          "pose_sha256": "c4f430b7d2565b6f9cb16520ec2ae9229da4d110cc5f4a609e5f6e6841b42b2b",
+          "shared_prefix_sha256": "7530c6d000d3b2f6f96b9c0406b1fa4eb219234a8c19bc081ca0ebb51b375699"
+        }
+      },
+      {
+        "actor": "relay_s2",
+        "case": "flat_cadence_v72_combined",
+        "group": "nongap",
+        "receiver": {
+          "trip_ms": 1654,
+          "peak_hold_ms": 82,
+          "over_age_ms": 22,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 536,
+          "max_pelvis_tilt_deg": 48.61453238,
+          "min_pelvis_height_m": 0.2797516308,
+          "saturated_joint_ticks": 5,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7338052057,
+              "tilt_deg": 5.777195877,
+              "torso_deg": 0.4654197792,
+              "x_m": 1.075917465,
+              "y_m": 0.003058689096
+            },
+            "100": {
+              "pelvis_height_m": 0.6914773059,
+              "tilt_deg": 3.598009483,
+              "torso_deg": 3.100006254,
+              "x_m": 1.150996794,
+              "y_m": 0.008090219307
+            },
+            "200": {
+              "pelvis_height_m": 0.6274445082,
+              "tilt_deg": 3.988992264,
+              "torso_deg": 7.398290038,
+              "x_m": 1.236737137,
+              "y_m": 0.0126312692
+            },
+            "400": {
+              "pelvis_height_m": 0.4488073205,
+              "tilt_deg": 6.71115322,
+              "torso_deg": 18.90403822,
+              "x_m": 1.436625044,
+              "y_m": 0.02510375648
+            },
+            "800": {
+              "pelvis_height_m": 0.2797516308,
+              "tilt_deg": 48.61453238,
+              "torso_deg": 21.706613,
+              "x_m": 1.728625279,
+              "y_m": -0.001876815716
+            }
+          },
+          "csv_sha256": "b419409c5c16b600baf515a6e98bd4796d359769b95d23e022c3fa7db9325ed1",
+          "pose_sha256": "8523921b9749a9aa06ff727f0f6f8bdd8717571adb0f88bcca25231a7d593ea8",
+          "shared_prefix_sha256": "97f07bb291047c69df3fcd55e58785b5ab35e870333459bf2c3e72e33eeeee6b"
+        },
+        "drive": {
+          "trip_ms": 1630,
+          "peak_hold_ms": 58,
+          "over_age_ms": 0,
+          "last_source_ms": 1572,
+          "first_failed_survival_ms": 620,
+          "max_pelvis_tilt_deg": 49.16834849,
+          "min_pelvis_height_m": 0.2756856259,
+          "saturated_joint_ticks": 24,
+          "trajectory": {
+            "0": {
+              "pelvis_height_m": 0.7332915615,
+              "tilt_deg": 5.485247687,
+              "torso_deg": 0.9527294378,
+              "x_m": 1.05887938,
+              "y_m": 0.004385855143
+            },
+            "100": {
+              "pelvis_height_m": 0.6973116887,
+              "tilt_deg": 3.925238592,
+              "torso_deg": 1.366667645,
+              "x_m": 1.13173993,
+              "y_m": 0.007292776542
+            },
+            "200": {
+              "pelvis_height_m": 0.6335382514,
+              "tilt_deg": 4.633623061,
+              "torso_deg": 4.356024639,
+              "x_m": 1.214463008,
+              "y_m": 0.01134172459
+            },
+            "400": {
+              "pelvis_height_m": 0.4589692884,
+              "tilt_deg": 7.378000556,
+              "torso_deg": 13.83801034,
+              "x_m": 1.416551672,
+              "y_m": 0.02446161088
+            },
+            "800": {
+              "pelvis_height_m": 0.2756856259,
+              "tilt_deg": 49.16834849,
+              "torso_deg": 10.79783934,
+              "x_m": 1.750736702,
+              "y_m": -0.03743462414
+            }
+          },
+          "csv_sha256": "80d5c50f6841f47e473d05d49b6090e9f31bb77c46000d76ac0505bd17afe1a4",
+          "pose_sha256": "bbd170f92f220236390c5bb8f36c322a25940d49d7a0e663c610a23dbb2511de",
+          "shared_prefix_sha256": "97f07bb291047c69df3fcd55e58785b5ab35e870333459bf2c3e72e33eeeee6b"
+        }
+      }
+    ],
+    "protocol": "Separate deterministic MuJoCo branches, all combined/no-extra-noise Relay s1+s2 primary, dynamic and non-gap cases in Cadence. 2 ms integration. Receiver blackout [1600,1654) ms, last packet held at the drive. Synthetic sender +8.25 ms, +100 ppm; estimated +8 ms. Both guards apply the same uncertainty bound. Receiver cannot poll during blackout. Drive polls every physics tick. Continue with original latched damping command for 800 ms after the trip even after first survival failure. Trajectories match historical poses through blackout start and each other through drive trip. Snapshot times and first failure are relative to each guard trip. Survival uses original height, tilt and drop conditions. No recovery policy. Motor lag and drive caps remain active, original ServoStress bypasses backlash and passive drag during damping."
+  },
+  "protocol": {
+    "max_age_ns": 60000000,
+    "reserve_ns": 2000000,
+    "sync_window_ns": 8000000000,
+    "max_residual_ns": 250000,
+    "max_relative_ppm": 100,
+    "uncertainty_ns": 1050000,
+    "replay": "Rebase the 12 Pivot monotonic captures. Retain original source times for exposure. Estimate of remote minus drive offset +/-8 ms. Inject +/-250 us residual and +/-100 ppm relative drift at each corner. Interpret source and transmit stamps at their earliest possible local times using a fixed 1.05 ms uncertainty for the 8 s validity window. Local drive clock is the time reference. Poll every 1 ms, also check before every packet. No right-side extrapolation beyond stop or original end. Added stops are relative to observed stop flags. Sweep trace 9 at 2 ms poll, 100 phase origins, +8.25 ms actual offset, +100 ppm.",
+    "faults": "Cadence synthetic injections. Unless varied, anchor estimate +8 ms, residual +250 us, drift +100 ppm. Shared poll and independent use the same drive clock and rules. Only shared polling is masked by receiver stalls. An upstream receiver clock jump does not modify original source stamps or drive time.",
+    "threaded": "Eight real WSL steady-clock trials. Simulated transport thread sleeps 85 ms after one 16 ms-old publication. Drive thread polls every nominal 1 ms. No hard bound on wakeups.",
+    "limits": "Independent execution, sync quality and local clock stability are assumptions. No measured hardware drift, MCU implementation, network delays or proof of safe posture. Power and braking limitations after damping remain simulation hypotheses."
+  }
+}

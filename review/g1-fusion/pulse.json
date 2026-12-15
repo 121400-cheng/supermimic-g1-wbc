@@ -1,0 +1,158 @@
+{
+  "method": "First unloaded foot reaching at least 10 mrad. Remove only that foot's reach for one 20 ms policy command, then close the loop. Positive is requested direction. Load is first sample >=20 N on the original branch. Maxima use the 160 ms window.",
+  "scope": "Post-hoc simulated closed-loop sensitivity, including feedback and later contacts.",
+  "branch_repeats": 2,
+  "minimum_rad": 0.01,
+  "replay_sha256": "f8fe93f9330907c33a9a17df1ea06e11539817322d6e8b0264b93ccdafb881e9",
+  "csv_sha256": "81fdee5361f9118be567989fb7e778f39df339f6dc30daa4494b3a5778705461",
+  "source_sha256": "5f91ce0f4536649876e388cbeba11941afdaa8d79980d04fedd8bdcfc12fa7ae",
+  "all": {
+    "n": 20,
+    "eligible": 20,
+    "complete": 20,
+    "prior_hit": 0,
+    "at_limit": 7,
+    "by_time": {
+      "at_20_mm": {
+        "n": 20,
+        "median": 0.034218699999977176,
+        "positive": 20
+      },
+      "at_60_mm": {
+        "n": 20,
+        "median": 0.6307644999998807,
+        "positive": 20
+      },
+      "at_100_mm": {
+        "n": 20,
+        "median": 1.384520999999972,
+        "positive": 20
+      },
+      "at_160_mm": {
+        "n": 20,
+        "median": 3.187577499999872,
+        "positive": 18
+      },
+      "peak_ms": {
+        "n": 20,
+        "median": 137.0,
+        "positive": 20
+      },
+      "peak_mm": {
+        "n": 20,
+        "median": 4.177949000000014,
+        "positive": 20
+      },
+      "load_ms": {
+        "n": 20,
+        "median": 99.0,
+        "positive": 20
+      },
+      "at_load_mm": {
+        "n": 20,
+        "median": 1.3896579000000076,
+        "positive": 20
+      }
+    }
+  },
+  "by_profile": {
+    "combined": {
+      "n": 10,
+      "eligible": 10,
+      "complete": 10,
+      "prior_hit": 0,
+      "at_limit": 3,
+      "by_time": {
+        "at_20_mm": {
+          "n": 10,
+          "median": 0.015783499999977302,
+          "positive": 10
+        },
+        "at_60_mm": {
+          "n": 10,
+          "median": 0.5536471999999515,
+          "positive": 10
+        },
+        "at_100_mm": {
+          "n": 10,
+          "median": 1.1395225000000453,
+          "positive": 10
+        },
+        "at_160_mm": {
+          "n": 10,
+          "median": 3.187577499999872,
+          "positive": 9
+        },
+        "peak_ms": {
+          "n": 10,
+          "median": 140.0,
+          "positive": 10
+        },
+        "peak_mm": {
+          "n": 10,
+          "median": 4.177949000000014,
+          "positive": 10
+        },
+        "load_ms": {
+          "n": 10,
+          "median": 116.0,
+          "positive": 10
+        },
+        "at_load_mm": {
+          "n": 10,
+          "median": 1.3896579000000076,
+          "positive": 10
+        }
+      }
+    },
+    "clean": {
+      "n": 10,
+      "eligible": 10,
+      "complete": 10,
+      "prior_hit": 0,
+      "at_limit": 4,
+      "by_time": {
+        "at_20_mm": {
+          "n": 10,
+          "median": 0.14230134999998478,
+          "positive": 10
+        },
+        "at_60_mm": {
+          "n": 10,
+          "median": 0.782284000000022,
+          "positive": 10
+        },
+        "at_100_mm": {
+          "n": 10,
+          "median": 2.3240414999999848,
+          "positive": 10
+        },
+        "at_160_mm": {
+          "n": 10,
+          "median": 3.419665149999973,
+          "positive": 9
+        },
+        "peak_ms": {
+          "n": 10,
+          "median": 135.0,
+          "positive": 10
+        },
+        "peak_mm": {
+          "n": 10,
+          "median": 3.419665149999973,
+          "positive": 10
+        },
+        "load_ms": {
+          "n": 10,
+          "median": 94.0,
+          "positive": 10
+        },
+        "at_load_mm": {
+          "n": 10,
+          "median": 1.3067490000000515,
+          "positive": 10
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4091 @@
+{
+  "audit": {
+    "matrix_sha256": "d99d5cb72b56964e56b2b6d433ff529fd109fb135e81740e72e7710830cc3e72",
+    "summary_sha256": "742f33fb34c2e0e7aff45ba774704e343268517f811185302bb81fcce4ab120f",
+    "native_regenerated": true,
+    "episodes": 384,
+    "ticks": 922660,
+    "regression_matches": 6
+  },
+  "protocol": {
+    "cases": [
+      {
+        "case": "gap207_offset-67_v81_combined",
+        "scene": "gap",
+        "course": "gap207_offset-67",
+        "speed_cm_s": 81,
+        "duration_s": 7,
+        "profile": "combined",
+        "seed": 106901,
+        "flags": [
+          "--seed",
+          "106901",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "regression",
+        "width_mm": 207,
+        "offset_mm": -67,
+        "timing_case": "gap207_offset-67_v81_combined"
+      },
+      {
+        "case": "gap228_offset135_v78_combined",
+        "scene": "gap",
+        "course": "gap228_offset135",
+        "speed_cm_s": 78,
+        "duration_s": 7,
+        "profile": "combined",
+        "seed": 106902,
+        "flags": [
+          "--seed",
+          "106902",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "regression",
+        "width_mm": 228,
+        "offset_mm": 135,
+        "timing_case": "gap228_offset135_v78_combined"
+      },
+      {
+        "case": "gap273_offset-19_v82_combined",
+        "scene": "gap",
+        "course": "gap273_offset-19",
+        "speed_cm_s": 82,
+        "duration_s": 7,
+        "profile": "combined",
+        "seed": 106905,
+        "flags": [
+          "--seed",
+          "106905",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "regression",
+        "width_mm": 273,
+        "offset_mm": -19,
+        "timing_case": "gap273_offset-19_v82_combined"
+      },
+      {
+        "case": "gap199_offset41_v82_clean",
+        "scene": "gap",
+        "course": "gap199_offset41",
+        "speed_cm_s": 82,
+        "duration_s": 7,
+        "profile": "clean",
+        "seed": 107601,
+        "flags": [
+          "--seed",
+          "107601",
+          "--sensor-ms",
+          "0",
+          "--actuator-ms",
+          "0",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "0",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "holdout",
+        "width_mm": 199,
+        "offset_mm": 41,
+        "timing_case": "gap207_offset-67_v81_clean"
+      },
+      {
+        "case": "gap199_offset41_v82_combined",
+        "scene": "gap",
+        "course": "gap199_offset41",
+        "speed_cm_s": 82,
+        "duration_s": 7,
+        "profile": "combined",
+        "seed": 107601,
+        "flags": [
+          "--seed",
+          "107601",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "holdout",
+        "width_mm": 199,
+        "offset_mm": 41,
+        "timing_case": "gap207_offset-67_v81_combined"
+      },
+      {
+        "case": "gap199_offset41_v82_noise",
+        "scene": "gap",
+        "course": "gap199_offset41",
+        "speed_cm_s": 82,
+        "duration_s": 7,
+        "profile": "combined",
+        "seed": 107601,
+        "flags": [
+          "--seed",
+          "107601",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan",
+          "--noise",
+          "--dropout",
+          "--occluded"
+        ],
+        "split": "holdout",
+        "width_mm": 199,
+        "offset_mm": 41,
+        "stress": true,
+        "timing_case": "gap207_offset-67_v81_noise"
+      },
+      {
+        "case": "gap221_offset-104_v80_clean",
+        "scene": "gap",
+        "course": "gap221_offset-104",
+        "speed_cm_s": 80,
+        "duration_s": 7,
+        "profile": "clean",
+        "seed": 107602,
+        "flags": [
+          "--seed",
+          "107602",
+          "--sensor-ms",
+          "0",
+          "--actuator-ms",
+          "0",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "0",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "holdout",
+        "width_mm": 221,
+        "offset_mm": -104,
+        "timing_case": "gap228_offset135_v78_clean"
+      },
+      {
+        "case": "gap221_offset-104_v80_combined",
+        "scene": "gap",
+        "course": "gap221_offset-104",
+        "speed_cm_s": 80,
+        "duration_s": 7,
+        "profile": "combined",
+        "seed": 107602,
+        "flags": [
+          "--seed",
+          "107602",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "holdout",
+        "width_mm": 221,
+        "offset_mm": -104,
+        "timing_case": "gap228_offset135_v78_combined"
+      },
+      {
+        "case": "gap221_offset-104_v80_noise",
+        "scene": "gap",
+        "course": "gap221_offset-104",
+        "speed_cm_s": 80,
+        "duration_s": 7,
+        "profile": "combined",
+        "seed": 107602,
+        "flags": [
+          "--seed",
+          "107602",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan",
+          "--noise",
+          "--dropout",
+          "--occluded"
+        ],
+        "split": "holdout",
+        "width_mm": 221,
+        "offset_mm": -104,
+        "stress": true,
+        "timing_case": "gap228_offset135_v78_noise"
+      },
+      {
+        "case": "gap238_offset122_v79_clean",
+        "scene": "gap",
+        "course": "gap238_offset122",
+        "speed_cm_s": 79,
+        "duration_s": 7,
+        "profile": "clean",
+        "seed": 107603,
+        "flags": [
+          "--seed",
+          "107603",
+          "--sensor-ms",
+          "0",
+          "--actuator-ms",
+          "0",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "0",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "holdout",
+        "width_mm": 238,
+        "offset_mm": 122,
+        "timing_case": "gap246_offset-131_v83_clean"
+      },
+      {
+        "case": "gap238_offset122_v79_combined",
+        "scene": "gap",
+        "course": "gap238_offset122",
+        "speed_cm_s": 79,
+        "duration_s": 7,
+        "profile": "combined",
+        "seed": 107603,
+        "flags": [
+          "--seed",
+          "107603",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "holdout",
+        "width_mm": 238,
+        "offset_mm": 122,
+        "timing_case": "gap246_offset-131_v83_combined"
+      },
+      {
+        "case": "gap238_offset122_v79_noise",
+        "scene": "gap",
+        "course": "gap238_offset122",
+        "speed_cm_s": 79,
+        "duration_s": 7,
+        "profile": "combined",
+        "seed": 107603,
+        "flags": [
+          "--seed",
+          "107603",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan",
+          "--noise",
+          "--dropout",
+          "--occluded"
+        ],
+        "split": "holdout",
+        "width_mm": 238,
+        "offset_mm": 122,
+        "stress": true,
+        "timing_case": "gap246_offset-131_v83_noise"
+      },
+      {
+        "case": "gap257_offset-53_v83_clean",
+        "scene": "gap",
+        "course": "gap257_offset-53",
+        "speed_cm_s": 83,
+        "duration_s": 7,
+        "profile": "clean",
+        "seed": 107604,
+        "flags": [
+          "--seed",
+          "107604",
+          "--sensor-ms",
+          "0",
+          "--actuator-ms",
+          "0",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "0",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "holdout",
+        "width_mm": 257,
+        "offset_mm": -53,
+        "timing_case": "gap264_offset58_v80_clean"
+      },
+      {
+        "case": "gap257_offset-53_v83_combined",
+        "scene": "gap",
+        "course": "gap257_offset-53",
+        "speed_cm_s": 83,
+        "duration_s": 7,
+        "profile": "combined",
+        "seed": 107604,
+        "flags": [
+          "--seed",
+          "107604",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "holdout",
+        "width_mm": 257,
+        "offset_mm": -53,
+        "timing_case": "gap264_offset58_v80_combined"
+      },
+      {
+        "case": "gap257_offset-53_v83_noise",
+        "scene": "gap",
+        "course": "gap257_offset-53",
+        "speed_cm_s": 83,
+        "duration_s": 7,
+        "profile": "combined",
+        "seed": 107604,
+        "flags": [
+          "--seed",
+          "107604",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan",
+          "--noise",
+          "--dropout",
+          "--occluded"
+        ],
+        "split": "holdout",
+        "width_mm": 257,
+        "offset_mm": -53,
+        "stress": true,
+        "timing_case": "gap264_offset58_v80_noise"
+      },
+      {
+        "case": "gap278_offset94_v81_clean",
+        "scene": "gap",
+        "course": "gap278_offset94",
+        "speed_cm_s": 81,
+        "duration_s": 7,
+        "profile": "clean",
+        "seed": 107605,
+        "flags": [
+          "--seed",
+          "107605",
+          "--sensor-ms",
+          "0",
+          "--actuator-ms",
+          "0",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "0",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "holdout",
+        "width_mm": 278,
+        "offset_mm": 94,
+        "timing_case": "gap273_offset-19_v82_clean"
+      },
+      {
+        "case": "gap278_offset94_v81_combined",
+        "scene": "gap",
+        "course": "gap278_offset94",
+        "speed_cm_s": 81,
+        "duration_s": 7,
+        "profile": "combined",
+        "seed": 107605,
+        "flags": [
+          "--seed",
+          "107605",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "holdout",
+        "width_mm": 278,
+        "offset_mm": 94,
+        "timing_case": "gap273_offset-19_v82_combined"
+      },
+      {
+        "case": "gap278_offset94_v81_noise",
+        "scene": "gap",
+        "course": "gap278_offset94",
+        "speed_cm_s": 81,
+        "duration_s": 7,
+        "profile": "combined",
+        "seed": 107605,
+        "flags": [
+          "--seed",
+          "107605",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan",
+          "--noise",
+          "--dropout",
+          "--occluded"
+        ],
+        "split": "holdout",
+        "width_mm": 278,
+        "offset_mm": 94,
+        "stress": true,
+        "timing_case": "gap273_offset-19_v82_noise"
+      },
+      {
+        "case": "h6_x99_w32_v59_clean",
+        "scene": "stairs",
+        "course": "h6_x99_w32",
+        "speed_cm_s": 59,
+        "duration_s": 6.8,
+        "profile": "clean",
+        "seed": 107606,
+        "flags": [
+          "--seed",
+          "107606",
+          "--sensor-ms",
+          "0",
+          "--actuator-ms",
+          "0",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "0",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60"
+        ],
+        "split": "holdout",
+        "height_cm": 6,
+        "approach_cm": 99,
+        "tread_cm": 32,
+        "timing_case": "h6_x106_w32_v57_clean"
+      },
+      {
+        "case": "h6_x99_w32_v59_combined",
+        "scene": "stairs",
+        "course": "h6_x99_w32",
+        "speed_cm_s": 59,
+        "duration_s": 6.8,
+        "profile": "combined",
+        "seed": 107606,
+        "flags": [
+          "--seed",
+          "107606",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025"
+        ],
+        "split": "holdout",
+        "height_cm": 6,
+        "approach_cm": 99,
+        "tread_cm": 32,
+        "timing_case": "h6_x106_w32_v57_combined"
+      },
+      {
+        "case": "h6_x99_w32_v59_noise",
+        "scene": "stairs",
+        "course": "h6_x99_w32",
+        "speed_cm_s": 59,
+        "duration_s": 6.8,
+        "profile": "combined",
+        "seed": 107606,
+        "flags": [
+          "--seed",
+          "107606",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--masked-scan",
+          "--noise",
+          "--dropout",
+          "--occluded"
+        ],
+        "split": "holdout",
+        "height_cm": 6,
+        "approach_cm": 99,
+        "tread_cm": 32,
+        "stress": true,
+        "timing_case": "h6_x106_w32_v57_noise"
+      },
+      {
+        "case": "flat_rebound_v73_clean",
+        "scene": "flat",
+        "course": "flat_rebound",
+        "speed_cm_s": 73,
+        "duration_s": 6,
+        "profile": "clean",
+        "seed": 107607,
+        "flags": [
+          "--seed",
+          "107607",
+          "--sensor-ms",
+          "0",
+          "--actuator-ms",
+          "0",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "0",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "holdout",
+        "timing_case": "flat_relay_v71_clean"
+      },
+      {
+        "case": "flat_rebound_v73_combined",
+        "scene": "flat",
+        "course": "flat_rebound",
+        "speed_cm_s": 73,
+        "duration_s": 6,
+        "profile": "combined",
+        "seed": 107607,
+        "flags": [
+          "--seed",
+          "107607",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "holdout",
+        "timing_case": "flat_relay_v71_combined"
+      },
+      {
+        "case": "flat_rebound_v73_noise",
+        "scene": "flat",
+        "course": "flat_rebound",
+        "speed_cm_s": 73,
+        "duration_s": 6,
+        "profile": "combined",
+        "seed": 107607,
+        "flags": [
+          "--seed",
+          "107607",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "8",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "0",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan",
+          "--noise",
+          "--dropout",
+          "--occluded"
+        ],
+        "split": "holdout",
+        "stress": true,
+        "timing_case": "flat_relay_v71_noise"
+      }
+    ],
+    "arms": [
+      "relay",
+      "unload",
+      "balance",
+      "rebound",
+      "timed_relay",
+      "timed",
+      "stress_relay",
+      "stress"
+    ],
+    "seeds": [
+      "s1",
+      "s2"
+    ],
+    "screen": {
+      "primary_net_required": 1,
+      "min_other_pass_net": 0,
+      "min_clean_net": 0,
+      "max_fall_net": 0,
+      "max_stop": 0,
+      "max_cutoff_clip_net_ms": 0,
+      "non_gap_identical": true,
+      "max_bias_rad": 0.065001,
+      "contact_precision_min": 0.7,
+      "contact_recall_min": 0.65,
+      "promote": false
+    },
+    "sources": {
+      "tools/eval_rebound.py": "f42bdde13c784381e79c630137dac3e1ece8acd3e14a5893b53a2b9244feb949",
+      "tools/relay_rt/relay_scheduler.hpp": "cffca03716352ef01a0cc7efb93a984248b96f4d68b93d2b57b312a88a09a954",
+      "tools/rebound_rt/loop.hpp": "243653987bddd55feb1cda2841844a95c71a9acf64730e55225d6b2df1436b9b",
+      "tools/rebound_rt/contact.hpp": "95e7e42cdef500accaea8f6d59dad861f28d2b54106d0b08e529646880ed2ace",
+      "tools/rebound_rt/contact_weights.hpp": "bd80cdf174fd4563afc27e22d9012f8ace7ef5b83d34c6505ccfa5dc57bddca6",
+      "tools/rebound_rt/recovery.hpp": "1f93a11c153e4e38cf496b18715c97f758228f1b15c9c7b96fb69b1c5948cb82",
+      "cpp_deploy/CMakeLists.txt": "21539168732e9538e76eee7a667bc1bb2ba59ba3f396ab28ed0fb8f3e648d6ac",
+      "cpp_deploy/src/main_cpp_sim.cpp": "6635270e257b84613efe136594e8775a1d1255c206f3e88da29bf6b68ede2fac",
+      "cpp_deploy/src/mujoco_backend.cpp": "6891b13c3f23e30ffd76f683b7e6626e507e417bf30c9ac850a5614187f45c4a",
+      "cpp_deploy/src/g1_realtime_controller.cpp": "0695f2103adb0cf13e44b13fb48a681c175a566a0155266408baa8d0b8877a5b",
+      "cpp_deploy/include/command_transport.hpp": "10bcc87adb907f278504c93de26779101bf231345ba4eb6ce5e718eb13482e43",
+      "cpp_deploy/include/drive_stress.hpp": "144f18ec56ea95b52b462157fbff816171c111ba634e8f18687693b4874483f6",
+      "cpp_deploy/include/edge_history.hpp": "401eb325d825cd36a75a7ad4f583b19e3499f7b82dc38fe44494fe33e22690e9",
+      "cpp_deploy/include/g1_odometry.hpp": "c4dfd4b790c5bb432d9fceb7b040922ec73ec211b875b7d7f102cbfa3c43ddc6",
+      "cpp_deploy/include/g1_realtime_controller.hpp": "8f71f3146234f82834bbff1df3e41210de5d3948a896629b4eeceb5b536ee92c",
+      "cpp_deploy/include/gyro_calibration.hpp": "bd81e03b5768b8d6bc676482c6d2f8ed685942e6be7f1cd40e19cd6588920568",
+      "cpp_deploy/include/hardware_interface.hpp": "035de7d83677e496c0cf86ff5a6d9806ba7a6448963de70f4e86185371c3fd8e",
+      "cpp_deploy/include/heading_hold.hpp": "f5e0fb07385afa9b4a46a57330fbc46422bb85a0904e121954b77567317cda12",
+      "cpp_deploy/include/lock_free_double_buffer.hpp": "8fcd0c05cddbfade0df14facf37cdde5583e580927a56f745cfae026a256b356",
+      "cpp_deploy/include/mujoco_backend.hpp": "22ab6ddc2640ca8176ccb6c06eeabe8c22c6b56c2e80377c8435dd458a8f3511",
+      "cpp_deploy/include/sensor_frontend.hpp": "2f386cd57a3244ea321132d024235c0dab63c594692a620e3ab2ad02ae406169",
+      "cpp_deploy/include/servo_stress.hpp": "80599b5cef73e154cfc2397113c79fe8cc5a0e3c16eb25ad37865245830dde56",
+      "cpp_deploy/include/stride_feedback.hpp": "b106ccc4c2921c71b814a15eb3251bf33a252da7b6b7a7e06fef4bcf827b245d",
+      "cpp_deploy/include/unitree_hg_layout.hpp": "4caf011c5f68bbc7988c3486ba1c52e71eebb2d8558a8ebfc74bc092faa6f043",
+      "cpp_deploy/include/unitree_sdk2_adapter.hpp": "f84c4d344e6fad32d325b8242dc159c14d1464aff08c288add606fec14e1817f",
+      "cpp_deploy/include/ort_c_api_min.h": "e5ed8b64bc4d0541e972cfb90fc71495bc6739f35ff2c295f06578c1b7f2fcd8",
+      "tools/eval_ascent.py": "ae6ad27477d3f62a6e6c3286c197b71a9cf7d1764da018f6cf47acd7706c3240",
+      "tools/eval_stride.py": "5018f29edd0c21d29d5f48a7e01949b09de85ea70dbce06c99005f6a2afd0802",
+      "cpp_deploy/run_sil.py": "c920bf4865287ef05c54b4cc33ee3475af9ee351fe7674cd2cf56868668946bd",
+      "cpp_deploy/gap_diagnostics.py": "2a2c2a3dbe340ad639153d3174cb392cbce2bd22b9f8f7b0130d107db4598a64",
+      "tools/stairs.py": "7f92cba633c1eec7a33f350731519dc4735ae35e6f50a1ccf87e266db373648c"
+    },
+    "relay_summary": "938bcb872a66b736d13a3cdd5d5d5561e140c59effaa8c72d55c2b2a9fe7ff79",
+    "mujoco": "4.0.1",
+    "ort": "1.32.0",
+    "timing_sha256": "997fa7c898f714dca99835e672ed5f4b152a621a291b11c84ef598e90880e2fb",
+    "clock": {
+      "timed": "shared_cpu",
+      "stress": "host"
+    },
+    "native": {
+      "libg1_controller.so": "5d514f5dd267a46246e392d893f882434f8f84337c9f2c8953a4e78bdecce114",
+      "g1_rebound_sim": "a4723ebb3ba7256ed9173e70a854310a1d6b39673354bcc718bb3954c3ac52b4"
+    },
+    "timing": "Cyclic 40..103 or earlier termination, aligned to slot 40, same seed and profile. Use original sensor age plus service against 20 ms, no clipping of late durations. ONNX timings from Relay do not include the new observer or transport."
+  },
+  "evidence": {
+    "scores.csv": "f4f0f5b805adeb2fa906a8f7795b4ea1f2a64e9b8aa16ff2ba7a108d91ecfc43",
+    "contact.json": "2393aae8ef1817ede03964cc01fe6bf4ad14fb714a7eecfc65515e8fda5b5fb7",
+    "clock.json": "7d74beadd75860aed450c683f2ca128600e184a8282e597af76e85899a564684",
+    "detection.json": "a6a48bfcf8bab5d8701fe68ab1da8f0223cc1d09217a560863ed13c0b7ff29ee",
+    "comparison.gif": "681cf8ccc41c1782c940d44f7c6a7e918cebc82dfab4804292330b8b29ed9015",
+    "demo.json": "a088d8e89b579a22b73499d95c12e9308cb19f343ba6d19124e4a0bb003bdffd",
+    "fast.json": "847d43fdde898699bb94bb816f019a27d49201215427492a91530bb364cf41b0",
+    "fast_weights.npz": "60554812b807c1c13e89a8a6bd998f789c5c5276e5d15431a32d68b7806ecba9",
+    "receiver.json": "7e5ce695680041fe44bdb8fe25bf3f6af4249c16bebce934c01c2f435c942616"
+  },
+  "stats": {
+    "primary": {
+      "n": 20,
+      "arms": {
+        "relay": {
+          "passed": 10,
+          "clean_pass": 2,
+          "fall": 9,
+          "stop": 0,
+          "wall": 18,
+          "pit": 0,
+          "wall_ms": 3606,
+          "clip_ms": 1092,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 14,
+          "repeat_wall": 11,
+          "wall300_ms": 1412,
+          "window_full": 18,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 1050,
+          "common_clip_ms": 38,
+          "common_ms": 47086,
+          "peak_ratio": 2.813912586,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        },
+        "unload": {
+          "passed": 10,
+          "clean_pass": 2,
+          "fall": 9,
+          "stop": 0,
+          "wall": 18,
+          "pit": 0,
+          "wall_ms": 3522,
+          "clip_ms": 844,
+          "active_ms": 3260,
+          "unload_ms": 3260,
+          "balance_ms": 0,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 14,
+          "repeat_wall": 10,
+          "wall300_ms": 1390,
+          "window_full": 18,
+          "pre_wall_response": 6,
+          "after_contact_clip_ms": 806,
+          "common_clip_ms": 38,
+          "common_ms": 47086,
+          "peak_ratio": 3.18252256,
+          "max_bias_rad": 0.06499999762,
+          "active_episodes": 19
+        },
+        "balance": {
+          "passed": 11,
+          "clean_pass": 2,
+          "fall": 9,
+          "stop": 0,
+          "wall": 18,
+          "pit": 0,
+          "wall_ms": 3562,
+          "clip_ms": 1058,
+          "active_ms": 1180,
+          "unload_ms": 0,
+          "balance_ms": 1180,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 14,
+          "repeat_wall": 12,
+          "wall300_ms": 1414,
+          "window_full": 18,
+          "pre_wall_response": 4,
+          "after_contact_clip_ms": 984,
+          "common_clip_ms": 38,
+          "common_ms": 47086,
+          "peak_ratio": 2.367981722,
+          "max_bias_rad": 0.02199999988,
+          "active_episodes": 16
+        },
+        "rebound": {
+          "passed": 10,
+          "clean_pass": 1,
+          "fall": 9,
+          "stop": 0,
+          "wall": 19,
+          "pit": 0,
+          "wall_ms": 3458,
+          "clip_ms": 1006,
+          "active_ms": 3424,
+          "unload_ms": 2964,
+          "balance_ms": 1280,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 15,
+          "repeat_wall": 10,
+          "wall300_ms": 1406,
+          "window_full": 19,
+          "pre_wall_response": 6,
+          "after_contact_clip_ms": 968,
+          "common_clip_ms": 38,
+          "common_ms": 47086,
+          "peak_ratio": 2.120738653,
+          "max_bias_rad": 0.06499999762,
+          "active_episodes": 19
+        },
+        "timed_relay": {
+          "passed": 10,
+          "clean_pass": 0,
+          "fall": 8,
+          "stop": 0,
+          "wall": 20,
+          "pit": 0,
+          "wall_ms": 4418,
+          "clip_ms": 864,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 16,
+          "repeat_wall": 13,
+          "wall300_ms": 1618,
+          "window_full": 19,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 858,
+          "common_clip_ms": 6,
+          "common_ms": 45162,
+          "peak_ratio": 1.862541475,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        },
+        "timed": {
+          "passed": 8,
+          "clean_pass": 0,
+          "fall": 9,
+          "stop": 0,
+          "wall": 20,
+          "pit": 0,
+          "wall_ms": 4530,
+          "clip_ms": 1202,
+          "active_ms": 3562,
+          "unload_ms": 3170,
+          "balance_ms": 1348,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 16,
+          "repeat_wall": 13,
+          "wall300_ms": 1626,
+          "window_full": 19,
+          "pre_wall_response": 3,
+          "after_contact_clip_ms": 1196,
+          "common_clip_ms": 6,
+          "common_ms": 45162,
+          "peak_ratio": 4.211845473,
+          "max_bias_rad": 0.06499999762,
+          "active_episodes": 17
+        },
+        "stress_relay": {
+          "passed": 4,
+          "clean_pass": 1,
+          "fall": 5,
+          "stop": 10,
+          "wall": 9,
+          "pit": 0,
+          "wall_ms": 1834,
+          "clip_ms": 536,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 3092,
+          "timeout": 40,
+          "restored": 4,
+          "repeat_wall": 6,
+          "wall300_ms": 932,
+          "window_full": 9,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 536,
+          "common_clip_ms": 0,
+          "common_ms": 25762,
+          "peak_ratio": 1.713845745,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        },
+        "stress": {
+          "passed": 4,
+          "clean_pass": 1,
+          "fall": 5,
+          "stop": 10,
+          "wall": 9,
+          "pit": 0,
+          "wall_ms": 1592,
+          "clip_ms": 430,
+          "active_ms": 1478,
+          "unload_ms": 1332,
+          "balance_ms": 584,
+          "fallback_ms": 3092,
+          "timeout": 40,
+          "restored": 5,
+          "repeat_wall": 6,
+          "wall300_ms": 860,
+          "window_full": 9,
+          "pre_wall_response": 1,
+          "after_contact_clip_ms": 430,
+          "common_clip_ms": 0,
+          "common_ms": 25762,
+          "peak_ratio": 1.409859899,
+          "max_bias_rad": 0.06415896118,
+          "active_episodes": 7
+        }
+      },
+      "pairs": {
+        "unload_vs_relay": {
+          "passed": {
+            "gain": 1,
+            "loss": 1,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 1,
+          "shared_impact": 13,
+          "shared_restored": [
+            11,
+            11
+          ],
+          "shared_300ms_both": 13,
+          "shared_300ms_wall": [
+            916,
+            924
+          ],
+          "shared_300ms_clip": [
+            112,
+            116
+          ],
+          "shared_300ms_active": [
+            8,
+            0
+          ],
+          "shared_300ms_less_clip": 1,
+          "shared_300ms_more_clip": 0
+        },
+        "balance_vs_relay": {
+          "passed": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 4,
+          "shared_impact": 15,
+          "shared_restored": [
+            12,
+            12
+          ],
+          "shared_300ms_both": 15,
+          "shared_300ms_wall": [
+            1198,
+            1202
+          ],
+          "shared_300ms_clip": [
+            220,
+            208
+          ],
+          "shared_300ms_active": [
+            7,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 3
+        },
+        "rebound_vs_relay": {
+          "passed": {
+            "gain": 1,
+            "loss": 1,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 1,
+            "net": -1
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "restored": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "identical": 1,
+          "shared_impact": 13,
+          "shared_restored": [
+            11,
+            11
+          ],
+          "shared_300ms_both": 13,
+          "shared_300ms_wall": [
+            918,
+            924
+          ],
+          "shared_300ms_clip": [
+            124,
+            116
+          ],
+          "shared_300ms_active": [
+            8,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 1
+        },
+        "rebound_vs_unload": {
+          "passed": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 1,
+            "net": -1
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "restored": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "identical": 3,
+          "shared_impact": 15,
+          "shared_restored": [
+            12,
+            12
+          ],
+          "shared_300ms_both": 15,
+          "shared_300ms_wall": [
+            1190,
+            1188
+          ],
+          "shared_300ms_clip": [
+            218,
+            198
+          ],
+          "shared_300ms_active": [
+            10,
+            10
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 3
+        },
+        "rebound_vs_balance": {
+          "passed": {
+            "gain": 0,
+            "loss": 1,
+            "net": -1
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 1,
+            "net": -1
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "restored": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "identical": 1,
+          "shared_impact": 13,
+          "shared_restored": [
+            11,
+            11
+          ],
+          "shared_300ms_both": 13,
+          "shared_300ms_wall": [
+            918,
+            926
+          ],
+          "shared_300ms_clip": [
+            124,
+            124
+          ],
+          "shared_300ms_active": [
+            8,
+            5
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "timed_vs_timed_relay": {
+          "passed": {
+            "gain": 0,
+            "loss": 2,
+            "net": -2
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 3,
+          "shared_impact": 17,
+          "shared_restored": [
+            14,
+            14
+          ],
+          "shared_300ms_both": 16,
+          "shared_300ms_wall": [
+            1250,
+            1240
+          ],
+          "shared_300ms_clip": [
+            120,
+            120
+          ],
+          "shared_300ms_active": [
+            7,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "stress_vs_stress_relay": {
+          "passed": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "identical": 13,
+          "shared_impact": 7,
+          "shared_restored": [
+            4,
+            4
+          ],
+          "shared_300ms_both": 7,
+          "shared_300ms_wall": [
+            664,
+            670
+          ],
+          "shared_300ms_clip": [
+            72,
+            94
+          ],
+          "shared_300ms_active": [
+            2,
+            0
+          ],
+          "shared_300ms_less_clip": 2,
+          "shared_300ms_more_clip": 0
+        },
+        "timed_vs_rebound": {
+          "passed": {
+            "gain": 4,
+            "loss": 6,
+            "net": -2
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 1,
+            "net": -1
+          },
+          "fall": {
+            "gain": 6,
+            "loss": 6,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "restored": {
+            "gain": 4,
+            "loss": 3,
+            "net": 1
+          },
+          "identical": 0,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "timed_relay_vs_relay": {
+          "passed": {
+            "gain": 6,
+            "loss": 6,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 2,
+            "net": -2
+          },
+          "fall": {
+            "gain": 6,
+            "loss": 7,
+            "net": -1
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 2,
+            "loss": 0,
+            "net": 2
+          },
+          "restored": {
+            "gain": 5,
+            "loss": 3,
+            "net": 2
+          },
+          "identical": 0,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "stress_vs_timed": {
+          "passed": {
+            "gain": 1,
+            "loss": 5,
+            "net": -4
+          },
+          "clean_pass": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "fall": {
+            "gain": 1,
+            "loss": 5,
+            "net": -4
+          },
+          "stop": {
+            "gain": 10,
+            "loss": 0,
+            "net": 10
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 11,
+            "net": -11
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 11,
+            "net": -11
+          },
+          "identical": 0,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        }
+      }
+    },
+    "noise": {
+      "n": 10,
+      "arms": {
+        "relay": {
+          "passed": 5,
+          "clean_pass": 1,
+          "fall": 4,
+          "stop": 0,
+          "wall": 9,
+          "pit": 0,
+          "wall_ms": 1770,
+          "clip_ms": 624,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 7,
+          "repeat_wall": 3,
+          "wall300_ms": 474,
+          "window_full": 9,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 618,
+          "common_clip_ms": 6,
+          "common_ms": 24796,
+          "peak_ratio": 4.518532553,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        },
+        "unload": {
+          "passed": 6,
+          "clean_pass": 1,
+          "fall": 4,
+          "stop": 0,
+          "wall": 9,
+          "pit": 0,
+          "wall_ms": 1650,
+          "clip_ms": 612,
+          "active_ms": 1320,
+          "unload_ms": 1320,
+          "balance_ms": 0,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 9,
+          "repeat_wall": 3,
+          "wall300_ms": 462,
+          "window_full": 9,
+          "pre_wall_response": 3,
+          "after_contact_clip_ms": 606,
+          "common_clip_ms": 6,
+          "common_ms": 24796,
+          "peak_ratio": 6.12075645,
+          "max_bias_rad": 0.06499999762,
+          "active_episodes": 7
+        },
+        "balance": {
+          "passed": 6,
+          "clean_pass": 1,
+          "fall": 3,
+          "stop": 0,
+          "wall": 9,
+          "pit": 0,
+          "wall_ms": 2050,
+          "clip_ms": 398,
+          "active_ms": 1040,
+          "unload_ms": 0,
+          "balance_ms": 1040,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 8,
+          "repeat_wall": 2,
+          "wall300_ms": 478,
+          "window_full": 9,
+          "pre_wall_response": 3,
+          "after_contact_clip_ms": 392,
+          "common_clip_ms": 6,
+          "common_ms": 24796,
+          "peak_ratio": 2.836543923,
+          "max_bias_rad": 0.02199999988,
+          "active_episodes": 7
+        },
+        "rebound": {
+          "passed": 6,
+          "clean_pass": 1,
+          "fall": 4,
+          "stop": 0,
+          "wall": 9,
+          "pit": 0,
+          "wall_ms": 1790,
+          "clip_ms": 558,
+          "active_ms": 1760,
+          "unload_ms": 1540,
+          "balance_ms": 740,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 8,
+          "repeat_wall": 3,
+          "wall300_ms": 488,
+          "window_full": 9,
+          "pre_wall_response": 3,
+          "after_contact_clip_ms": 552,
+          "common_clip_ms": 6,
+          "common_ms": 24796,
+          "peak_ratio": 7.294357433,
+          "max_bias_rad": 0.06499999762,
+          "active_episodes": 7
+        },
+        "timed_relay": {
+          "passed": 3,
+          "clean_pass": 0,
+          "fall": 5,
+          "stop": 0,
+          "wall": 10,
+          "pit": 0,
+          "wall_ms": 1294,
+          "clip_ms": 830,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 5010,
+          "timeout": 5,
+          "restored": 6,
+          "repeat_wall": 6,
+          "wall300_ms": 608,
+          "window_full": 9,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 830,
+          "common_clip_ms": 0,
+          "common_ms": 17002,
+          "peak_ratio": 7.867648013,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        },
+        "timed": {
+          "passed": 3,
+          "clean_pass": 0,
+          "fall": 5,
+          "stop": 0,
+          "wall": 10,
+          "pit": 0,
+          "wall_ms": 1232,
+          "clip_ms": 426,
+          "active_ms": 1796,
+          "unload_ms": 1378,
+          "balance_ms": 870,
+          "fallback_ms": 5010,
+          "timeout": 5,
+          "restored": 6,
+          "repeat_wall": 6,
+          "wall300_ms": 624,
+          "window_full": 9,
+          "pre_wall_response": 1,
+          "after_contact_clip_ms": 426,
+          "common_clip_ms": 0,
+          "common_ms": 17002,
+          "peak_ratio": 1.604667027,
+          "max_bias_rad": 0.0636305511,
+          "active_episodes": 8
+        },
+        "stress_relay": {
+          "passed": 1,
+          "clean_pass": 0,
+          "fall": 1,
+          "stop": 8,
+          "wall": 2,
+          "pit": 0,
+          "wall_ms": 342,
+          "clip_ms": 230,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 8162,
+          "timeout": 43,
+          "restored": 1,
+          "repeat_wall": 2,
+          "wall300_ms": 202,
+          "window_full": 2,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 230,
+          "common_clip_ms": 0,
+          "common_ms": 5636,
+          "peak_ratio": 1.47263536,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        },
+        "stress": {
+          "passed": 1,
+          "clean_pass": 0,
+          "fall": 1,
+          "stop": 8,
+          "wall": 2,
+          "pit": 0,
+          "wall_ms": 346,
+          "clip_ms": 242,
+          "active_ms": 138,
+          "unload_ms": 116,
+          "balance_ms": 100,
+          "fallback_ms": 8164,
+          "timeout": 43,
+          "restored": 1,
+          "repeat_wall": 2,
+          "wall300_ms": 200,
+          "window_full": 2,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 242,
+          "common_clip_ms": 0,
+          "common_ms": 5636,
+          "peak_ratio": 1.428044774,
+          "max_bias_rad": 0.05941703916,
+          "active_episodes": 2
+        }
+      },
+      "pairs": {
+        "unload_vs_relay": {
+          "passed": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 1,
+            "loss": 1,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 2,
+            "loss": 0,
+            "net": 2
+          },
+          "identical": 3,
+          "shared_impact": 6,
+          "shared_restored": [
+            6,
+            5
+          ],
+          "shared_300ms_both": 6,
+          "shared_300ms_wall": [
+            246,
+            294
+          ],
+          "shared_300ms_clip": [
+            0,
+            4
+          ],
+          "shared_300ms_active": [
+            3,
+            0
+          ],
+          "shared_300ms_less_clip": 1,
+          "shared_300ms_more_clip": 0
+        },
+        "balance_vs_relay": {
+          "passed": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 1,
+            "net": -1
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "identical": 3,
+          "shared_impact": 6,
+          "shared_restored": [
+            5,
+            5
+          ],
+          "shared_300ms_both": 6,
+          "shared_300ms_wall": [
+            282,
+            294
+          ],
+          "shared_300ms_clip": [
+            4,
+            4
+          ],
+          "shared_300ms_active": [
+            2,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "rebound_vs_relay": {
+          "passed": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 1,
+            "loss": 1,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "identical": 3,
+          "shared_impact": 6,
+          "shared_restored": [
+            6,
+            5
+          ],
+          "shared_300ms_both": 6,
+          "shared_300ms_wall": [
+            248,
+            294
+          ],
+          "shared_300ms_clip": [
+            0,
+            4
+          ],
+          "shared_300ms_active": [
+            3,
+            0
+          ],
+          "shared_300ms_less_clip": 1,
+          "shared_300ms_more_clip": 0
+        },
+        "rebound_vs_unload": {
+          "passed": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 1,
+            "net": -1
+          },
+          "identical": 4,
+          "shared_impact": 6,
+          "shared_restored": [
+            6,
+            6
+          ],
+          "shared_300ms_both": 6,
+          "shared_300ms_wall": [
+            248,
+            246
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            3,
+            3
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "rebound_vs_balance": {
+          "passed": {
+            "gain": 1,
+            "loss": 1,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 2,
+            "loss": 1,
+            "net": 1
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 1,
+            "loss": 1,
+            "net": 0
+          },
+          "identical": 3,
+          "shared_impact": 6,
+          "shared_restored": [
+            6,
+            5
+          ],
+          "shared_300ms_both": 6,
+          "shared_300ms_wall": [
+            248,
+            282
+          ],
+          "shared_300ms_clip": [
+            0,
+            4
+          ],
+          "shared_300ms_active": [
+            3,
+            2
+          ],
+          "shared_300ms_less_clip": 1,
+          "shared_300ms_more_clip": 0
+        },
+        "timed_vs_timed_relay": {
+          "passed": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 2,
+          "shared_impact": 9,
+          "shared_restored": [
+            6,
+            6
+          ],
+          "shared_300ms_both": 8,
+          "shared_300ms_wall": [
+            414,
+            394
+          ],
+          "shared_300ms_clip": [
+            28,
+            26
+          ],
+          "shared_300ms_active": [
+            4,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 1
+        },
+        "stress_vs_stress_relay": {
+          "passed": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 8,
+          "shared_impact": 2,
+          "shared_restored": [
+            1,
+            1
+          ],
+          "shared_300ms_both": 2,
+          "shared_300ms_wall": [
+            200,
+            202
+          ],
+          "shared_300ms_clip": [
+            46,
+            46
+          ],
+          "shared_300ms_active": [
+            1,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "timed_vs_rebound": {
+          "passed": {
+            "gain": 2,
+            "loss": 5,
+            "net": -3
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 1,
+            "net": -1
+          },
+          "fall": {
+            "gain": 3,
+            "loss": 2,
+            "net": 1
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 2,
+            "net": -2
+          },
+          "identical": 0,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "timed_relay_vs_relay": {
+          "passed": {
+            "gain": 2,
+            "loss": 4,
+            "net": -2
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 1,
+            "net": -1
+          },
+          "fall": {
+            "gain": 3,
+            "loss": 2,
+            "net": 1
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "restored": {
+            "gain": 1,
+            "loss": 2,
+            "net": -1
+          },
+          "identical": 0,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "stress_vs_timed": {
+          "passed": {
+            "gain": 1,
+            "loss": 3,
+            "net": -2
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 4,
+            "net": -4
+          },
+          "stop": {
+            "gain": 8,
+            "loss": 0,
+            "net": 8
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 8,
+            "net": -8
+          },
+          "restored": {
+            "gain": 1,
+            "loss": 6,
+            "net": -5
+          },
+          "identical": 0,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        }
+      }
+    },
+    "regression": {
+      "n": 6,
+      "arms": {
+        "relay": {
+          "passed": 1,
+          "clean_pass": 0,
+          "fall": 5,
+          "stop": 0,
+          "wall": 6,
+          "pit": 0,
+          "wall_ms": 1626,
+          "clip_ms": 548,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 5,
+          "repeat_wall": 4,
+          "wall300_ms": 504,
+          "window_full": 6,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 548,
+          "common_clip_ms": 0,
+          "common_ms": 10534,
+          "peak_ratio": 5.568268624,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        },
+        "unload": {
+          "passed": 3,
+          "clean_pass": 0,
+          "fall": 3,
+          "stop": 0,
+          "wall": 6,
+          "pit": 0,
+          "wall_ms": 1136,
+          "clip_ms": 328,
+          "active_ms": 1120,
+          "unload_ms": 1120,
+          "balance_ms": 0,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 5,
+          "repeat_wall": 4,
+          "wall300_ms": 492,
+          "window_full": 6,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 328,
+          "common_clip_ms": 0,
+          "common_ms": 10534,
+          "peak_ratio": 2.112015833,
+          "max_bias_rad": 0.06457787007,
+          "active_episodes": 5
+        },
+        "balance": {
+          "passed": 2,
+          "clean_pass": 0,
+          "fall": 4,
+          "stop": 0,
+          "wall": 6,
+          "pit": 0,
+          "wall_ms": 1498,
+          "clip_ms": 590,
+          "active_ms": 580,
+          "unload_ms": 0,
+          "balance_ms": 580,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 5,
+          "repeat_wall": 4,
+          "wall300_ms": 504,
+          "window_full": 6,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 590,
+          "common_clip_ms": 0,
+          "common_ms": 10534,
+          "peak_ratio": 1.812855469,
+          "max_bias_rad": 0.02199999988,
+          "active_episodes": 5
+        },
+        "rebound": {
+          "passed": 3,
+          "clean_pass": 0,
+          "fall": 3,
+          "stop": 0,
+          "wall": 6,
+          "pit": 0,
+          "wall_ms": 1186,
+          "clip_ms": 294,
+          "active_ms": 1360,
+          "unload_ms": 1220,
+          "balance_ms": 320,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 5,
+          "repeat_wall": 4,
+          "wall300_ms": 496,
+          "window_full": 6,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 294,
+          "common_clip_ms": 0,
+          "common_ms": 10534,
+          "peak_ratio": 3.158151896,
+          "max_bias_rad": 0.06457787007,
+          "active_episodes": 5
+        },
+        "timed_relay": {
+          "passed": 2,
+          "clean_pass": 0,
+          "fall": 3,
+          "stop": 0,
+          "wall": 6,
+          "pit": 0,
+          "wall_ms": 1080,
+          "clip_ms": 288,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 5,
+          "repeat_wall": 3,
+          "wall300_ms": 488,
+          "window_full": 6,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 288,
+          "common_clip_ms": 0,
+          "common_ms": 10432,
+          "peak_ratio": 1.921792689,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        },
+        "timed": {
+          "passed": 3,
+          "clean_pass": 0,
+          "fall": 2,
+          "stop": 0,
+          "wall": 6,
+          "pit": 0,
+          "wall_ms": 1050,
+          "clip_ms": 86,
+          "active_ms": 980,
+          "unload_ms": 882,
+          "balance_ms": 390,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 4,
+          "repeat_wall": 4,
+          "wall300_ms": 498,
+          "window_full": 6,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 86,
+          "common_clip_ms": 0,
+          "common_ms": 10432,
+          "peak_ratio": 1.143251723,
+          "max_bias_rad": 0.06499999762,
+          "active_episodes": 5
+        },
+        "stress_relay": {
+          "passed": 0,
+          "clean_pass": 0,
+          "fall": 0,
+          "stop": 6,
+          "wall": 0,
+          "pit": 0,
+          "wall_ms": 0,
+          "clip_ms": 0,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 1712,
+          "timeout": 24,
+          "restored": 0,
+          "repeat_wall": 0,
+          "wall300_ms": 0,
+          "window_full": 0,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 0,
+          "common_clip_ms": 0,
+          "common_ms": 2572,
+          "peak_ratio": 0.5283890289,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        },
+        "stress": {
+          "passed": 0,
+          "clean_pass": 0,
+          "fall": 0,
+          "stop": 6,
+          "wall": 0,
+          "pit": 0,
+          "wall_ms": 0,
+          "clip_ms": 0,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 1712,
+          "timeout": 24,
+          "restored": 0,
+          "repeat_wall": 0,
+          "wall300_ms": 0,
+          "window_full": 0,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 0,
+          "common_clip_ms": 0,
+          "common_ms": 2572,
+          "peak_ratio": 0.5283890289,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        }
+      },
+      "pairs": {
+        "unload_vs_relay": {
+          "passed": {
+            "gain": 2,
+            "loss": 0,
+            "net": 2
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 2,
+            "net": -2
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 1,
+          "shared_impact": 6,
+          "shared_restored": [
+            5,
+            5
+          ],
+          "shared_300ms_both": 6,
+          "shared_300ms_wall": [
+            492,
+            504
+          ],
+          "shared_300ms_clip": [
+            48,
+            46
+          ],
+          "shared_300ms_active": [
+            5,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 1
+        },
+        "balance_vs_relay": {
+          "passed": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 1,
+            "net": -1
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 1,
+          "shared_impact": 6,
+          "shared_restored": [
+            5,
+            5
+          ],
+          "shared_300ms_both": 6,
+          "shared_300ms_wall": [
+            504,
+            504
+          ],
+          "shared_300ms_clip": [
+            38,
+            46
+          ],
+          "shared_300ms_active": [
+            4,
+            0
+          ],
+          "shared_300ms_less_clip": 2,
+          "shared_300ms_more_clip": 0
+        },
+        "rebound_vs_relay": {
+          "passed": {
+            "gain": 2,
+            "loss": 0,
+            "net": 2
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 2,
+            "net": -2
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 1,
+          "shared_impact": 6,
+          "shared_restored": [
+            5,
+            5
+          ],
+          "shared_300ms_both": 6,
+          "shared_300ms_wall": [
+            496,
+            504
+          ],
+          "shared_300ms_clip": [
+            40,
+            46
+          ],
+          "shared_300ms_active": [
+            5,
+            0
+          ],
+          "shared_300ms_less_clip": 2,
+          "shared_300ms_more_clip": 0
+        },
+        "rebound_vs_unload": {
+          "passed": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 1,
+          "shared_impact": 6,
+          "shared_restored": [
+            5,
+            5
+          ],
+          "shared_300ms_both": 6,
+          "shared_300ms_wall": [
+            496,
+            492
+          ],
+          "shared_300ms_clip": [
+            40,
+            48
+          ],
+          "shared_300ms_active": [
+            5,
+            5
+          ],
+          "shared_300ms_less_clip": 2,
+          "shared_300ms_more_clip": 0
+        },
+        "rebound_vs_balance": {
+          "passed": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 1,
+            "net": -1
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 1,
+          "shared_impact": 6,
+          "shared_restored": [
+            5,
+            5
+          ],
+          "shared_300ms_both": 6,
+          "shared_300ms_wall": [
+            496,
+            504
+          ],
+          "shared_300ms_clip": [
+            40,
+            38
+          ],
+          "shared_300ms_active": [
+            5,
+            4
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 1
+        },
+        "timed_vs_timed_relay": {
+          "passed": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 1,
+            "net": -1
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 1,
+            "net": -1
+          },
+          "identical": 1,
+          "shared_impact": 6,
+          "shared_restored": [
+            4,
+            5
+          ],
+          "shared_300ms_both": 6,
+          "shared_300ms_wall": [
+            498,
+            488
+          ],
+          "shared_300ms_clip": [
+            18,
+            22
+          ],
+          "shared_300ms_active": [
+            5,
+            0
+          ],
+          "shared_300ms_less_clip": 2,
+          "shared_300ms_more_clip": 0
+        },
+        "stress_vs_stress_relay": {
+          "passed": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 6,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "timed_vs_rebound": {
+          "passed": {
+            "gain": 1,
+            "loss": 1,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 1,
+            "loss": 2,
+            "net": -1
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 1,
+            "loss": 2,
+            "net": -1
+          },
+          "identical": 0,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "timed_relay_vs_relay": {
+          "passed": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 2,
+            "net": -2
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 1,
+            "loss": 1,
+            "net": 0
+          },
+          "identical": 0,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "stress_vs_timed": {
+          "passed": {
+            "gain": 0,
+            "loss": 3,
+            "net": -3
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 2,
+            "net": -2
+          },
+          "stop": {
+            "gain": 6,
+            "loss": 0,
+            "net": 6
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 6,
+            "net": -6
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 4,
+            "net": -4
+          },
+          "identical": 0,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        }
+      }
+    },
+    "nongap": {
+      "n": 12,
+      "arms": {
+        "relay": {
+          "passed": 10,
+          "clean_pass": 10,
+          "fall": 2,
+          "stop": 0,
+          "wall": 0,
+          "pit": 0,
+          "wall_ms": 0,
+          "clip_ms": 1782,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 0,
+          "repeat_wall": 0,
+          "wall300_ms": 0,
+          "window_full": 0,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 0,
+          "common_clip_ms": 1782,
+          "common_ms": 71232,
+          "peak_ratio": 1.723795125,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        },
+        "unload": {
+          "passed": 10,
+          "clean_pass": 10,
+          "fall": 2,
+          "stop": 0,
+          "wall": 0,
+          "pit": 0,
+          "wall_ms": 0,
+          "clip_ms": 1782,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 0,
+          "repeat_wall": 0,
+          "wall300_ms": 0,
+          "window_full": 0,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 0,
+          "common_clip_ms": 1782,
+          "common_ms": 71232,
+          "peak_ratio": 1.723795125,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        },
+        "balance": {
+          "passed": 10,
+          "clean_pass": 10,
+          "fall": 2,
+          "stop": 0,
+          "wall": 0,
+          "pit": 0,
+          "wall_ms": 0,
+          "clip_ms": 1782,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 0,
+          "repeat_wall": 0,
+          "wall300_ms": 0,
+          "window_full": 0,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 0,
+          "common_clip_ms": 1782,
+          "common_ms": 71232,
+          "peak_ratio": 1.723795125,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        },
+        "rebound": {
+          "passed": 10,
+          "clean_pass": 10,
+          "fall": 2,
+          "stop": 0,
+          "wall": 0,
+          "pit": 0,
+          "wall_ms": 0,
+          "clip_ms": 1782,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 0,
+          "repeat_wall": 0,
+          "wall300_ms": 0,
+          "window_full": 0,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 0,
+          "common_clip_ms": 1782,
+          "common_ms": 71232,
+          "peak_ratio": 1.723795125,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        },
+        "timed_relay": {
+          "passed": 12,
+          "clean_pass": 12,
+          "fall": 0,
+          "stop": 0,
+          "wall": 0,
+          "pit": 0,
+          "wall_ms": 0,
+          "clip_ms": 1256,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 0,
+          "repeat_wall": 0,
+          "wall300_ms": 0,
+          "window_full": 0,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 0,
+          "common_clip_ms": 1256,
+          "common_ms": 76800,
+          "peak_ratio": 2.498025428,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        },
+        "timed": {
+          "passed": 12,
+          "clean_pass": 12,
+          "fall": 0,
+          "stop": 0,
+          "wall": 0,
+          "pit": 0,
+          "wall_ms": 0,
+          "clip_ms": 1256,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 0,
+          "timeout": 0,
+          "restored": 0,
+          "repeat_wall": 0,
+          "wall300_ms": 0,
+          "window_full": 0,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 0,
+          "common_clip_ms": 1256,
+          "common_ms": 76800,
+          "peak_ratio": 2.498025428,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        },
+        "stress_relay": {
+          "passed": 7,
+          "clean_pass": 7,
+          "fall": 1,
+          "stop": 4,
+          "wall": 0,
+          "pit": 0,
+          "wall_ms": 0,
+          "clip_ms": 1736,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 498,
+          "timeout": 14,
+          "restored": 0,
+          "repeat_wall": 0,
+          "wall300_ms": 0,
+          "window_full": 0,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 0,
+          "common_clip_ms": 1736,
+          "common_ms": 48772,
+          "peak_ratio": 4.010785394,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        },
+        "stress": {
+          "passed": 7,
+          "clean_pass": 7,
+          "fall": 1,
+          "stop": 4,
+          "wall": 0,
+          "pit": 0,
+          "wall_ms": 0,
+          "clip_ms": 1736,
+          "active_ms": 0,
+          "unload_ms": 0,
+          "balance_ms": 0,
+          "fallback_ms": 498,
+          "timeout": 14,
+          "restored": 0,
+          "repeat_wall": 0,
+          "wall300_ms": 0,
+          "window_full": 0,
+          "pre_wall_response": 0,
+          "after_contact_clip_ms": 0,
+          "common_clip_ms": 1736,
+          "common_ms": 48772,
+          "peak_ratio": 4.010785394,
+          "max_bias_rad": 0.0,
+          "active_episodes": 0
+        }
+      },
+      "pairs": {
+        "unload_vs_relay": {
+          "passed": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 12,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "balance_vs_relay": {
+          "passed": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 12,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "rebound_vs_relay": {
+          "passed": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 12,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "rebound_vs_unload": {
+          "passed": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 12,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "rebound_vs_balance": {
+          "passed": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 12,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "timed_vs_timed_relay": {
+          "passed": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 12,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "stress_vs_stress_relay": {
+          "passed": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 12,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "timed_vs_rebound": {
+          "passed": {
+            "gain": 2,
+            "loss": 0,
+            "net": 2
+          },
+          "clean_pass": {
+            "gain": 2,
+            "loss": 0,
+            "net": 2
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 2,
+            "net": -2
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 0,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "timed_relay_vs_relay": {
+          "passed": {
+            "gain": 2,
+            "loss": 0,
+            "net": 2
+          },
+          "clean_pass": {
+            "gain": 2,
+            "loss": 0,
+            "net": 2
+          },
+          "fall": {
+            "gain": 0,
+            "loss": 2,
+            "net": -2
+          },
+          "stop": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 0,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        },
+        "stress_vs_timed": {
+          "passed": {
+            "gain": 0,
+            "loss": 5,
+            "net": -5
+          },
+          "clean_pass": {
+            "gain": 0,
+            "loss": 5,
+            "net": -5
+          },
+          "fall": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1
+          },
+          "stop": {
+            "gain": 4,
+            "loss": 0,
+            "net": 4
+          },
+          "wall": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "restored": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0
+          },
+          "identical": 0,
+          "shared_impact": 0,
+          "shared_restored": [
+            0,
+            0
+          ],
+          "shared_300ms_both": 0,
+          "shared_300ms_wall": [
+            0,
+            0
+          ],
+          "shared_300ms_clip": [
+            0,
+            0
+          ],
+          "shared_300ms_active": [
+            0,
+            0
+          ],
+          "shared_300ms_less_clip": 0,
+          "shared_300ms_more_clip": 0
+        }
+      }
+    }
+  },
+  "outcome": "Restored: 25 consecutive valid 2 ms samples with either foot supporting, no wall/pit and pelvis tilt below 18 degrees within 150 samples starting at first wall. Shared impact requires identical pose bytes through the first wall. Wall totals on shared 300 ms intervals include only pairs surviving at least 150 samples at impact.",
+  "checks": {
+    "rebound_observer": false,
+    "rebound_primary_stops": true,
+    "rebound_primary_passes": false,
+    "rebound_primary_clean": false,
+    "rebound_primary_falls": true,
+    "rebound_primary_clip": true,
+    "rebound_noise_stops": true,
+    "rebound_noise_passes": true,
+    "rebound_noise_clean": true,
+    "rebound_noise_falls": true,
+    "rebound_noise_clip": true,
+    "rebound_regression_stops": true,
+    "rebound_regression_passes": true,
+    "rebound_regression_clean": true,
+    "rebound_regression_falls": true,
+    "rebound_regression_clip": true,
+    "rebound_nongap_stops": true,
+    "rebound_nongap_identical": true,
+    "timed_observer": false,
+    "timed_primary_stops": true,
+    "timed_primary_passes": false,
+    "timed_primary_clean": true,
+    "timed_primary_falls": false,
+    "timed_primary_clip": true,
+    "timed_noise_stops": true,
+    "timed_noise_passes": true,
+    "timed_noise_clean": true,
+    "timed_noise_falls": true,
+    "timed_noise_clip": true,
+    "timed_regression_stops": true,
+    "timed_regression_passes": true,
+    "timed_regression_clean": true,
+    "timed_regression_falls": true,
+    "timed_regression_clip": true,
+    "timed_nongap_stops": true,
+    "timed_nongap_identical": true,
+    "stress_observer": false,
+    "stress_primary_stops": false,
+    "stress_primary_passes": false,
+    "stress_primary_clean": true,
+    "stress_primary_falls": true,
+    "stress_primary_clip": true,
+    "stress_noise_stops": false,
+    "stress_noise_passes": true,
+    "stress_noise_clean": true,
+    "stress_noise_falls": true,
+    "stress_noise_clip": true,
+    "stress_regression_stops": false,
+    "stress_regression_passes": true,
+    "stress_regression_clean": true,
+    "stress_regression_falls": true,
+    "stress_regression_clip": true,
+    "stress_nongap_stops": false,
+    "stress_nongap_identical": true
+  },
+  "meets_screen": false,
+  "promote": false
+}

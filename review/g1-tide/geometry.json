@@ -1,0 +1,193 @@
+{
+  "seed": 332613,
+  "source_sha256": "e4ead3adf747d2df5aabc86b2974c8e9fa1a83f8e4d993e6af40de3a167cde2c",
+  "sweep_sha256": "71705f1aeb75c118f8e5458bc5e31e460b3a8f83e49443d4d9bbd017db89558b",
+  "arc_sha256": "eeb0e91a27655eedbcc98f7693db090ca49df2437b1aad265e16e0f52bceb005",
+  "control_sha256": "de7bc1c9f75fb59b39baab066cbf383571dde1fce3554b78b4f56764f3b55727",
+  "geometry": {
+    "tested": 649,
+    "intersections": 499,
+    "negative": 368,
+    "dense_valid": 499,
+    "worst_optimism_m": 4.2097844185807074e-08,
+    "max_regular_hull_error_m": 5.551115123125783e-17,
+    "regular_optimism_m": 0.0,
+    "families": {
+      "general": {
+        "intersections": 243,
+        "dense_minus_native_mm": [
+          0.0,
+          0.024020380623934745,
+          54.205654483765166,
+          94.86565741506378
+        ]
+      },
+      "seven": {
+        "intersections": 248,
+        "dense_minus_native_mm": [
+          0.0,
+          0.0,
+          0.04376488521421958,
+          2.9436660647634283
+        ]
+      }
+    },
+    "dense_minus_native_mm": [
+      -4.2097844185807074e-05,
+      0.000645717179489913,
+      27.232021365361668,
+      94.86565741506378
+    ],
+    "boundary": {
+      "negative": {
+        "intersects": true,
+        "native_mm": -27.999999999999996,
+        "hull_mm": -27.999999999999996,
+        "dense_mm": -28.000000000000004
+      },
+      "positive": {
+        "intersects": true,
+        "native_mm": 14.0,
+        "hull_mm": 14.0,
+        "dense_mm": 13.999999999999996
+      },
+      "tangent": {
+        "intersects": true,
+        "native_mm": -10.000000329272254,
+        "hull_mm": -10.000000329272254,
+        "dense_mm": -10.000000329272254
+      },
+      "absent": {
+        "intersects": false,
+        "native_mm": null,
+        "hull_mm": null,
+        "dense_mm": null
+      },
+      "point": {
+        "intersects": true,
+        "native_mm": -10.0,
+        "hull_mm": -10.0,
+        "dense_mm": -10.0
+      },
+      "outside_sentinel": {
+        "intersects": false,
+        "native_mm": null,
+        "hull_mm": 1010.0,
+        "dense_mm": 1010.0
+      },
+      "nearly_vertical": {
+        "intersects": true,
+        "native_mm": -3.2927225399135964e-07,
+        "hull_mm": -4.2427116439798435e-05,
+        "dense_mm": -4.2427116439798435e-05
+      },
+      "vertical": {
+        "intersects": true,
+        "native_mm": -40.0,
+        "hull_mm": -40.0,
+        "dense_mm": -40.0
+      },
+      "diagonal": {
+        "intersects": true,
+        "native_mm": -10.0,
+        "hull_mm": -10.0,
+        "dense_mm": -0.30745836551854255
+      },
+      "interior": {
+        "intersects": true,
+        "native_mm": -38.717948717948715,
+        "hull_mm": -38.71794871794873,
+        "dense_mm": -38.71405173255892
+      }
+    }
+  },
+  "curve": {
+    "samples": 19680,
+    "fit_cases": 2048,
+    "max_basis_error": [
+      2.220446049250313e-15,
+      7.283063041541027e-14,
+      5.002220859751105e-12
+    ],
+    "max_early_late_rad": 0.018000000000000002,
+    "analytic_peak": [
+      0.055,
+      2.0624999999999996,
+      127.01705922171764
+    ],
+    "phase_axis_bounds": [
+      [
+        [
+          0.035,
+          1.3125,
+          80.8290376865476
+        ],
+        [
+          0.055,
+          2.0624999999999996,
+          127.01705922171764
+        ],
+        [
+          0.043,
+          1.6124999999999996,
+          99.3042463006156
+        ]
+      ],
+      [
+        [
+          0.035,
+          0.7031249999999999,
+          45.105489780439505
+        ],
+        [
+          0.055,
+          0.7031249999999999,
+          45.105489780439505
+        ],
+        [
+          0.043,
+          0.7031249999999999,
+          45.105489780439505
+        ]
+      ],
+      [
+        [
+          0.035,
+          0.529233870967742,
+          13.142078187849183
+        ],
+        [
+          0.055,
+          0.8316532258064516,
+          20.65183715233443
+        ],
+        [
+          0.043,
+          0.6502016129032258,
+          16.14598177364328
+        ]
+      ]
+    ],
+    "observed_by_axis": [
+      [
+        0.03500000000000005,
+        1.3125000000000002,
+        80.82903768654761
+      ],
+      [
+        0.05500000000000008,
+        2.0625,
+        127.01705922171766
+      ],
+      [
+        0.04300000000000005,
+        1.6124999999999998,
+        99.30424630061562
+      ]
+    ]
+  },
+  "scope": "Synthetic numerical tests of frozen Tide C++ sweep and polynomial. No trial tuning, pose labels or hardware. 256 arbitrary projected chords, 384 seven-capsule chord sets and 10 fixtures.",
+  "method": "The four nonnegative bilinear weights sum to one, so the chord surface lies within its convex hull. The lowest intersection with a rounded strip minimizes an increasing affine term in z at each x and therefore occurs on its boundary. C++ tests all six pairs. The independent comparator builds the polygon by monotonic chains and minimizes on clipped edges by ternary search. An 81 by 97 grid also checks the chord itself. Dense minus native lists minimum, median, p95 and maximum in mm.",
+  "limitations": "The hull is a lower bound only for linearly interpolated endpoints in the given frame. The true motion, lip error, unmodeled rotation, linearized IK and final scaling are outside this guarantee. A near-vertical tangent can be slightly optimistic with the 1e-13 m branch; the 1 m sentinel skips high positive clearances. Do not infer collision avoidance from this test.",
+  "path": "C2 normalized quintic, 50..88 ms rise, 48 ms cross-fade, 124 ms descent. Bounds are ordered [phase][hip,knee,ankle][rad,rad/s,rad/s\u00b2]. They apply to the planned increment before trimming, safety interruption, torque control or physical dynamics. No minimum performance guarantee."
+}

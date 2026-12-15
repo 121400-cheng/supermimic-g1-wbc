@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(g1_foresight LANGUAGES CXX)
+if(FORESIGHT_CAPTURE)
+  include(capture.cmake)
+else()
+  include(runtime.cmake)
+endif()

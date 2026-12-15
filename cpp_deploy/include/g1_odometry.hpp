@@ -56,6 +56,22 @@ class G1Odometry {
     return {v.dot(forward), v.dot(side), height, w, std::abs(left.ankle - right.ankle), true};
   }
 
+  // Rolling contact positions relative to the pelvis in the local horizontal frame.
+  // Call only for states that passed estimate(). No simulator pose is required.
+  std::array<Vec, 2> contact_positions(const G1LowState& s) const noexcept {
+    const auto& g = s.projected_gravity;
+    const Vec up{-g[0], -g[1], -g[2]};
+    const double h = std::hypot(g[1], g[2]);
+    if (!(h > .5 && up.z > .5 && std::abs(up.norm()-1) < .05)) return {};
+    const Vec side{0, up.z/h, -up.y/h}, forward = side.cross(up);
+    std::array<Vec, 2> result{};
+    for (int i = 0; i < 2; ++i) {
+      const auto p = foot(s, up, 6*i).position;
+      result[i] = {p.dot(forward), p.dot(side), p.dot(up) - .010};
+    }
+    return result;
+  }
+
  private:
   struct Frame {
     Vec x{1,0,0}, y{0,1,0}, z{0,0,1}, pos{}, vel{}, omega{};
@@ -74,7 +90,7 @@ class G1Odometry {
   };
   struct Foot {
     double depth, ankle;
-    Vec velocity;
+    Vec velocity, position;
   };
 
   Foot foot(const G1LowState& s, Vec up, int start) const noexcept {
@@ -99,7 +115,7 @@ class G1Odometry {
     const double ankle = -f.pos.dot(up);
     f.shift(0.039 - 0.093 * std::clamp(f.x.dot(up) / 0.025, -1., 1.), 0, -0.025);
     // Stationary contact assumption. No base velocity, foot forces or contact labels are inputs.
-    return {0.010 - f.pos.dot(up), ankle, (f.vel + f.omega.cross(up * -0.010)) * -1};
+    return {0.010 - f.pos.dot(up), ankle, (f.vel + f.omega.cross(up * -0.010)) * -1, f.pos};
   }
   std::array<int, 12> indices_{};
 };

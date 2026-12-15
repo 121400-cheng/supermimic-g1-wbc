@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "main_summary_sha256": "a4ffeb0a40126b340261d944d3b42a917b324ece0d476c5d8addc287a4574796",
+  "main_matrix_sha256": "495605a2d1ccb35d809270615b6af7322502b688ab37ad9e023139077eca09f9",
+  "probe_sha256": "3f9e79d5b6d57a2f1bfbcbdc643c5b6a17da628f5b49985e8371da5d186c3a0c",
+  "references": 20,
+  "probes": 40,
+  "native_runs_per_probe": 2,
+  "matching": [
+    "stdout",
+    "csv",
+    "servo",
+    "trace"
+  ],
+  "scope": "Post-hoc closed-loop SIL sensitivity on five reused gap courses and two seeds. Counts include failures. Direct paired comparisons reuse the same course and seed.",
+  "clock_scope": "500 Hz native telemetry checked at every tick. Histograms include all 50 Hz decisions. Repeated stamps include the masked FIFO startup zeros. Held counts exclude startup and the first actual delivery.",
+  "schedules": {
+    "combined": {
+      "period_ms": 20,
+      "lag_ms": 0,
+      "step": {
+        "n": 10,
+        "passed": 2,
+        "clean_pass": 0,
+        "fall": 6,
+        "stop": 0,
+        "wall": 10,
+        "pit": 0,
+        "by_seed": {
+          "s1": {
+            "n": 5,
+            "passed": 1,
+            "clean_pass": 0,
+            "fall": 3,
+            "stop": 0,
+            "wall": 5,
+            "pit": 0
+          },
+          "s2": {
+            "n": 5,
+            "passed": 1,
+            "clean_pass": 0,
+            "fall": 3,
+            "stop": 0,
+            "wall": 5,
+            "pit": 0
+          }
+        }
+      },
+      "fusion": {
+        "n": 10,
+        "passed": 2,
+        "clean_pass": 0,
+        "fall": 8,
+        "stop": 0,
+        "wall": 10,
+        "pit": 0,
+        "by_seed": {
+          "s1": {
+            "n": 5,
+            "passed": 2,
+            "clean_pass": 0,
+            "fall": 3,
+            "stop": 0,
+            "wall": 5,
+            "pit": 0
+          },
+          "s2": {
+            "n": 5,
+            "passed": 0,
+            "clean_pass": 0,
+            "fall": 5,
+            "stop": 0,
+            "wall": 5,
+            "pit": 0
+          }
+        }
+      },
+      "fusion_vs_step": {
+        "passed": {
+          "gained": [
+            "s1/gap241_offset54"
+          ],
+          "lost": [
+            "s2/gap218_offset-73"
+          ]
+        },
+        "clean_pass": {
+          "gained": [],
+          "lost": []
+        }
+      },
+      "clock": {
+        "decisions": 4558,
+        "startup": 0,
+        "repeated_stamps": 0,
+        "held_after_startup": 0,
+        "age_us": {
+          "0": 4558
+        }
+      }
+    },
+    "repeat40": {
+      "period_ms": 40,
+      "lag_ms": 0,
+      "step": {
+        "n": 10,
+        "passed": 4,
+        "clean_pass": 1,
+        "fall": 5,
+        "stop": 0,
+        "wall": 9,
+        "pit": 0,
+        "by_seed": {
+          "s1": {
+            "n": 5,
+            "passed": 2,
+            "clean_pass": 0,
+            "fall": 2,
+            "stop": 0,
+            "wall": 5,
+            "pit": 0
+          },
+          "s2": {
+            "n": 5,
+            "passed": 2,
+            "clean_pass": 1,
+            "fall": 3,
+            "stop": 0,
+            "wall": 4,
+            "pit": 0
+          }
+        }
+      },
+      "fusion": {
+        "n": 10,
+        "passed": 2,
+        "clean_pass": 0,
+        "fall": 7,
+        "stop": 0,
+        "wall": 10,
+        "pit": 0,
+        "by_seed": {
+          "s1": {
+            "n": 5,
+            "passed": 0,
+            "clean_pass": 0,
+            "fall": 5,
+            "stop": 0,
+            "wall": 5,
+            "pit": 0
+          },
+          "s2": {
+            "n": 5,
+            "passed": 2,
+            "clean_pass": 0,
+            "fall": 2,
+            "stop": 0,
+            "wall": 5,
+            "pit": 0
+          }
+        }
+      },
+      "fusion_vs_step": {
+        "passed": {
+          "gained": [],
+          "lost": [
+            "s1/gap218_offset-73",
+            "s1/gap241_offset54"
+          ]
+        },
+        "clean_pass": {
+          "gained": [],
+          "lost": [
+            "s2/gap241_offset54"
+          ]
+        }
+      },
+      "vs_combined": {
+        "step": {
+          "passed": {
+            "gained": [
+              "s1/gap218_offset-73",
+              "s1/gap241_offset54",
+              "s2/gap241_offset54"
+            ],
+            "lost": [
+              "s1/gap266_offset-137"
+            ]
+          },
+          "clean_pass": {
+            "gained": [
+              "s2/gap241_offset54"
+            ],
+            "lost": []
+          }
+        },
+        "fusion": {
+          "passed": {
+            "gained": [
+              "s2/gap218_offset-73",
+              "s2/gap241_offset54"
+            ],
+            "lost": [
+              "s1/gap241_offset54",
+              "s1/gap266_offset-137"
+            ]
+          },
+          "clean_pass": {
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "clock": {
+        "decisions": 4661,
+        "startup": 0,
+        "repeated_stamps": 2328,
+        "held_after_startup": 2328,
+        "age_us": {
+          "0": 2333,
+          "20000": 2328
+        }
+      }
+    },
+    "delay40": {
+      "period_ms": 20,
+      "lag_ms": 40,
+      "step": {
+        "n": 10,
+        "passed": 4,
+        "clean_pass": 0,
+        "fall": 6,
+        "stop": 0,
+        "wall": 10,
+        "pit": 0,
+        "by_seed": {
+          "s1": {
+            "n": 5,
+            "passed": 1,
+            "clean_pass": 0,
+            "fall": 4,
+            "stop": 0,
+            "wall": 5,
+            "pit": 0
+          },
+          "s2": {
+            "n": 5,
+            "passed": 3,
+            "clean_pass": 0,
+            "fall": 2,
+            "stop": 0,
+            "wall": 5,
+            "pit": 0
+          }
+        }
+      },
+      "fusion": {
+        "n": 10,
+        "passed": 3,
+        "clean_pass": 0,
+        "fall": 7,
+        "stop": 0,
+        "wall": 10,
+        "pit": 0,
+        "by_seed": {
+          "s1": {
+            "n": 5,
+            "passed": 1,
+            "clean_pass": 0,
+            "fall": 4,
+            "stop": 0,
+            "wall": 5,
+            "pit": 0
+          },
+          "s2": {
+            "n": 5,
+            "passed": 2,
+            "clean_pass": 0,
+            "fall": 3,
+            "stop": 0,
+            "wall": 5,
+            "pit": 0
+          }
+        }
+      },
+      "fusion_vs_step": {
+        "passed": {
+          "gained": [],
+          "lost": [
+            "s2/gap241_offset54"
+          ]
+        },
+        "clean_pass": {
+          "gained": [],
+          "lost": []
+        }
+      },
+      "vs_combined": {
+        "step": {
+          "passed": {
+            "gained": [
+              "s1/gap218_offset-73",
+              "s2/gap196_offset126",
+              "s2/gap241_offset54"
+            ],
+            "lost": [
+              "s1/gap266_offset-137"
+            ]
+          },
+          "clean_pass": {
+            "gained": [],
+            "lost": []
+          }
+        },
+        "fusion": {
+          "passed": {
+            "gained": [
+              "s1/gap218_offset-73",
+              "s2/gap196_offset126",
+              "s2/gap218_offset-73"
+            ],
+            "lost": [
+              "s1/gap241_offset54",
+              "s1/gap266_offset-137"
+            ]
+          },
+          "clean_pass": {
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "clock": {
+        "decisions": 4779,
+        "startup": 40,
+        "repeated_stamps": 40,
+        "held_after_startup": 0,
+        "age_us": {
+          "0": 20,
+          "20000": 20,
+          "40000": 4739
+        }
+      }
+    }
+  },
+  "summary_sha256": "b0e227277db9ccce6df9d6f90ceae7c1d7ac7579c4c8e61122b7d83b20167e65"
+}

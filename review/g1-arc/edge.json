@@ -1,0 +1,5269 @@
+{
+  "summary_sha256": "b6216b24228c5b49ca81c0334b662b4e9378e145102e454bfb05060815f156db",
+  "matrix_sha256": "643a4bdc50da9aaa0efb93c6c6990e447d9afc01d814d13a49ed9055173e31ce",
+  "toe_sha256": "70b13773ef4c94ebf1c63afb75a15680b9c3a6eb36a3fcf784802adbc2513839",
+  "source_sha256": "12f2458706a5dfb36ab7a8f6db1f121527b2221f03420c1e26f2fe1b2c015ca9",
+  "mujoco": "4.0.1",
+  "scope": "Post hoc on 39 first adaptive Relay hits. Replay sampled qpos with mj_fwdPosition. Raw wall flags require positive solver force. Saved poses do not include velocities, applied inputs or the solver state. Filter geometric candidates with loaded constraint indices and identical deck normal sign tests. Keep all candidates. The deepest signed distance is a representative geometry, not proof of peak force or which candidate carried force. Report mixed zones explicitly.",
+  "stations": "Contact midpoint projected on local forward axis over the full seven-capsule foot envelope including radii. Split into equal heel, middle and toe thirds. Also project onto the contacted capsule centerline clipped to [0,1] from rear to forward. Positive below_top_mm means below the deck top. Entry is a negative-x normal facing an approaching foot, exit a positive-x normal.",
+  "clearance": "At onset minus 2 ms, intersect all seven capsule volumes with the vertical plane through the contacted deck face. Minimum section z minus deck top is edge_mm. Negative means a static vertical deficit, not motor command or measured penetration. Null means the foot did not span the edge x. Compare both poses at the same pre-Relay time and face, and separately at each arm's own onset. Arc uses the first same-foot event on or after the alert. A delay is not a disappearance. No interpolation between physics ticks, force attribution or ground truth used for policy.",
+  "stats": {
+    "n": 39,
+    "relay": {
+      "n": 39,
+      "missing": 0,
+      "multiple_candidates": 21,
+      "mixed_regions": 1,
+      "deepest_regions": {
+        "heel": 15,
+        "middle": 16,
+        "toe": 8
+      },
+      "unambiguous_regions": {
+        "heel": 14,
+        "middle": 16,
+        "toe": 8
+      },
+      "entry": 35,
+      "median_below_top_mm": 0.4368889357487249,
+      "median_capsule_station": 0.33375974213579107,
+      "median_foot_station": 0.3678144211037636
+    },
+    "arc": {
+      "n": 38,
+      "missing": 1,
+      "multiple_candidates": 27,
+      "mixed_regions": 3,
+      "deepest_regions": {
+        "heel": 13,
+        "middle": 15,
+        "toe": 10
+      },
+      "unambiguous_regions": {
+        "heel": 13,
+        "middle": 12,
+        "toe": 10
+      },
+      "entry": 36,
+      "median_below_top_mm": 0.5798909506230798,
+      "median_capsule_station": 0.34242275931761756,
+      "median_foot_station": 0.3794413195208646
+    },
+    "arc_nearby": {
+      "n": 36,
+      "missing": 0,
+      "multiple_candidates": 25,
+      "mixed_regions": 3,
+      "deepest_regions": {
+        "heel": 13,
+        "middle": 15,
+        "toe": 8
+      },
+      "unambiguous_regions": {
+        "heel": 13,
+        "middle": 12,
+        "toe": 8
+      },
+      "entry": 34,
+      "median_below_top_mm": 0.5440356003182656,
+      "median_capsule_station": 0.32494687198737515,
+      "median_foot_station": 0.3746825281846706
+    },
+    "same_edge": 36,
+    "relay_before": {
+      "n": 39,
+      "intersect": 35,
+      "not_reached_x": 4,
+      "below": 35,
+      "toe_above_but_edge_below": 26,
+      "median_shortfall_mm": 9.567205971663286,
+      "median_edge_mm": -9.567205971663286,
+      "median_toe_mm": 11.093418574738173
+    },
+    "arc_before_relay": {
+      "n": 39,
+      "intersect": 35,
+      "not_reached_x": 4,
+      "below": 34,
+      "toe_above_but_edge_below": 28,
+      "median_shortfall_mm": 9.100495521402083,
+      "median_edge_mm": -9.100495521402083,
+      "median_toe_mm": 12.511584251095597
+    },
+    "arc_before_own": {
+      "n": 38,
+      "intersect": 32,
+      "not_reached_x": 6,
+      "below": 31,
+      "toe_above_but_edge_below": 25,
+      "median_shortfall_mm": 9.71951329912772,
+      "median_edge_mm": -9.71951329912772,
+      "median_toe_mm": 11.259827005735145
+    },
+    "raised": 23,
+    "raised_nearby": 20,
+    "raised_nearby_edge": {
+      "n": 20,
+      "intersect": 19,
+      "not_reached_x": 1,
+      "below": 18,
+      "toe_above_but_edge_below": 14,
+      "median_shortfall_mm": 8.066712186134945,
+      "median_edge_mm": -8.066712186134945,
+      "median_toe_mm": 12.329333510762595
+    },
+    "raised_delayed": 2,
+    "raised_nearby_regions": {
+      "n": 20,
+      "missing": 0,
+      "multiple_candidates": 11,
+      "mixed_regions": 3,
+      "deepest_regions": {
+        "heel": 13,
+        "middle": 4,
+        "toe": 3
+      },
+      "unambiguous_regions": {
+        "heel": 13,
+        "middle": 1,
+        "toe": 3
+      },
+      "entry": 18,
+      "median_below_top_mm": 0.4065561971795528,
+      "median_capsule_station": 0.2591650684760668,
+      "median_foot_station": 0.3071872157063261
+    },
+    "paired_edge_count": 35,
+    "median_delta_edge_mm": 0.2792503963191937,
+    "median_delta_toe_mm": 1.3602789071373171
+  },
+  "rows": [
+    {
+      "case": "gap209_offset94_v82_combined",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1642,
+      "relay": {
+        "onset_ms": 1746,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1408.0168991212197,
+              158.6604706733206,
+              -0.11130765909739271
+            ],
+            "below_top_mm": 0.11130765909739271,
+            "signed_distance_mm": -10.033798242438655,
+            "foot_station": 0.3678144211037636,
+            "capsule_station": 0.33395072303817547,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 15.668299213290888,
+          "sole_mm": -24.35528350774619,
+          "edge_mm": -8.492575394802676,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 8.492575394802676
+        }
+      },
+      "arc": {
+        "onset_ms": 1748,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1408.261518234651,
+              160.95633108404232,
+              -1.6845013214892846
+            ],
+            "below_top_mm": 1.6845013214892846,
+            "signed_distance_mm": -10.523036469301298,
+            "foot_station": 0.3475177169085327,
+            "capsule_station": 0.3089140699590277,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1408.1532819687945,
+              152.86209179745103,
+              -0.9873257187564266
+            ],
+            "below_top_mm": 0.9873257187564266,
+            "signed_distance_mm": -10.306563937588434,
+            "foot_station": 0.3410618314584049,
+            "capsule_station": 0.32010295209028244,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 20,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1408.017986636474,
+              142.74429268921187,
+              -0.11585621534032642
+            ],
+            "below_top_mm": 0.11585621534032642,
+            "signed_distance_mm": -10.035973272947244,
+            "foot_station": 0.33299197464574487,
+            "capsule_station": 0.31503412245711526,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel",
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 16.043684208690014,
+          "sole_mm": -25.348733588720663,
+          "edge_mm": -10.244887798454796,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.244887798454796
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 16.81049046970407,
+        "sole_mm": -23.50799471913522,
+        "edge_mm": -7.52847979082116,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 7.52847979082116
+      },
+      "delta_edge_mm": 0.9640956039815167,
+      "delta_toe_mm": 1.1421912564131826,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 2,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap209_offset94_v82_combined_dynamic",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1640,
+      "relay": {
+        "onset_ms": 1746,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1408.0774875862699,
+              147.3028813518046,
+              -0.6020571557633358
+            ],
+            "below_top_mm": 0.6020571557633358,
+            "signed_distance_mm": -10.154975172539041,
+            "foot_station": 0.3854256156281108,
+            "capsule_station": 0.355674711493359,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 10.342590508252746,
+          "sole_mm": -24.077965185985477,
+          "edge_mm": -9.870411940251596,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.870411940251596
+        }
+      },
+      "arc": {
+        "onset_ms": 1746,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1408.0990914645226,
+              148.97532979623008,
+              -0.7722218113344059
+            ],
+            "below_top_mm": 0.7722218113344059,
+            "signed_distance_mm": -10.198182929044611,
+            "foot_station": 0.3758524080167897,
+            "capsule_station": 0.3438658446195124,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1408.0116620179147,
+              140.87456067803083,
+              -0.09088234431736675
+            ],
+            "below_top_mm": 0.09088234431736675,
+            "signed_distance_mm": -10.02332403582861,
+            "foot_station": 0.3691933165777639,
+            "capsule_station": 0.3519440835990071,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 10.838771156272765,
+          "sole_mm": -23.502914583108318,
+          "edge_mm": -9.681360255701922,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.681360255701922
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 10.838771156272765,
+        "sole_mm": -23.502914583108318,
+        "edge_mm": -9.681360255701922,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 9.681360255701922
+      },
+      "delta_edge_mm": 0.1890516845496748,
+      "delta_toe_mm": 0.4961806480200188,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": true,
+      "arc_passed": false
+    },
+    {
+      "case": "gap209_offset94_v82_combined_jitter",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1678,
+      "relay": {
+        "onset_ms": 1776,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1408.1330859923096,
+              136.51766548245922,
+              -1.1842453645451445
+            ],
+            "below_top_mm": 1.1842453645451445,
+            "signed_distance_mm": -10.266171984618314,
+            "foot_station": 0.2896356739168353,
+            "capsule_station": 0.23751466363394075,
+            "region": "heel"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1408.0560488536028,
+              128.37902590819292,
+              -0.4987421584713436
+            ],
+            "below_top_mm": 0.4987421584713436,
+            "signed_distance_mm": -10.112097707204551,
+            "foot_station": 0.2819705761399628,
+            "capsule_station": 0.2532194433232541,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 12.57783577193376,
+          "sole_mm": -18.97821826094604,
+          "edge_mm": -10.24006241400785,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.24006241400785
+        }
+      },
+      "arc": {
+        "onset_ms": 1778,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1408.0029881723672,
+              137.1048045587575,
+              -0.026930020733506588
+            ],
+            "below_top_mm": 0.026930020733506588,
+            "signed_distance_mm": -10.005976344733872,
+            "foot_station": 0.28962165575298315,
+            "capsule_station": 0.23749737176715285,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 13.569475671617486,
+          "sole_mm": -18.006212916714766,
+          "edge_mm": -9.307635601085256,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.307635601085256
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 14.90504767704845,
+        "sole_mm": -17.430096095003435,
+        "edge_mm": -7.908851869619593,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 7.908851869619593
+      },
+      "delta_edge_mm": 2.3312105443882576,
+      "delta_toe_mm": 2.327211905114691,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 2,
+      "short": false,
+      "relay_passed": true,
+      "arc_passed": true
+    },
+    {
+      "case": "gap209_offset94_v82_combined_jitter",
+      "seed": "s2",
+      "foot": 0,
+      "pulse_ms": 3872,
+      "relay": {
+        "onset_ms": 3962,
+        "contacts": [
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 3.0520000000000005,
+            "geom_id": 18,
+            "normal_x": -1.0,
+            "contact_mm": [
+              3057.014596751691,
+              234.62947931192076,
+              -0.1336162534913976
+            ],
+            "below_top_mm": 0.1336162534913976,
+            "signed_distance_mm": -10.029193503381153,
+            "foot_station": 0.25308989159130985,
+            "capsule_station": 0.19243423753179525,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 12.779704115483488,
+          "sole_mm": -18.201696049695688,
+          "edge_mm": -9.311678545306938,
+          "lowest_geom": 18,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.311678545306938
+        }
+      },
+      "arc": null,
+      "arc_before_relay": {
+        "toe_mm": 15.19532342223569,
+        "sole_mm": -16.554022140312096,
+        "edge_mm": -6.7879601755589185,
+        "lowest_geom": 18,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 6.7879601755589185
+      },
+      "delta_edge_mm": 2.5237183697480194,
+      "delta_toe_mm": 2.415619306752202,
+      "same_edge": null,
+      "nearby": false,
+      "delayed": false,
+      "offset_ms": null,
+      "short": false,
+      "relay_passed": true,
+      "arc_passed": true
+    },
+    {
+      "case": "gap209_offset94_v82_combined_both",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1750,
+      "relay": {
+        "onset_ms": 1842,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1408.026153938727,
+              128.90136928941982,
+              -0.37551870107838115
+            ],
+            "below_top_mm": 0.37551870107838115,
+            "signed_distance_mm": -10.052307877453584,
+            "foot_station": 0.22995583083860155,
+            "capsule_station": 0.16389761169312564,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 6.899087478205864,
+          "sole_mm": -13.42005710450586,
+          "edge_mm": -9.703045474952907,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.703045474952907
+        }
+      },
+      "arc": {
+        "onset_ms": 1842,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1408.0690486997391,
+              130.35555244505412,
+              -0.8703468401489722
+            ],
+            "below_top_mm": 0.8703468401489722,
+            "signed_distance_mm": -10.1380973994779,
+            "foot_station": 0.2202570926389707,
+            "capsule_station": 0.1519338987043604,
+            "region": "heel"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1408.0190782401196,
+              122.13581713444049,
+              -0.24047789554554333
+            ],
+            "below_top_mm": 0.24047789554554333,
+            "signed_distance_mm": -10.038156480238639,
+            "foot_station": 0.2108163224462797,
+            "capsule_station": 0.1726822111205149,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 9.566111496154965,
+          "sole_mm": -13.93383287130899,
+          "edge_mm": -9.849324434832978,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.849324434832978
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 9.566111496154965,
+        "sole_mm": -13.93383287130899,
+        "edge_mm": -9.849324434832978,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 9.849324434832978
+      },
+      "delta_edge_mm": -0.1462789598800711,
+      "delta_toe_mm": 2.6670240179491014,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": true,
+      "arc_passed": true
+    },
+    {
+      "case": "gap209_offset94_v82_noise",
+      "seed": "s2",
+      "foot": 0,
+      "pulse_ms": 1754,
+      "relay": {
+        "onset_ms": 1816,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 17,
+            "normal_x": -0.7419852772884277,
+            "contact_mm": [
+              1404.0428128483643,
+              188.68227296581335,
+              -0.9422270534145127
+            ],
+            "below_top_mm": 0.9422270534145127,
+            "signed_distance_mm": -2.810872075992904,
+            "foot_station": 0.8022645469676182,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 17,
+            "normal_x": -0.7419852772884277,
+            "contact_mm": [
+              1404.0428128483643,
+              188.68227296581335,
+              -0.9422270534145127
+            ],
+            "below_top_mm": 0.9422270534145127,
+            "signed_distance_mm": -2.810872075992904,
+            "foot_station": 0.8022645469676182,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -5.139044980687362,
+          "sole_mm": -101.34773751026464,
+          "edge_mm": -4.30644686317866,
+          "lowest_geom": 17,
+          "intersecting_capsules": 6,
+          "shortfall_mm": 4.30644686317866
+        }
+      },
+      "arc": {
+        "onset_ms": 1816,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 17,
+            "normal_x": -0.7419852772884277,
+            "contact_mm": [
+              1404.0428128483643,
+              188.68227296581335,
+              -0.9422270534145127
+            ],
+            "below_top_mm": 0.9422270534145127,
+            "signed_distance_mm": -2.810872075992904,
+            "foot_station": 0.8022645469676182,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4030000000000005,
+            "geom_id": 17,
+            "normal_x": -0.7419852772884277,
+            "contact_mm": [
+              1404.0428128483643,
+              188.68227296581335,
+              -0.9422270534145127
+            ],
+            "below_top_mm": 0.9422270534145127,
+            "signed_distance_mm": -2.810872075992904,
+            "foot_station": 0.8022645469676182,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -5.139044980687362,
+          "sole_mm": -101.34773751026464,
+          "edge_mm": -4.30644686317866,
+          "lowest_geom": 17,
+          "intersecting_capsules": 6,
+          "shortfall_mm": 4.30644686317866
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": -5.139044980687362,
+        "sole_mm": -101.34773751026464,
+        "edge_mm": -4.30644686317866,
+        "lowest_geom": 17,
+        "intersecting_capsules": 6,
+        "shortfall_mm": 4.30644686317866
+      },
+      "delta_edge_mm": 0.0,
+      "delta_toe_mm": 0.0,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": true,
+      "relay_passed": true,
+      "arc_passed": true
+    },
+    {
+      "case": "gap227_offset-119_v80_clean",
+      "seed": "s2",
+      "foot": 0,
+      "pulse_ms": 1568,
+      "relay": {
+        "onset_ms": 1638,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 18,
+            "normal_x": -0.7208627761350563,
+            "contact_mm": [
+              1210.2159040437807,
+              207.1554489532424,
+              -2.1304941582462877
+            ],
+            "below_top_mm": 2.1304941582462877,
+            "signed_distance_mm": -6.147921954470359,
+            "foot_station": 0.9105921339596891,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 18,
+            "normal_x": -0.7208627761350563,
+            "contact_mm": [
+              1210.2159040437807,
+              207.1554489532424,
+              -2.1304941582462877
+            ],
+            "below_top_mm": 2.1304941582462877,
+            "signed_distance_mm": -6.147921954470359,
+            "foot_station": 0.9105921339596891,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -23.378772848002466,
+          "sole_mm": -122.16126825278107,
+          "edge_mm": -8.554285352088204,
+          "lowest_geom": 18,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 8.554285352088204
+        }
+      },
+      "arc": {
+        "onset_ms": 1638,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 18,
+            "normal_x": -0.7208627761350563,
+            "contact_mm": [
+              1210.2159040437807,
+              207.1554489532424,
+              -2.1304941582462877
+            ],
+            "below_top_mm": 2.1304941582462877,
+            "signed_distance_mm": -6.147921954470359,
+            "foot_station": 0.9105921339596891,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 18,
+            "normal_x": -0.7208627761350563,
+            "contact_mm": [
+              1210.2159040437807,
+              207.1554489532424,
+              -2.1304941582462877
+            ],
+            "below_top_mm": 2.1304941582462877,
+            "signed_distance_mm": -6.147921954470359,
+            "foot_station": 0.9105921339596891,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -23.378772848002466,
+          "sole_mm": -122.16126825278107,
+          "edge_mm": -8.554285352088204,
+          "lowest_geom": 18,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 8.554285352088204
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": -23.378772848002466,
+        "sole_mm": -122.16126825278107,
+        "edge_mm": -8.554285352088204,
+        "lowest_geom": 18,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 8.554285352088204
+      },
+      "delta_edge_mm": 0.0,
+      "delta_toe_mm": 0.0,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap227_offset-119_v80_combined",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1490,
+      "relay": {
+        "onset_ms": 1590,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1213.0626043240786,
+              169.6558353616236,
+              -0.4368889357487249
+            ],
+            "below_top_mm": 0.4368889357487249,
+            "signed_distance_mm": -10.125208648156905,
+            "foot_station": 0.27358726480109147,
+            "capsule_station": 0.21771842244925052,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 19.659839909381528,
+          "sole_mm": -18.832872286514952,
+          "edge_mm": -8.93183009877961,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 8.93183009877961
+        }
+      },
+      "arc": {
+        "onset_ms": 1590,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1213.042932868438,
+              170.9371680815974,
+              -0.28356937834678186
+            ],
+            "below_top_mm": 0.28356937834678186,
+            "signed_distance_mm": -10.085865736875634,
+            "foot_station": 0.2701978297456657,
+            "capsule_station": 0.21353744268028235,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 21.659579957660593,
+          "sole_mm": -18.4974051646361,
+          "edge_mm": -8.08725142473004,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 8.08725142473004
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 21.659579957660593,
+        "sole_mm": -18.4974051646361,
+        "edge_mm": -8.08725142473004,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 8.08725142473004
+      },
+      "delta_edge_mm": 0.8445786740495702,
+      "delta_toe_mm": 1.9997400482790653,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap227_offset-119_v80_combined",
+      "seed": "s2",
+      "foot": 1,
+      "pulse_ms": 1666,
+      "relay": {
+        "onset_ms": 1778,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 38,
+            "normal_x": -0.9910531183534806,
+            "contact_mm": [
+              1209.4860139848654,
+              57.65938076887078,
+              -0.20012587032736118
+            ],
+            "below_top_mm": 0.20012587032736118,
+            "signed_distance_mm": -2.9988584009181998,
+            "foot_station": 0.9784208954736304,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 37,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1209.4575478931558,
+              47.85311469849464,
+              -1.861230964884386
+            ],
+            "below_top_mm": 1.861230964884386,
+            "signed_distance_mm": -2.915095786311319,
+            "foot_station": 0.9854608079798601,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 37,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1208.1183111107434,
+              48.028667497859985,
+              0.0
+            ],
+            "below_top_mm": 0.0,
+            "signed_distance_mm": -0.2366222214864513,
+            "foot_station": 0.9749356384912006,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -15.619308790560863,
+          "sole_mm": -15.619308790560863,
+          "edge_mm": null,
+          "lowest_geom": null,
+          "intersecting_capsules": 0,
+          "shortfall_mm": null
+        }
+      },
+      "arc": {
+        "onset_ms": 1778,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 38,
+            "normal_x": -0.9910531183534806,
+            "contact_mm": [
+              1209.4860139848654,
+              57.65938076887078,
+              -0.20012587032736118
+            ],
+            "below_top_mm": 0.20012587032736118,
+            "signed_distance_mm": -2.9988584009181998,
+            "foot_station": 0.9784208954736304,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 37,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1209.4575478931558,
+              47.85311469849464,
+              -1.861230964884386
+            ],
+            "below_top_mm": 1.861230964884386,
+            "signed_distance_mm": -2.915095786311319,
+            "foot_station": 0.9854608079798601,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 37,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1208.1183111107434,
+              48.028667497859985,
+              0.0
+            ],
+            "below_top_mm": 0.0,
+            "signed_distance_mm": -0.2366222214864513,
+            "foot_station": 0.9749356384912006,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -15.619308790560863,
+          "sole_mm": -15.619308790560863,
+          "edge_mm": null,
+          "lowest_geom": null,
+          "intersecting_capsules": 0,
+          "shortfall_mm": null
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": -15.619308790560863,
+        "sole_mm": -15.619308790560863,
+        "edge_mm": null,
+        "lowest_geom": null,
+        "intersecting_capsules": 0,
+        "shortfall_mm": null
+      },
+      "delta_edge_mm": null,
+      "delta_toe_mm": 0.0,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": true,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap227_offset-119_v80_combined_dynamic",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1474,
+      "relay": {
+        "onset_ms": 1582,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1213.0840358254948,
+              180.98141076651714,
+              -0.6197042327645286
+            ],
+            "below_top_mm": 0.6197042327645286,
+            "signed_distance_mm": -10.168071650989532,
+            "foot_station": 0.3142408026284439,
+            "capsule_station": 0.2678659002482599,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 15.48352261073068,
+          "sole_mm": -20.974084824861958,
+          "edge_mm": -9.593518445045728,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.593518445045728
+        }
+      },
+      "arc": {
+        "onset_ms": 1582,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1213.0886338066564,
+              182.50128470507988,
+              -0.6324330048806948
+            ],
+            "below_top_mm": 0.6324330048806948,
+            "signed_distance_mm": -10.177267613312715,
+            "foot_station": 0.30764270153186263,
+            "capsule_station": 0.25972692524289637,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 16.846996199756706,
+          "sole_mm": -20.633994279449077,
+          "edge_mm": -9.107763521670147,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.107763521670147
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 16.846996199756706,
+        "sole_mm": -20.633994279449077,
+        "edge_mm": -9.107763521670147,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 9.107763521670147
+      },
+      "delta_edge_mm": 0.48575492337558046,
+      "delta_toe_mm": 1.363473589026027,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": true
+    },
+    {
+      "case": "gap227_offset-119_v80_combined_dynamic",
+      "seed": "s2",
+      "foot": 1,
+      "pulse_ms": 1670,
+      "relay": {
+        "onset_ms": 1788,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 37,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1208.9447112347448,
+              54.49849929180939,
+              -0.3891655419821505
+            ],
+            "below_top_mm": 0.3891655419821505,
+            "signed_distance_mm": -1.8894224694887465,
+            "foot_station": 0.9870622119423816,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 38,
+            "normal_x": -0.9509880255457641,
+            "contact_mm": [
+              1208.7260557107666,
+              64.24229329769427,
+              -0.23608766581828533
+            ],
+            "below_top_mm": 0.23608766581828533,
+            "signed_distance_mm": -1.5269502691154653,
+            "foot_station": 0.9844070620027104,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 37,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1208.6756187706317,
+              54.517605158565004,
+              0.0
+            ],
+            "below_top_mm": 0.0,
+            "signed_distance_mm": -1.3512375412627533,
+            "foot_station": 0.984894944366819,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -14.124499222394892,
+          "sole_mm": -14.124499222394892,
+          "edge_mm": null,
+          "lowest_geom": null,
+          "intersecting_capsules": 0,
+          "shortfall_mm": null
+        }
+      },
+      "arc": {
+        "onset_ms": 1788,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 37,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1208.9447112347448,
+              54.49849929180939,
+              -0.3891655419821505
+            ],
+            "below_top_mm": 0.3891655419821505,
+            "signed_distance_mm": -1.8894224694887465,
+            "foot_station": 0.9870622119423816,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 38,
+            "normal_x": -0.9509880255457641,
+            "contact_mm": [
+              1208.7260557107666,
+              64.24229329769427,
+              -0.23608766581828533
+            ],
+            "below_top_mm": 0.23608766581828533,
+            "signed_distance_mm": -1.5269502691154653,
+            "foot_station": 0.9844070620027104,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 37,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1208.6756187706317,
+              54.517605158565004,
+              0.0
+            ],
+            "below_top_mm": 0.0,
+            "signed_distance_mm": -1.3512375412627533,
+            "foot_station": 0.984894944366819,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -14.124499222394892,
+          "sole_mm": -14.124499222394892,
+          "edge_mm": null,
+          "lowest_geom": null,
+          "intersecting_capsules": 0,
+          "shortfall_mm": null
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": -14.124499222394892,
+        "sole_mm": -14.124499222394892,
+        "edge_mm": null,
+        "lowest_geom": null,
+        "intersecting_capsules": 0,
+        "shortfall_mm": null
+      },
+      "delta_edge_mm": null,
+      "delta_toe_mm": 0.0,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": true,
+      "relay_passed": true,
+      "arc_passed": true
+    },
+    {
+      "case": "gap227_offset-119_v80_combined_jitter",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1548,
+      "relay": {
+        "onset_ms": 1642,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1213.1098305300497,
+              172.72241214178925,
+              -1.029919115865252
+            ],
+            "below_top_mm": 1.029919115865252,
+            "signed_distance_mm": -10.219661060099297,
+            "foot_station": 0.16651621203324585,
+            "capsule_station": 0.08564275256795585,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 17.603577184352854,
+          "sole_mm": -12.793269810938872,
+          "edge_mm": -10.114542696019667,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.114542696019667
+        }
+      },
+      "arc": {
+        "onset_ms": 1640,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1213.0012474702646,
+              173.21043737038514,
+              -0.009388224677553403
+            ],
+            "below_top_mm": 0.009388224677553403,
+            "signed_distance_mm": -10.002494940529063,
+            "foot_station": 0.17603320265165054,
+            "capsule_station": 0.09738227392957978,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 23.82391880031482,
+          "sole_mm": -11.956112570711076,
+          "edge_mm": -7.716408009126211,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 7.716408009126211
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 21.108354598926258,
+        "sole_mm": -13.233454146897849,
+        "edge_mm": -10.357148363697998,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 10.357148363697998
+      },
+      "delta_edge_mm": -0.24260566767833147,
+      "delta_toe_mm": 3.504777414573404,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": -2,
+      "short": false,
+      "relay_passed": true,
+      "arc_passed": false
+    },
+    {
+      "case": "gap227_offset-119_v80_combined_jitter",
+      "seed": "s2",
+      "foot": 1,
+      "pulse_ms": 1370,
+      "relay": {
+        "onset_ms": 1438,
+        "contacts": [
+          {
+            "deck": 0,
+            "sign": 1,
+            "side": "exit",
+            "edge_x_m": 0.9810000000000001,
+            "geom_id": 36,
+            "normal_x": 0.8345279481884066,
+            "contact_mm": [
+              979.1860764613463,
+              -2.357742124907886,
+              -1.197574618818087
+            ],
+            "below_top_mm": 1.197574618818087,
+            "signed_distance_mm": -4.3471846391520605,
+            "foot_station": 0.028005697075051725,
+            "capsule_station": 0.0,
+            "region": "heel"
+          },
+          {
+            "deck": 0,
+            "sign": 1,
+            "side": "exit",
+            "edge_x_m": 0.9810000000000001,
+            "geom_id": 37,
+            "normal_x": 0.893051879759669,
+            "contact_mm": [
+              979.5146988338935,
+              7.763708488626301,
+              -0.7483515611052538
+            ],
+            "below_top_mm": 0.7483515611052538,
+            "signed_distance_mm": -3.3263491176041264,
+            "foot_station": 0.014104336337330499,
+            "capsule_station": 0.0,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -2.468296044681715,
+          "sole_mm": -5.86931961765323,
+          "edge_mm": -5.782916193437846,
+          "lowest_geom": 36,
+          "intersecting_capsules": 4,
+          "shortfall_mm": 5.782916193437846
+        }
+      },
+      "arc": {
+        "onset_ms": 1454,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 38,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1209.4356422046199,
+              -48.10559695136053,
+              -13.341621038502838
+            ],
+            "below_top_mm": 13.341621038502838,
+            "signed_distance_mm": -2.8712844092393297,
+            "foot_station": 0.981407931822861,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 37,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1208.8913246734517,
+              -58.240366011495595,
+              -13.023297619977503
+            ],
+            "below_top_mm": 13.023297619977503,
+            "signed_distance_mm": -1.7826493469030782,
+            "foot_station": 0.9936373290540367,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -21.824490620769904,
+          "sole_mm": -21.824490620769904,
+          "edge_mm": null,
+          "lowest_geom": null,
+          "intersecting_capsules": 0,
+          "shortfall_mm": null
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 1.3237731142989162,
+        "sole_mm": -4.279357254610887,
+        "edge_mm": -4.276022619713608,
+        "lowest_geom": 37,
+        "intersecting_capsules": 4,
+        "shortfall_mm": 4.276022619713608
+      },
+      "delta_edge_mm": 1.5068935737242386,
+      "delta_toe_mm": 3.792069158980631,
+      "same_edge": false,
+      "nearby": false,
+      "delayed": true,
+      "offset_ms": 16,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap227_offset-119_v80_combined_both",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1536,
+      "relay": {
+        "onset_ms": 1640,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1213.0941116955266,
+              174.1700533712128,
+              -0.9516926605860898
+            ],
+            "below_top_mm": 0.9516926605860898,
+            "signed_distance_mm": -10.188223391053066,
+            "foot_station": 0.16611240644863934,
+            "capsule_station": 0.08514464508035743,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 16.293485771281944,
+          "sole_mm": -11.974710664391138,
+          "edge_mm": -9.39927922132541,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.39927922132541
+        }
+      },
+      "arc": {
+        "onset_ms": 1644,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1213.0257272012175,
+              175.60664049808207,
+              -0.3477243305854416
+            ],
+            "below_top_mm": 0.3477243305854416,
+            "signed_distance_mm": -10.051454402434592,
+            "foot_station": 0.15046948284746947,
+            "capsule_station": 0.06584858363220884,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 11.680882855197526,
+          "sole_mm": -11.085035951941174,
+          "edge_mm": -9.746555653463545,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.746555653463545
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 18.934183233947397,
+        "sole_mm": -9.748531265358515,
+        "edge_mm": -6.535457727388869,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 6.535457727388869
+      },
+      "delta_edge_mm": 2.8638214939365403,
+      "delta_toe_mm": 2.640697462665454,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 4,
+      "short": false,
+      "relay_passed": true,
+      "arc_passed": true
+    },
+    {
+      "case": "gap227_offset-119_v80_noise",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1472,
+      "relay": {
+        "onset_ms": 1570,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1213.009962077324,
+              182.3830871161821,
+              -0.060206547318142345
+            ],
+            "below_top_mm": 0.060206547318142345,
+            "signed_distance_mm": -10.019924154647466,
+            "foot_station": 0.35130812539718875,
+            "capsule_station": 0.313589663663598,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 18.389052540808784,
+          "sole_mm": -23.799011688190294,
+          "edge_mm": -7.850095703752229,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 7.850095703752229
+        }
+      },
+      "arc": {
+        "onset_ms": 1574,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1213.1842745001134,
+              183.99375236000586,
+              -1.0901208307505517
+            ],
+            "below_top_mm": 1.0901208307505517,
+            "signed_distance_mm": -10.368549000226093,
+            "foot_station": 0.33411957460541686,
+            "capsule_station": 0.29238702017195106,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1213.0467023447231,
+              175.78138590032518,
+              -0.2762791313847268
+            ],
+            "below_top_mm": 0.2762791313847268,
+            "signed_distance_mm": -10.093404689446075,
+            "foot_station": 0.32480632502625095,
+            "capsule_station": 0.3017038623923502,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel",
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 18.92710078405954,
+          "sole_mm": -25.066481348286207,
+          "edge_mm": -10.136968783693312,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.136968783693312
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 20.429516833689384,
+        "sole_mm": -22.025779077879967,
+        "edge_mm": -5.096947667296762,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 5.096947667296762
+      },
+      "delta_edge_mm": 2.7531480364554675,
+      "delta_toe_mm": 2.0404642928806,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 4,
+      "short": false,
+      "relay_passed": true,
+      "arc_passed": true
+    },
+    {
+      "case": "gap227_offset-119_v80_noise",
+      "seed": "s2",
+      "foot": 1,
+      "pulse_ms": 1698,
+      "relay": {
+        "onset_ms": 1800,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 37,
+            "normal_x": -0.979780331223947,
+            "contact_mm": [
+              1209.0356110558268,
+              57.55659228733995,
+              -0.21147716630876
+            ],
+            "below_top_mm": 0.21147716630876,
+            "signed_distance_mm": -2.1139657999322234,
+            "foot_station": 0.9911074117974272,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 38,
+            "normal_x": -0.8715371615374343,
+            "contact_mm": [
+              1208.3525787756555,
+              67.32091005427787,
+              -0.19836189106225977
+            ],
+            "below_top_mm": 0.19836189106225977,
+            "signed_distance_mm": -0.809096367235508,
+            "foot_station": 0.9880536347201637,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -11.80934465719481,
+          "sole_mm": -11.80934465719481,
+          "edge_mm": null,
+          "lowest_geom": null,
+          "intersecting_capsules": 0,
+          "shortfall_mm": null
+        }
+      },
+      "arc": {
+        "onset_ms": 1800,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 37,
+            "normal_x": -0.979780331223947,
+            "contact_mm": [
+              1209.0356110558268,
+              57.55659228733995,
+              -0.21147716630876
+            ],
+            "below_top_mm": 0.21147716630876,
+            "signed_distance_mm": -2.1139657999322234,
+            "foot_station": 0.9911074117974272,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.2080000000000002,
+            "geom_id": 38,
+            "normal_x": -0.8715371615374343,
+            "contact_mm": [
+              1208.3525787756555,
+              67.32091005427787,
+              -0.19836189106225977
+            ],
+            "below_top_mm": 0.19836189106225977,
+            "signed_distance_mm": -0.809096367235508,
+            "foot_station": 0.9880536347201637,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -11.80934465719481,
+          "sole_mm": -11.80934465719481,
+          "edge_mm": null,
+          "lowest_geom": null,
+          "intersecting_capsules": 0,
+          "shortfall_mm": null
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": -11.80934465719481,
+        "sole_mm": -11.80934465719481,
+        "edge_mm": null,
+        "lowest_geom": null,
+        "intersecting_capsules": 0,
+        "shortfall_mm": null
+      },
+      "delta_edge_mm": null,
+      "delta_toe_mm": 0.0,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": true,
+      "relay_passed": true,
+      "arc_passed": true
+    },
+    {
+      "case": "gap243_offset58_v83_combined",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1636,
+      "relay": {
+        "onset_ms": 1742,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1406.1341071245663,
+              141.35942918745218,
+              -1.1377712809516605
+            ],
+            "below_top_mm": 1.1377712809516605,
+            "signed_distance_mm": -10.268214249132482,
+            "foot_station": 0.32052009245247964,
+            "capsule_station": 0.27561161104916615,
+            "region": "heel"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1406.0366567455424,
+              133.28941420563484,
+              -0.31099758842934033
+            ],
+            "below_top_mm": 0.31099758842934033,
+            "signed_distance_mm": -10.073313491084749,
+            "foot_station": 0.31437722330402534,
+            "capsule_station": 0.2898994945089515,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 12.074482458498409,
+          "sole_mm": -20.158560054704047,
+          "edge_mm": -9.567205971663286,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.567205971663286
+        }
+      },
+      "arc": {
+        "onset_ms": 1744,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1406.0442414005106,
+              142.61896040393856,
+              -0.37490231838810395
+            ],
+            "below_top_mm": 0.37490231838810395,
+            "signed_distance_mm": -10.088482801020918,
+            "foot_station": 0.3174879625422269,
+            "capsule_station": 0.2718713789443045,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 13.133344420852707,
+          "sole_mm": -19.70303714297946,
+          "edge_mm": -9.190243850907345,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.190243850907345
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 14.243318786374457,
+        "sole_mm": -18.53964552869427,
+        "edge_mm": -7.163848062310298,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 7.163848062310298
+      },
+      "delta_edge_mm": 2.403357909352988,
+      "delta_toe_mm": 2.1688363278760487,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 2,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": true
+    },
+    {
+      "case": "gap243_offset58_v83_combined",
+      "seed": "s2",
+      "foot": 1,
+      "pulse_ms": 3702,
+      "relay": {
+        "onset_ms": 3798,
+        "contacts": [
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 3.083999999999999,
+            "geom_id": 39,
+            "normal_x": -1.0,
+            "contact_mm": [
+              3089.021659786327,
+              20.481542368199236,
+              -0.28856493552986695
+            ],
+            "below_top_mm": 0.28856493552986695,
+            "signed_distance_mm": -10.043319572655687,
+            "foot_station": 0.3859796268815189,
+            "capsule_station": 0.35635810262031686,
+            "region": "middle"
+          },
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 3.083999999999999,
+            "geom_id": 38,
+            "normal_x": -1.0,
+            "contact_mm": [
+              3089.0051904459287,
+              11.839130040339093,
+              -0.06915029873183487
+            ],
+            "below_top_mm": 0.06915029873183487,
+            "signed_distance_mm": -10.010380891859452,
+            "foot_station": 0.40196187659247967,
+            "capsule_station": 0.38903377240687415,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 0.48204564169041125,
+          "sole_mm": -19.23576055037381,
+          "edge_mm": -10.009318881665497,
+          "lowest_geom": 39,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.009318881665497
+        }
+      },
+      "arc": {
+        "onset_ms": 3798,
+        "contacts": [
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 3.083999999999999,
+            "geom_id": 39,
+            "normal_x": -1.0,
+            "contact_mm": [
+              3089.040138530649,
+              20.779821720313638,
+              -0.5460073120285291
+            ],
+            "below_top_mm": 0.5460073120285291,
+            "signed_distance_mm": -10.08027706129976,
+            "foot_station": 0.37351264835255155,
+            "capsule_station": 0.34097967401572266,
+            "region": "middle"
+          },
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 3.083999999999999,
+            "geom_id": 38,
+            "normal_x": -1.0,
+            "contact_mm": [
+              3089.022732085346,
+              12.144986200482045,
+              -0.30922618780637734
+            ],
+            "below_top_mm": 0.30922618780637734,
+            "signed_distance_mm": -10.04546417069351,
+            "foot_station": 0.38940790764684635,
+            "capsule_station": 0.3748243350288482,
+            "region": "middle"
+          },
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 3.083999999999999,
+            "geom_id": 37,
+            "normal_x": -1.0,
+            "contact_mm": [
+              3089.000974028717,
+              1.3514418006925193,
+              -0.013249782528645948
+            ],
+            "below_top_mm": 0.013249782528645948,
+            "signed_distance_mm": -10.001948057435808,
+            "foot_station": 0.40927698176471194,
+            "capsule_station": 0.39952181851360574,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 0.6478752302742745,
+          "sole_mm": -18.7417988833341,
+          "edge_mm": -10.056704452428251,
+          "lowest_geom": 39,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.056704452428251
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 0.6478752302742745,
+        "sole_mm": -18.7417988833341,
+        "edge_mm": -10.056704452428251,
+        "lowest_geom": 39,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 10.056704452428251
+      },
+      "delta_edge_mm": -0.047385570762754625,
+      "delta_toe_mm": 0.16582958858386326,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": true,
+      "arc_passed": true
+    },
+    {
+      "case": "gap243_offset58_v83_combined_dynamic",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1646,
+      "relay": {
+        "onset_ms": 1750,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1406.0177783058264,
+              132.48977629947854,
+              -0.15649869649259074
+            ],
+            "below_top_mm": 0.15649869649259074,
+            "signed_distance_mm": -10.035556611652444,
+            "foot_station": 0.3391962592322138,
+            "capsule_station": 0.29864927785530665,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 11.093418574738173,
+          "sole_mm": -20.25897964882084,
+          "edge_mm": -9.379745917721277,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.379745917721277
+        }
+      },
+      "arc": {
+        "onset_ms": 1750,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1406.0276489281184,
+              134.12886828185262,
+              -0.23764902541884014
+            ],
+            "below_top_mm": 0.23764902541884014,
+            "signed_distance_mm": -10.055297856236814,
+            "foot_station": 0.32989233441838434,
+            "capsule_station": 0.28717258018076147,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 12.147082770429593,
+          "sole_mm": -19.908135673082153,
+          "edge_mm": -9.100495521402083,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.100495521402083
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 12.147082770429593,
+        "sole_mm": -19.908135673082153,
+        "edge_mm": -9.100495521402083,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 9.100495521402083
+      },
+      "delta_edge_mm": 0.2792503963191937,
+      "delta_toe_mm": 1.05366419569142,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": true,
+      "arc_passed": true
+    },
+    {
+      "case": "gap243_offset58_v83_combined_jitter",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1694,
+      "relay": {
+        "onset_ms": 1796,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1406.046724325428,
+              121.00462012584313,
+              -0.7886003691139898
+            ],
+            "below_top_mm": 0.7886003691139898,
+            "signed_distance_mm": -10.09344865085581,
+            "foot_station": 0.3046922549329688,
+            "capsule_station": 0.25608745219276413,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 1.1883778504943372,
+          "sole_mm": -14.60456098504784,
+          "edge_mm": -9.964430698697086,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.964430698697086
+        }
+      },
+      "arc": {
+        "onset_ms": 1796,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1406.056032103076,
+              122.57968769583101,
+              -0.8888621889783788
+            ],
+            "below_top_mm": 0.8888621889783788,
+            "signed_distance_mm": -10.11206420615173,
+            "foot_station": 0.29563704844095706,
+            "capsule_station": 0.24491755675950394,
+            "region": "heel"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1406.001089512546,
+              114.38419711328683,
+              -0.017283422419467342
+            ],
+            "below_top_mm": 0.017283422419467342,
+            "signed_distance_mm": -10.00217902509181,
+            "foot_station": 0.28626084651354883,
+            "capsule_station": 0.25807546363621453,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 2.3536572220294887,
+          "sole_mm": -14.45095032829861,
+          "edge_mm": -9.692470944791896,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.692470944791896
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 2.3536572220294887,
+        "sole_mm": -14.45095032829861,
+        "edge_mm": -9.692470944791896,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 9.692470944791896
+      },
+      "delta_edge_mm": 0.27195975390518967,
+      "delta_toe_mm": 1.1652793715351515,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap243_offset58_v83_combined_jitter",
+      "seed": "s2",
+      "foot": 1,
+      "pulse_ms": 1550,
+      "relay": {
+        "onset_ms": 1614,
+        "contacts": [
+          {
+            "deck": 0,
+            "sign": 1,
+            "side": "exit",
+            "edge_x_m": 1.1580000000000004,
+            "geom_id": 35,
+            "normal_x": 0.9271528712877162,
+            "contact_mm": [
+              1155.2959255133705,
+              -27.28121808333827,
+              -1.0927771503018713
+            ],
+            "below_top_mm": 1.0927771503018713,
+            "signed_distance_mm": -5.833071482320216,
+            "foot_station": 0.06821531055826122,
+            "capsule_station": 0.0,
+            "region": "heel"
+          },
+          {
+            "deck": 0,
+            "sign": 1,
+            "side": "exit",
+            "edge_x_m": 1.1580000000000004,
+            "geom_id": 35,
+            "normal_x": 0.9271528712877162,
+            "contact_mm": [
+              1155.2959255133705,
+              -27.28121808333827,
+              -1.0927771503018713
+            ],
+            "below_top_mm": 1.0927771503018713,
+            "signed_distance_mm": -5.833071482320216,
+            "foot_station": 0.06821531055826122,
+            "capsule_station": 0.0,
+            "region": "heel"
+          },
+          {
+            "deck": 0,
+            "sign": 1,
+            "side": "exit",
+            "edge_x_m": 1.1580000000000004,
+            "geom_id": 38,
+            "normal_x": 0.9879906720328786,
+            "contact_mm": [
+              1156.2128428876317,
+              1.7309313595144407,
+              -0.2794965254524495
+            ],
+            "below_top_mm": 0.2794965254524495,
+            "signed_distance_mm": -3.6177611043456404,
+            "foot_station": 0.02203182193485122,
+            "capsule_station": 0.0,
+            "region": "heel"
+          },
+          {
+            "deck": 0,
+            "sign": 1,
+            "side": "exit",
+            "edge_x_m": 1.1580000000000004,
+            "geom_id": 38,
+            "normal_x": 0.9879906720328786,
+            "contact_mm": [
+              1156.2128428876317,
+              1.7309313595144407,
+              -0.2794965254524495
+            ],
+            "below_top_mm": 0.2794965254524495,
+            "signed_distance_mm": -3.6177611043456404,
+            "foot_station": 0.02203182193485122,
+            "capsule_station": 0.0,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -16.76191398444376,
+          "sole_mm": -16.76191398444376,
+          "edge_mm": -8.537891384841629,
+          "lowest_geom": 37,
+          "intersecting_capsules": 4,
+          "shortfall_mm": 8.537891384841629
+        }
+      },
+      "arc": {
+        "onset_ms": 1616,
+        "contacts": [
+          {
+            "deck": 0,
+            "sign": 1,
+            "side": "exit",
+            "edge_x_m": 1.1580000000000004,
+            "geom_id": 35,
+            "normal_x": 0.8429102744649983,
+            "contact_mm": [
+              1156.0157152512454,
+              -27.389856557400133,
+              -1.2666266835217321
+            ],
+            "below_top_mm": 1.2666266835217321,
+            "signed_distance_mm": -4.708175493565053,
+            "foot_station": 0.06939481473510827,
+            "capsule_station": 0.0,
+            "region": "heel"
+          },
+          {
+            "deck": 0,
+            "sign": 1,
+            "side": "exit",
+            "edge_x_m": 1.1580000000000004,
+            "geom_id": 35,
+            "normal_x": 0.8429102744649983,
+            "contact_mm": [
+              1156.0157152512454,
+              -27.389856557400133,
+              -1.2666266835217321
+            ],
+            "below_top_mm": 1.2666266835217321,
+            "signed_distance_mm": -4.708175493565053,
+            "foot_station": 0.06939481473510827,
+            "capsule_station": 0.0,
+            "region": "heel"
+          },
+          {
+            "deck": 0,
+            "sign": 1,
+            "side": "exit",
+            "edge_x_m": 1.1580000000000004,
+            "geom_id": 38,
+            "normal_x": 0.9528532278581819,
+            "contact_mm": [
+              1156.6454030600441,
+              1.6270258520460248,
+              -0.4313649606638714
+            ],
+            "below_top_mm": 0.4313649606638714,
+            "signed_distance_mm": -2.8432436399489496,
+            "foot_station": 0.022187110499064192,
+            "capsule_station": 0.0,
+            "region": "heel"
+          },
+          {
+            "deck": 0,
+            "sign": 1,
+            "side": "exit",
+            "edge_x_m": 1.1580000000000004,
+            "geom_id": 38,
+            "normal_x": 0.9528532278581819,
+            "contact_mm": [
+              1156.6454030600441,
+              1.6270258520460248,
+              -0.4313649606638714
+            ],
+            "below_top_mm": 0.4313649606638714,
+            "signed_distance_mm": -2.8432436399489496,
+            "foot_station": 0.022187110499064192,
+            "capsule_station": 0.0,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -16.988896482333004,
+          "sole_mm": -16.988896482333004,
+          "edge_mm": -7.399289299970008,
+          "lowest_geom": 37,
+          "intersecting_capsules": 4,
+          "shortfall_mm": 7.399289299970008
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": -12.701838475270954,
+        "sole_mm": -12.701838475270954,
+        "edge_mm": -7.4387054748245705,
+        "lowest_geom": 37,
+        "intersecting_capsules": 4,
+        "shortfall_mm": 7.4387054748245705
+      },
+      "delta_edge_mm": 1.0991859100170585,
+      "delta_toe_mm": 4.060075509172805,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 2,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap243_offset58_v83_combined_both",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1718,
+      "relay": {
+        "onset_ms": 1822,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1406.0071819901711,
+              133.21343618759968,
+              -0.17822046618065635
+            ],
+            "below_top_mm": 0.17822046618065635,
+            "signed_distance_mm": -10.014363980342159,
+            "foot_station": 0.3676595967799859,
+            "capsule_station": 0.33375974213579107,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -2.7224809332267497,
+          "sole_mm": -12.982379262131513,
+          "edge_mm": -8.825493520883038,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 8.825493520883038
+        }
+      },
+      "arc": {
+        "onset_ms": 1824,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1406.059984161943,
+              135.43229738071375,
+              -1.3782501758931587
+            ],
+            "below_top_mm": 1.3782501758931587,
+            "signed_distance_mm": -10.119968323885612,
+            "foot_station": 0.34260801773775285,
+            "capsule_station": 0.30285779433519255,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1406.0293953845146,
+              127.28073767690071,
+              -0.6754148522794545
+            ],
+            "below_top_mm": 0.6754148522794545,
+            "signed_distance_mm": -10.05879076902915,
+            "foot_station": 0.3344211345857752,
+            "capsule_station": 0.312586558926757,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -2.7984837728431127,
+          "sole_mm": -14.095166361927323,
+          "edge_mm": -10.003184942866621,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.003184942866621
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": -1.3622020260894325,
+        "sole_mm": -12.428677846615505,
+        "edge_mm": -8.066712186134945,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 8.066712186134945
+      },
+      "delta_edge_mm": 0.7587813347480932,
+      "delta_toe_mm": 1.3602789071373171,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 2,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap243_offset58_v83_combined_both",
+      "seed": "s2",
+      "foot": 1,
+      "pulse_ms": 1570,
+      "relay": {
+        "onset_ms": 1642,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 38,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1403.895831101374,
+              -71.42649132172302,
+              -1.416387315520573
+            ],
+            "below_top_mm": 1.416387315520573,
+            "signed_distance_mm": -5.791662202747507,
+            "foot_station": 0.9738349070992559,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 37,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1403.0265324596248,
+              -81.47123549922256,
+              -1.1328491445435906
+            ],
+            "below_top_mm": 1.1328491445435906,
+            "signed_distance_mm": -4.053064919249052,
+            "foot_station": 0.98746999813824,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 39,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1402.0790865935628,
+              -61.45783124613611,
+              -2.0672128457170924
+            ],
+            "below_top_mm": 2.0672128457170924,
+            "signed_distance_mm": -2.158173187125514,
+            "foot_station": 0.9480599977736481,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -11.780315551770931,
+          "sole_mm": -22.62888792593585,
+          "edge_mm": null,
+          "lowest_geom": null,
+          "intersecting_capsules": 0,
+          "shortfall_mm": null
+        }
+      },
+      "arc": {
+        "onset_ms": 1642,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 38,
+            "normal_x": -0.973560127367046,
+            "contact_mm": [
+              1402.8676275751936,
+              -70.61843888359961,
+              -0.4382100759710017
+            ],
+            "below_top_mm": 0.4382100759710017,
+            "signed_distance_mm": -3.8366969285079726,
+            "foot_station": 0.9765018155516382,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 38,
+            "normal_x": -0.973560127367046,
+            "contact_mm": [
+              1402.8676275751936,
+              -70.61843888359961,
+              -0.4382100759710017
+            ],
+            "below_top_mm": 0.4382100759710017,
+            "signed_distance_mm": -3.8366969285079726,
+            "foot_station": 0.9765018155516382,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 37,
+            "normal_x": -0.9770536486862745,
+            "contact_mm": [
+              1402.013889708785,
+              -80.6626215469607,
+              -0.22102344835744914
+            ],
+            "below_top_mm": 0.22102344835744914,
+            "signed_distance_mm": -2.075402328517391,
+            "foot_station": 0.9901959685659139,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 37,
+            "normal_x": -0.9770536486862745,
+            "contact_mm": [
+              1402.013889708785,
+              -80.6626215469607,
+              -0.22102344835744914
+            ],
+            "below_top_mm": 0.22102344835744914,
+            "signed_distance_mm": -2.075402328517391,
+            "foot_station": 0.9901959685659139,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 39,
+            "normal_x": -0.9971696145691716,
+            "contact_mm": [
+              1401.172074592052,
+              -60.64957207748432,
+              -0.01297412199580128
+            ],
+            "below_top_mm": 0.01297412199580128,
+            "signed_distance_mm": -0.3451260237732415,
+            "foot_station": 0.9516961276016431,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.4010000000000002,
+            "geom_id": 39,
+            "normal_x": -0.9971696145691716,
+            "contact_mm": [
+              1401.172074592052,
+              -60.64957207748432,
+              -0.01297412199580128
+            ],
+            "below_top_mm": 0.01297412199580128,
+            "signed_distance_mm": -0.3451260237732415,
+            "foot_station": 0.9516961276016431,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -9.020979853719561,
+          "sole_mm": -20.985283064917745,
+          "edge_mm": null,
+          "lowest_geom": null,
+          "intersecting_capsules": 0,
+          "shortfall_mm": null
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": -9.020979853719561,
+        "sole_mm": -20.985283064917745,
+        "edge_mm": null,
+        "lowest_geom": null,
+        "intersecting_capsules": 0,
+        "shortfall_mm": null
+      },
+      "delta_edge_mm": null,
+      "delta_toe_mm": 2.7593356980513697,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap243_offset58_v83_noise",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1546,
+      "relay": {
+        "onset_ms": 1592,
+        "contacts": [
+          {
+            "deck": 0,
+            "sign": 1,
+            "side": "exit",
+            "edge_x_m": 1.1580000000000004,
+            "geom_id": 22,
+            "normal_x": 1.0,
+            "contact_mm": [
+              1154.424046963209,
+              130.29844084083325,
+              -0.12877932751892418
+            ],
+            "below_top_mm": 0.12877932751892418,
+            "signed_distance_mm": -7.151906073582506,
+            "foot_station": 0.06683961402613332,
+            "capsule_station": 0.0,
+            "region": "heel"
+          },
+          {
+            "deck": 0,
+            "sign": 1,
+            "side": "exit",
+            "edge_x_m": 1.1580000000000004,
+            "geom_id": 22,
+            "normal_x": 1.0,
+            "contact_mm": [
+              1154.9346243423636,
+              130.51983529358932,
+              0.0
+            ],
+            "below_top_mm": 0.0,
+            "signed_distance_mm": -6.1307513152735105,
+            "foot_station": 0.06954615707543407,
+            "capsule_station": 0.0,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 10.406814574918513,
+          "sole_mm": -9.60268136991853,
+          "edge_mm": -9.601651819689943,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.601651819689943
+        }
+      },
+      "arc": {
+        "onset_ms": 1592,
+        "contacts": [
+          {
+            "deck": 0,
+            "sign": 1,
+            "side": "exit",
+            "edge_x_m": 1.1580000000000004,
+            "geom_id": 22,
+            "normal_x": 0.9992174588192643,
+            "contact_mm": [
+              1154.1409345190607,
+              130.191708067038,
+              -0.1527586292502936
+            ],
+            "below_top_mm": 0.1527586292502936,
+            "signed_distance_mm": -7.724175447253787,
+            "foot_station": 0.06811531222028051,
+            "capsule_station": 0.0,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 12.511584251095597,
+          "sole_mm": -9.386871743700018,
+          "edge_mm": -9.379790614245682,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.379790614245682
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 12.511584251095597,
+        "sole_mm": -9.386871743700018,
+        "edge_mm": -9.379790614245682,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 9.379790614245682
+      },
+      "delta_edge_mm": 0.22186120544426124,
+      "delta_toe_mm": 2.1047696761770833,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap259_offset-72_v81_clean",
+      "seed": "s2",
+      "foot": 1,
+      "pulse_ms": 3764,
+      "relay": {
+        "onset_ms": 3842,
+        "contacts": [
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 2.9859999999999998,
+            "geom_id": 39,
+            "normal_x": -1.0,
+            "contact_mm": [
+              2991.009116342348,
+              -99.58376727006288,
+              -0.09945708099090567
+            ],
+            "below_top_mm": 0.09945708099090567,
+            "signed_distance_mm": -10.018232684696695,
+            "foot_station": 0.40555129556152353,
+            "capsule_station": 0.38050040051301703,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 1.21649537160364,
+          "sole_mm": -21.853380029628884,
+          "edge_mm": -9.948943603936682,
+          "lowest_geom": 39,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.948943603936682
+        }
+      },
+      "arc": {
+        "onset_ms": 3840,
+        "contacts": [
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 2.9859999999999998,
+            "geom_id": 39,
+            "normal_x": -1.0,
+            "contact_mm": [
+              2991.0397824281445,
+              -99.522741009196,
+              -0.4490649730990448
+            ],
+            "below_top_mm": 0.4490649730990448,
+            "signed_distance_mm": -10.079564856289238,
+            "foot_station": 0.3964139137734538,
+            "capsule_station": 0.3692291391456986,
+            "region": "middle"
+          },
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 2.9859999999999998,
+            "geom_id": 38,
+            "normal_x": -1.0,
+            "contact_mm": [
+              2991.019086183187,
+              -108.29576936366772,
+              -0.21544527921629752
+            ],
+            "below_top_mm": 0.21544527921629752,
+            "signed_distance_mm": -10.03817236637449,
+            "foot_station": 0.41402177739298196,
+            "capsule_station": 0.402683989796452,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 1.2429095049455527,
+          "sole_mm": -21.012529706328614,
+          "edge_mm": -9.878666053548125,
+          "lowest_geom": 39,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.878666053548125
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 1.4810665318201899,
+        "sole_mm": -22.009401236448852,
+        "edge_mm": -10.61891118788265,
+        "lowest_geom": 39,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 10.61891118788265
+      },
+      "delta_edge_mm": -0.6699675839459687,
+      "delta_toe_mm": 0.2645711602165499,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": -2,
+      "short": true,
+      "relay_passed": true,
+      "arc_passed": true
+    },
+    {
+      "case": "gap259_offset-72_v81_combined",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1486,
+      "relay": {
+        "onset_ms": 1596,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.1401586712,
+              190.97486365948876,
+              -0.5924387642651796
+            ],
+            "below_top_mm": 0.5924387642651796,
+            "signed_distance_mm": -10.280317342400416,
+            "foot_station": 0.4658761222048949,
+            "capsule_station": 0.45491306092340283,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.0490685077075,
+              182.77704125083918,
+              -0.20740840235966562
+            ],
+            "below_top_mm": 0.20740840235966562,
+            "signed_distance_mm": -10.098137015414945,
+            "foot_station": 0.4573334138210351,
+            "capsule_station": 0.4517070508084239,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 17.402978093561096,
+          "sole_mm": -40.626343801604136,
+          "edge_mm": -10.363621470401945,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.363621470401945
+        }
+      },
+      "arc": {
+        "onset_ms": 1596,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.2950504730939,
+              192.30962980697979,
+              -1.3019842490099576
+            ],
+            "below_top_mm": 1.3019842490099576,
+            "signed_distance_mm": -10.590100946187722,
+            "foot_station": 0.4598292081818034,
+            "capsule_station": 0.4474539933260571,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.1869539392312,
+              184.13632121782678,
+              -0.8249811688736397
+            ],
+            "below_top_mm": 0.8249811688736397,
+            "signed_distance_mm": -10.37390787846281,
+            "foot_station": 0.4517804412515681,
+            "capsule_station": 0.4454218181199072,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 20,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.0518332719032,
+              173.91968548138544,
+              -0.22872731870332563
+            ],
+            "below_top_mm": 0.22872731870332563,
+            "signed_distance_mm": -10.103666543807002,
+            "foot_station": 0.44171948258877564,
+            "capsule_station": 0.43545276028649355,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 16.41082495910767,
+          "sole_mm": -39.660103516617546,
+          "edge_mm": -10.761489649392386,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.761489649392386
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 16.41082495910767,
+        "sole_mm": -39.660103516617546,
+        "edge_mm": -10.761489649392386,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 10.761489649392386
+      },
+      "delta_edge_mm": -0.397868178990441,
+      "delta_toe_mm": -0.9921531344534245,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap259_offset-72_v81_combined",
+      "seed": "s2",
+      "foot": 0,
+      "pulse_ms": 1588,
+      "relay": {
+        "onset_ms": 1694,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 18,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.0356405741518,
+              171.09910846690292,
+              -0.16937840108499636
+            ],
+            "below_top_mm": 0.16937840108499636,
+            "signed_distance_mm": -10.071281148303903,
+            "foot_station": 0.4175830916901588,
+            "capsule_station": 0.3953420172944464,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 17.861886251976912,
+          "sole_mm": -36.62474601358451,
+          "edge_mm": -10.767494088926032,
+          "lowest_geom": 18,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.767494088926032
+        }
+      },
+      "arc": {
+        "onset_ms": 1694,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 18,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.048063116003,
+              172.24282146082888,
+              -0.2287484141439422
+            ],
+            "below_top_mm": 0.2287484141439422,
+            "signed_distance_mm": -10.096126232005833,
+            "foot_station": 0.41171820520631913,
+            "capsule_station": 0.3881074866616873,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 18.720268601905488,
+          "sole_mm": -36.00160104502363,
+          "edge_mm": -10.638064679971281,
+          "lowest_geom": 18,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.638064679971281
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 18.720268601905488,
+        "sole_mm": -36.00160104502363,
+        "edge_mm": -10.638064679971281,
+        "lowest_geom": 18,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 10.638064679971281
+      },
+      "delta_edge_mm": 0.12942940895475097,
+      "delta_toe_mm": 0.8583823499285756,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": true,
+      "relay_passed": true,
+      "arc_passed": true
+    },
+    {
+      "case": "gap259_offset-72_v81_combined_dynamic",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1486,
+      "relay": {
+        "onset_ms": 1594,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.0117089766202,
+              176.34661845911327,
+              -0.051147084176028645
+            ],
+            "below_top_mm": 0.051147084176028645,
+            "signed_distance_mm": -10.023417953240568,
+            "foot_station": 0.47337905244153083,
+            "capsule_station": 0.46416817247278713,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 16.53948402693449,
+          "sole_mm": -39.74120946983444,
+          "edge_mm": -9.606179101783981,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.606179101783981
+        }
+      },
+      "arc": {
+        "onset_ms": 1594,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.1319538753794,
+              177.03662464353332,
+              -0.6137745892176305
+            ],
+            "below_top_mm": 0.6137745892176305,
+            "signed_distance_mm": -10.263907750758907,
+            "foot_station": 0.4728119722901618,
+            "capsule_station": 0.4634686604297803,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.010146410424,
+              168.8728990739142,
+              -0.04719534664793246
+            ],
+            "below_top_mm": 0.04719534664793246,
+            "signed_distance_mm": -10.020292820848145,
+            "foot_station": 0.46489725470033255,
+            "capsule_station": 0.4602683212542224,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 14.859080145078506,
+          "sole_mm": -38.46796030761976,
+          "edge_mm": -9.838448382563643,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.838448382563643
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 14.859080145078506,
+        "sole_mm": -38.46796030761976,
+        "edge_mm": -9.838448382563643,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 9.838448382563643
+      },
+      "delta_edge_mm": -0.23226928077966136,
+      "delta_toe_mm": -1.680403881855982,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap259_offset-72_v81_combined_jitter",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1510,
+      "relay": {
+        "onset_ms": 1624,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.0450548616138,
+              182.28371004690268,
+              -0.25754239784292476
+            ],
+            "below_top_mm": 0.25754239784292476,
+            "signed_distance_mm": -10.090109723227982,
+            "foot_station": 0.4035072423122048,
+            "capsule_station": 0.37797899351086334,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 16.363827574504082,
+          "sole_mm": -28.76932281003536,
+          "edge_mm": -8.532227752341644,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 8.532227752341644
+        }
+      },
+      "arc": {
+        "onset_ms": 1626,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.3183695445562,
+              185.269176392453,
+              -1.7882105844110319
+            ],
+            "below_top_mm": 1.7882105844110319,
+            "signed_distance_mm": -10.636739089112659,
+            "foot_station": 0.38303023102493944,
+            "capsule_station": 0.3527199256954348,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.1519044201673,
+              177.25215576543866,
+              -0.8532131813687727
+            ],
+            "below_top_mm": 0.8532131813687727,
+            "signed_distance_mm": -10.30380884033443,
+            "foot_station": 0.3783400066817057,
+            "capsule_station": 0.3622969306397325,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 16.75747284463125,
+          "sole_mm": -29.555052042367524,
+          "edge_mm": -10.287593693667194,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.287593693667194
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 17.237318560965193,
+        "sole_mm": -27.419599978164676,
+        "edge_mm": -7.291836941427838,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 7.291836941427838
+      },
+      "delta_edge_mm": 1.240390810913806,
+      "delta_toe_mm": 0.8734909864611105,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 2,
+      "short": false,
+      "relay_passed": true,
+      "arc_passed": false
+    },
+    {
+      "case": "gap259_offset-72_v81_combined_both",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1548,
+      "relay": {
+        "onset_ms": 1652,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.0676966040671,
+              168.10034802876984,
+              -0.4707042433069186
+            ],
+            "below_top_mm": 0.4707042433069186,
+            "signed_distance_mm": -10.135393208134271,
+            "foot_station": 0.3605310874243857,
+            "capsule_station": 0.32496649107439224,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 14.626473012806082,
+          "sole_mm": -22.879548238677398,
+          "edge_mm": -8.12123881538568,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 8.12123881538568
+        }
+      },
+      "arc": {
+        "onset_ms": 1656,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.1925479933175,
+              169.8972570523119,
+              -1.343663198493772
+            ],
+            "below_top_mm": 1.343663198493772,
+            "signed_distance_mm": -10.38509598663472,
+            "foot_station": 0.3400304361781125,
+            "capsule_station": 0.29967826259096453,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.0458647071653,
+              161.8135048889153,
+              -0.3200590048543783
+            ],
+            "below_top_mm": 0.3200590048543783,
+            "signed_distance_mm": -10.091729414330777,
+            "foot_station": 0.33305579241170813,
+            "capsule_station": 0.3110411716308346,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel",
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 14.75624610242751,
+          "sole_mm": -23.646613695102605,
+          "edge_mm": -10.23338112616647,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.23338112616647
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 16.961994844315058,
+        "sole_mm": -20.709377358027275,
+        "edge_mm": -5.12546838790603,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 5.12546838790603
+      },
+      "delta_edge_mm": 2.995770427479651,
+      "delta_toe_mm": 2.3355218315089754,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 4,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap259_offset-72_v81_noise",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1486,
+      "relay": {
+        "onset_ms": 1596,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.2706845751115,
+              183.38743435356662,
+              -1.261702100052331
+            ],
+            "below_top_mm": 1.261702100052331,
+            "signed_distance_mm": -10.541369150223181,
+            "foot_station": 0.4392527917899945,
+            "capsule_station": 0.42207230604035295,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.1052987032922,
+              175.28859733345442,
+              -0.4908133203453402
+            ],
+            "below_top_mm": 0.4908133203453402,
+            "signed_distance_mm": -10.21059740658469,
+            "foot_station": 0.4326238119049096,
+            "capsule_station": 0.42373903984841343,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 16.835589762073408,
+          "sole_mm": -36.66000604295362,
+          "edge_mm": -10.52573133878474,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.52573133878474
+        }
+      },
+      "arc": {
+        "onset_ms": 1596,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.328315018351,
+              185.3529809919813,
+              -1.5796645236306195
+            ],
+            "below_top_mm": 1.5796645236306195,
+            "signed_distance_mm": -10.656630036702355,
+            "foot_station": 0.43207509013786477,
+            "capsule_station": 0.41321837466107897,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.1602563937258,
+              177.27381100789452,
+              -0.7710623203445732
+            ],
+            "below_top_mm": 0.7710623203445732,
+            "signed_distance_mm": -10.320512787451932,
+            "foot_station": 0.42588346788960313,
+            "capsule_station": 0.41610985925966093,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 16.655207801184915,
+          "sole_mm": -35.59542383764397,
+          "edge_mm": -10.352072672552932,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.352072672552932
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 16.655207801184915,
+        "sole_mm": -35.59542383764397,
+        "edge_mm": -10.352072672552932,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 10.352072672552932
+      },
+      "delta_edge_mm": 0.17365866623180715,
+      "delta_toe_mm": -0.1803819608884929,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": true
+    },
+    {
+      "case": "gap259_offset-72_v81_noise",
+      "seed": "s2",
+      "foot": 0,
+      "pulse_ms": 1592,
+      "relay": {
+        "onset_ms": 1692,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 18,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.045519032238,
+              172.41677049366842,
+              -0.20433931427388252
+            ],
+            "below_top_mm": 0.20433931427388252,
+            "signed_distance_mm": -10.091038064475857,
+            "foot_station": 0.4526884074877068,
+            "capsule_station": 0.4386455804938189,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 16.761389130231315,
+          "sole_mm": -40.45437678043381,
+          "edge_mm": -10.688185934124801,
+          "lowest_geom": 18,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.688185934124801
+        }
+      },
+      "arc": {
+        "onset_ms": 1692,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.287,
+            "geom_id": 18,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1292.0435478812956,
+              173.31451481073125,
+              -0.19646497115677342
+            ],
+            "below_top_mm": 0.19646497115677342,
+            "signed_distance_mm": -10.087095762590916,
+            "foot_station": 0.4466213428552891,
+            "capsule_station": 0.4311616564562251,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 17.622216688396037,
+          "sole_mm": -39.6427477253993,
+          "edge_mm": -10.420150368367795,
+          "lowest_geom": 18,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.420150368367795
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 17.622216688396037,
+        "sole_mm": -39.6427477253993,
+        "edge_mm": -10.420150368367795,
+        "lowest_geom": 18,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 10.420150368367795
+      },
+      "delta_edge_mm": 0.2680355657570068,
+      "delta_toe_mm": 0.860827558164722,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": true,
+      "relay_passed": true,
+      "arc_passed": false
+    },
+    {
+      "case": "gap273_offset111_v79_clean",
+      "seed": "s1",
+      "foot": 1,
+      "pulse_ms": 1766,
+      "relay": {
+        "onset_ms": 1846,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 40,
+            "normal_x": -0.9872803982259195,
+            "contact_mm": [
+              1484.7684792161613,
+              -87.90692990029126,
+              -0.12375362910099774
+            ],
+            "below_top_mm": 0.12375362910099774,
+            "signed_distance_mm": -1.5567597969983071,
+            "foot_station": 0.8351032704145251,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 40,
+            "normal_x": -0.9872803982259195,
+            "contact_mm": [
+              1484.7684792161613,
+              -87.90692990029126,
+              -0.12375362910099774
+            ],
+            "below_top_mm": 0.12375362910099774,
+            "signed_distance_mm": -1.5567597969983071,
+            "foot_station": 0.8351032704145251,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -8.279538952769498,
+          "sole_mm": -17.21379243262638,
+          "edge_mm": -6.282223617576543,
+          "lowest_geom": 39,
+          "intersecting_capsules": 4,
+          "shortfall_mm": 6.282223617576543
+        }
+      },
+      "arc": {
+        "onset_ms": 1846,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 40,
+            "normal_x": -0.9036182674062768,
+            "contact_mm": [
+              1484.201686816409,
+              -88.38636186418024,
+              -0.09560482374793011
+            ],
+            "below_top_mm": 0.09560482374793011,
+            "signed_distance_mm": -0.4463982716677549,
+            "foot_station": 0.8324741428442627,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 40,
+            "normal_x": -0.9036182674062768,
+            "contact_mm": [
+              1484.201686816409,
+              -88.38636186418024,
+              -0.09560482374793011
+            ],
+            "below_top_mm": 0.09560482374793011,
+            "signed_distance_mm": -0.4463982716677549,
+            "foot_station": 0.8324741428442627,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -5.694385562039595,
+          "sole_mm": -16.161000478929516,
+          "edge_mm": -3.4373328679964192,
+          "lowest_geom": 39,
+          "intersecting_capsules": 4,
+          "shortfall_mm": 3.4373328679964192
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": -5.694385562039595,
+        "sole_mm": -16.161000478929516,
+        "edge_mm": -3.4373328679964192,
+        "lowest_geom": 39,
+        "intersecting_capsules": 4,
+        "shortfall_mm": 3.4373328679964192
+      },
+      "delta_edge_mm": 2.8448907495801237,
+      "delta_toe_mm": 2.5851533907299027,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": true,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap273_offset111_v79_combined",
+      "seed": "s1",
+      "foot": 1,
+      "pulse_ms": 1934,
+      "relay": {
+        "onset_ms": 2014,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 39,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.0134579497394,
+              -13.278753961153233,
+              -0.6003313556720014
+            ],
+            "below_top_mm": 0.6003313556720014,
+            "signed_distance_mm": -10.026915899478453,
+            "foot_station": 0.32644763847052183,
+            "capsule_station": 0.2829234342810034,
+            "region": "heel"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 38,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.0052369964478,
+              -22.455606136560863,
+              -0.23361160043450235
+            ],
+            "below_top_mm": 0.23361160043450235,
+            "signed_distance_mm": -10.010473992895555,
+            "foot_station": 0.3483805486850206,
+            "capsule_station": 0.328386774885243,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "heel",
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -6.6576312648568905,
+          "sole_mm": -11.651403889431771,
+          "edge_mm": -9.999378951795611,
+          "lowest_geom": 39,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.999378951795611
+        }
+      },
+      "arc": {
+        "onset_ms": 2014,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 39,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.0049242385626,
+              -11.026286814625859,
+              -0.18349483337770645
+            ],
+            "below_top_mm": 0.18349483337770645,
+            "signed_distance_mm": -10.00984847712482,
+            "foot_station": 0.3067317298807896,
+            "capsule_station": 0.2586032117092372,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -4.992697071616567,
+          "sole_mm": -11.500798169655209,
+          "edge_mm": -9.467251477878975,
+          "lowest_geom": 39,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.467251477878975
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": -4.992697071616567,
+        "sole_mm": -11.500798169655209,
+        "edge_mm": -9.467251477878975,
+        "lowest_geom": 39,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 9.467251477878975
+      },
+      "delta_edge_mm": 0.5321274739166366,
+      "delta_toe_mm": 1.6649341932403239,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap273_offset111_v79_combined",
+      "seed": "s2",
+      "foot": 0,
+      "pulse_ms": 1722,
+      "relay": {
+        "onset_ms": 1810,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 18,
+            "normal_x": -0.8516653631255197,
+            "contact_mm": [
+              1484.999998382038,
+              198.96296228566695,
+              -0.6153650832803059
+            ],
+            "below_top_mm": 0.6153650832803059,
+            "signed_distance_mm": -2.348336389701791,
+            "foot_station": 0.9358421405958105,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 18,
+            "normal_x": -0.8516653631255197,
+            "contact_mm": [
+              1484.999998382038,
+              198.96296228566695,
+              -0.6153650832803059
+            ],
+            "below_top_mm": 0.6153650832803059,
+            "signed_distance_mm": -2.348336389701791,
+            "foot_station": 0.9358421405958105,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 21,
+            "normal_x": -0.7313187799560243,
+            "contact_mm": [
+              1484.0089352461887,
+              227.67863218474136,
+              -0.008333107274716145
+            ],
+            "below_top_mm": 0.008333107274716145,
+            "signed_distance_mm": -0.024435981773098317,
+            "foot_station": 0.9660412923837393,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 21,
+            "normal_x": -0.7313187799560243,
+            "contact_mm": [
+              1484.0089352461887,
+              227.67863218474136,
+              -0.008333107274716145
+            ],
+            "below_top_mm": 0.008333107274716145,
+            "signed_distance_mm": -0.024435981773098317,
+            "foot_station": 0.9660412923837393,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -11.074532171992587,
+          "sole_mm": -49.630386944409224,
+          "edge_mm": -1.4423687958967109,
+          "lowest_geom": 19,
+          "intersecting_capsules": 3,
+          "shortfall_mm": 1.4423687958967109
+        }
+      },
+      "arc": {
+        "onset_ms": 1810,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 18,
+            "normal_x": -0.8036643782927914,
+            "contact_mm": [
+              1484.0894008681755,
+              198.4133579489632,
+              -0.06619793350570724
+            ],
+            "below_top_mm": 0.06619793350570724,
+            "signed_distance_mm": -0.22248309266949956,
+            "foot_station": 0.9360491566771573,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 18,
+            "normal_x": -0.8036643782927914,
+            "contact_mm": [
+              1484.0894008681755,
+              198.4133579489632,
+              -0.06619793350570724
+            ],
+            "below_top_mm": 0.06619793350570724,
+            "signed_distance_mm": -0.22248309266949956,
+            "foot_station": 0.9360491566771573,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -8.776587845326883,
+          "sole_mm": -48.503987864016395,
+          "edge_mm": 2.7110430188115573,
+          "lowest_geom": 19,
+          "intersecting_capsules": 2,
+          "shortfall_mm": 0.0
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": -8.776587845326883,
+        "sole_mm": -48.503987864016395,
+        "edge_mm": 2.7110430188115573,
+        "lowest_geom": 19,
+        "intersecting_capsules": 2,
+        "shortfall_mm": 0.0
+      },
+      "delta_edge_mm": 4.153411814708268,
+      "delta_toe_mm": 2.2979443266657036,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap273_offset111_v79_combined_dynamic",
+      "seed": "s2",
+      "foot": 0,
+      "pulse_ms": 1726,
+      "relay": {
+        "onset_ms": 1778,
+        "contacts": [
+          {
+            "deck": 0,
+            "sign": 1,
+            "side": "exit",
+            "edge_x_m": 1.2110000000000003,
+            "geom_id": 21,
+            "normal_x": 0.7929884378972062,
+            "contact_mm": [
+              1210.470693272929,
+              141.40648787681903,
+              -0.40665545663526315
+            ],
+            "below_top_mm": 0.40665545663526315,
+            "signed_distance_mm": -1.3349670733526047,
+            "foot_station": 0.021120738290406976,
+            "capsule_station": 0.0,
+            "region": "heel"
+          },
+          {
+            "deck": 0,
+            "sign": 1,
+            "side": "exit",
+            "edge_x_m": 1.2110000000000003,
+            "geom_id": 20,
+            "normal_x": 0.8246025060450325,
+            "contact_mm": [
+              1210.9210629265922,
+              131.28490539554045,
+              -0.054154206422296625
+            ],
+            "below_top_mm": 0.054154206422296625,
+            "signed_distance_mm": -0.1914548472241838,
+            "foot_station": 0.00795526066435773,
+            "capsule_station": 0.0,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 15.30172457468399,
+          "sole_mm": -3.083016142767724,
+          "edge_mm": -2.684674041562279,
+          "lowest_geom": 21,
+          "intersecting_capsules": 4,
+          "shortfall_mm": 2.684674041562279
+        }
+      },
+      "arc": {
+        "onset_ms": 1818,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 19,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1484.7520936814767,
+              209.95667997007496,
+              -2.6388213447130493
+            ],
+            "below_top_mm": 2.6388213447130493,
+            "signed_distance_mm": -1.5041873629532045,
+            "foot_station": 0.9840054590838522,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 20,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1484.3789287941797,
+              220.08131851765154,
+              -1.6720296668005785
+            ],
+            "below_top_mm": 1.6720296668005785,
+            "signed_distance_mm": -0.7578575883592145,
+            "foot_station": 0.9954193568861472,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ],
+        "regions": [
+          "toe"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -18.631778915934635,
+          "sole_mm": -51.99054217605776,
+          "edge_mm": null,
+          "lowest_geom": null,
+          "intersecting_capsules": 0,
+          "shortfall_mm": null
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 18.16216051905855,
+        "sole_mm": -2.201524693505088,
+        "edge_mm": -2.04606362178506,
+        "lowest_geom": 21,
+        "intersecting_capsules": 4,
+        "shortfall_mm": 2.04606362178506
+      },
+      "delta_edge_mm": 0.6386104197772191,
+      "delta_toe_mm": 2.8604359443745597,
+      "same_edge": false,
+      "nearby": false,
+      "delayed": true,
+      "offset_ms": 40,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap273_offset111_v79_combined_jitter",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1690,
+      "relay": {
+        "onset_ms": 1806,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 17,
+            "normal_x": -0.7156978216082893,
+            "contact_mm": [
+              1486.124811937934,
+              120.8145305295917,
+              -2.0734869004129797
+            ],
+            "below_top_mm": 2.0734869004129797,
+            "signed_distance_mm": -5.937734819868874,
+            "foot_station": 0.5705496322412241,
+            "capsule_station": 0.07065568629988524,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 18,
+            "normal_x": -0.7156536542998377,
+            "contact_mm": [
+              1486.1147143354092,
+              129.83939332236787,
+              -2.063894299609237
+            ],
+            "below_top_mm": 2.063894299609237,
+            "signed_distance_mm": -5.909882029395828,
+            "foot_station": 0.5769060425517317,
+            "capsule_station": 0.5918721243452497,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 19,
+            "normal_x": -0.7156536542998257,
+            "contact_mm": [
+              1486.1057851435683,
+              137.92493671691625,
+              -2.055179690817033
+            ],
+            "below_top_mm": 2.055179690817033,
+            "signed_distance_mm": -5.884928081946003,
+            "foot_station": 0.5826016773321857,
+            "capsule_station": 0.5934942062111547,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 20,
+            "normal_x": -0.7156536542998307,
+            "contact_mm": [
+              1486.0946236537673,
+              148.03186596010175,
+              -2.0442864298266805
+            ],
+            "below_top_mm": 2.0442864298266805,
+            "signed_distance_mm": -5.853735647633681,
+            "foot_station": 0.589721220807755,
+            "capsule_station": 0.5993686639053631,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 21,
+            "normal_x": -0.7156536542998356,
+            "contact_mm": [
+              1486.083462163966,
+              158.13879520328723,
+              -2.0333931688363838
+            ],
+            "below_top_mm": 2.0333931688363838,
+            "signed_distance_mm": -5.822543213321361,
+            "foot_station": 0.5968407642833224,
+            "capsule_station": 0.6096109749580461,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 22,
+            "normal_x": -0.715653654299824,
+            "contact_mm": [
+              1486.0745329721253,
+              166.2243385978356,
+              -2.0246785600441797
+            ],
+            "below_top_mm": 2.0246785600441797,
+            "signed_distance_mm": -5.797589265871537,
+            "foot_station": 0.6025363990637772,
+            "capsule_station": 0.6234880132163955,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 23,
+            "normal_x": -0.7156536542997993,
+            "contact_mm": [
+              1486.0656037802844,
+              174.309881992384,
+              -2.015963951252031
+            ],
+            "below_top_mm": 2.015963951252031,
+            "signed_distance_mm": -5.772635318421634,
+            "foot_station": 0.6082320338442316,
+            "capsule_station": 0.2259159794382327,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 17,
+            "normal_x": -0.9979466933263812,
+            "contact_mm": [
+              1486.3190284449092,
+              120.23197740984953,
+              -0.14883929008580044
+            ],
+            "below_top_mm": 0.14883929008580044,
+            "signed_distance_mm": -4.647599837581056,
+            "foot_station": 0.5774063456547821,
+            "capsule_station": 0.09857730445842196,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 19.412114244914584,
+          "sole_mm": -84.068402571226,
+          "edge_mm": -8.848276050939171,
+          "lowest_geom": 18,
+          "intersecting_capsules": 7,
+          "shortfall_mm": 8.848276050939171
+        }
+      },
+      "arc": {
+        "onset_ms": 1806,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 17,
+            "normal_x": -0.7086337592130472,
+            "contact_mm": [
+              1486.4534564788082,
+              121.63594902292262,
+              -2.4428715244672605
+            ],
+            "below_top_mm": 2.4428715244672605,
+            "signed_distance_mm": -6.924469648560067,
+            "foot_station": 0.5665255688043899,
+            "capsule_station": 0.05408264614853017,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 18,
+            "normal_x": -0.7086190614976677,
+            "contact_mm": [
+              1486.4501454820393,
+              130.669369263252,
+              -2.439676450874173
+            ],
+            "below_top_mm": 2.439676450874173,
+            "signed_distance_mm": -6.9152683442097755,
+            "foot_station": 0.5726138653912234,
+            "capsule_station": 0.5865775824586356,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 19,
+            "normal_x": -0.7086190614976606,
+            "contact_mm": [
+              1486.4472300872876,
+              138.747611796281,
+              -2.436773513080026
+            ],
+            "below_top_mm": 2.436773513080026,
+            "signed_distance_mm": -6.907039960554152,
+            "foot_station": 0.578058706428275,
+            "capsule_station": 0.5883521622210146,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 20,
+            "normal_x": -0.7086190614976742,
+            "contact_mm": [
+              1486.4435858438476,
+              148.84541496256728,
+              -2.433144840837176
+            ],
+            "below_top_mm": 2.433144840837176,
+            "signed_distance_mm": -6.896754480984407,
+            "foot_station": 0.5848647577245897,
+            "capsule_station": 0.5939900004906745,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 21,
+            "normal_x": -0.7086190614976697,
+            "contact_mm": [
+              1486.4399416004078,
+              158.94321812885352,
+              -2.4295161685943256
+            ],
+            "below_top_mm": 2.4295161685943256,
+            "signed_distance_mm": -6.886469001414582,
+            "foot_station": 0.5916708090209043,
+            "capsule_station": 0.6037592673533314,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 22,
+            "normal_x": -0.7086190614976628,
+            "contact_mm": [
+              1486.437026205656,
+              167.02146066188254,
+              -2.4266132308001787
+            ],
+            "below_top_mm": 2.4266132308001787,
+            "signed_distance_mm": -6.8782406177589595,
+            "foot_station": 0.5971156500579559,
+            "capsule_station": 0.6168013407900534,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 23,
+            "normal_x": -0.7086190614976204,
+            "contact_mm": [
+              1486.4341108109038,
+              175.09970319491157,
+              -2.423710293006087
+            ],
+            "below_top_mm": 2.423710293006087,
+            "signed_distance_mm": -6.870012234103178,
+            "foot_station": 0.6025604910950066,
+            "capsule_station": 0.20254922331142922,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 17,
+            "normal_x": -0.9976736875031933,
+            "contact_mm": [
+              1486.956559588962,
+              121.20693042982361,
+              -0.20202002462377244
+            ],
+            "below_top_mm": 0.20202002462377244,
+            "signed_distance_mm": -5.926907015781989,
+            "foot_station": 0.5755765801146037,
+            "capsule_station": 0.09108066645688402,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 23,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1484.3526992066563,
+              173.6935387127759,
+              -4.898507514411787
+            ],
+            "below_top_mm": 4.898507514411787,
+            "signed_distance_mm": -0.7053984133123994,
+            "foot_station": 0.5861219284324327,
+            "capsule_station": 0.13482234514162447,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 19.14919936836946,
+          "sole_mm": -83.32798571087653,
+          "edge_mm": -10.168242209546056,
+          "lowest_geom": 18,
+          "intersecting_capsules": 7,
+          "shortfall_mm": 10.168242209546056
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 19.14919936836946,
+        "sole_mm": -83.32798571087653,
+        "edge_mm": -10.168242209546056,
+        "lowest_geom": 18,
+        "intersecting_capsules": 7,
+        "shortfall_mm": 10.168242209546056
+      },
+      "delta_edge_mm": -1.319966158606885,
+      "delta_toe_mm": -0.2629148765451248,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap273_offset111_v79_combined_both",
+      "seed": "s1",
+      "foot": 0,
+      "pulse_ms": 1696,
+      "relay": {
+        "onset_ms": 1814,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.1888817504744,
+              160.4984389156026,
+              -0.8507497361996963
+            ],
+            "below_top_mm": 0.8507497361996963,
+            "signed_distance_mm": -10.37776350094887,
+            "foot_station": 0.4821859032079691,
+            "capsule_station": 0.475031712939171,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.0465685477304,
+              152.4930056440581,
+              -0.2097512311131644
+            ],
+            "below_top_mm": 0.2097512311131644,
+            "signed_distance_mm": -10.093137095460772,
+            "foot_station": 0.4791211189112645,
+            "capsule_station": 0.476367859866596,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 15.108721806428008,
+          "sole_mm": -41.35136941047892,
+          "edge_mm": -10.553694802157189,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.553694802157189
+        }
+      },
+      "arc": {
+        "onset_ms": 1814,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 22,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.294702600895,
+              162.1583248632141,
+              -1.3867337540238722
+            ],
+            "below_top_mm": 1.3867337540238722,
+            "signed_distance_mm": -10.589405201790184,
+            "foot_station": 0.4743398330293308,
+            "capsule_station": 0.46535332697031145,
+            "region": "middle"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.1434886679606,
+              154.16638707581527,
+              -0.6751911200526539
+            ],
+            "below_top_mm": 0.6751911200526539,
+            "signed_distance_mm": -10.28697733592098,
+            "foot_station": 0.4716890832163976,
+            "capsule_station": 0.4679557755086697,
+            "region": "middle"
+          }
+        ],
+        "regions": [
+          "middle"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 14.444925702591835,
+          "sole_mm": -39.98757171393759,
+          "edge_mm": -10.711514807254577,
+          "lowest_geom": 22,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 10.711514807254577
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 14.444925702591835,
+        "sole_mm": -39.98757171393759,
+        "edge_mm": -10.711514807254577,
+        "lowest_geom": 22,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 10.711514807254577
+      },
+      "delta_edge_mm": -0.15782000509738836,
+      "delta_toe_mm": -0.663796103836173,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": false
+    },
+    {
+      "case": "gap273_offset111_v79_noise",
+      "seed": "s2",
+      "foot": 1,
+      "pulse_ms": 1814,
+      "relay": {
+        "onset_ms": 1910,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 39,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.0151850754196,
+              -5.564197191063741,
+              -0.31709643649618924
+            ],
+            "below_top_mm": 0.31709643649618924,
+            "signed_distance_mm": -10.030370150838955,
+            "foot_station": 0.2568528954805998,
+            "capsule_station": 0.1970760267605009,
+            "region": "heel"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 38,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.0148753059616,
+              -13.922115506242363,
+              -0.3106277961657522
+            ],
+            "below_top_mm": 0.3106277961657522,
+            "signed_distance_mm": -10.029750611922786,
+            "foot_station": 0.2686003371359632,
+            "capsule_station": 0.23808609587916776,
+            "region": "heel"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 37,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.0144880941389,
+              -24.36951340021565,
+              -0.30254199575274754
+            ],
+            "below_top_mm": 0.30254199575274754,
+            "signed_distance_mm": -10.028976188277575,
+            "foot_station": 0.2832846392051675,
+            "capsule_station": 0.2599819122379812,
+            "region": "heel"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 36,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.0141008823164,
+              -34.816911294188984,
+              -0.29445619533968737
+            ],
+            "below_top_mm": 0.29445619533968737,
+            "signed_distance_mm": -10.028201764632586,
+            "foot_station": 0.29796894127437185,
+            "capsule_station": 0.2713274829808832,
+            "region": "heel"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 35,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.0137911128581,
+              -43.17482960936761,
+              -0.28798755500925033
+            ],
+            "below_top_mm": 0.28798755500925033,
+            "signed_distance_mm": -10.027582225716639,
+            "foot_station": 0.3097163829297353,
+            "capsule_station": 0.2622848795420688,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": -0.3157101461007481,
+          "sole_mm": -13.913757554717163,
+          "edge_mm": -9.589533116200537,
+          "lowest_geom": 35,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.589533116200537
+        }
+      },
+      "arc": {
+        "onset_ms": 1910,
+        "contacts": [
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 39,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.028761032765,
+              -6.063338233426439,
+              -0.542063888608002
+            ],
+            "below_top_mm": 0.542063888608002,
+            "signed_distance_mm": -10.057522065530003,
+            "foot_station": 0.24164234655165254,
+            "capsule_station": 0.1783133137104224,
+            "region": "heel"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 38,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.0272628203886,
+              -14.414359228038641,
+              -0.513826834909803
+            ],
+            "below_top_mm": 0.513826834909803,
+            "signed_distance_mm": -10.05452564077746,
+            "foot_station": 0.2532798787336698,
+            "capsule_station": 0.22074535724800007,
+            "region": "heel"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 37,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.0253900549187,
+              -24.853135471303933,
+              -0.4785305177871235
+            ],
+            "below_top_mm": 0.4785305177871235,
+            "signed_distance_mm": -10.050780109837168,
+            "foot_station": 0.26782679396119347,
+            "capsule_station": 0.24286193309680565,
+            "region": "heel"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 36,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.0235172894484,
+              -35.29191171456922,
+              -0.4432342006644996
+            ],
+            "below_top_mm": 0.4432342006644996,
+            "signed_distance_mm": -10.047034578896655,
+            "foot_station": 0.28237370918871607,
+            "capsule_station": 0.2536757367740411,
+            "region": "heel"
+          },
+          {
+            "deck": 1,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 1.484,
+            "geom_id": 35,
+            "normal_x": -1.0,
+            "contact_mm": [
+              1489.0220190770722,
+              -43.64293270918149,
+              -0.414997146966245
+            ],
+            "below_top_mm": 0.414997146966245,
+            "signed_distance_mm": -10.044038154144111,
+            "foot_station": 0.2940112413707345,
+            "capsule_station": 0.2429120701938411,
+            "region": "heel"
+          }
+        ],
+        "regions": [
+          "heel"
+        ],
+        "single_face": true,
+        "prior": {
+          "toe_mm": 1.1821080338942307,
+          "sole_mm": -13.91534292289267,
+          "edge_mm": -9.401726032531078,
+          "lowest_geom": 39,
+          "intersecting_capsules": 5,
+          "shortfall_mm": 9.401726032531078
+        }
+      },
+      "arc_before_relay": {
+        "toe_mm": 1.1821080338942307,
+        "sole_mm": -13.91534292289267,
+        "edge_mm": -9.401726032531078,
+        "lowest_geom": 39,
+        "intersecting_capsules": 5,
+        "shortfall_mm": 9.401726032531078
+      },
+      "delta_edge_mm": 0.1878070836694583,
+      "delta_toe_mm": 1.4978181799949788,
+      "same_edge": true,
+      "nearby": true,
+      "delayed": false,
+      "offset_ms": 0,
+      "short": false,
+      "relay_passed": false,
+      "arc_passed": true
+    }
+  ]
+}

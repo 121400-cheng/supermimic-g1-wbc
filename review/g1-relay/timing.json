@@ -1,0 +1,266 @@
+{
+  "summary_sha256": "938bcb872a66b736d13a3cdd5d5d5561e140c59effaa8c72d55c2b2a9fe7ff79",
+  "model_sha256": {
+    "relay_s1": "f40dfdd99e62431a0270c94b3879b40dcef860572df22f515d7d060d62efab4c",
+    "direct_s1": "676c4da63928e51df5f881b46f25f001f883dc18bb1372b09bebc16c9bf9aff1",
+    "lead_s1": "d45baa41515482b9ad512fa1aff60ff7761663a23c47238e713287b4a13d84f2",
+    "relay_s2": "37b32172d048f513fefee387cda9b7c9f75e519b60cc883f131109b3dd1aadef",
+    "direct_s2": "1b08fb48a13c795094f4348de8dbf26de6f474137fd0997a310d0e4af32997f4",
+    "lead_s2": "3c9dba9b1db3b87841628915761ec143c30c1091f032662333f24a45ce26fad1"
+  },
+  "raw_sha256": "997fa7c898f714dca99835e672ed5f4b152a621a291b11c84ef598e90880e2fb",
+  "source_sha256": "cc1b1d06e429b10efabf01dbec9f1496ce45b2881f30354cf211264a7fc36aaa",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "ort": "1.32.0",
+  "cpu": 15,
+  "modes": {
+    "host": {
+      "pooled": {
+        "relay": {
+          "n": 2654,
+          "mean_ms": 7.167226643556896,
+          "max_ms": 27.993938,
+          "p50_ms": 4.623966,
+          "p95_ms": 15.446652,
+          "p99_ms": 16.935024,
+          "over_20ms": 10,
+          "over_20ms_fraction": 0.0037678975131876413
+        },
+        "direct": {
+          "n": 2654,
+          "mean_ms": 7.325363665787491,
+          "max_ms": 27.846029,
+          "p50_ms": 4.696373,
+          "p95_ms": 15.404092,
+          "p99_ms": 16.346027,
+          "over_20ms": 5,
+          "over_20ms_fraction": 0.0018839487565938207
+        },
+        "lead": {
+          "n": 2654,
+          "mean_ms": 6.012921876412961,
+          "max_ms": 16.888,
+          "p50_ms": 3.589447,
+          "p95_ms": 14.464593,
+          "p99_ms": 15.346422,
+          "over_20ms": 0,
+          "over_20ms_fraction": 0.0
+        },
+        "paired_relay_minus_direct": {
+          "n": 2654,
+          "mean_ms": -0.1581370222305953,
+          "max_ms": 22.075095,
+          "p50_ms": -0.325382,
+          "p95_ms": 10.472928,
+          "p99_ms": 11.574605
+        }
+      },
+      "bypass": {
+        "relay": {
+          "n": 770,
+          "mean_ms": 3.802401357142857,
+          "max_ms": 14.625895,
+          "p50_ms": 2.021372,
+          "p95_ms": 13.506436,
+          "p99_ms": 14.111909,
+          "over_20ms": 0,
+          "over_20ms_fraction": 0.0
+        },
+        "direct": {
+          "n": 770,
+          "mean_ms": 5.378106385714286,
+          "max_ms": 16.544239,
+          "p50_ms": 3.051374,
+          "p95_ms": 14.962347,
+          "p99_ms": 15.702948,
+          "over_20ms": 0,
+          "over_20ms_fraction": 0.0
+        },
+        "lead": {
+          "n": 770,
+          "mean_ms": 4.472925318181819,
+          "max_ms": 16.240169,
+          "p50_ms": 2.572779,
+          "p95_ms": 14.179656,
+          "p99_ms": 14.883979,
+          "over_20ms": 0,
+          "over_20ms_fraction": 0.0
+        },
+        "paired_relay_minus_direct": {
+          "n": 770,
+          "mean_ms": -1.5757050285714285,
+          "max_ms": 10.93009,
+          "p50_ms": -0.638157,
+          "p95_ms": 8.729389,
+          "p99_ms": 10.013467
+        }
+      },
+      "ordered": {
+        "relay": {
+          "n": 1884,
+          "mean_ms": 8.542447169320594,
+          "max_ms": 27.993938,
+          "p50_ms": 6.112771,
+          "p95_ms": 15.749425,
+          "p99_ms": 17.255154,
+          "over_20ms": 10,
+          "over_20ms_fraction": 0.005307855626326964
+        },
+        "direct": {
+          "n": 1884,
+          "mean_ms": 8.121217225053078,
+          "max_ms": 27.846029,
+          "p50_ms": 5.486504,
+          "p95_ms": 15.560278,
+          "p99_ms": 16.654658,
+          "over_20ms": 5,
+          "over_20ms_fraction": 0.002653927813163482
+        },
+        "lead": {
+          "n": 1884,
+          "mean_ms": 6.642325989915074,
+          "max_ms": 16.888,
+          "p50_ms": 4.049751,
+          "p95_ms": 14.599932,
+          "p99_ms": 15.524422,
+          "over_20ms": 0,
+          "over_20ms_fraction": 0.0
+        },
+        "paired_relay_minus_direct": {
+          "n": 1884,
+          "mean_ms": 0.4212299442675159,
+          "max_ms": 22.075095,
+          "p50_ms": 0.159983,
+          "p95_ms": 10.74298,
+          "p99_ms": 11.668791
+        }
+      }
+    },
+    "shared_cpu": {
+      "pooled": {
+        "relay": {
+          "n": 2654,
+          "mean_ms": 3.965757506028636,
+          "max_ms": 13.557909,
+          "p50_ms": 2.774888,
+          "p95_ms": 6.560718,
+          "p99_ms": 7.105462,
+          "over_20ms": 0,
+          "over_20ms_fraction": 0.0
+        },
+        "direct": {
+          "n": 2654,
+          "mean_ms": 4.169033608892239,
+          "max_ms": 19.681477,
+          "p50_ms": 5.80496,
+          "p95_ms": 6.565234,
+          "p99_ms": 7.37869,
+          "over_20ms": 0,
+          "over_20ms_fraction": 0.0
+        },
+        "lead": {
+          "n": 2654,
+          "mean_ms": 3.4387544480030146,
+          "max_ms": 13.728779,
+          "p50_ms": 1.864388,
+          "p95_ms": 6.072151,
+          "p99_ms": 6.549746,
+          "over_20ms": 0,
+          "over_20ms_fraction": 0.0
+        },
+        "paired_relay_minus_direct": {
+          "n": 2654,
+          "mean_ms": -0.20327610286360212,
+          "max_ms": 8.476676,
+          "p50_ms": -0.105828,
+          "p95_ms": 4.400635,
+          "p99_ms": 4.75092
+        }
+      },
+      "bypass": {
+        "relay": {
+          "n": 770,
+          "mean_ms": 2.8854688142857143,
+          "max_ms": 9.452718,
+          "p50_ms": 1.519955,
+          "p95_ms": 5.674625,
+          "p99_ms": 5.909619,
+          "over_20ms": 0,
+          "over_20ms_fraction": 0.0
+        },
+        "direct": {
+          "n": 770,
+          "mean_ms": 4.0040326311688315,
+          "max_ms": 11.994567,
+          "p50_ms": 2.406019,
+          "p95_ms": 6.4537,
+          "p99_ms": 7.084672,
+          "over_20ms": 0,
+          "over_20ms_fraction": 0.0
+        },
+        "lead": {
+          "n": 770,
+          "mean_ms": 3.4338795415584418,
+          "max_ms": 9.850099,
+          "p50_ms": 1.833389,
+          "p95_ms": 5.983924,
+          "p99_ms": 6.412693,
+          "over_20ms": 0,
+          "over_20ms_fraction": 0.0
+        },
+        "paired_relay_minus_direct": {
+          "n": 770,
+          "mean_ms": -1.118563816883117,
+          "max_ms": 7.551973,
+          "p50_ms": -0.706966,
+          "p95_ms": 3.670702,
+          "p99_ms": 3.878673
+        }
+      },
+      "ordered": {
+        "relay": {
+          "n": 1884,
+          "mean_ms": 4.407276769639066,
+          "max_ms": 13.557909,
+          "p50_ms": 5.964016,
+          "p95_ms": 6.639798,
+          "p99_ms": 7.27573,
+          "over_20ms": 0,
+          "over_20ms_fraction": 0.0
+        },
+        "direct": {
+          "n": 1884,
+          "mean_ms": 4.236470314225054,
+          "max_ms": 19.681477,
+          "p50_ms": 5.850795,
+          "p95_ms": 6.581902,
+          "p99_ms": 7.629641,
+          "over_20ms": 0,
+          "over_20ms_fraction": 0.0
+        },
+        "lead": {
+          "n": 1884,
+          "mean_ms": 3.440746846072187,
+          "max_ms": 13.728779,
+          "p50_ms": 1.875625,
+          "p95_ms": 6.094779,
+          "p99_ms": 6.585574,
+          "over_20ms": 0,
+          "over_20ms_fraction": 0.0
+        },
+        "paired_relay_minus_direct": {
+          "n": 1884,
+          "mean_ms": 0.17080645541401274,
+          "max_ms": 8.476676,
+          "p50_ms": 0.097781,
+          "p95_ms": 4.480717,
+          "p99_ms": 4.784737
+        }
+      }
+    }
+  },
+  "trajectories": 42,
+  "frames_per_mode": 2654,
+  "dispatch_exact": true,
+  "protocol": "First crossing, contiguous 50 Hz slots 40..103 or end of episode. Each trace starts a separate scheduler replay. Six interleaved orders, 64 warmups per model. One thread on a pinned logical CPU, host and same-core SHA-256 contention. Includes session.run only. Direct forces the same head on all inputs. The measurements are neither device guarantees nor asynchronous closed-loop runs."
+}

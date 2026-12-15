@@ -1,0 +1,436 @@
+{
+  "schema": 1,
+  "names": [
+    "left_hip_pitch_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "right_hip_pitch_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint"
+  ],
+  "indices": [
+    0,
+    3,
+    4,
+    6,
+    9,
+    10
+  ],
+  "scale": [
+    0.5475464463233948,
+    0.3506614565849304,
+    0.4385773241519928,
+    0.5475464463233948,
+    0.3506614565849304,
+    0.4385773241519928
+  ],
+  "kp": [
+    40.17923863450712,
+    99.09842777666111,
+    28.50124619574858,
+    40.17923863450712,
+    99.09842777666111,
+    28.50124619574858
+  ],
+  "kd": [
+    2.557889775413375,
+    6.308801853496639,
+    1.814445686584846,
+    2.557889775413375,
+    6.308801853496639,
+    1.814445686584846
+  ],
+  "limit_nm": [
+    88.0,
+    139.0,
+    50.0,
+    88.0,
+    139.0,
+    50.0
+  ],
+  "lag_s": 0.02,
+  "brake_s": 0.004,
+  "play_rad": 0.002,
+  "error_nm": [
+    4.366659706152618,
+    26.22672964271823,
+    11.049827653951047,
+    4.655758972301575,
+    22.897259302911035,
+    8.282400597717997
+  ],
+  "index_sha256": "53f76e54f912425a39a8039b27e175c282f2a5e3e3587955b4a98dabbda34cd2",
+  "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+  "script_sha256": "582c2bc8bdf4e0c29ffe0b3439ccae1dae4dce735a51e21800010bdc8b575e51",
+  "guard_sha256": "4f1d4fb4bdcc5c85e941c344b6728a2de1f5541ab0811f2f905ef4d1b596dac0",
+  "per_profile_q95_nm": {
+    "clean": [
+      4.366659706152618,
+      26.22672964271823,
+      9.473040653297632,
+      4.655758972301575,
+      22.897259302911035,
+      8.282400597717997
+    ],
+    "combined": [
+      3.378116918794607,
+      21.131297429821466,
+      11.049827653951047,
+      3.9318701636403866,
+      20.302241967971987,
+      8.026024756160801
+    ]
+  },
+  "limit_source": "runs/g1_stride/eval/flat.mjb symmetric actuator force ranges, checked against 4 Kp scale",
+  "scope": "Offline Step SIL, 48 default gap episodes. Fit on eight regression courses only. Four different courses for validation. No Relay trajectories or measured motor torque.",
+  "target": "Hold the current command and recompute pre-clip PD demand with the next observed q and dq at +20 ms. This proxy excludes changing references and unobserved intersample peaks.",
+  "guard": "Test constant-velocity PD at 0 and 20 ms. Reserve Kp times 2 mrad play plus 4 ms velocity travel during braking and worst-profile per-axis 95th percentile absolute forecast error. A request above the reduced budget may not increase at either endpoint. Coverage is empirical and does not guarantee a physical torque limit.",
+  "summary": {
+    "regression_clean": {
+      "frames": 3918,
+      "joint_samples": 23508,
+      "now_mae_nm": 3.95586016069423,
+      "forecast_mae_nm": 3.7088669905697147,
+      "upper_bound_coverage": 0.9872809256423345,
+      "reserved_over_limit": 173,
+      "proxy_over_limit": 52,
+      "missed_over_limit": 1,
+      "false_alarms": 122
+    },
+    "regression_combined": {
+      "frames": 3996,
+      "joint_samples": 23976,
+      "now_mae_nm": 3.750589070882362,
+      "forecast_mae_nm": 3.4845139197625508,
+      "upper_bound_coverage": 0.9881131131131131,
+      "reserved_over_limit": 140,
+      "proxy_over_limit": 30,
+      "missed_over_limit": 0,
+      "false_alarms": 110
+    },
+    "holdout_clean": {
+      "frames": 2024,
+      "joint_samples": 12144,
+      "now_mae_nm": 3.750968494333644,
+      "forecast_mae_nm": 3.5038806141107908,
+      "upper_bound_coverage": 0.9890480895915679,
+      "reserved_over_limit": 65,
+      "proxy_over_limit": 19,
+      "missed_over_limit": 0,
+      "false_alarms": 46
+    },
+    "holdout_combined": {
+      "frames": 1522,
+      "joint_samples": 9132,
+      "now_mae_nm": 4.0353070441386425,
+      "forecast_mae_nm": 3.7725642478128867,
+      "upper_bound_coverage": 0.9851073149364871,
+      "reserved_over_limit": 89,
+      "proxy_over_limit": 21,
+      "missed_over_limit": 2,
+      "false_alarms": 70
+    }
+  },
+  "courses": {
+    "gap190_offset-145": {
+      "split": "regression",
+      "clean": {
+        "frames": 688,
+        "joint_samples": 4128,
+        "now_mae_nm": 3.428561834124539,
+        "forecast_mae_nm": 3.202942433888686,
+        "upper_bound_coverage": 0.9924903100775194,
+        "reserved_over_limit": 12,
+        "proxy_over_limit": 0,
+        "missed_over_limit": 0,
+        "false_alarms": 12
+      },
+      "combined": {
+        "frames": 544,
+        "joint_samples": 3264,
+        "now_mae_nm": 3.552188226328202,
+        "forecast_mae_nm": 3.2836827867593,
+        "upper_bound_coverage": 0.9865196078431373,
+        "reserved_over_limit": 21,
+        "proxy_over_limit": 14,
+        "missed_over_limit": 0,
+        "false_alarms": 7
+      }
+    },
+    "gap198_offset42": {
+      "split": "holdout",
+      "clean": {
+        "frames": 688,
+        "joint_samples": 4128,
+        "now_mae_nm": 3.4679886263672177,
+        "forecast_mae_nm": 3.222739141395313,
+        "upper_bound_coverage": 0.9910368217054264,
+        "reserved_over_limit": 9,
+        "proxy_over_limit": 1,
+        "missed_over_limit": 0,
+        "false_alarms": 8
+      },
+      "combined": {
+        "frames": 558,
+        "joint_samples": 3348,
+        "now_mae_nm": 3.566191325511483,
+        "forecast_mae_nm": 3.2687598184296367,
+        "upper_bound_coverage": 0.986857825567503,
+        "reserved_over_limit": 16,
+        "proxy_over_limit": 2,
+        "missed_over_limit": 1,
+        "false_alarms": 15
+      }
+    },
+    "gap207_offset75": {
+      "split": "regression",
+      "clean": {
+        "frames": 547,
+        "joint_samples": 3282,
+        "now_mae_nm": 4.01311524960884,
+        "forecast_mae_nm": 3.7545774576950506,
+        "upper_bound_coverage": 0.9881170018281535,
+        "reserved_over_limit": 29,
+        "proxy_over_limit": 5,
+        "missed_over_limit": 0,
+        "false_alarms": 24
+      },
+      "combined": {
+        "frames": 688,
+        "joint_samples": 4128,
+        "now_mae_nm": 3.458504534325971,
+        "forecast_mae_nm": 3.1500353303594664,
+        "upper_bound_coverage": 0.9895833333333334,
+        "reserved_over_limit": 0,
+        "proxy_over_limit": 0,
+        "missed_over_limit": 0,
+        "false_alarms": 0
+      }
+    },
+    "gap215_offset105": {
+      "split": "regression",
+      "clean": {
+        "frames": 586,
+        "joint_samples": 3516,
+        "now_mae_nm": 3.9737256689634988,
+        "forecast_mae_nm": 3.7213676696198363,
+        "upper_bound_coverage": 0.9866325369738339,
+        "reserved_over_limit": 30,
+        "proxy_over_limit": 8,
+        "missed_over_limit": 0,
+        "false_alarms": 22
+      },
+      "combined": {
+        "frames": 688,
+        "joint_samples": 4128,
+        "now_mae_nm": 3.501250499831895,
+        "forecast_mae_nm": 3.2308366317890456,
+        "upper_bound_coverage": 0.9886143410852714,
+        "reserved_over_limit": 15,
+        "proxy_over_limit": 3,
+        "missed_over_limit": 0,
+        "false_alarms": 12
+      }
+    },
+    "gap224_offset-128": {
+      "split": "holdout",
+      "clean": {
+        "frames": 556,
+        "joint_samples": 3336,
+        "now_mae_nm": 3.8778967196119676,
+        "forecast_mae_nm": 3.649133851324819,
+        "upper_bound_coverage": 0.9892086330935251,
+        "reserved_over_limit": 34,
+        "proxy_over_limit": 9,
+        "missed_over_limit": 0,
+        "false_alarms": 25
+      },
+      "combined": {
+        "frames": 305,
+        "joint_samples": 1830,
+        "now_mae_nm": 4.487932054814436,
+        "forecast_mae_nm": 4.220359263099059,
+        "upper_bound_coverage": 0.9852459016393442,
+        "reserved_over_limit": 22,
+        "proxy_over_limit": 12,
+        "missed_over_limit": 0,
+        "false_alarms": 10
+      }
+    },
+    "gap230_offset-35": {
+      "split": "regression",
+      "clean": {
+        "frames": 325,
+        "joint_samples": 1950,
+        "now_mae_nm": 4.211745648691014,
+        "forecast_mae_nm": 3.990934996743565,
+        "upper_bound_coverage": 0.9825641025641025,
+        "reserved_over_limit": 21,
+        "proxy_over_limit": 13,
+        "missed_over_limit": 0,
+        "false_alarms": 8
+      },
+      "combined": {
+        "frames": 330,
+        "joint_samples": 1980,
+        "now_mae_nm": 4.4745196802524365,
+        "forecast_mae_nm": 4.33091944726175,
+        "upper_bound_coverage": 0.9843434343434343,
+        "reserved_over_limit": 23,
+        "proxy_over_limit": 6,
+        "missed_over_limit": 0,
+        "false_alarms": 17
+      }
+    },
+    "gap245_offset-55": {
+      "split": "regression",
+      "clean": {
+        "frames": 535,
+        "joint_samples": 3210,
+        "now_mae_nm": 4.047112177711324,
+        "forecast_mae_nm": 3.8010639613724773,
+        "upper_bound_coverage": 0.9862928348909658,
+        "reserved_over_limit": 27,
+        "proxy_over_limit": 8,
+        "missed_over_limit": 0,
+        "false_alarms": 19
+      },
+      "combined": {
+        "frames": 322,
+        "joint_samples": 1932,
+        "now_mae_nm": 4.243709300474743,
+        "forecast_mae_nm": 3.9426870074978075,
+        "upper_bound_coverage": 0.9880952380952381,
+        "reserved_over_limit": 22,
+        "proxy_over_limit": 0,
+        "missed_over_limit": 0,
+        "false_alarms": 22
+      }
+    },
+    "gap252_offset135": {
+      "split": "regression",
+      "clean": {
+        "frames": 560,
+        "joint_samples": 3360,
+        "now_mae_nm": 3.947365927986478,
+        "forecast_mae_nm": 3.7180172176702886,
+        "upper_bound_coverage": 0.986904761904762,
+        "reserved_over_limit": 23,
+        "proxy_over_limit": 9,
+        "missed_over_limit": 0,
+        "false_alarms": 14
+      },
+      "combined": {
+        "frames": 542,
+        "joint_samples": 3252,
+        "now_mae_nm": 3.98068417218475,
+        "forecast_mae_nm": 3.7605249442279,
+        "upper_bound_coverage": 0.9886223862238622,
+        "reserved_over_limit": 31,
+        "proxy_over_limit": 4,
+        "missed_over_limit": 0,
+        "false_alarms": 27
+      }
+    },
+    "gap261_offset93": {
+      "split": "holdout",
+      "clean": {
+        "frames": 460,
+        "joint_samples": 2760,
+        "now_mae_nm": 3.7236253837081033,
+        "forecast_mae_nm": 3.462055942777602,
+        "upper_bound_coverage": 0.9884057971014493,
+        "reserved_over_limit": 9,
+        "proxy_over_limit": 4,
+        "missed_over_limit": 0,
+        "false_alarms": 5
+      },
+      "combined": {
+        "frames": 461,
+        "joint_samples": 2766,
+        "now_mae_nm": 4.2633532338119355,
+        "forecast_mae_nm": 4.01783458751763,
+        "upper_bound_coverage": 0.9844540853217643,
+        "reserved_over_limit": 38,
+        "proxy_over_limit": 5,
+        "missed_over_limit": 1,
+        "false_alarms": 34
+      }
+    },
+    "gap270_offset35": {
+      "split": "regression",
+      "clean": {
+        "frames": 337,
+        "joint_samples": 2022,
+        "now_mae_nm": 4.160420050625908,
+        "forecast_mae_nm": 3.8834880666681575,
+        "upper_bound_coverage": 0.9846686449060337,
+        "reserved_over_limit": 15,
+        "proxy_over_limit": 2,
+        "missed_over_limit": 1,
+        "false_alarms": 14
+      },
+      "combined": {
+        "frames": 688,
+        "joint_samples": 4128,
+        "now_mae_nm": 3.567373358924999,
+        "forecast_mae_nm": 3.2732050254273615,
+        "upper_bound_coverage": 0.9895833333333334,
+        "reserved_over_limit": 14,
+        "proxy_over_limit": 0,
+        "missed_over_limit": 0,
+        "false_alarms": 14
+      }
+    },
+    "gap279_offset-12": {
+      "split": "holdout",
+      "clean": {
+        "frames": 320,
+        "joint_samples": 1920,
+        "now_mae_nm": 4.178143140564587,
+        "forecast_mae_nm": 3.9160802458311545,
+        "upper_bound_coverage": 0.9854166666666667,
+        "reserved_over_limit": 13,
+        "proxy_over_limit": 5,
+        "missed_over_limit": 0,
+        "false_alarms": 8
+      },
+      "combined": {
+        "frames": 198,
+        "joint_samples": 1188,
+        "now_mae_nm": 4.1291790102924235,
+        "forecast_mae_nm": 3.9315327595789706,
+        "upper_bound_coverage": 0.9814814814814815,
+        "reserved_over_limit": 13,
+        "proxy_over_limit": 2,
+        "missed_over_limit": 0,
+        "false_alarms": 11
+      }
+    },
+    "gap285_offset-85": {
+      "split": "regression",
+      "clean": {
+        "frames": 340,
+        "joint_samples": 2040,
+        "now_mae_nm": 4.3230101662946145,
+        "forecast_mae_nm": 4.034685109240718,
+        "upper_bound_coverage": 0.9857843137254902,
+        "reserved_over_limit": 16,
+        "proxy_over_limit": 7,
+        "missed_over_limit": 0,
+        "false_alarms": 9
+      },
+      "combined": {
+        "frames": 194,
+        "joint_samples": 1164,
+        "now_mae_nm": 4.184033438773515,
+        "forecast_mae_nm": 3.911526114122159,
+        "upper_bound_coverage": 0.9853951890034365,
+        "reserved_over_limit": 14,
+        "proxy_over_limit": 3,
+        "missed_over_limit": 0,
+        "false_alarms": 11
+      }
+    }
+  }
+}

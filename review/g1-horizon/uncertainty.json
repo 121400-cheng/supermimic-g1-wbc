@@ -1,0 +1,563 @@
+{
+  "sha256": "a20fc223bfd4fffdfd8ab37d292294fd562627adf982ca40c6cf49d9372773e5",
+  "recipe": {
+    "version": 1,
+    "level": 0.9,
+    "index_sha256": "53f76e54f912425a39a8039b27e175c282f2a5e3e3587955b4a98dabbda34cd2",
+    "touchdown_sha256": {
+      "s1": "2dedd541cada2349a094805056844fd61e87d44eb90c0bf8f9d4547315fca1d7",
+      "s2": "f1776ce4270e9134dd33c15da9370b017a4794fdaf6e75dcdda803178b456dad"
+    },
+    "source_fit_sha256": "c7a66cef9f9c41bbf5b73df4ee22e832ece0164298dff33693fd2f2142660119",
+    "routes": {
+      "fit": [
+        "gap198_offset42",
+        "gap261_offset93",
+        "h5_x103_w31"
+      ],
+      "calibration": [
+        "gap224_offset-128",
+        "flat_vary"
+      ],
+      "validation": [
+        "gap279_offset-12",
+        "h8_x103_w31"
+      ]
+    },
+    "steps": 500,
+    "features": [
+      "x_disagreement",
+      "time_total_variation",
+      "time_dispersion",
+      "no_load",
+      "expected_horizon",
+      "action_change",
+      "body_tilt",
+      "body_rotation",
+      "gap_visible",
+      "support_deficit",
+      "edge_displacement",
+      "clipped_entry"
+    ],
+    "policy_sha256": "7789c296dc8eef8abd3d3537c642fa0e774fa540742de31dcd45e0ba599f5933"
+  },
+  "torch": "2.15.0+cu132",
+  "target": "Larger absolute first-load X error across both seeds, one row per unloaded foot with a first load within a healthy 160 ms window.",
+  "limits": "Empirical coverage only. Windows overlap and the seven historical courses were previously inspected. The separate geometry multiplier has no coverage claim.",
+  "method": "Equal mass per trajectory. Nonnegative quantile regression with an additive nonnegative weighted residual quantile on separate calibration courses.",
+  "intercept_mm": 2.0000000949949026,
+  "offset_mm": 1.6382616013288498,
+  "weights_mm": {
+    "x_disagreement": 31.186542510986328,
+    "time_total_variation": 11.544739723205566,
+    "time_dispersion": 14.072328567504883,
+    "no_load": 19.224525451660156,
+    "expected_horizon": 0.0,
+    "action_change": 0.0,
+    "body_tilt": 8.273757934570312,
+    "body_rotation": 9.199466705322266,
+    "gap_visible": 0.0,
+    "support_deficit": 0.8690379858016968,
+    "edge_displacement": 2.08369779586792,
+    "clipped_entry": 0.0
+  },
+  "constant_mm": 30.7147279381752,
+  "fit": {
+    "counts": {
+      "episodes": 34,
+      "frames": 9421,
+      "free_feet": 6957,
+      "no_load": 1552,
+      "events": 5405,
+      "contributing_episodes": 34
+    },
+    "overall": {
+      "events": 5405,
+      "trajectories": 34,
+      "covered": 5011,
+      "coverage": 0.9271045327186584,
+      "equal_trajectory_coverage": 0.9246653189159959,
+      "error_mae_mm": 14.056135177612305,
+      "radius_mean_mm": 27.131933212280273,
+      "radius_mm": {
+        "p10": 14.484862327575684,
+        "p25": 17.603363037109375,
+        "p50": 22.423324584960938,
+        "p75": 29.71632194519043,
+        "p90": 44.06062316894531,
+        "p95": 58.1184196472168
+      },
+      "pinball_mm": 3.185694932937622
+    },
+    "constant": {
+      "events": 5405,
+      "trajectories": 34,
+      "covered": 4918,
+      "coverage": 0.9098982214927673,
+      "equal_trajectory_coverage": 0.913364052356356,
+      "error_mae_mm": 14.056135177612305,
+      "radius_mean_mm": 30.7147216796875,
+      "radius_mm": {
+        "p10": 30.7147274017334,
+        "p25": 30.7147274017334,
+        "p50": 30.7147274017334,
+        "p75": 30.7147274017334,
+        "p90": 30.7147274017334,
+        "p95": 30.7147274017334
+      },
+      "pinball_mm": 4.879741668701172
+    },
+    "by_seed_coverage": {
+      "s1": 0.9359852075576782,
+      "s2": 0.9400554895401001
+    },
+    "groups": {
+      "visible": {
+        "events": 3055,
+        "trajectories": 32,
+        "covered": 2843,
+        "coverage": 0.9306055903434753,
+        "equal_trajectory_coverage": 0.9242759626582804,
+        "error_mae_mm": 14.784788131713867,
+        "radius_mean_mm": 27.96016502380371,
+        "radius_mm": {
+          "p10": 14.544708251953125,
+          "p25": 17.938262939453125,
+          "p50": 23.10409927368164,
+          "p75": 30.899372100830078,
+          "p90": 45.647926330566406,
+          "p95": 59.6884880065918
+        },
+        "pinball_mm": 3.209360361099243
+      },
+      "no_geometry": {
+        "events": 2350,
+        "trajectories": 34,
+        "covered": 2168,
+        "coverage": 0.9225531816482544,
+        "equal_trajectory_coverage": 0.9460734638487606,
+        "error_mae_mm": 13.108888626098633,
+        "radius_mean_mm": 26.055234909057617,
+        "radius_mm": {
+          "p10": 14.437350273132324,
+          "p25": 17.243104934692383,
+          "p50": 21.496091842651367,
+          "p75": 28.1957950592041,
+          "p90": 41.406044006347656,
+          "p95": 55.409664154052734
+        },
+        "pinball_mm": 3.1549293994903564
+      },
+      "radius_under_20mm": {
+        "events": 2011,
+        "trajectories": 34,
+        "covered": 1927,
+        "coverage": 0.9582297205924988,
+        "equal_trajectory_coverage": 0.9497034712516214,
+        "error_mae_mm": 6.299571514129639,
+        "radius_mean_mm": 16.088634490966797,
+        "radius_mm": {
+          "p10": 12.515220642089844,
+          "p25": 14.295125961303711,
+          "p50": 16.417112350463867,
+          "p75": 18.14336395263672,
+          "p90": 19.269908905029297,
+          "p95": 19.60238265991211
+        },
+        "pinball_mm": 1.3319262266159058
+      },
+      "radius_over_40mm": {
+        "events": 681,
+        "trajectories": 33,
+        "covered": 556,
+        "coverage": 0.8164464235305786,
+        "equal_trajectory_coverage": 0.8736582408679301,
+        "error_mae_mm": 44.72777557373047,
+        "radius_mean_mm": 62.42567825317383,
+        "radius_mm": {
+          "p10": 42.02163314819336,
+          "p25": 45.071773529052734,
+          "p50": 52.533531188964844,
+          "p75": 68.391357421875,
+          "p90": 93.11721801757812,
+          "p95": 117.31922149658203
+        },
+        "pinball_mm": 10.941777229309082
+      },
+      "gap198_offset42": {
+        "events": 3044,
+        "trajectories": 16,
+        "covered": 2905,
+        "coverage": 0.954336404800415,
+        "equal_trajectory_coverage": 0.9504620941056774,
+        "error_mae_mm": 10.339035987854004,
+        "radius_mean_mm": 24.352060317993164,
+        "radius_mm": {
+          "p10": 14.371535301208496,
+          "p25": 17.26219940185547,
+          "p50": 21.59996223449707,
+          "p75": 27.646892547607422,
+          "p90": 36.61180877685547,
+          "p95": 45.38734817504883
+        },
+        "pinball_mm": 2.0897364616394043
+      },
+      "gap261_offset93": {
+        "events": 1975,
+        "trajectories": 16,
+        "covered": 1821,
+        "coverage": 0.9220253229141235,
+        "equal_trajectory_coverage": 0.9221589624768246,
+        "error_mae_mm": 15.571024894714355,
+        "radius_mean_mm": 28.1899356842041,
+        "radius_mm": {
+          "p10": 14.312169075012207,
+          "p25": 17.610828399658203,
+          "p50": 22.627140045166016,
+          "p75": 30.598960876464844,
+          "p90": 47.02461242675781,
+          "p95": 62.63471984863281
+        },
+        "pinball_mm": 3.658991575241089
+      },
+      "h5_x103_w31": {
+        "events": 386,
+        "trajectories": 2,
+        "covered": 285,
+        "coverage": 0.7383419871330261,
+        "equal_trajectory_coverage": 0.7383419689119172,
+        "error_mae_mm": 35.6181640625,
+        "radius_mean_mm": 43.64069747924805,
+        "radius_mm": {
+          "p10": 17.698083877563477,
+          "p25": 22.883968353271484,
+          "p50": 33.86035919189453,
+          "p75": 51.603206634521484,
+          "p90": 80.0499267578125,
+          "p95": 103.041259765625
+        },
+        "pinball_mm": 9.406770706176758
+      }
+    }
+  },
+  "calibration": {
+    "counts": {
+      "episodes": 18,
+      "frames": 3784,
+      "free_feet": 2605,
+      "no_load": 533,
+      "events": 2072,
+      "contributing_episodes": 18
+    },
+    "overall": {
+      "events": 2072,
+      "trajectories": 18,
+      "covered": 1889,
+      "coverage": 0.9116795659065247,
+      "equal_trajectory_coverage": 0.9018558541796089,
+      "error_mae_mm": 14.23227596282959,
+      "radius_mean_mm": 26.697124481201172,
+      "radius_mm": {
+        "p10": 14.323464393615723,
+        "p25": 17.14733123779297,
+        "p50": 21.438282012939453,
+        "p75": 29.778226852416992,
+        "p90": 44.02835464477539,
+        "p95": 58.910343170166016
+      },
+      "pinball_mm": 3.2444684505462646
+    },
+    "constant": {
+      "events": 2072,
+      "trajectories": 18,
+      "covered": 1857,
+      "coverage": 0.8962355256080627,
+      "equal_trajectory_coverage": 0.9002668278092973,
+      "error_mae_mm": 14.23227596282959,
+      "radius_mean_mm": 30.7147216796875,
+      "radius_mm": {
+        "p10": 30.7147274017334,
+        "p25": 30.7147274017334,
+        "p50": 30.7147274017334,
+        "p75": 30.7147274017334,
+        "p90": 30.7147274017334,
+        "p95": 30.7147274017334
+      },
+      "pinball_mm": 4.928656578063965
+    },
+    "by_seed_coverage": {
+      "s1": 0.9232625365257263,
+      "s2": 0.924227774143219
+    },
+    "groups": {
+      "visible": {
+        "events": 1155,
+        "trajectories": 16,
+        "covered": 1005,
+        "coverage": 0.8701298832893372,
+        "equal_trajectory_coverage": 0.8740591947019617,
+        "error_mae_mm": 18.076128005981445,
+        "radius_mean_mm": 28.97308349609375,
+        "radius_mm": {
+          "p10": 14.69652271270752,
+          "p25": 18.11251449584961,
+          "p50": 23.98973846435547,
+          "p75": 33.81669998168945,
+          "p90": 49.071144104003906,
+          "p95": 62.64629364013672
+        },
+        "pinball_mm": 4.226083278656006
+      },
+      "no_geometry": {
+        "events": 917,
+        "trajectories": 15,
+        "covered": 884,
+        "coverage": 0.9640130996704102,
+        "equal_trajectory_coverage": 0.9570439048140268,
+        "error_mae_mm": 9.390782356262207,
+        "radius_mean_mm": 23.830463409423828,
+        "radius_mm": {
+          "p10": 14.152200698852539,
+          "p25": 16.146446228027344,
+          "p50": 19.37141990661621,
+          "p75": 24.565248489379883,
+          "p90": 34.287109375,
+          "p95": 48.08320999145508
+        },
+        "pinball_mm": 2.0080833435058594
+      },
+      "radius_under_20mm": {
+        "events": 883,
+        "trajectories": 18,
+        "covered": 834,
+        "coverage": 0.944507360458374,
+        "equal_trajectory_coverage": 0.9157468153232688,
+        "error_mae_mm": 6.097537994384766,
+        "radius_mean_mm": 16.187564849853516,
+        "radius_mm": {
+          "p10": 12.810603141784668,
+          "p25": 14.538832664489746,
+          "p50": 16.423154830932617,
+          "p75": 18.21358871459961,
+          "p90": 19.29178237915039,
+          "p95": 19.63084602355957
+        },
+        "pinball_mm": 1.293732762336731
+      },
+      "radius_over_40mm": {
+        "events": 263,
+        "trajectories": 13,
+        "covered": 219,
+        "coverage": 0.8326995968818665,
+        "equal_trajectory_coverage": 0.835342902986988,
+        "error_mae_mm": 41.36148452758789,
+        "radius_mean_mm": 61.7366828918457,
+        "radius_mm": {
+          "p10": 41.64199447631836,
+          "p25": 45.385597229003906,
+          "p50": 52.86759948730469,
+          "p75": 69.53038024902344,
+          "p90": 89.48819732666016,
+          "p95": 110.94511413574219
+        },
+        "pinball_mm": 7.947527885437012
+      },
+      "flat_vary": {
+        "events": 352,
+        "trajectories": 2,
+        "covered": 352,
+        "coverage": 1.0,
+        "equal_trajectory_coverage": 1.0,
+        "error_mae_mm": 5.221216201782227,
+        "radius_mean_mm": 18.838579177856445,
+        "radius_mm": {
+          "p10": 14.6159029006958,
+          "p25": 15.847543716430664,
+          "p50": 18.327970504760742,
+          "p75": 20.674484252929688,
+          "p90": 24.87087631225586,
+          "p95": 26.50395965576172
+        },
+        "pinball_mm": 1.361736536026001
+      },
+      "gap224_offset-128": {
+        "events": 1720,
+        "trajectories": 16,
+        "covered": 1537,
+        "coverage": 0.8936046361923218,
+        "equal_trajectory_coverage": 0.8895878359520601,
+        "error_mae_mm": 16.076398849487305,
+        "radius_mean_mm": 28.305389404296875,
+        "radius_mm": {
+          "p10": 14.2796630859375,
+          "p25": 17.66869354248047,
+          "p50": 22.82786750793457,
+          "p75": 32.15285110473633,
+          "p90": 48.076419830322266,
+          "p95": 62.09957504272461
+        },
+        "pinball_mm": 3.6297719478607178
+      }
+    }
+  },
+  "validation": {
+    "counts": {
+      "episodes": 18,
+      "frames": 2846,
+      "free_feet": 1868,
+      "no_load": 533,
+      "events": 1335,
+      "contributing_episodes": 18
+    },
+    "overall": {
+      "events": 1335,
+      "trajectories": 18,
+      "covered": 1204,
+      "coverage": 0.9018726348876953,
+      "equal_trajectory_coverage": 0.891049633846966,
+      "error_mae_mm": 14.185845375061035,
+      "radius_mean_mm": 26.013919830322266,
+      "radius_mm": {
+        "p10": 13.547928810119629,
+        "p25": 16.816804885864258,
+        "p50": 22.22347068786621,
+        "p75": 29.474018096923828,
+        "p90": 40.01870346069336,
+        "p95": 54.074974060058594
+      },
+      "pinball_mm": 3.1818013191223145
+    },
+    "constant": {
+      "events": 1335,
+      "trajectories": 18,
+      "covered": 1201,
+      "coverage": 0.8996254801750183,
+      "equal_trajectory_coverage": 0.8980476318391144,
+      "error_mae_mm": 14.185845375061035,
+      "radius_mean_mm": 30.7147216796875,
+      "radius_mm": {
+        "p10": 30.7147274017334,
+        "p25": 30.7147274017334,
+        "p50": 30.7147274017334,
+        "p75": 30.7147274017334,
+        "p90": 30.7147274017334,
+        "p95": 30.7147274017334
+      },
+      "pinball_mm": 4.71443510055542
+    },
+    "by_seed_coverage": {
+      "s1": 0.9183520674705505,
+      "s2": 0.91161048412323
+    },
+    "groups": {
+      "visible": {
+        "events": 925,
+        "trajectories": 16,
+        "covered": 831,
+        "coverage": 0.8983783721923828,
+        "equal_trajectory_coverage": 0.888127593662509,
+        "error_mae_mm": 13.998361587524414,
+        "radius_mean_mm": 25.55199432373047,
+        "radius_mm": {
+          "p10": 13.078019142150879,
+          "p25": 16.79317283630371,
+          "p50": 22.077659606933594,
+          "p75": 29.62641143798828,
+          "p90": 39.17995071411133,
+          "p95": 52.730716705322266
+        },
+        "pinball_mm": 3.0051145553588867
+      },
+      "no_geometry": {
+        "events": 410,
+        "trajectories": 18,
+        "covered": 373,
+        "coverage": 0.9097561240196228,
+        "equal_trajectory_coverage": 0.9462313832451134,
+        "error_mae_mm": 14.6088228225708,
+        "radius_mean_mm": 27.056066513061523,
+        "radius_mm": {
+          "p10": 14.736331939697266,
+          "p25": 17.114994049072266,
+          "p50": 22.40949058532715,
+          "p75": 29.38655662536621,
+          "p90": 42.01279067993164,
+          "p95": 58.46501159667969
+        },
+        "pinball_mm": 3.5804262161254883
+      },
+      "radius_under_20mm": {
+        "events": 530,
+        "trajectories": 18,
+        "covered": 503,
+        "coverage": 0.9490566253662109,
+        "equal_trajectory_coverage": 0.9453858067562841,
+        "error_mae_mm": 6.353168487548828,
+        "radius_mean_mm": 15.608231544494629,
+        "radius_mm": {
+          "p10": 11.376505851745605,
+          "p25": 13.515339851379395,
+          "p50": 15.875280380249023,
+          "p75": 18.121767044067383,
+          "p90": 19.151004791259766,
+          "p95": 19.616785049438477
+        },
+        "pinball_mm": 1.085301399230957
+      },
+      "radius_over_40mm": {
+        "events": 134,
+        "trajectories": 18,
+        "covered": 99,
+        "coverage": 0.7388059496879578,
+        "equal_trajectory_coverage": 0.7241035484242005,
+        "error_mae_mm": 46.72407913208008,
+        "radius_mean_mm": 62.326324462890625,
+        "radius_mm": {
+          "p10": 42.24240493774414,
+          "p25": 45.990028381347656,
+          "p50": 54.2457160949707,
+          "p75": 73.76107788085938,
+          "p90": 87.21849822998047,
+          "p95": 102.63591003417969
+        },
+        "pinball_mm": 10.436491012573242
+      },
+      "gap279_offset-12": {
+        "events": 1218,
+        "trajectories": 16,
+        "covered": 1111,
+        "coverage": 0.912151038646698,
+        "equal_trajectory_coverage": 0.9032532064988894,
+        "error_mae_mm": 13.246892929077148,
+        "radius_mean_mm": 25.623502731323242,
+        "radius_mm": {
+          "p10": 13.268194198608398,
+          "p25": 16.57539176940918,
+          "p50": 21.705656051635742,
+          "p75": 28.678207397460938,
+          "p90": 39.14659118652344,
+          "p95": 52.856266021728516
+        },
+        "pinball_mm": 2.8972296714782715
+      },
+      "h8_x103_w31": {
+        "events": 117,
+        "trajectories": 2,
+        "covered": 93,
+        "coverage": 0.7948718070983887,
+        "equal_trajectory_coverage": 0.793421052631579,
+        "error_mae_mm": 23.96055030822754,
+        "radius_mean_mm": 30.078290939331055,
+        "radius_mm": {
+          "p10": 17.612821578979492,
+          "p25": 20.94438362121582,
+          "p50": 25.403932571411133,
+          "p75": 33.80304718017578,
+          "p90": 46.47089767456055,
+          "p95": 58.21211242675781
+        },
+        "pinball_mm": 6.144268989562988
+      }
+    }
+  }
+}

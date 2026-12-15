@@ -1,0 +1,1547 @@
+{
+  "roles": [
+    "lead",
+    "horizon",
+    "relay"
+  ],
+  "labels": [
+    "Lead   原策略",
+    "Horizon   三项全开",
+    "Relay   切换与约束"
+  ],
+  "selection_rule": "Post-hoc examples from all 30 matched holdout gap triples. Maximize the number of references with both a Relay pass gain and loss in the two clips, then with clean pass as tiebreaker. Next prefer opposite changes across any references, more changed pass and clean-pass outcomes, unanimous success and failure if tied, identical profile, different courses, noise and combined counts. Break ties by ascending seed and case ID. Show the higher net Relay gain first.",
+  "selection_rule_zh": "从全部 30 组三路同种子新双沟记录中事后选两例。优先让 Relay 相对更多参考组各有一次通过改善和一次退化，再用无碰通过补充。然后优先覆盖两种方向，依次比较通过和无碰通过变化数、能否覆盖全过和全败、相同工况、不同路线、噪声场数和组合扰动场数。并列按种子和工况编号升序，Relay 净增更多的一例在前。示例不能替代全部 30 组统计。",
+  "delta_order": [
+    "relay_minus_lead",
+    "relay_minus_horizon"
+  ],
+  "relay_vs_lead": {
+    "passed": {
+      "gained": 2,
+      "lost": 3,
+      "unchanged": 25
+    },
+    "clean_pass": {
+      "gained": 0,
+      "lost": 0,
+      "unchanged": 30
+    }
+  },
+  "relay_vs_horizon": {
+    "passed": {
+      "gained": 2,
+      "lost": 3,
+      "unchanged": 25
+    },
+    "clean_pass": {
+      "gained": 0,
+      "lost": 2,
+      "unchanged": 28
+    }
+  },
+  "all_holdout_gaps": {
+    "lead": {
+      "passed": 11,
+      "clean_pass": 1
+    },
+    "horizon": {
+      "passed": 11,
+      "clean_pass": 3
+    },
+    "relay": {
+      "passed": 10,
+      "clean_pass": 1
+    }
+  },
+  "candidates": [
+    {
+      "seed": "s1",
+      "case": "gap207_offset-67_v81_clean",
+      "course": "gap207_offset-67",
+      "profile": "clean",
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "clean_pass": [
+        true,
+        true,
+        true
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s1",
+      "case": "gap207_offset-67_v81_combined",
+      "course": "gap207_offset-67",
+      "profile": "combined",
+      "passed": [
+        true,
+        true,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        -1,
+        -1
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s1",
+      "case": "gap207_offset-67_v81_noise",
+      "course": "gap207_offset-67",
+      "profile": "noise",
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s1",
+      "case": "gap228_offset135_v78_clean",
+      "course": "gap228_offset135",
+      "profile": "clean",
+      "passed": [
+        false,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s1",
+      "case": "gap228_offset135_v78_combined",
+      "course": "gap228_offset135",
+      "profile": "combined",
+      "passed": [
+        false,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s1",
+      "case": "gap228_offset135_v78_noise",
+      "course": "gap228_offset135",
+      "profile": "noise",
+      "passed": [
+        false,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s1",
+      "case": "gap246_offset-131_v83_clean",
+      "course": "gap246_offset-131",
+      "profile": "clean",
+      "passed": [
+        false,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s1",
+      "case": "gap246_offset-131_v83_combined",
+      "course": "gap246_offset-131",
+      "profile": "combined",
+      "passed": [
+        false,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s1",
+      "case": "gap246_offset-131_v83_noise",
+      "course": "gap246_offset-131",
+      "profile": "noise",
+      "passed": [
+        false,
+        true,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        -1
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s1",
+      "case": "gap264_offset58_v80_clean",
+      "course": "gap264_offset58",
+      "profile": "clean",
+      "passed": [
+        false,
+        false,
+        true
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        1,
+        1
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s1",
+      "case": "gap264_offset58_v80_combined",
+      "course": "gap264_offset58",
+      "profile": "combined",
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s1",
+      "case": "gap264_offset58_v80_noise",
+      "course": "gap264_offset58",
+      "profile": "noise",
+      "passed": [
+        false,
+        true,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        -1
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s1",
+      "case": "gap273_offset-19_v82_clean",
+      "course": "gap273_offset-19",
+      "profile": "clean",
+      "passed": [
+        true,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        -1,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s1",
+      "case": "gap273_offset-19_v82_combined",
+      "course": "gap273_offset-19",
+      "profile": "combined",
+      "passed": [
+        false,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s1",
+      "case": "gap273_offset-19_v82_noise",
+      "course": "gap273_offset-19",
+      "profile": "noise",
+      "passed": [
+        false,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s2",
+      "case": "gap207_offset-67_v81_clean",
+      "course": "gap207_offset-67",
+      "profile": "clean",
+      "passed": [
+        false,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s2",
+      "case": "gap207_offset-67_v81_combined",
+      "course": "gap207_offset-67",
+      "profile": "combined",
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "clean_pass": [
+        false,
+        true,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        -1
+      ]
+    },
+    {
+      "seed": "s2",
+      "case": "gap207_offset-67_v81_noise",
+      "course": "gap207_offset-67",
+      "profile": "noise",
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s2",
+      "case": "gap228_offset135_v78_clean",
+      "course": "gap228_offset135",
+      "profile": "clean",
+      "passed": [
+        false,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s2",
+      "case": "gap228_offset135_v78_combined",
+      "course": "gap228_offset135",
+      "profile": "combined",
+      "passed": [
+        false,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s2",
+      "case": "gap228_offset135_v78_noise",
+      "course": "gap228_offset135",
+      "profile": "noise",
+      "passed": [
+        false,
+        true,
+        true
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        1,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s2",
+      "case": "gap246_offset-131_v83_clean",
+      "course": "gap246_offset-131",
+      "profile": "clean",
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s2",
+      "case": "gap246_offset-131_v83_combined",
+      "course": "gap246_offset-131",
+      "profile": "combined",
+      "passed": [
+        false,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s2",
+      "case": "gap246_offset-131_v83_noise",
+      "course": "gap246_offset-131",
+      "profile": "noise",
+      "passed": [
+        false,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s2",
+      "case": "gap264_offset58_v80_clean",
+      "course": "gap264_offset58",
+      "profile": "clean",
+      "passed": [
+        false,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s2",
+      "case": "gap264_offset58_v80_combined",
+      "course": "gap264_offset58",
+      "profile": "combined",
+      "passed": [
+        true,
+        false,
+        true
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        1
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s2",
+      "case": "gap264_offset58_v80_noise",
+      "course": "gap264_offset58",
+      "profile": "noise",
+      "passed": [
+        false,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s2",
+      "case": "gap273_offset-19_v82_clean",
+      "course": "gap273_offset-19",
+      "profile": "clean",
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "clean_pass": [
+        false,
+        true,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        -1
+      ]
+    },
+    {
+      "seed": "s2",
+      "case": "gap273_offset-19_v82_combined",
+      "course": "gap273_offset-19",
+      "profile": "combined",
+      "passed": [
+        false,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        0,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "s2",
+      "case": "gap273_offset-19_v82_noise",
+      "course": "gap273_offset-19",
+      "profile": "noise",
+      "passed": [
+        true,
+        false,
+        false
+      ],
+      "clean_pass": [
+        false,
+        false,
+        false
+      ],
+      "delta_pass": [
+        -1,
+        0
+      ],
+      "delta_clean": [
+        0,
+        0
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "title": "仅 Relay 通过",
+      "actors": [
+        "lead_s1",
+        "horizon_s1",
+        "relay_s1"
+      ],
+      "results": [
+        "跌倒 · 未通过",
+        "跌倒 · 未通过",
+        "通过 · 触壁"
+      ],
+      "selection": {
+        "seed": "s1",
+        "case": "gap264_offset58_v80_clean",
+        "course": "gap264_offset58",
+        "profile": "clean",
+        "passed": [
+          false,
+          false,
+          true
+        ],
+        "clean_pass": [
+          false,
+          false,
+          false
+        ],
+        "delta_pass": [
+          1,
+          1
+        ],
+        "delta_clean": [
+          0,
+          0
+        ]
+      },
+      "start_frame": 0,
+      "frames": 78,
+      "gaps_m": [
+        [
+          1.1580000000000004,
+          1.422
+        ],
+        [
+          2.822,
+          3.1260000000000003
+        ]
+      ]
+    },
+    {
+      "title": "Lead 与 Horizon 通过",
+      "actors": [
+        "lead_s1",
+        "horizon_s1",
+        "relay_s1"
+      ],
+      "results": [
+        "通过 · 触壁",
+        "通过 · 触壁",
+        "跌倒 · 未通过"
+      ],
+      "selection": {
+        "seed": "s1",
+        "case": "gap207_offset-67_v81_combined",
+        "course": "gap207_offset-67",
+        "profile": "combined",
+        "passed": [
+          true,
+          true,
+          false
+        ],
+        "clean_pass": [
+          false,
+          false,
+          false
+        ],
+        "delta_pass": [
+          -1,
+          -1
+        ],
+        "delta_clean": [
+          0,
+          0
+        ]
+      },
+      "start_frame": 78,
+      "frames": 78,
+      "gaps_m": [
+        [
+          1.0330000000000004,
+          1.2400000000000002
+        ],
+        [
+          2.6399999999999997,
+          2.8869999999999996
+        ]
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "case": "gap264_offset58_v80_clean",
+      "scene": "gap",
+      "course": "gap264_offset58",
+      "speed_cm_s": 80,
+      "duration_s": 7,
+      "profile": "clean",
+      "seed": 106904,
+      "flags": [
+        "--seed",
+        "106904",
+        "--sensor-ms",
+        "0",
+        "--actuator-ms",
+        "0",
+        "--scan-ms",
+        "0",
+        "--scan-period-ms",
+        "20",
+        "--imu-heading",
+        "--motor-tau-ms",
+        "0",
+        "--jitter-ms",
+        "0",
+        "--source-timeout-ms",
+        "120",
+        "--send-timeout-ms",
+        "60",
+        "--feedback",
+        "--masked-scan"
+      ],
+      "split": "holdout",
+      "width_mm": 264,
+      "offset_mm": 58,
+      "passed": false,
+      "completed": false,
+      "fall": true,
+      "stop": false,
+      "stop_at_ms": null,
+      "ticks": 2429,
+      "sim_s": 4.858,
+      "end_x_m": 4.481368044,
+      "max_lateral_m": 0.7243490825,
+      "end_yaw_rad": -0.7587728435,
+      "mean_vx_after_1s": 0.8370564963092795,
+      "both_ankles_past_gap_last_s": false,
+      "peak_torque_request_over_limit": 2.474100534,
+      "saturated_joint_fraction": 0.005976632926846581,
+      "last_policy_seq": 243,
+      "max_sensor_age_us": 0,
+      "max_action_age_us": 18000,
+      "max_scan_age_us": 18000,
+      "max_applied_age_us": 18000,
+      "late_by_period_ticks": null,
+      "p99_late_us": null,
+      "wall": true,
+      "pit": false,
+      "no_contact": false,
+      "clean_pass": false,
+      "wall_feet": [
+        "left",
+        "right"
+      ],
+      "pit_feet": [],
+      "drop": false,
+      "timing": {
+        "first_effect_tick": 0,
+        "applied_ms": {
+          "p95": 18.0,
+          "max": 18.0
+        }
+      },
+      "actor": "lead_s1",
+      "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=243, sim_s=4.858, link=none",
+      "servo": {
+        "half_width_mrad": 0,
+        "passive_fraction": 0,
+        "smoothing_rad_s": 0.2,
+        "joint_ticks": 70441,
+        "bypass": 0,
+        "play_offset": 0,
+        "play_held": 0,
+        "friction_active": 0,
+        "peak_offset_rad": 0,
+        "peak_friction_nm": 0,
+        "dissipation_j": 0
+      },
+      "csv": "lead_s1/gap264_offset58_v80_clean.csv",
+      "csv_sha256": "a4aa8d2b8366b02072225b0fae2328834de13490e7ea6c50bd2339ec92be7117",
+      "servo_file": "lead_s1/gap264_offset58_v80_clean.servo.json",
+      "servo_sha256": "0c7110f6a8b69682a6d3fea104befcba312d3a9fc87cb15f316154b221d51c31",
+      "pose_sha256": "83424a08cf7b5bcd7b63f19d4fae27addd414227cc57c0af276349a04410c4c8",
+      "pose_samples": 2430,
+      "checked_replays": 2,
+      "failure_flags": [
+        "fail_height"
+      ],
+      "first_wall_tick": 899,
+      "wall_ticks": 139,
+      "onnx_sha256": "d45baa41515482b9ad512fa1aff60ff7761663a23c47238e713287b4a13d84f2",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+      "scene_sha256": "5bcd7d7f0296a861a6d7fc615d2c72ed7c1b54398a472fd716bb6ce5cdd5bfab",
+      "reference_passed": false
+    },
+    {
+      "case": "gap264_offset58_v80_clean",
+      "scene": "gap",
+      "course": "gap264_offset58",
+      "speed_cm_s": 80,
+      "duration_s": 7,
+      "profile": "clean",
+      "seed": 106904,
+      "flags": [
+        "--seed",
+        "106904",
+        "--sensor-ms",
+        "0",
+        "--actuator-ms",
+        "0",
+        "--scan-ms",
+        "0",
+        "--scan-period-ms",
+        "20",
+        "--imu-heading",
+        "--motor-tau-ms",
+        "0",
+        "--jitter-ms",
+        "0",
+        "--source-timeout-ms",
+        "120",
+        "--send-timeout-ms",
+        "60",
+        "--feedback",
+        "--masked-scan"
+      ],
+      "split": "holdout",
+      "width_mm": 264,
+      "offset_mm": 58,
+      "passed": false,
+      "completed": false,
+      "fall": true,
+      "stop": false,
+      "stop_at_ms": null,
+      "ticks": 1321,
+      "sim_s": 2.642,
+      "end_x_m": 2.121423253,
+      "max_lateral_m": 0.1842920539,
+      "end_yaw_rad": -1.716905091,
+      "mean_vx_after_1s": 0.7155992758790571,
+      "both_ankles_past_gap_last_s": false,
+      "peak_torque_request_over_limit": 1.86633527,
+      "saturated_joint_fraction": 0.0020360750737424627,
+      "last_policy_seq": 133,
+      "max_sensor_age_us": 0,
+      "max_action_age_us": 18000,
+      "max_scan_age_us": 18000,
+      "max_applied_age_us": 18000,
+      "late_by_period_ticks": null,
+      "p99_late_us": null,
+      "wall": true,
+      "pit": false,
+      "no_contact": false,
+      "clean_pass": false,
+      "wall_feet": [
+        "left",
+        "right"
+      ],
+      "pit_feet": [],
+      "drop": false,
+      "timing": {
+        "first_effect_tick": 0,
+        "applied_ms": {
+          "p95": 18.0,
+          "max": 18.0
+        }
+      },
+      "actor": "horizon_s1",
+      "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=133, sim_s=2.642, link=none",
+      "servo": {
+        "half_width_mrad": 0,
+        "passive_fraction": 0,
+        "smoothing_rad_s": 0.2,
+        "joint_ticks": 38309,
+        "bypass": 0,
+        "play_offset": 0,
+        "play_held": 0,
+        "friction_active": 0,
+        "peak_offset_rad": 0,
+        "peak_friction_nm": 0,
+        "dissipation_j": 0
+      },
+      "csv": "horizon_s1/gap264_offset58_v80_clean.csv",
+      "csv_sha256": "f69fa80fc0041d4f8a3ee276aa043c51ea73d0f3e0436caf8e4a3f1110b492e8",
+      "servo_file": "horizon_s1/gap264_offset58_v80_clean.servo.json",
+      "servo_sha256": "180a7f3379f5a124674b018a9755057e89e4e378ddfed57979b4200d0740f619",
+      "pose_sha256": "4b3c345edf7f9b71eaf2c437b30108df70938788d6f10f6adb5eeae93ee5fde1",
+      "pose_samples": 1322,
+      "checked_replays": 2,
+      "failure_flags": [
+        "fail_tilt"
+      ],
+      "first_wall_tick": 897,
+      "wall_ticks": 210,
+      "onnx_sha256": "f01a07f7efa9083f07e01affb3205067195531422da8bb3405defc38b6bd3363",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+      "scene_sha256": "5bcd7d7f0296a861a6d7fc615d2c72ed7c1b54398a472fd716bb6ce5cdd5bfab",
+      "reference_passed": false
+    },
+    {
+      "case": "gap264_offset58_v80_clean",
+      "scene": "gap",
+      "course": "gap264_offset58",
+      "speed_cm_s": 80,
+      "duration_s": 7,
+      "profile": "clean",
+      "seed": 106904,
+      "flags": [
+        "--seed",
+        "106904",
+        "--sensor-ms",
+        "0",
+        "--actuator-ms",
+        "0",
+        "--scan-ms",
+        "0",
+        "--scan-period-ms",
+        "20",
+        "--imu-heading",
+        "--motor-tau-ms",
+        "0",
+        "--jitter-ms",
+        "0",
+        "--source-timeout-ms",
+        "120",
+        "--send-timeout-ms",
+        "60",
+        "--feedback",
+        "--masked-scan"
+      ],
+      "split": "holdout",
+      "width_mm": 264,
+      "offset_mm": 58,
+      "passed": true,
+      "completed": true,
+      "fall": false,
+      "stop": false,
+      "stop_at_ms": null,
+      "ticks": 3500,
+      "sim_s": 7.0,
+      "end_x_m": 5.319386954,
+      "max_lateral_m": 0.1811875444,
+      "end_yaw_rad": 0.03010569876,
+      "mean_vx_after_1s": 0.7860309349613667,
+      "both_ankles_past_gap_last_s": true,
+      "peak_torque_request_over_limit": 1.375343528,
+      "saturated_joint_fraction": 0.0007192118226600986,
+      "last_policy_seq": 350,
+      "max_sensor_age_us": 0,
+      "max_action_age_us": 18000,
+      "max_scan_age_us": 18000,
+      "max_applied_age_us": 18000,
+      "late_by_period_ticks": null,
+      "p99_late_us": null,
+      "wall": true,
+      "pit": false,
+      "no_contact": false,
+      "clean_pass": false,
+      "wall_feet": [
+        "right"
+      ],
+      "pit_feet": [],
+      "drop": false,
+      "timing": {
+        "first_effect_tick": 0,
+        "applied_ms": {
+          "p95": 18.0,
+          "max": 18.0
+        }
+      },
+      "actor": "relay_s1",
+      "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=350, sim_s=7, link=none",
+      "servo": {
+        "half_width_mrad": 0,
+        "passive_fraction": 0,
+        "smoothing_rad_s": 0.2,
+        "joint_ticks": 101500,
+        "bypass": 0,
+        "play_offset": 0,
+        "play_held": 0,
+        "friction_active": 0,
+        "peak_offset_rad": 0,
+        "peak_friction_nm": 0,
+        "dissipation_j": 0
+      },
+      "csv": "relay_s1/gap264_offset58_v80_clean.csv",
+      "csv_sha256": "043a6c0f5288a0f9eadeb8abf17fd1cd6a58617138219fedbd8e15eddc184262",
+      "servo_file": "relay_s1/gap264_offset58_v80_clean.servo.json",
+      "servo_sha256": "ba389b7166cf55ef3b4dafd64d9e9d4ce8f85df9b3b3378984468f21047485dd",
+      "pose_sha256": "301c3ff55309518d0a852b5de59c88bd333cd5525fd41d44adc344483b8667ab",
+      "pose_samples": 3501,
+      "checked_replays": 2,
+      "failure_flags": [],
+      "first_wall_tick": 899,
+      "wall_ticks": 57,
+      "onnx_sha256": "f40dfdd99e62431a0270c94b3879b40dcef860572df22f515d7d060d62efab4c",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+      "scene_sha256": "5bcd7d7f0296a861a6d7fc615d2c72ed7c1b54398a472fd716bb6ce5cdd5bfab",
+      "reference_passed": true,
+      "trace": "relay_s1/gap264_offset58_v80_clean.bin",
+      "trace_sha256": "771d800d9b4e1b182dfd1bfddcf0bebdfc221bd45c3b4a81803a871cad832f3b"
+    },
+    {
+      "case": "gap207_offset-67_v81_combined",
+      "scene": "gap",
+      "course": "gap207_offset-67",
+      "speed_cm_s": 81,
+      "duration_s": 7,
+      "profile": "combined",
+      "seed": 106901,
+      "flags": [
+        "--seed",
+        "106901",
+        "--sensor-ms",
+        "8",
+        "--actuator-ms",
+        "8",
+        "--scan-ms",
+        "0",
+        "--scan-period-ms",
+        "20",
+        "--imu-heading",
+        "--motor-tau-ms",
+        "4",
+        "--jitter-ms",
+        "0",
+        "--source-timeout-ms",
+        "120",
+        "--send-timeout-ms",
+        "60",
+        "--play-mrad",
+        "2",
+        "--passive-friction-fraction",
+        "0.0025",
+        "--feedback",
+        "--masked-scan"
+      ],
+      "split": "holdout",
+      "width_mm": 207,
+      "offset_mm": -67,
+      "passed": true,
+      "completed": true,
+      "fall": false,
+      "stop": false,
+      "stop_at_ms": null,
+      "ticks": 3500,
+      "sim_s": 7.0,
+      "end_x_m": 5.273116705,
+      "max_lateral_m": 0.1129361881,
+      "end_yaw_rad": 0.01424540301,
+      "mean_vx_after_1s": 0.7819086960826334,
+      "both_ankles_past_gap_last_s": true,
+      "peak_torque_request_over_limit": 0.9030775944,
+      "saturated_joint_fraction": 0.0,
+      "last_policy_seq": 350,
+      "max_sensor_age_us": 8000,
+      "max_action_age_us": 26000,
+      "max_scan_age_us": 18000,
+      "max_applied_age_us": 34000,
+      "late_by_period_ticks": null,
+      "p99_late_us": null,
+      "wall": true,
+      "pit": false,
+      "no_contact": false,
+      "clean_pass": false,
+      "wall_feet": [
+        "left",
+        "right"
+      ],
+      "pit_feet": [],
+      "drop": false,
+      "timing": {
+        "first_effect_tick": 4,
+        "applied_ms": {
+          "p95": 34.0,
+          "max": 34.0
+        }
+      },
+      "actor": "lead_s1",
+      "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=350, sim_s=7, link=none",
+      "servo": {
+        "half_width_mrad": 2,
+        "passive_fraction": 0.0025,
+        "smoothing_rad_s": 0.2,
+        "joint_ticks": 101500,
+        "bypass": 0,
+        "play_offset": 101384,
+        "play_held": 865,
+        "friction_active": 101355,
+        "peak_offset_rad": 0.0020000000000000018,
+        "peak_friction_nm": 0.34750000000000003,
+        "dissipation_j": 26.265834273104257
+      },
+      "csv": "lead_s1/gap207_offset-67_v81_combined.csv",
+      "csv_sha256": "58d296f975a5d17b5fc5537dde7b0378b04c423eb71f5e2200cf3dd971b0ea53",
+      "servo_file": "lead_s1/gap207_offset-67_v81_combined.servo.json",
+      "servo_sha256": "731a75bada59de7b23d7e5a2f1d578caac02988e80fd0e489222a5069ffedacc",
+      "pose_sha256": "350425f615bea9a6ee0db9662a9da5bda83db2e7583b7a18339e83ca81f73aad",
+      "pose_samples": 3501,
+      "checked_replays": 2,
+      "failure_flags": [],
+      "first_wall_tick": 796,
+      "wall_ticks": 154,
+      "onnx_sha256": "d45baa41515482b9ad512fa1aff60ff7761663a23c47238e713287b4a13d84f2",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+      "scene_sha256": "e76b579e73f4049bb07445da47f65fa458798f0e0930d84152be207e66c908f9",
+      "reference_passed": true
+    },
+    {
+      "case": "gap207_offset-67_v81_combined",
+      "scene": "gap",
+      "course": "gap207_offset-67",
+      "speed_cm_s": 81,
+      "duration_s": 7,
+      "profile": "combined",
+      "seed": 106901,
+      "flags": [
+        "--seed",
+        "106901",
+        "--sensor-ms",
+        "8",
+        "--actuator-ms",
+        "8",
+        "--scan-ms",
+        "0",
+        "--scan-period-ms",
+        "20",
+        "--imu-heading",
+        "--motor-tau-ms",
+        "4",
+        "--jitter-ms",
+        "0",
+        "--source-timeout-ms",
+        "120",
+        "--send-timeout-ms",
+        "60",
+        "--play-mrad",
+        "2",
+        "--passive-friction-fraction",
+        "0.0025",
+        "--feedback",
+        "--masked-scan"
+      ],
+      "split": "holdout",
+      "width_mm": 207,
+      "offset_mm": -67,
+      "passed": true,
+      "completed": true,
+      "fall": false,
+      "stop": false,
+      "stop_at_ms": null,
+      "ticks": 3500,
+      "sim_s": 7.0,
+      "end_x_m": 5.314260333,
+      "max_lateral_m": 0.1131273137,
+      "end_yaw_rad": 0.02130251058,
+      "mean_vx_after_1s": 0.7883906494037,
+      "both_ankles_past_gap_last_s": true,
+      "peak_torque_request_over_limit": 0.9401745898,
+      "saturated_joint_fraction": 0.0,
+      "last_policy_seq": 350,
+      "max_sensor_age_us": 8000,
+      "max_action_age_us": 26000,
+      "max_scan_age_us": 18000,
+      "max_applied_age_us": 34000,
+      "late_by_period_ticks": null,
+      "p99_late_us": null,
+      "wall": true,
+      "pit": false,
+      "no_contact": false,
+      "clean_pass": false,
+      "wall_feet": [
+        "left",
+        "right"
+      ],
+      "pit_feet": [],
+      "drop": false,
+      "timing": {
+        "first_effect_tick": 4,
+        "applied_ms": {
+          "p95": 34.0,
+          "max": 34.0
+        }
+      },
+      "actor": "horizon_s1",
+      "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=350, sim_s=7, link=none",
+      "servo": {
+        "half_width_mrad": 2,
+        "passive_fraction": 0.0025,
+        "smoothing_rad_s": 0.2,
+        "joint_ticks": 101500,
+        "bypass": 0,
+        "play_offset": 101384,
+        "play_held": 855,
+        "friction_active": 101355,
+        "peak_offset_rad": 0.0020000000000000018,
+        "peak_friction_nm": 0.34750000000000003,
+        "dissipation_j": 25.81881341844824
+      },
+      "csv": "horizon_s1/gap207_offset-67_v81_combined.csv",
+      "csv_sha256": "155a37c6144244df189551f6efa873346e55700c7252f812d16560091d748732",
+      "servo_file": "horizon_s1/gap207_offset-67_v81_combined.servo.json",
+      "servo_sha256": "b54fe06fb53126c5329407ed44212dc348d73c7c028adc80667853272d548474",
+      "pose_sha256": "a1645ad5770fa6f3ba802df1b94d3eff820b2d981becd4be92fe1d5d27aa19ab",
+      "pose_samples": 3501,
+      "checked_replays": 2,
+      "failure_flags": [],
+      "first_wall_tick": 794,
+      "wall_ticks": 88,
+      "onnx_sha256": "f01a07f7efa9083f07e01affb3205067195531422da8bb3405defc38b6bd3363",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+      "scene_sha256": "e76b579e73f4049bb07445da47f65fa458798f0e0930d84152be207e66c908f9",
+      "reference_passed": true
+    },
+    {
+      "case": "gap207_offset-67_v81_combined",
+      "scene": "gap",
+      "course": "gap207_offset-67",
+      "speed_cm_s": 81,
+      "duration_s": 7,
+      "profile": "combined",
+      "seed": 106901,
+      "flags": [
+        "--seed",
+        "106901",
+        "--sensor-ms",
+        "8",
+        "--actuator-ms",
+        "8",
+        "--scan-ms",
+        "0",
+        "--scan-period-ms",
+        "20",
+        "--imu-heading",
+        "--motor-tau-ms",
+        "4",
+        "--jitter-ms",
+        "0",
+        "--source-timeout-ms",
+        "120",
+        "--send-timeout-ms",
+        "60",
+        "--play-mrad",
+        "2",
+        "--passive-friction-fraction",
+        "0.0025",
+        "--feedback",
+        "--masked-scan"
+      ],
+      "split": "holdout",
+      "width_mm": 207,
+      "offset_mm": -67,
+      "passed": false,
+      "completed": false,
+      "fall": true,
+      "stop": false,
+      "stop_at_ms": null,
+      "ticks": 2090,
+      "sim_s": 4.18,
+      "end_x_m": 2.892408761,
+      "max_lateral_m": 0.1193421636,
+      "end_yaw_rad": 0.8142844952,
+      "mean_vx_after_1s": 0.7291259917353761,
+      "both_ankles_past_gap_last_s": false,
+      "peak_torque_request_over_limit": 1.871837309,
+      "saturated_joint_fraction": 0.0020128691635043724,
+      "last_policy_seq": 209,
+      "max_sensor_age_us": 8000,
+      "max_action_age_us": 26000,
+      "max_scan_age_us": 18000,
+      "max_applied_age_us": 34000,
+      "late_by_period_ticks": null,
+      "p99_late_us": null,
+      "wall": true,
+      "pit": false,
+      "no_contact": false,
+      "clean_pass": false,
+      "wall_feet": [
+        "left",
+        "right"
+      ],
+      "pit_feet": [],
+      "drop": false,
+      "timing": {
+        "first_effect_tick": 4,
+        "applied_ms": {
+          "p95": 34.0,
+          "max": 34.0
+        }
+      },
+      "actor": "relay_s1",
+      "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=209, sim_s=4.18, link=none",
+      "servo": {
+        "half_width_mrad": 2,
+        "passive_fraction": 0.0025,
+        "smoothing_rad_s": 0.2,
+        "joint_ticks": 60610,
+        "bypass": 0,
+        "play_offset": 60494,
+        "play_held": 445,
+        "friction_active": 60465,
+        "peak_offset_rad": 0.0020000000000000018,
+        "peak_friction_nm": 0.34750000000000003,
+        "dissipation_j": 19.748236838837535
+      },
+      "csv": "relay_s1/gap207_offset-67_v81_combined.csv",
+      "csv_sha256": "a0142209f47e67cf0073eb29aef7e4bf3a1a2022d0f2136bcfb1fbd14c3d8d16",
+      "servo_file": "relay_s1/gap207_offset-67_v81_combined.servo.json",
+      "servo_sha256": "e2b2d4b8928c0fdf4765216543af02866749ddb49523c7fe944894008edd7fe6",
+      "pose_sha256": "b69dfcd9bf3fd2dfe0b4b11acf9da22e90610b43addce5a88d32d8a96407db1d",
+      "pose_samples": 2091,
+      "checked_replays": 2,
+      "failure_flags": [
+        "fail_tilt"
+      ],
+      "first_wall_tick": 796,
+      "wall_ticks": 228,
+      "onnx_sha256": "f40dfdd99e62431a0270c94b3879b40dcef860572df22f515d7d060d62efab4c",
+      "meta_sha256": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+      "scene_sha256": "e76b579e73f4049bb07445da47f65fa458798f0e0930d84152be207e66c908f9",
+      "reference_passed": false,
+      "trace": "relay_s1/gap207_offset-67_v81_combined.bin",
+      "trace_sha256": "a925187b3be85537ce4cd0e5ad95629b2115182d34ec38c89f3566d1c6265671"
+    }
+  ],
+  "summary_sha256": "938bcb872a66b736d13a3cdd5d5d5561e140c59effaa8c72d55c2b2a9fe7ff79",
+  "matrix_sha256": "771c628a4f6ec27ca6c995caafda4599cc765423b8f0bd316d42873a44bf7e3e",
+  "binaries": {
+    "g1_cpp_sim": "8ef40978e713a04035eb49d99ac70e5046f0d04cc6ace7174e980296edd220e0",
+    "libg1_controller.so": "5d514f5dd267a46246e392d893f882434f8f84337c9f2c8953a4e78bdecce114"
+  },
+  "scripts": {
+    "relay_demo.py": "fdbb19ab85ffd3fda71fa1bd91d3abb2f896515d0bb19947893564bb0deb9b8a",
+    "eval_relay.py": "efb54b114e3dbe17345f65d49232ee3602407d07bb36973a00235b268b0fc7c2",
+    "lead_demo.py": "7fc0ee214ca017af9b6f95ca66f08f89dc742a5ef0c8d65e934273f7d1806e8b",
+    "fusion_demo.py": "df92078a059a7239ffad67b7c76753186810bfd10ef61e0cd30037942f6a65d4",
+    "stride_demo.py": "5ed4afc68d2e27e3f2309bbec0870fda410c812afa2e446a1f2b4753e7d8af16",
+    "foothold_demo.py": "5fa47428b871b05cd4dbda1eea2944a76ccfee8f29854d5ceb5b5ea1a7762145",
+    "showcase_render.py": "adf12128a1db6a3bec1ebd116e0ddf78c62685551964aff57558fa4dcf1233eb",
+    "showcase_media.py": "68f448157e10aca772a3fb23ae5b5b2420dcc863ff61e562a6d2e43c05a9d77e"
+  },
+  "files": {
+    "comparison.gif": "649f54294a8184aa17c589bdb27e00f8666d3760633dab4992ab4a996a96d169"
+  },
+  "fps": 10,
+  "size": [
+    1108,
+    468
+  ],
+  "frames": 156,
+  "seconds": 15.6,
+  "verification": {
+    "frames": 156,
+    "max_rgb_mae_255": 0.7509012414247072,
+    "mean_rgb_mae_255": 0.6869327971047401
+  },
+  "frame_rule": "500 Hz qpos including t=0, every 50th sample. Hold each measured terminal pose.",
+  "tail_hold_s": 0.8,
+  "wall_rule": "2 ms per tick with either foot touching a wall."
+}

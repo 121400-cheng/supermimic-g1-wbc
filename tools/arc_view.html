@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G1 Arc · 足尖抬高之后</title>
+<style>
+:root{--ink:#122837;--dim:#496374;--line:#d7e0e2;--sea:#056779;--rust:#9a4026;--lime:#9ee6dc;--bg:#f2f5f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.62 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1140px,93%);margin:auto}.row,nav,.links,.tabs,label{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.row,nav{justify-content:space-between}a{color:var(--sea);text-underline-offset:4px}
+header{background:#14263b;color:#fff}nav{padding:16px 0;border-bottom:1px solid #3d5663}nav a{text-decoration:none;color:#d3e6e8;font-size:14px}.brand,.eyebrow{font:700 13px/1.5 Consolas,monospace;letter-spacing:.095em;color:var(--sea)}.brand{color:var(--lime)}
+.hero,.pair{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:28px}.hero{padding:34px 0}.hero p{color:#d4e2e6;max-width:550px;margin:14px 0}.pair{align-items:stretch;gap:14px}.pair>*,.hero>*{min-width:0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3.6vw,44px);line-height:1.25;letter-spacing:-.03em}h2{font-size:clamp(21px,2.4vw,27px)}h3{font-size:17px}section{margin:32px 0;scroll-margin:15px}
+.badge,.good,.bad{display:inline-block;border-radius:5px;background:#304e57;color:#ffdb9d;padding:4px 10px;font-size:14px}
+.good{color:var(--sea);background:#e1f3eb}.bad{color:var(--rust);background:#ffebe0}.graphic{padding:14px 19px 19px;border-radius:12px;background:#223e56}
+.graphic div{display:grid;grid-template-columns:100px 1fr 62px;gap:9px;align-items:center;font-size:14px;margin-top:10px}.graphic b{text-align:right}
+.track{display:block;background:#46616d;border-radius:8px;height:9px;overflow:hidden}.track i{display:block;height:100%;background:var(--lime)}
+.tabs{gap:4px;border-radius:9px;background:#dfe8e9;padding:4px}button,select{cursor:pointer;font:inherit;font-size:14px;border:1px solid #b7cdd1;border-radius:7px;color:inherit;padding:7px 12px;background:white}
+.tabs button{border:0;background:transparent}.tabs [aria-pressed=true]{background:var(--ink);color:white}button:hover,select:hover{box-shadow:0 0 0 1px #128675}
+:focus-visible{outline:3px solid #d68915;outline-offset:2px}label{font-size:14px;gap:6px;max-width:100%}select{max-width:100%}
+.panel,.scroll,figure{margin:13px 0 0;border-radius:12px;border:1px solid var(--line);background:white;overflow:hidden}.panel{padding:18px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin:14px 0}
+.tile{padding:14px 10px 14px 0}.tile b,.tile strong{display:block}.tile strong{color:var(--sea);font-size:14px}.tile b{font-size:30px;margin:2px 0}
+small,.note,figcaption{font-size:14px;color:var(--dim)}.note{margin-top:7px}.tile>small{display:block}.tile b small{font-size:17px;color:var(--dim)}.scroll{overflow-x:auto}.panel .scroll{border-radius:7px}
+table{width:100%;text-align:right;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:10px 13px}th{background:#e6edef;color:var(--dim);font-weight:500}th:first-child,td:first-child{text-align:left;font-weight:600}tr:last-child td{border:0}
+.current{background:#dbf3e9;box-shadow:inset 3px 0 var(--sea)}.ref{background:#eff4fa}
+svg,img{display:block;width:100%;height:auto}#plot{margin-top:14px;overflow:visible}input[type=range]{accent-color:var(--sea);width:100%;margin:10px 0}
+output{display:block;font-size:14px;font-weight:600}.legend{display:flex;flex-wrap:wrap;gap:20px;font-size:13px;font-weight:bold;color:var(--sea);margin-top:10px}.legend span:last-child{color:var(--rust)}
+figcaption{padding:12px 16px}.links a{background:white;padding:7px 12px;border:1px solid var(--line);border-radius:6px;overflow-wrap:anywhere}
+footer{padding:16px 0 28px;border-top:1px solid var(--line);font-size:13px;overflow-wrap:anywhere;color:var(--dim)}
+@media(max-width:820px){.hero,.pair{grid-template-columns:1fr;gap:8px}.hero{padding:22px 0}.graphic{margin-top:12px}.pair{gap:0}.tiles{grid-template-columns:1fr 1fr}.tile b{font-size:24px}.tile{padding:9px 3px 9px 0}}
+@media(max-width:480px){.tabs{gap:2px}.tabs button{padding:6px 8px}section{margin:24px 0}.panel{padding:12px}.graphic{padding:12px}.graphic div{grid-template-columns:93px 1fr 55px}.links{gap:6px}small,.tile small{font-size:13px}th,td{padding:8px 10px}}
+#results>.row{gap:8px}.panel h3{margin-bottom:7px}.hero h1{max-width:14em}
+#headline div:last-child i{background:#ffd69d}.track i{border-radius:4px}
+#pairing span{white-space:nowrap}#gif{background:#112832}
+.bars{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;height:136px;margin-top:16px;align-items:end}
+.bin{display:flex;flex-direction:column;justify-content:end;align-items:center;color:var(--dim);font-size:12px}.bin i{display:block;background:var(--sea);width:min(26px,85%);border-radius:4px 4px 0 0}.bin b{color:var(--ink)}
+#headline div:nth-child(3) i{background:#ffcd8b}#headline .track i{background:#84d4b6}#headline .track{background:#3e6564}#headline div:last-child i{background:#ffd69d}
+
+:root{--sea:#086452;--lime:#82f3c4}
+header{background:#102c30}.graphic{background:#1c4146}.track{background:#3a6160}
+.stack{display:grid;gap:8px;margin-top:14px}.dist{display:grid;grid-template-columns:90px 1fr 44px;align-items:center;gap:10px;font-size:14px}
+.dist .track{background:#e3e9e6}.dist .track i{background:#09745f}.dist b{text-align:right}
+.note{max-width:84ch}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure button{margin:0 16px 12px}#frame{background:#162536}figcaption{max-width:95ch}
+h2{line-height:1.35}.pairing{margin:10px 0 0;font-weight:600}
+#switch{padding-top:12px}#timing b{color:var(--sea)}.links{gap:6px}
+.eyebrow{margin-bottom:5px}header p{line-height:1.7}.row+.row{margin-top:9px}
+@media(max-width:850px){.cols{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(prefers-reduced-motion:reduce){#frame:not(.play){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><span class="brand">SUPERMIMIC &nbsp;/&nbsp; G1 &nbsp;·&nbsp; ARC</span>
+<div class="row"><a href="#results">配对试验</a><a href="#motion">动作回放</a><a href="#signal">预警</a><a href="#toe">摆腿</a><a href="#drive">前馈</a><a href="#stop">接管</a></div></nav>
+<div class="hero">
+<div><h1>足尖抬高了，<br>跨沟更稳了吗？</h1>
+<p>自适应预测、摆腿重规划和逆动力学联合控制，将触壁前足尖抬高的中位数推到 <strong id="lift"></strong>。六种链路合计，Arc 比 Relay 少通过一场，少跌倒三场。</p>
+<span class="badge">仅软件在环 · 未达到切换默认控制器的门槛</span></div>
+<div class="graphic"><span class="brand">足尖抬高量 &nbsp; / &nbsp; 相对 Relay · 毫米</span>
+<div id="headline" style="display:block"></div>
+<p style="font-size:13px;margin-bottom:2px">同一批 39 次首警命中，比较基准触壁前 2 ms 的姿态。保留 5 次未执行修正的样本。</p></div>
+</div></div></header>
+<main class="wrap">
+<section id="results">
+<div class="eyebrow">01 / MATCHED TRIALS</div>
+<h2>同一路线和种子，控制改动带来了什么？</h2>
+<p class="note">选择工况和两种控制方案。末段位置不足可能导致未通过，即使没有跌倒。无碰通过要求同时避开沟壁和沟底。</p>
+<div class="row" id="switch"><div class="tabs" id="groups" role="group" aria-label="试验工况"></div>
+<label>候选 / 对照 <select id="pair"></select></label></div>
+<div id="tiles" class="tiles" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>方案</th><th>通过</th><th>跌倒</th><th>无碰通过</th><th>触壁场数</th><th>重规划次数</th><th>拒绝次数</th><th>有干预场数</th><th>前馈峰值 N·m</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p id="pairing" class="pairing"></p><p id="context" class="note"></p>
+<div class="panel"><div class="row"><h3>逐场核对</h3>
+<label>筛选 <select id="filter"><option value="all">所有配对</option><option value="changed">通过结果变化</option><option value="up">改善</option><option value="down">退化</option></select></label></div>
+<small>每个格子按候选 / 对照列出。位置和前馈按接收端收到非零修正的时长计算。</small>
+<div class="scroll"><table><thead><tr><th>场景 · 速度 cm/s · 种子</th><th>候选</th><th>对照</th><th>触壁事件</th><th>位置 ms</th><th>前馈 ms</th><th>结果变化</th></tr></thead><tbody id="logrows"></tbody></table></div>
+</div></section>
+<section id="motion"><div class="eyebrow">02 / REPLAY</div><h2>同为动态执行器，结果一得一失</h2>
+<figure><div id="frame"><img id="gif" src="comparison.gif" width="1108" height="468" alt="Relay、Swing 与 Arc 三路同步回放，分别标示发送预警、接收位置修正、接收力矩前馈与真实触壁"></div>
+<figcaption>事后选取两场。先看 227 / 267 mm 双沟上仅 Arc 通过的一例，再看 209 / 249 mm 上仅 Relay 通过的一例。两例都有预警和动作送达，均有触壁。动作结束后画面保留末帧。</figcaption>
+<button id="motionBtn" type="button" aria-controls="frame">隐藏动图</button></figure></section>
+<section id="signal"><div class="eyebrow">03 / FORECAST</div><h2>换成自适应时间窗，多看到了哪些碰撞？</h2>
+<p class="note">以下预警在同一批 30 条未干预的 Relay 轨迹上评分，包含主试验、理想和感知退化。短事件持续不超过 10 ms。旧窗与两个新窗的预测目标区间不同。</p>
+<div class="scroll"><table><thead><tr><th>发送预测窗</th><th>命中 / 预警</th><th>召回率</th><th>短事件</th><th>发送提前 ms</th><th>收包提前 ms</th><th>时间误差 ms</th></tr></thead><tbody id="det"></tbody></table></div>
+<div class="cols"><article class="panel"><h3>自适应窗命中的提前量分布</h3><div class="stack" id="hist"></div><p class="note">各条按发送到同脚首次触壁的时间分组。预测中心由传感年龄、执行预算、腿速、角速度与重力方向共同调整。</p></article>
+<article class="panel"><h3>固定窗和自适应窗的共同命中</h3><p id="timing"></p><p class="note">时间误差只统计命中事件。两个模型的命中集合不同，直接比较总均值会掩盖这个差别。</p></article></div></section>
+<section id="toe"><div class="eyebrow">04 / SWING</div><h2>从重规划到触壁，测量脚实际抬高的距离</h2>
+<p class="note">六种链路共 60 条基准轨迹，分别取两种长窗的首次预警。只比较同脚预警命中且动作前姿态历史一致的配对。不同窗的样本不完全相同。</p>
+<div class="scroll"><table><thead><tr><th>响应</th><th>有效配对</th><th>中位抬高 mm</th><th>≥ 1 mm</th><th>±10 ms 无起点</th><th>随后延迟触壁</th><th>120 ms 内无同脚起点*</th></tr></thead><tbody id="feet"></tbody></table></div>
+<p class="note" id="toenote"></p>
+<article class="panel"><h3>足尖高过板面，后跟仍可能碰壁</h3>
+<p id="edges"></p>
+<div class="stack" id="zones"></div>
+<p class="note" id="sole"></p>
+<p class="note">按鞋底纵向三等分，把重建的最深几何候选点归到一个区域。3 次有跨区候选。几何结果无法确定实际受力位置。沟沿净空取脚底胶囊与板边竖直平面相交处的最低点，4 对不相交样本不计。</p></article>
+<article class="panel"><h3>额外试验 · 只允许响应第一次预警</h3><p class="note">同一批路线上的事后分析。首次预警被拒也不重试。按 Relay 首次预警是否命中分组，统计整场通过。</p>
+<div class="scroll"><table><thead><tr><th>首警</th><th>场数</th><th>收到修正</th><th>Relay</th><th>仅首次</th><th>完整 Arc</th><th>重复响应新增 / 损失</th></tr></thead><tbody id="first"></tbody></table></div></article></section>
+<section id="drive"><div class="eyebrow">05 / INVERSE DYNAMICS</div><h2>逆动力学提高了三轴跟踪精度</h2>
+<p class="note">同一条增量轨迹，只改变是否发送力矩前馈。每组覆盖两个未用于建模的膝角、三种达峰时间。这里没有全身步态或触壁冲击。</p>
+<div class="scroll"><table><thead><tr><th>虚拟台架</th><th>配对</th><th>位置误差 mrad · 位置 → 前馈</th><th>膝峰滞后 ms · 位置 → 前馈</th><th>前馈触限关节拍</th></tr></thead><tbody id="motor"></tbody></table></div>
+<div class="panel"><h3>主机计算开销</h3><p id="latency"></p><p class="note">WSL 共享主机单核，历史输入预热后重复三遍。测自适应预测、摆腿与逆动力学串联，不含策略推理、组包、限幅、传输和物理积分。无法据此证明实机 2 ms 截止时间。</p></div></section>
+<section id="stop"><div class="eyebrow">06 / RECOVERY</div><h2>主动接管结束后，能继续保持平衡吗？</h2>
+<p class="note">独立故障试验，每种方案 24 场。表中各项为未失稳 / 满足末段稳定条件的场数，时间从接管开始计算。稳定要求最后 100 ms 连续支撑并符合倾角、高度和速度限制。</p>
+<div class="scroll"><table><thead><tr><th>本地接管方式</th><th>0.8 s</th><th>2 s</th><th>2.5 s</th><th>3 s</th><th>4 s</th><th>5 s</th></tr></thead><tbody id="watch"></tbody></table></div>
+<p class="note">3 秒退出的 16 个存活样本在切回阻尼后约半秒内全部失稳。持续接管组观察到 5 秒时结束，后续能否保持平衡未知。显式急停和本地故障仍强制进入阻尼。</p></section>
+<section><div class="eyebrow">07 / EVIDENCE</div><h2>核对数据</h2><p class="note" id="audit"></p><div id="links" class="links" style="margin-top:12px"></div></section>
+</main><footer class="wrap" id="hash"></footer><script>
+const data=@@DATA@@;
+const $=id=>document.getElementById(id);
+const names={relay:"Relay · 旁路",predict:"Predict · 旧短窗",combined:"Joint · 旧联合",cue:"Cue · 小幅修正",fixed:"Fixed · 固定窗",swing:"Swing · 自适应窗",powered:"Powered · 固定窗加前馈",arc:"Arc · 自适应窗加前馈"};
+const labels={primary:"主试验",clean:"理想",noise:"感知退化",jitter:"抖动",dynamic:"动态执行器",both:"动态与排队",regression:"历史回归",nongap:"平地与台阶"};
+const info={primary:"传感和执行各 8 ms，同时模拟电机带宽、摩擦和回差。",clean:"无附加通信延迟和电机扰动。",noise:"在组合扰动之上增加感知退化。",jitter:"实际执行延迟为 12 ± 4 ms，控制器仍按 8 ms 预算。",dynamic:"在组合扰动上增加随轴、温度与负载变化的执行器模型。",both:"动态执行器叠加历史推理排队回放。",regression:"从上一阶段保留 4 个条件，每个条件对应 2 个策略种子。",nongap:"平地与 6 cm 台阶。检查非跨沟场景是否保持静默。"};
+const fmt=(v,n=2)=>v==null?"—":v.toFixed(n), pct=x=>fmt(x*100,1)+"%";
+function row(cells,c=""){return '<tr class="'+c+'">'+cells.map(x=>"<td>"+x+"</td>").join("")+"</tr>"}
+function bar(label,v,cap,txt){return '<div class="dist"><span>'+label+'</span><span class="track"><i style="width:'+100*v/cap+'%"></i></span><b>'+txt+'</b></div>'}
+const toe=data.toe.adaptive,edge=data.edge,sole=data.sole;
+$("sole").textContent="补充试验改为跟踪整个足底的最低点，60 场通过 "+sole.outcomes.all.sole.passed+" 场。相对 Relay 的沟沿净空改善中位数为 "+fmt(sole.edge.median_delta_vs_relay_mm,3)+" mm，仍有 "+sole.edge.below+" / "+sole.edge.valid+" 个截面低于板面。与 Arc 直接配对时，"+sole.edge.up_vs_arc+" 个截面抬高，"+sole.edge.down_vs_arc+" 个降低，其余不变。";
+$("edges").textContent="足尖抬高至少 1 mm 的 "+edge.raised+" 场中，"+edge.raised_nearby+" 场仍然在原时间窗触壁。下方显示这批碰撞的接触区域。全部 "+edge.paired_edge_count+" 对可测截面中，沟沿处净空的配对改善中位数仅 "+fmt(edge.median_delta_edge_mm,3)+" mm。";
+$("zones").innerHTML=Object.entries({heel:"后跟",middle:"中段",toe:"前段"}).map(([k,v])=>{const n=edge.raised_nearby_regions.deepest_regions[k];return bar(v,n,edge.raised_nearby,n+" 次")}).join("");
+$("lift").textContent=fmt(toe.arc.median_toe_mm)+" mm";
+$("headline").innerHTML=["cue","swing","arc"].map((a,i)=>bar(["小幅修正","摆腿重规划","再加前馈"][i],toe[a].median_toe_mm,1.5,fmt(toe[a].median_toe_mm,3))).join("");
+let group="primary";
+const title=a=>names[a].split(" · ")[0];
+$("groups").innerHTML=Object.entries(labels).map(([g,s])=>'<button data-group="'+g+'">'+s+'</button>').join("");
+$("pair").innerHTML=data.pairs.map(k=>'<option value="'+k+'">'+k.split("_vs_").map(title).join(" / ")+'</option>').join("");
+const outcome=r=>r.passed?r.clean_pass?"无碰通过":"通过":r.stop?"保护停止":r.fall?"跌倒":"未达标";
+function render(){
+ const key=$("pair").value,[a,b]=key.split("_vs_"),s=data.stats[group],pair=s.pairs[key],u=s.arms[a],v=s.arms[b];
+ document.querySelectorAll("[data-group]").forEach(btn=>btn.setAttribute("aria-pressed",btn.dataset.group===group));
+ $("tiles").innerHTML=[["候选通过",u.passed,title(a)],["对照通过",v.passed,title(b)],["跌倒场数",u.fall+" / "+v.fall,"候选 / 对照"],["无碰通过",u.clean_pass+" / "+v.clean_pass,"候选 / 对照"]].map(([h,n,t],i)=>'<div class="tile"><strong>'+h+'</strong><b>'+n+(i<2?'<small> / '+s.n+'</small>':'')+'</b><small>'+t+'</small></div>').join("");
+ $("scores").innerHTML=data.arms.map(k=>{const x=s.arms[k];return row([names[k],x.passed,x.fall,x.clean_pass,x.wall,x.plans,x.rejects,x.active,fmt(x.peak_ff)],k===a?"current":k===b?"ref":"")}).join("");
+ $("pairing").textContent=title(a)+" 相对 "+title(b)+" 改善 "+pair.gains+" 场，退化 "+pair.losses+" 场。"+pair.identical+" 场物理日志、姿态和驱动摘要逐字节相同。";
+ $("context").textContent=info[group];
+ let list=data.rows.filter(r=>r.group===group),lines=[];
+ for(const x of list.filter(r=>r.actor.slice(0,-3)===a)){
+  const y=list.find(r=>r.case===x.case&&r.actor===b+x.actor.slice(-3)),dir=x.passed-y.passed;
+  if(!({all:true,up:dir>0,down:dir<0,changed:dir!==0})[$("filter").value])continue;
+  let course=x.course.replace(/^gap/,"沟 ").replace("_offset"," / 偏移 ").replace("flat_arc","平地").replace("h6_x111_w32","台阶 6 cm");
+  const speed=(x.case.match(/_v(\d+)/)||[])[1];
+  lines.push(row([course+" · v"+speed+" · "+x.actor.slice(-2),outcome(x),outcome(y),...["events","q_ms","ff_ms"].map(k=>x[k]+" / "+y[k]),dir?dir>0?'<span class="good">改善</span>':'<span class="bad">退化</span>':"持平"]));
+ }
+ $("logrows").innerHTML=lines.join("")||'<tr><td colspan="7">该筛选下没有配对</td></tr>';
+}
+document.querySelectorAll("[data-group]").forEach(b=>b.onclick=()=>{group=b.dataset.group;render()});
+$("filter").onchange=$("pair").onchange=render;render();
+function motion(show){$("frame").classList.toggle("play",show);$("frame").hidden=!show;$("motionBtn").textContent=show?"隐藏动图":"显示动图"}
+motion(!matchMedia("(prefers-reduced-motion: reduce)").matches);$("motionBtn").onclick=()=>motion($("frame").hidden);
+const f=data.stats.new.shadow;
+$("det").innerHTML=[["pulse","旧短窗 16–40 ms"],["fixed","固定中心 80 ms"],["adaptive","自适应中心"]].map(([k,label])=>{
+ const r=f[k];return row([label,r.hits+" / "+r.alerts,pct(r.recall),r.short_hits+" / "+r.short,r.send_ms,r.receipt_ms,fmt(r.eta_mae_ms)],k==="adaptive"?"current":"")}).join("");
+const bins=[[40,58],[60,78],[80,98],[100,120]].map(([a,b])=>[a+"–"+b+" ms",Object.entries(f.adaptive.histogram).reduce((s,[ms,n])=>s+(+ms>=a&&+ms<=b?n:0),0)]);
+$("hist").innerHTML=bins.map(([label,n])=>bar(label,n,Math.max(...bins.map(x=>x[1])),n)).join("");
+$("timing").innerHTML="两者都命中了 <b>"+f.common.n+"</b> 个事件。在这些相同事件上，固定窗的时间绝对误差均值为 <b>"+fmt(f.common.fixed)+" ms</b>，自适应窗为 <b>"+fmt(f.common.adaptive)+" ms</b>。自适应窗实际预警中心为 "+f.adaptive.centers.map(x=>fmt(x,1)).join(" / ")+" ms（最小 / 中位 / 最大）。";
+$("feet").innerHTML=["fixed","powered","cue","swing","arc"].map(a=>{
+ const t=data.toe[["fixed","powered"].includes(a)?"fixed":"adaptive"][a];
+ return row([title(a),t.valid,fmt(t.median_toe_mm,3),t.over_one_mm,t.avoided,t.delayed,t.clear_120ms],a==="arc"?"current":"")
+}).join("");
+$("toenote").textContent="* 仅统计避开原时间窗且后续 120 ms 未出现同脚新起点的样本。Arc 相对 Swing 的逐对抬高差值中位数为 "+fmt(toe.inverse.median_toe_mm,3)+" mm。在这批配对中，开启前馈使 "+toe.inverse.pass_gain+" 场转为通过，"+toe.inverse.pass_loss+" 场失去通过。";
+$("first").innerHTML=Object.entries({all:"合计",hit:"命中",miss:"未命中",silent:"无预警"}).map(([k,label])=>{
+ const r=data.first[k];return row([label,r.n,r.acted,r.relay.passed,r.first.passed,r.arc.passed,r.arc_vs_first.gains+" / "+r.arc_vs_first.losses])}).join("");
+$("motor").innerHTML=Object.entries({all:"合计",ideal:"理想",nominal:"常规",dynamic:"动态",heavy_late:"重载晚到",light_early:"轻载早到"}).map(([k,label])=>{
+ const t=data.inverse[k];return row([label,t.n,...["tracking_rmse_mrad","knee_lag_ms"].map(key=>fmt(t.position[key])+" → "+fmt(t.inverse[key])),t.inverse.cap_joint_ticks],k==="all"?"current":"")}).join("");
+const bench=data.bench.near.chain;
+$("latency").textContent="近沟且获准干预时，单窗串联耗时中位数为 "+fmt(bench.median_ns/1e3)+" μs，P99 为 "+fmt(bench.p99_ns/1e3)+" μs。"+bench.n.toLocaleString("en-US")+" 拍中有 "+bench.over_2ms+" 拍超过 2 ms，最长 "+fmt(bench.max_ns/1e6)+" ms。";
+$("watch").innerHTML=Object.entries({damp:"阻尼",pose:"姿态捕获",blind:"本地零速 1.7 s",blind3:"本地零速 3 s",blind5:"本地零速 5 s"}).map(([key,label])=>
+ row([label,...[800,2000,2500,3000,4000,5000].map(t=>{const x=data.recovery[key].windows[t];return (x.n-x.failed)+" / "+x.settled})],key==="blind5"?"current":"")).join("");
+$("audit").textContent=data.audit.episodes+" 场已原生复跑，合计 "+data.audit.ticks.toLocaleString("en-US")+" 个物理步。"+data.audit.historical_matches+" 个历史对照与前一阶段一致。以下文件与页面同目录，可离线查看。";
+$("links").innerHTML=data.files.map((file,i)=>'<a href="'+file+'">'+["总报告","逐场评分","接触与预警","回放说明","动图","预测器训练","几何核对","逆动力学台架","耗时分布","脚尖位移","单次响应","接管测试","沟沿截面","整脚重规划"][i]+'</a>').join("");
+$("hash").textContent="G1 ARC  /  SHA-256  /  "+data.audit.summary_sha256;
+</script>
+</body></html>

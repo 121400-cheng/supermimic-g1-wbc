@@ -1,0 +1,17 @@
+{
+  "change": "Correct historical match count only. 3 previous gap cases x 2 policies x 4 references plus 2 nongap controls x 2 policies x 4 references. Confirm absent. Scenario definitions, policy, native code and scores unchanged. Repeat the entire native run.",
+  "original": {
+    "eval_landing.py": "b947cc97e84d4dd600c1a05a6842bfde28421bb4bea5eef9938397a84fa059fe",
+    "matrix.json": "f8865ae35920303e02fe3227fce85733c585a9393a5d5ea41500c0cdd5428f63",
+    "summary.json": "e45b5bd293a5297c337119eafbe2084e62e7250ad8744c2710b53ee71efff7a6",
+    "landing_choice.py": "f6e942ea8a2bcae90e522819f7020dc0e879ae3faa3349f57161f71eb1155899",
+    "choice_protocol.json": "31b8f6a03f6d8dd527f0e360dae059b8a00a61fc5ccb16a2cad1eba717499b4c"
+  },
+  "corrected": {
+    "eval_landing.py": "65b0f8d97fa790b977490f90a2ea5e56e2c8e43f97962bf183814f0b07003a62",
+    "matrix.json": "66210ebe2a2675fe5881164d431949708f4e2aeda3dd177aa7d44483f5eef80e",
+    "summary.json": "5353e4d24f24b8941a0325a78cd324123c1fc10fd3d9ff4b693e385a22977473",
+    "landing_choice.py": "4cb1d3df1d957d8037367c227805528b7c744a738760ae06bb19083b73d1ea7d"
+  },
+  "replication": "Use independent first and second output folders, same condition list, acceptance criteria and binary patch."
+}

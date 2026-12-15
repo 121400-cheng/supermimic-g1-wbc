@@ -1,0 +1,952 @@
+{
+  "summary_sha256": "fb715b29b9e9110111ae3f0576222210068e6820eb82330f1254188e96fa564b",
+  "matrix_sha256": "7b6c615f3eca42a472b1177db0917c77927bbcb3d736b518388925038583743e",
+  "csv_sha256": "4658f22dc01a94c6c53e3eb79b684fc0e9e9e34169defc7cabbb9ccf2ae9f21e",
+  "pairs": 400,
+  "groups": {
+    "regression": {
+      "base": {
+        "n": 20,
+        "median_prefix_ms": 1716.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9951155868
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 58,
+          "max_requested_ratio": 1.11891655
+        },
+        "full_lead": {
+          "episodes_clipped": 14,
+          "total_saturation_ms": 2274,
+          "max_requested_ratio": 10.59141861
+        },
+        "full_candidate": {
+          "episodes_clipped": 12,
+          "total_saturation_ms": 1692,
+          "max_requested_ratio": 1.66501754
+        },
+        "paired_prefix_work_j": {
+          "higher": 15,
+          "lower": 5,
+          "median_delta": 0.6976201730800113
+        },
+        "paired_prefix_peak": {
+          "higher": 8,
+          "lower": 3,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 1,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "risk": {
+        "n": 20,
+        "median_prefix_ms": 1737.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9951155868
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 4,
+          "max_requested_ratio": 1.011631402
+        },
+        "full_lead": {
+          "episodes_clipped": 14,
+          "total_saturation_ms": 2274,
+          "max_requested_ratio": 10.59141861
+        },
+        "full_candidate": {
+          "episodes_clipped": 15,
+          "total_saturation_ms": 2216,
+          "max_requested_ratio": 6.371131073
+        },
+        "paired_prefix_work_j": {
+          "higher": 15,
+          "lower": 5,
+          "median_delta": 0.3441811669499941
+        },
+        "paired_prefix_peak": {
+          "higher": 6,
+          "lower": 4,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 1,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "resid": {
+        "n": 20,
+        "median_prefix_ms": 1779.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9951155868
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9952912383
+        },
+        "full_lead": {
+          "episodes_clipped": 14,
+          "total_saturation_ms": 2274,
+          "max_requested_ratio": 10.59141861
+        },
+        "full_candidate": {
+          "episodes_clipped": 14,
+          "total_saturation_ms": 1692,
+          "max_requested_ratio": 4.332875635
+        },
+        "paired_prefix_work_j": {
+          "higher": 4,
+          "lower": 6,
+          "median_delta": 0.0
+        },
+        "paired_prefix_peak": {
+          "higher": 3,
+          "lower": 2,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 0,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "mpc": {
+        "n": 20,
+        "median_prefix_ms": 1737.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9951155868
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 2,
+          "max_requested_ratio": 1.033368097
+        },
+        "full_lead": {
+          "episodes_clipped": 14,
+          "total_saturation_ms": 2274,
+          "max_requested_ratio": 10.59141861
+        },
+        "full_candidate": {
+          "episodes_clipped": 13,
+          "total_saturation_ms": 1654,
+          "max_requested_ratio": 5.48610723
+        },
+        "paired_prefix_work_j": {
+          "higher": 1,
+          "lower": 19,
+          "median_delta": -0.355165437200057
+        },
+        "paired_prefix_peak": {
+          "higher": 6,
+          "lower": 1,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 1,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "riskresid": {
+        "n": 20,
+        "median_prefix_ms": 1737.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9951155868
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 4,
+          "max_requested_ratio": 1.011631402
+        },
+        "full_lead": {
+          "episodes_clipped": 14,
+          "total_saturation_ms": 2274,
+          "max_requested_ratio": 10.59141861
+        },
+        "full_candidate": {
+          "episodes_clipped": 15,
+          "total_saturation_ms": 2220,
+          "max_requested_ratio": 5.487174937
+        },
+        "paired_prefix_work_j": {
+          "higher": 15,
+          "lower": 5,
+          "median_delta": 0.3441811669499941
+        },
+        "paired_prefix_peak": {
+          "higher": 6,
+          "lower": 4,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 1,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "riskmpc": {
+        "n": 20,
+        "median_prefix_ms": 1736.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9951155868
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 2,
+          "total_saturation_ms": 8,
+          "max_requested_ratio": 1.031848085
+        },
+        "full_lead": {
+          "episodes_clipped": 14,
+          "total_saturation_ms": 2274,
+          "max_requested_ratio": 10.59141861
+        },
+        "full_candidate": {
+          "episodes_clipped": 14,
+          "total_saturation_ms": 1436,
+          "max_requested_ratio": 5.940420575
+        },
+        "paired_prefix_work_j": {
+          "higher": 12,
+          "lower": 8,
+          "median_delta": 0.08745400480002274
+        },
+        "paired_prefix_peak": {
+          "higher": 7,
+          "lower": 4,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 2,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "dynmpc": {
+        "n": 20,
+        "median_prefix_ms": 1737.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9951155868
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 2,
+          "max_requested_ratio": 1.033368097
+        },
+        "full_lead": {
+          "episodes_clipped": 14,
+          "total_saturation_ms": 2274,
+          "max_requested_ratio": 10.59141861
+        },
+        "full_candidate": {
+          "episodes_clipped": 13,
+          "total_saturation_ms": 1882,
+          "max_requested_ratio": 6.70063241
+        },
+        "paired_prefix_work_j": {
+          "higher": 1,
+          "lower": 19,
+          "median_delta": -0.47181958763002285
+        },
+        "paired_prefix_peak": {
+          "higher": 5,
+          "lower": 3,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 1,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "horizon": {
+        "n": 20,
+        "median_prefix_ms": 1736.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9951155868
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 2,
+          "total_saturation_ms": 8,
+          "max_requested_ratio": 1.031848085
+        },
+        "full_lead": {
+          "episodes_clipped": 14,
+          "total_saturation_ms": 2274,
+          "max_requested_ratio": 10.59141861
+        },
+        "full_candidate": {
+          "episodes_clipped": 14,
+          "total_saturation_ms": 1078,
+          "max_requested_ratio": 5.940420575
+        },
+        "paired_prefix_work_j": {
+          "higher": 12,
+          "lower": 8,
+          "median_delta": 0.08745400480002274
+        },
+        "paired_prefix_peak": {
+          "higher": 7,
+          "lower": 4,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 2,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      }
+    },
+    "primary": {
+      "base": {
+        "n": 20,
+        "median_prefix_ms": 1760.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9991230182
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 2,
+          "max_requested_ratio": 1.017988672
+        },
+        "full_lead": {
+          "episodes_clipped": 11,
+          "total_saturation_ms": 1180,
+          "max_requested_ratio": 4.03443261
+        },
+        "full_candidate": {
+          "episodes_clipped": 14,
+          "total_saturation_ms": 1640,
+          "max_requested_ratio": 5.849597475
+        },
+        "paired_prefix_work_j": {
+          "higher": 13,
+          "lower": 7,
+          "median_delta": 0.5619533647499964
+        },
+        "paired_prefix_peak": {
+          "higher": 10,
+          "lower": 1,
+          "median_delta": 2.1529849999979422e-05
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 1,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "risk": {
+        "n": 20,
+        "median_prefix_ms": 1762.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9691482287
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9858646333
+        },
+        "full_lead": {
+          "episodes_clipped": 11,
+          "total_saturation_ms": 1180,
+          "max_requested_ratio": 4.03443261
+        },
+        "full_candidate": {
+          "episodes_clipped": 15,
+          "total_saturation_ms": 2576,
+          "max_requested_ratio": 7.313844197
+        },
+        "paired_prefix_work_j": {
+          "higher": 17,
+          "lower": 3,
+          "median_delta": 0.35272870369000486
+        },
+        "paired_prefix_peak": {
+          "higher": 8,
+          "lower": 1,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 0,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "resid": {
+        "n": 20,
+        "median_prefix_ms": 1763.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9991230182
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9985160964
+        },
+        "full_lead": {
+          "episodes_clipped": 11,
+          "total_saturation_ms": 1180,
+          "max_requested_ratio": 4.03443261
+        },
+        "full_candidate": {
+          "episodes_clipped": 11,
+          "total_saturation_ms": 1208,
+          "max_requested_ratio": 4.03443261
+        },
+        "paired_prefix_work_j": {
+          "higher": 0,
+          "lower": 7,
+          "median_delta": 0.0
+        },
+        "paired_prefix_peak": {
+          "higher": 1,
+          "lower": 1,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 0,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "mpc": {
+        "n": 20,
+        "median_prefix_ms": 1761.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9991230182
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 2,
+          "max_requested_ratio": 1.017461128
+        },
+        "full_lead": {
+          "episodes_clipped": 11,
+          "total_saturation_ms": 1180,
+          "max_requested_ratio": 4.03443261
+        },
+        "full_candidate": {
+          "episodes_clipped": 15,
+          "total_saturation_ms": 2082,
+          "max_requested_ratio": 4.681765075
+        },
+        "paired_prefix_work_j": {
+          "higher": 8,
+          "lower": 11,
+          "median_delta": -0.05381179741002029
+        },
+        "paired_prefix_peak": {
+          "higher": 4,
+          "lower": 2,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 1,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "riskresid": {
+        "n": 20,
+        "median_prefix_ms": 1762.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9691482287
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9858646333
+        },
+        "full_lead": {
+          "episodes_clipped": 11,
+          "total_saturation_ms": 1180,
+          "max_requested_ratio": 4.03443261
+        },
+        "full_candidate": {
+          "episodes_clipped": 15,
+          "total_saturation_ms": 2560,
+          "max_requested_ratio": 7.313865613
+        },
+        "paired_prefix_work_j": {
+          "higher": 16,
+          "lower": 4,
+          "median_delta": 0.26953444624001577
+        },
+        "paired_prefix_peak": {
+          "higher": 7,
+          "lower": 2,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 0,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "riskmpc": {
+        "n": 20,
+        "median_prefix_ms": 1762.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9691482287
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 3,
+          "total_saturation_ms": 56,
+          "max_requested_ratio": 1.082603846
+        },
+        "full_lead": {
+          "episodes_clipped": 11,
+          "total_saturation_ms": 1180,
+          "max_requested_ratio": 4.03443261
+        },
+        "full_candidate": {
+          "episodes_clipped": 16,
+          "total_saturation_ms": 2432,
+          "max_requested_ratio": 6.993310108
+        },
+        "paired_prefix_work_j": {
+          "higher": 16,
+          "lower": 4,
+          "median_delta": 0.2652541652400231
+        },
+        "paired_prefix_peak": {
+          "higher": 9,
+          "lower": 1,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 3,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "dynmpc": {
+        "n": 20,
+        "median_prefix_ms": 1761.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9991230182
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 2,
+          "max_requested_ratio": 1.017461128
+        },
+        "full_lead": {
+          "episodes_clipped": 11,
+          "total_saturation_ms": 1180,
+          "max_requested_ratio": 4.03443261
+        },
+        "full_candidate": {
+          "episodes_clipped": 15,
+          "total_saturation_ms": 1952,
+          "max_requested_ratio": 4.004096537
+        },
+        "paired_prefix_work_j": {
+          "higher": 7,
+          "lower": 12,
+          "median_delta": -0.054238762729994505
+        },
+        "paired_prefix_peak": {
+          "higher": 4,
+          "lower": 2,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 1,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "horizon": {
+        "n": 20,
+        "median_prefix_ms": 1762.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.9691482287
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 3,
+          "total_saturation_ms": 56,
+          "max_requested_ratio": 1.082603846
+        },
+        "full_lead": {
+          "episodes_clipped": 11,
+          "total_saturation_ms": 1180,
+          "max_requested_ratio": 4.03443261
+        },
+        "full_candidate": {
+          "episodes_clipped": 16,
+          "total_saturation_ms": 2734,
+          "max_requested_ratio": 6.993310108
+        },
+        "paired_prefix_work_j": {
+          "higher": 16,
+          "lower": 4,
+          "median_delta": 0.2708513255100087
+        },
+        "paired_prefix_peak": {
+          "higher": 9,
+          "lower": 1,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 3,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      }
+    },
+    "noise": {
+      "base": {
+        "n": 10,
+        "median_prefix_ms": 1746.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.7395532277
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.737563698
+        },
+        "full_lead": {
+          "episodes_clipped": 5,
+          "total_saturation_ms": 200,
+          "max_requested_ratio": 1.288453006
+        },
+        "full_candidate": {
+          "episodes_clipped": 5,
+          "total_saturation_ms": 380,
+          "max_requested_ratio": 1.355687754
+        },
+        "paired_prefix_work_j": {
+          "higher": 3,
+          "lower": 7,
+          "median_delta": -0.6377836514599835
+        },
+        "paired_prefix_peak": {
+          "higher": 1,
+          "lower": 3,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 0,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "risk": {
+        "n": 10,
+        "median_prefix_ms": 1749.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.7395532277
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.7389982768
+        },
+        "full_lead": {
+          "episodes_clipped": 5,
+          "total_saturation_ms": 200,
+          "max_requested_ratio": 1.288453006
+        },
+        "full_candidate": {
+          "episodes_clipped": 5,
+          "total_saturation_ms": 368,
+          "max_requested_ratio": 3.828619772
+        },
+        "paired_prefix_work_j": {
+          "higher": 4,
+          "lower": 6,
+          "median_delta": -0.09098754820998067
+        },
+        "paired_prefix_peak": {
+          "higher": 1,
+          "lower": 3,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 0,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "resid": {
+        "n": 10,
+        "median_prefix_ms": 1910.0,
+        "prefix_lead": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 30,
+          "max_requested_ratio": 1.120370383
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 18,
+          "max_requested_ratio": 1.08548336
+        },
+        "full_lead": {
+          "episodes_clipped": 5,
+          "total_saturation_ms": 200,
+          "max_requested_ratio": 1.288453006
+        },
+        "full_candidate": {
+          "episodes_clipped": 5,
+          "total_saturation_ms": 244,
+          "max_requested_ratio": 3.869468485
+        },
+        "paired_prefix_work_j": {
+          "higher": 0,
+          "lower": 1,
+          "median_delta": 0.0
+        },
+        "paired_prefix_peak": {
+          "higher": 0,
+          "lower": 1,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 0,
+          "lower": 1,
+          "median_delta": 0.0
+        }
+      },
+      "mpc": {
+        "n": 10,
+        "median_prefix_ms": 1909.0,
+        "prefix_lead": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 30,
+          "max_requested_ratio": 1.120370383
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 50,
+          "max_requested_ratio": 1.157179548
+        },
+        "full_lead": {
+          "episodes_clipped": 5,
+          "total_saturation_ms": 200,
+          "max_requested_ratio": 1.288453006
+        },
+        "full_candidate": {
+          "episodes_clipped": 5,
+          "total_saturation_ms": 412,
+          "max_requested_ratio": 1.425311926
+        },
+        "paired_prefix_work_j": {
+          "higher": 3,
+          "lower": 6,
+          "median_delta": -0.2496854680099858
+        },
+        "paired_prefix_peak": {
+          "higher": 3,
+          "lower": 2,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 1,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "riskresid": {
+        "n": 10,
+        "median_prefix_ms": 1749.0,
+        "prefix_lead": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.7395532277
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 0,
+          "total_saturation_ms": 0,
+          "max_requested_ratio": 0.7389982768
+        },
+        "full_lead": {
+          "episodes_clipped": 5,
+          "total_saturation_ms": 200,
+          "max_requested_ratio": 1.288453006
+        },
+        "full_candidate": {
+          "episodes_clipped": 5,
+          "total_saturation_ms": 408,
+          "max_requested_ratio": 3.828619772
+        },
+        "paired_prefix_work_j": {
+          "higher": 4,
+          "lower": 6,
+          "median_delta": -0.09098754820998067
+        },
+        "paired_prefix_peak": {
+          "higher": 1,
+          "lower": 3,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 0,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "riskmpc": {
+        "n": 10,
+        "median_prefix_ms": 1794.0,
+        "prefix_lead": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 30,
+          "max_requested_ratio": 1.120370383
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 68,
+          "max_requested_ratio": 1.139975363
+        },
+        "full_lead": {
+          "episodes_clipped": 5,
+          "total_saturation_ms": 200,
+          "max_requested_ratio": 1.288453006
+        },
+        "full_candidate": {
+          "episodes_clipped": 6,
+          "total_saturation_ms": 396,
+          "max_requested_ratio": 3.145771325
+        },
+        "paired_prefix_work_j": {
+          "higher": 4,
+          "lower": 6,
+          "median_delta": -0.45200040706998834
+        },
+        "paired_prefix_peak": {
+          "higher": 2,
+          "lower": 3,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 1,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "dynmpc": {
+        "n": 10,
+        "median_prefix_ms": 1909.0,
+        "prefix_lead": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 30,
+          "max_requested_ratio": 1.120370383
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 66,
+          "max_requested_ratio": 1.18263848
+        },
+        "full_lead": {
+          "episodes_clipped": 5,
+          "total_saturation_ms": 200,
+          "max_requested_ratio": 1.288453006
+        },
+        "full_candidate": {
+          "episodes_clipped": 5,
+          "total_saturation_ms": 496,
+          "max_requested_ratio": 3.753095651
+        },
+        "paired_prefix_work_j": {
+          "higher": 4,
+          "lower": 5,
+          "median_delta": -0.05507833448000099
+        },
+        "paired_prefix_peak": {
+          "higher": 3,
+          "lower": 2,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 1,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      },
+      "horizon": {
+        "n": 10,
+        "median_prefix_ms": 1794.0,
+        "prefix_lead": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 30,
+          "max_requested_ratio": 1.120370383
+        },
+        "prefix_candidate": {
+          "episodes_clipped": 1,
+          "total_saturation_ms": 68,
+          "max_requested_ratio": 1.138163132
+        },
+        "full_lead": {
+          "episodes_clipped": 5,
+          "total_saturation_ms": 200,
+          "max_requested_ratio": 1.288453006
+        },
+        "full_candidate": {
+          "episodes_clipped": 6,
+          "total_saturation_ms": 720,
+          "max_requested_ratio": 3.145771325
+        },
+        "paired_prefix_work_j": {
+          "higher": 4,
+          "lower": 6,
+          "median_delta": -0.45200040706998834
+        },
+        "paired_prefix_peak": {
+          "higher": 2,
+          "lower": 3,
+          "median_delta": 0.0
+        },
+        "paired_prefix_saturated_ms": {
+          "higher": 1,
+          "lower": 0,
+          "median_delta": 0.0
+        }
+      }
+    }
+  },
+  "scope": "Exploratory matched comparisons with Lead. Full episodes have different lengths. Prefix ends before either wall, pit, stop, drop or loss of survival, or at the shorter log. Prefix length is pair-specific. No attribution of causality.",
+  "units": "Peak is the largest pre-clip |requested torque| / joint limit. Saturation counts each 2 ms tick with any affected joint once. Work sums absolute simulated motor power times 2 ms, not battery consumption or thermal load."
+}

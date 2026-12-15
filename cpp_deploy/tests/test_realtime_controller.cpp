@@ -7,6 +7,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <cstring>
 #include <deque>
 #include <iostream>
 #include <iterator>
@@ -37,13 +38,14 @@ class TestPolicy final : public PolicyRunner {
   int input_dim() const noexcept override { return dim_; }
   double infer(const float* obs, int n, float* out) override {
     if (fail) throw std::runtime_error("injected failure");
+    CHECK(n == dim_ && n > 0 && n <= static_cast<int>(input.size()));
     std::copy_n(obs, n, input.begin());
     std::fill_n(out, kNumJoints, nan ? std::numeric_limits<float>::quiet_NaN() : obs[kHistFlatDim]);
     return 0.0;
   }
   bool fail{false};
   bool nan{false};
-  std::array<float, kPerceptiveInputDim> input{};
+  std::array<float, kFusionInputDim> input{};
 
  private:
   int dim_;
@@ -234,8 +236,8 @@ void test_bad_inputs() {
   check_fault(ctrl.step_sim_500hz(state, cmd, &scan, 0));
 }
 
-void test_scan_clock() {
-  TestPolicy policy(kPerceptiveInputDim);
+void test_scan_clock(int dim) {
+  TestPolicy policy(dim);
   G1RealtimeController ctrl(policy, {});
   std::array<float, kHeightScanDim> scan{};
   G1LowState state{};
@@ -273,10 +275,82 @@ void test_scan_clock() {
   CHECK(!no_scan.step_sim_500hz(state, {}, nullptr, 0, 1).estop_active);
 }
 
-void test_async_restart() {
-  TestPolicy policy;
+void test_fusion_observation() {
+  for (const int dim : {-1, 935, 998, 1000}) {
+    TestPolicy bad(dim);
+    bool refused = false;
+    try { G1RealtimeController rejected(bad, {}); }
+    catch (const std::invalid_argument&) { refused = true; }
+    CHECK(refused);
+  }
+  TestPolicy legacy(kPerceptiveInputDim), fusion(kFusionInputDim);
+  CHECK(legacy.is_perceptive() && fusion.is_perceptive());
+  G1RealtimeController baseline(legacy, {}), ctrl(fusion, {});
+  std::array<float, kHeightScanDim> scan{};
+  for (int r = 0; r < 7; ++r) scan[r * 9 + 3] = -.6f;
+  scan[0] = -0.f;
+  const Command4D cmd{.8f};
+  G1LowState state{};
+  baseline.reset(state);
+  ctrl.reset(state);
+  auto edges = [&] {
+    return EdgeHistory::Edges{fusion.input[kPerceptiveInputDim], fusion.input[kPerceptiveInputDim + 1]};
+  };
+  auto check_edges = [&](float shift) {
+    CHECK(std::abs(edges()[0] - (.1375f - shift)) < 1e-6f);
+    CHECK(std::abs(edges()[1] - (.3125f - shift)) < 1e-6f);
+  };
+
+  // The state lags 4 ms, the scan lags 8 ms, then freezes after two policy samples.
+  // Repacking the replay trace must never insert an additional edge measurement.
+  for (uint64_t tick = 0; tick <= 40; ++tick) {
+    const uint64_t now = 100000 + tick * 2000;
+    const uint64_t stamp = tick < 10 ? now - 8000 : 112000;
+    state.timestamp_us = now - 4000;
+    CHECK(!baseline.step_sim_500hz(state, cmd, &scan, now, stamp).estop_active);
+    CHECK(!ctrl.step_sim_500hz(state, cmd, &scan, now, stamp).estop_active);
+    CHECK(ctrl.policy_ticks() == tick / 10 + 1);
+    if (tick % 10) continue;
+    CHECK(std::memcmp(legacy.input.data(), fusion.input.data(), kPerceptiveInputDim * sizeof(float)) == 0);
+    CHECK(std::memcmp(scan.data(), fusion.input.data() + kBlindInputDim, scan.size() * sizeof(float)) == 0);
+    if (tick == 0) check_edges(.8f * .008f);
+    if (tick == 10) check_edges(.8f * .018f);  // Mean of 28 and 8 ms.
+    if (tick == 20) check_edges(.8f * .038f);  // A duplicate adds no new weight.
+    if (tick == 30) check_edges(.8f * .058f);
+    if (tick == 40) CHECK(edges() == EdgeHistory::kUnavailable);  // 68 ms, below scan watchdog.
+    std::array<float, kFusionInputDim> packed{};
+    ctrl.pack_observation(state, cmd, &scan, packed.data());
+    CHECK(packed == fusion.input);
+  }
+
+  // The replay path samples immediately and delays only the action release.
+  state.timestamp_us = 200000;
+  ctrl.reset(state);
+  const auto replay = ctrl.step_replay_500hz(state, cmd, &scan, 200000, 192000, std::array{1});
+  CHECK(!replay.estop_active && replay.policy_seq == 0);
+  check_edges(.8f * .008f);
+  state.timestamp_us = 220000;
+  ctrl.reset(state);
+  CHECK(!ctrl.step_sim_500hz(state, cmd, &scan, 220000, 220000).estop_active);
+  check_edges(0.f);  // The previous episode is still in the time window but must be discarded.
+  ctrl.reset(state);
+  CHECK(!ctrl.step_sim_500hz(state, cmd, &scan, 220000).estop_active);
+  CHECK(edges() == EdgeHistory::kUnavailable);
+  ctrl.reset(state);
+  check_fault(ctrl.step_sim_500hz(state, cmd, nullptr, 220000, 220000));
+  ctrl.reset(state);
+  scan[0] = std::numeric_limits<float>::quiet_NaN();
+  check_fault(ctrl.step_sim_500hz(state, cmd, &scan, 220000, 220000));
+}
+
+void test_async_restart(int dim) {
+  TestPolicy policy(dim);
   G1RealtimeController::Config cfg{};
   cfg.watchdog_timeout_ms = 5000;  // Avoid making wall-time performance a CI gate.
+  cfg.scan_timeout_ms = 5000;
+  std::array<float, kHeightScanDim> scan{};
+  for (int r = 0; r < 7; ++r) scan[r * 9 + 3] = -.6f;
+  const auto* grid = policy.is_perceptive() ? &scan : nullptr;
   G1RealtimeController ctrl(policy, cfg);
   G1LowState state{};
   ctrl.reset(state);
@@ -290,7 +364,9 @@ void test_async_restart() {
   CHECK(refused);
   state.timestamp_us = G1RealtimeController::now_us();
   const auto source = state.timestamp_us;
-  CHECK(!ctrl.step_500hz(state, Command4D{1.0f}).estop_active);
+  CHECK(!ctrl.step_500hz(state, Command4D{1.0f}, grid, source).estop_active);
+  std::array<float, kFusionInputDim> packed{};
+  ctrl.pack_observation(state, Command4D{1.0f}, grid, packed.data());
   const auto deadline = std::chrono::steady_clock::now() + 2s;
   while (!ctrl.policy_ticks() && std::chrono::steady_clock::now() < deadline) {
     std::this_thread::sleep_for(1ms);
@@ -301,12 +377,13 @@ void test_async_restart() {
   CHECK(ctrl.step_500hz(state, {}).policy_seq == 1);
   CHECK(ctrl.action_source_us() == source && ctrl.last_action()[0] == 1.0f);
   ctrl.stop_policy_thread();
+  CHECK(policy.input == packed);
 
   ctrl.reset(state);
   ctrl.set_simulate_stall(true);
   ctrl.start_policy_thread();
   state.timestamp_us = G1RealtimeController::now_us();
-  const auto after_reset = ctrl.step_500hz(state, {});
+  const auto after_reset = ctrl.step_500hz(state, {}, grid, state.timestamp_us);
   ctrl.stop_policy_thread();
   CHECK(!after_reset.estop_active && after_reset.policy_seq == 0);
   CHECK(ctrl.policy_ticks() == 0 && ctrl.last_action()[0] == 0);
@@ -624,8 +701,11 @@ int main() {
   test_virtual_clock();
   test_policy_waits();
   test_bad_inputs();
-  test_scan_clock();
-  test_async_restart();
+  test_scan_clock(kPerceptiveInputDim);
+  test_scan_clock(kFusionInputDim);
+  test_fusion_observation();
+  test_async_restart(kBlindInputDim);
+  test_async_restart(kFusionInputDim);
   test_mock_and_stats();
   test_heading();
   test_odometry();

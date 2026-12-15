@@ -1,0 +1,2166 @@
+{
+  "scope": "Independent incremental 3-axis SIL fixture, not hardware. Frozen G1 model at joint defaults except swing knee. Constrain translation of the opposite ankle roll body origin and eliminate other unactuated coordinates via the inverse mass matrix. Do not fix the pelvis or use runtime contact labels. Gravity term is a local partial derivative of joint bias with other angles frozen, not a contact-force estimate. Linearize near rest, excluding large-speed coupling, unknown payloads and contact shocks. No online simulator state or future trajectory.",
+  "control": "Only incremental M*qdd + Kd*qd + G*q. Existing PD supplies position correction. For delayed profiles add a differential passive friction estimate and motoring loss allowance, bounded backward-difference inverse-pole term with load-dependent bandwidth and partial phase advance. Clamp each output to min(6% rated, 4 Nm). Normal slew 0.6 Nm per 2 ms. Disable, zero request or insufficient headroom can clear output immediately.",
+  "validation": "Held-out left knee configurations 0.4 and 0.95 rad use directly extracted plant matrices. Compare raw incremental position with the same position plus incremental feedforward. Local PD, Cadence drive and ServoStress play operator on delivery. 4 ms motor time constant and 2 mrad play on delayed cases. Both altered delivery cases keep 8 ms controller budget. Active RMSE spans onset through return, equal mean of per-trial RMS values. After RMSE spans the following 202 ms. Knee lag is first knee maximum relative to commanded plateau center, not a pure bus delay. No external support controller or whole-body fall score.",
+  "axes": [
+    "hip_pitch",
+    "knee",
+    "ankle_pitch"
+  ],
+  "shape_rad": [
+    -0.016,
+    0.038,
+    -0.024
+  ],
+  "rise_ms": [
+    44,
+    64,
+    96
+  ],
+  "hold_ms": 12,
+  "return_ms": 88,
+  "profile_fields": [
+    "sensor_ticks",
+    "delivery_ticks",
+    "dynamic",
+    "mass_scale",
+    "viscous_nms",
+    "passive_fraction"
+  ],
+  "profiles": {
+    "ideal": [
+      0,
+      0,
+      0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "nominal": [
+      4,
+      4,
+      0,
+      1.0,
+      0.0,
+      0.0025
+    ],
+    "dynamic": [
+      4,
+      4,
+      1,
+      1.0,
+      0.0,
+      0.0025
+    ],
+    "heavy_late": [
+      4,
+      6,
+      1,
+      1.3,
+      0.25,
+      0.00375
+    ],
+    "light_early": [
+      4,
+      2,
+      1,
+      0.75,
+      0.04,
+      0.00125
+    ]
+  },
+  "geometry": {
+    "mujoco": "4.0.1",
+    "knots": [
+      0.2,
+      0.7,
+      1.2
+    ],
+    "evaluations": [
+      [
+        [
+          [
+            0.064311392,
+            0.024185243,
+            0.00155699
+          ],
+          [
+            0.024185243,
+            0.066199378,
+            0.003457249
+          ],
+          [
+            0.00155699,
+            0.003457249,
+            0.009811894
+          ]
+        ],
+        [
+          [
+            19.071628603,
+            4.360270442,
+            0.103175154
+          ],
+          [
+            4.360270442,
+            4.360270442,
+            0.103175154
+          ],
+          [
+            0.103175154,
+            0.103175154,
+            0.103175154
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            0.063423288,
+            0.023418672,
+            0.001665667
+          ],
+          [
+            0.023418672,
+            0.072885842,
+            0.003108957
+          ],
+          [
+            0.001665667,
+            0.003108957,
+            0.009754743
+          ]
+        ],
+        [
+          [
+            18.925121876,
+            4.213763715,
+            0.198365211
+          ],
+          [
+            4.213763715,
+            4.213763715,
+            0.198365211
+          ],
+          [
+            0.198365211,
+            0.198365211,
+            0.198365211
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            0.061919063,
+            0.022802331,
+            0.001818845
+          ],
+          [
+            0.022802331,
+            0.087130809,
+            0.003355191
+          ],
+          [
+            0.001818845,
+            0.003355191,
+            0.009716888
+          ]
+        ],
+        [
+          [
+            17.746938832,
+            3.035580671,
+            0.244988547
+          ],
+          [
+            3.035580671,
+            3.035580671,
+            0.244988547
+          ],
+          [
+            0.244988547,
+            0.244988547,
+            0.244988547
+          ]
+        ]
+      ]
+    ],
+    "right_left_max_abs_inertia": [
+      5.379717260153849e-06,
+      4.577907417049887e-06,
+      4.247982630926905e-06
+    ],
+    "test_knees": [
+      0.4,
+      0.95
+    ],
+    "withheld": [
+      [
+        [
+          [
+            0.06401225418960638,
+            0.023822234039364322,
+            0.0015959099092104946
+          ],
+          [
+            0.023822234039364322,
+            0.06771183558810026,
+            0.0032549515950853042
+          ],
+          [
+            0.0015959099092104946,
+            0.0032549515950853042,
+            0.00978817105875708
+          ]
+        ],
+        [
+          [
+            19.145192966130153,
+            4.43383480517312,
+            0.14579829592520355
+          ],
+          [
+            4.433834805239734,
+            4.433834805217529,
+            0.14579829593630578
+          ],
+          [
+            0.14579829593353022,
+            0.1457982959279791,
+            0.14579829592520355
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            0.06276023184405156,
+            0.023141759472297255,
+            0.0017369531738014865
+          ],
+          [
+            0.023141759472297255,
+            0.07937196898631675,
+            0.003154085884093072
+          ],
+          [
+            0.0017369531738014865,
+            0.003154085884093072,
+            0.009732020578705685
+          ]
+        ],
+        [
+          [
+            18.45232804815744,
+            3.7409698872004067,
+            0.22878938694681492
+          ],
+          [
+            3.74096988726702,
+            3.740969887222611,
+            0.22878938692461046
+          ],
+          [
+            0.22878938691905934,
+            0.22878938693016157,
+            0.22878938693016157
+          ]
+        ]
+      ]
+    ],
+    "limits_nm": [
+      88.0,
+      139.0,
+      50.0
+    ],
+    "kp": [
+      40.17923863450712,
+      99.09842777666111,
+      28.50124619574858
+    ],
+    "kd": [
+      2.557889775413375,
+      6.308801853496639,
+      1.814445686584846
+    ]
+  },
+  "caps_nm": [
+    4.0,
+    4.0,
+    3.0
+  ],
+  "slew_nm": 0.6,
+  "summary": {
+    "all": {
+      "n": 30,
+      "position": {
+        "tracking_rmse_mrad": 13.893867322151817,
+        "after_rmse_mrad": 6.064096063360101,
+        "knee_lag_ms": 59.13333333333333,
+        "knee_at_apex_mrad": 10.578748629405034,
+        "pd_clipped": 0,
+        "motor_clipped": 0,
+        "cap_joint_ticks": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 5.535538201619745,
+        "after_rmse_mrad": 2.3152090075205844,
+        "knee_lag_ms": 21.466666666666665,
+        "knee_at_apex_mrad": 25.614469653776972,
+        "pd_clipped": 0,
+        "motor_clipped": 0,
+        "cap_joint_ticks": 979
+      },
+      "tracking_rmse_mrad_better": 30,
+      "after_rmse_mrad_better": 30,
+      "knee_lag_ms_better": 30
+    },
+    "ideal": {
+      "n": 6,
+      "position": {
+        "tracking_rmse_mrad": 12.183505868582714,
+        "after_rmse_mrad": 4.3466623251365535,
+        "knee_lag_ms": 48.333333333333336,
+        "knee_at_apex_mrad": 15.019292163259285,
+        "pd_clipped": 0,
+        "motor_clipped": 0,
+        "cap_joint_ticks": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 3.412702570300716,
+        "after_rmse_mrad": 0.5288532005525065,
+        "knee_lag_ms": 14.0,
+        "knee_at_apex_mrad": 29.67479293467673,
+        "pd_clipped": 0,
+        "motor_clipped": 0,
+        "cap_joint_ticks": 175
+      },
+      "tracking_rmse_mrad_better": 6,
+      "after_rmse_mrad_better": 6,
+      "knee_lag_ms_better": 6
+    },
+    "nominal": {
+      "n": 6,
+      "position": {
+        "tracking_rmse_mrad": 14.338831323606728,
+        "after_rmse_mrad": 6.495680475875606,
+        "knee_lag_ms": 61.666666666666664,
+        "knee_at_apex_mrad": 9.460350874357275,
+        "pd_clipped": 0,
+        "motor_clipped": 0,
+        "cap_joint_ticks": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 5.848842148365698,
+        "after_rmse_mrad": 2.6841466113810166,
+        "knee_lag_ms": 23.333333333333332,
+        "knee_at_apex_mrad": 25.021842308076078,
+        "pd_clipped": 0,
+        "motor_clipped": 0,
+        "cap_joint_ticks": 201
+      },
+      "tracking_rmse_mrad_better": 6,
+      "after_rmse_mrad_better": 6,
+      "knee_lag_ms_better": 6
+    },
+    "dynamic": {
+      "n": 6,
+      "position": {
+        "tracking_rmse_mrad": 14.343163142851386,
+        "after_rmse_mrad": 6.496546759632698,
+        "knee_lag_ms": 61.666666666666664,
+        "knee_at_apex_mrad": 9.437643364097882,
+        "pd_clipped": 0,
+        "motor_clipped": 0,
+        "cap_joint_ticks": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 5.8681501662177205,
+        "after_rmse_mrad": 2.688346208284756,
+        "knee_lag_ms": 23.333333333333332,
+        "knee_at_apex_mrad": 24.973584359282345,
+        "pd_clipped": 0,
+        "motor_clipped": 0,
+        "cap_joint_ticks": 201
+      },
+      "tracking_rmse_mrad_better": 6,
+      "after_rmse_mrad_better": 6,
+      "knee_lag_ms_better": 6
+    },
+    "heavy_late": {
+      "n": 6,
+      "position": {
+        "tracking_rmse_mrad": 15.15067594580212,
+        "after_rmse_mrad": 7.059271570091394,
+        "knee_lag_ms": 69.0,
+        "knee_at_apex_mrad": 6.824978382679373,
+        "pd_clipped": 0,
+        "motor_clipped": 0,
+        "cap_joint_ticks": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 7.746521849358767,
+        "after_rmse_mrad": 3.1901924377142787,
+        "knee_lag_ms": 28.666666666666668,
+        "knee_at_apex_mrad": 22.073113152976514,
+        "pd_clipped": 0,
+        "motor_clipped": 0,
+        "cap_joint_ticks": 202
+      },
+      "tracking_rmse_mrad_better": 6,
+      "after_rmse_mrad_better": 6,
+      "knee_lag_ms_better": 6
+    },
+    "light_early": {
+      "n": 6,
+      "position": {
+        "tracking_rmse_mrad": 13.45316032991615,
+        "after_rmse_mrad": 5.922319186064261,
+        "knee_lag_ms": 55.0,
+        "knee_at_apex_mrad": 12.15147836263136,
+        "pd_clipped": 0,
+        "motor_clipped": 0,
+        "cap_joint_ticks": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 4.801474273855824,
+        "after_rmse_mrad": 2.484506579670366,
+        "knee_lag_ms": 18.0,
+        "knee_at_apex_mrad": 26.329015513873205,
+        "pd_clipped": 0,
+        "motor_clipped": 0,
+        "cap_joint_ticks": 200
+      },
+      "tracking_rmse_mrad_better": 6,
+      "after_rmse_mrad_better": 6,
+      "knee_lag_ms_better": 6
+    }
+  },
+  "rows": [
+    {
+      "knee_rad": 0.4,
+      "profile": "ideal",
+      "rise_ms": 44,
+      "position": {
+        "tracking_rmse_mrad": 12.916654441611819,
+        "rms_by_axis_mrad": [
+          7.181357512825547,
+          18.229327230184193,
+          10.799982356461527
+        ],
+        "after_rmse_mrad": 4.090939789198997,
+        "peak_error_mrad": 31.63299711237856,
+        "knee_lag_ms": 50,
+        "knee_at_apex_mrad": 10.90502121909594,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.14604976302823242,
+          1.0464603494780662,
+          0.09338317595368528
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 5.558353535074125,
+        "rms_by_axis_mrad": [
+          1.6513764473807409,
+          9.480880195024016,
+          0.2678593273540579
+        ],
+        "after_rmse_mrad": 0.37988381089523454,
+        "peak_error_mrad": 18.98044175329009,
+        "knee_lag_ms": 18,
+        "knee_at_apex_mrad": 23.998212672154974,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          1.8890784978866577,
+          4.0,
+          1.9192869663238525
+        ],
+        "motor_peak_nm": [
+          1.1100185472748225,
+          2.1006944575425943,
+          0.6580077967949092
+        ],
+        "cap_joint_ticks": 25,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.4,
+      "profile": "ideal",
+      "rise_ms": 64,
+      "position": {
+        "tracking_rmse_mrad": 12.180358092764108,
+        "rms_by_axis_mrad": [
+          6.731161245847626,
+          17.198710426028175,
+          10.197019062839939
+        ],
+        "after_rmse_mrad": 4.286730846034867,
+        "peak_error_mrad": 28.659498773695745,
+        "knee_lag_ms": 48,
+        "knee_at_apex_mrad": 14.884569732381427,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.11887814939823091,
+          0.7341762718695803,
+          0.05805133643418631
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 3.326390694487844,
+        "rms_by_axis_mrad": [
+          0.8067764171757198,
+          5.702903076081191,
+          0.1436435680382442
+        ],
+        "after_rmse_mrad": 0.44338199851232757,
+        "peak_error_mrad": 10.531951071073836,
+        "knee_lag_ms": 14,
+        "knee_at_apex_mrad": 29.794603629047,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          1.2886284589767456,
+          4.0,
+          1.2970421314239502
+        ],
+        "motor_peak_nm": [
+          0.46248776251702495,
+          2.194404581552722,
+          0.28170172415525874
+        ],
+        "cap_joint_ticks": 31,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.4,
+      "profile": "ideal",
+      "rise_ms": 96,
+      "position": {
+        "tracking_rmse_mrad": 11.172026121393163,
+        "rms_by_axis_mrad": [
+          6.143509688884402,
+          15.772208607613504,
+          9.377485127249173
+        ],
+        "after_rmse_mrad": 4.5315170722991,
+        "peak_error_mrad": 24.75970073334604,
+        "knee_lag_ms": 44,
+        "knee_at_apex_mrad": 19.989017273736827,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.1162365306484423,
+          0.5772810328898588,
+          0.04377070318547727
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 0.9864149284123396,
+        "rms_by_axis_mrad": [
+          0.1951319706093694,
+          1.6876620727681382,
+          0.18100683735764878
+        ],
+        "after_rmse_mrad": 0.6053811999873121,
+        "peak_error_mrad": 2.673322842156649,
+        "knee_lag_ms": 10,
+        "knee_at_apex_mrad": 36.09503671233024,
+        "max_step_nm": 0.44352900981903076,
+        "feedforward_peak_nm": [
+          0.8735832571983337,
+          4.0,
+          0.9359866976737976
+        ],
+        "motor_peak_nm": [
+          0.215243101112232,
+          1.5607156806453522,
+          0.11742407904560515
+        ],
+        "cap_joint_ticks": 32,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.4,
+      "profile": "nominal",
+      "rise_ms": 44,
+      "position": {
+        "tracking_rmse_mrad": 15.014763952683667,
+        "rms_by_axis_mrad": [
+          8.592416851842483,
+          20.898847590107287,
+          12.873925264427577
+        ],
+        "after_rmse_mrad": 6.180584440497588,
+        "peak_error_mrad": 35.65561511149058,
+        "knee_lag_ms": 64,
+        "knee_at_apex_mrad": 5.521640453937148,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.1758014679644975,
+          1.3130322826106884,
+          0.15333650951780287
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 7.8181839872806576,
+        "rms_by_axis_mrad": [
+          3.0206081332232806,
+          12.95534107767881,
+          2.5312184108504883
+        ],
+        "after_rmse_mrad": 2.4387617886434585,
+        "peak_error_mrad": 26.481875087359665,
+        "knee_lag_ms": 24,
+        "knee_at_apex_mrad": 18.919565048258598,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          2.40466570854187,
+          4.0,
+          2.3434011936187744
+        ],
+        "motor_peak_nm": [
+          1.6609012436901425,
+          2.065541056349247,
+          1.0692526821575956
+        ],
+        "cap_joint_ticks": 28,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.4,
+      "profile": "nominal",
+      "rise_ms": 64,
+      "position": {
+        "tracking_rmse_mrad": 14.359761579052943,
+        "rms_by_axis_mrad": [
+          8.261842188619177,
+          19.94426222251397,
+          12.352191136461967
+        ],
+        "after_rmse_mrad": 6.434012401772904,
+        "peak_error_mrad": 33.25851041096164,
+        "knee_lag_ms": 62,
+        "knee_at_apex_mrad": 9.27504587454867,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.1411881018554792,
+          0.9995390302659991,
+          0.11808697659578074
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 5.739048521821964,
+        "rms_by_axis_mrad": [
+          2.068735733282866,
+          9.458433077665099,
+          2.251312947737381
+        ],
+        "after_rmse_mrad": 2.6027373240707234,
+        "peak_error_mrad": 18.08155460711846,
+        "knee_lag_ms": 24,
+        "knee_at_apex_mrad": 26.061417490144915,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          1.5369943380355835,
+          4.0,
+          1.4240543842315674
+        ],
+        "motor_peak_nm": [
+          0.8252888536498582,
+          2.077359031228478,
+          0.4926192742083623
+        ],
+        "cap_joint_ticks": 34,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.4,
+      "profile": "nominal",
+      "rise_ms": 96,
+      "position": {
+        "tracking_rmse_mrad": 13.442966518689815,
+        "rms_by_axis_mrad": [
+          7.825742267250935,
+          18.595255811632825,
+          11.623866212854647
+        ],
+        "after_rmse_mrad": 6.76826328816217,
+        "peak_error_mrad": 29.721909760467543,
+        "knee_lag_ms": 58,
+        "knee_at_apex_mrad": 14.258122508621833,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.13187292368581136,
+          0.7238097183329443,
+          0.09780227926763965
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 3.5931218482113128,
+        "rms_by_axis_mrad": [
+          1.9861341445171339,
+          5.254926821814233,
+          2.678168983772494
+        ],
+        "after_rmse_mrad": 2.79901804805225,
+        "peak_error_mrad": 7.746549478950149,
+        "knee_lag_ms": 20,
+        "knee_at_apex_mrad": 31.089477725747095,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          0.9416422247886658,
+          4.0,
+          0.982722282409668
+        ],
+        "motor_peak_nm": [
+          0.2625697504422079,
+          2.078477793395958,
+          0.23241361428677632
+        ],
+        "cap_joint_ticks": 40,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.4,
+      "profile": "dynamic",
+      "rise_ms": 44,
+      "position": {
+        "tracking_rmse_mrad": 15.018883282779031,
+        "rms_by_axis_mrad": [
+          8.594355419256566,
+          20.90541908355115,
+          12.876376549860966
+        ],
+        "after_rmse_mrad": 6.180821239653007,
+        "peak_error_mrad": 35.66037004362467,
+        "knee_lag_ms": 64,
+        "knee_at_apex_mrad": 5.50445224661038,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.1758025172326218,
+          1.3068082267098222,
+          0.15299986547827304
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 7.8368287419635,
+        "rms_by_axis_mrad": [
+          3.029103586799109,
+          12.982856299189136,
+          2.5529645449244716
+        ],
+        "after_rmse_mrad": 2.4408572814273497,
+        "peak_error_mrad": 26.52029377661836,
+        "knee_lag_ms": 24,
+        "knee_at_apex_mrad": 18.86026999412293,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          2.40466570854187,
+          4.0,
+          2.3434011936187744
+        ],
+        "motor_peak_nm": [
+          1.6524151525133453,
+          2.0523345595159936,
+          1.0601550034858944
+        ],
+        "cap_joint_ticks": 28,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.4,
+      "profile": "dynamic",
+      "rise_ms": 64,
+      "position": {
+        "tracking_rmse_mrad": 14.36405192994968,
+        "rms_by_axis_mrad": [
+          8.263648583722762,
+          19.951157226270336,
+          12.354812866095989
+        ],
+        "after_rmse_mrad": 6.434653797686393,
+        "peak_error_mrad": 33.26693828186414,
+        "knee_lag_ms": 62,
+        "knee_at_apex_mrad": 9.250604482179513,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.14108443925512815,
+          0.9955806715095142,
+          0.11796338212943885
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 5.758427391455743,
+        "rms_by_axis_mrad": [
+          2.0795457724467004,
+          9.487498088762466,
+          2.2674495504930103
+        ],
+        "after_rmse_mrad": 2.606892843265373,
+        "peak_error_mrad": 18.1319984294916,
+        "knee_lag_ms": 24,
+        "knee_at_apex_mrad": 26.01534761952369,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          1.5370155572891235,
+          4.0,
+          1.4241312742233276
+        ],
+        "motor_peak_nm": [
+          0.8225674548022116,
+          2.064689869455577,
+          0.4898750673474548
+        ],
+        "cap_joint_ticks": 34,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.4,
+      "profile": "dynamic",
+      "rise_ms": 96,
+      "position": {
+        "tracking_rmse_mrad": 13.447312381155202,
+        "rms_by_axis_mrad": [
+          7.827347684573462,
+          18.602297710043597,
+          11.626597910000118
+        ],
+        "after_rmse_mrad": 6.769577056189317,
+        "peak_error_mrad": 29.735707381130617,
+        "knee_lag_ms": 58,
+        "knee_at_apex_mrad": 14.23206795375418,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.13186389366194107,
+          0.7217004382070071,
+          0.09774756703929119
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 3.610955500063424,
+        "rms_by_axis_mrad": [
+          1.9928915736076926,
+          5.282486668738619,
+          2.6908579748394588
+        ],
+        "after_rmse_mrad": 2.8044906427614196,
+        "peak_error_mrad": 7.792513748865814,
+        "knee_lag_ms": 20,
+        "knee_at_apex_mrad": 31.058827474901822,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          0.9417855739593506,
+          4.0,
+          0.9827809929847717
+        ],
+        "motor_peak_nm": [
+          0.26256812063990587,
+          2.0682241644518746,
+          0.2315909067995812
+        ],
+        "cap_joint_ticks": 40,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.4,
+      "profile": "heavy_late",
+      "rise_ms": 44,
+      "position": {
+        "tracking_rmse_mrad": 15.806371780126035,
+        "rms_by_axis_mrad": [
+          9.044660500360315,
+          21.98462729492763,
+          13.57919164350511
+        ],
+        "after_rmse_mrad": 6.662147649382715,
+        "peak_error_mrad": 36.82150753978604,
+        "knee_lag_ms": 70,
+        "knee_at_apex_mrad": 3.216658410310396,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.22420732211981026,
+          1.5817774715905728,
+          0.21663689257857668
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 9.604606478042443,
+        "rms_by_axis_mrad": [
+          4.605056833609686,
+          15.14498154518921,
+          5.115504114871531
+        ],
+        "after_rmse_mrad": 2.910586583859104,
+        "peak_error_mrad": 30.612358191510577,
+        "knee_lag_ms": 30,
+        "knee_at_apex_mrad": 14.458774502967767,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          2.40466570854187,
+          4.0,
+          2.3434011936187744
+        ],
+        "motor_peak_nm": [
+          1.7715150885304163,
+          2.4493809845289416,
+          1.2103486958467897
+        ],
+        "cap_joint_ticks": 28,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.4,
+      "profile": "heavy_late",
+      "rise_ms": 64,
+      "position": {
+        "tracking_rmse_mrad": 15.177063865433688,
+        "rms_by_axis_mrad": [
+          8.717924984421872,
+          21.067509144258317,
+          13.08386965499671
+        ],
+        "after_rmse_mrad": 6.974448861810749,
+        "peak_error_mrad": 34.91935020261739,
+        "knee_lag_ms": 68,
+        "knee_at_apex_mrad": 6.499685682522054,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.18117068956699223,
+          1.2681405909622525,
+          0.18627709584392593
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 7.663409774900437,
+        "rms_by_axis_mrad": [
+          3.580805079713204,
+          11.933820099030747,
+          4.5766058339328985
+        ],
+        "after_rmse_mrad": 3.08966630003235,
+        "peak_error_mrad": 22.77802539312613,
+        "knee_lag_ms": 28,
+        "knee_at_apex_mrad": 23.18929368520408,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          1.597177505493164,
+          4.0,
+          1.5166165828704834
+        ],
+        "motor_peak_nm": [
+          0.9279439218170892,
+          2.3434266795869374,
+          0.599208021527285
+        ],
+        "cap_joint_ticks": 34,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.4,
+      "profile": "heavy_late",
+      "rise_ms": 96,
+      "position": {
+        "tracking_rmse_mrad": 14.27775349925164,
+        "rms_by_axis_mrad": [
+          8.281632902287054,
+          19.73930143839876,
+          12.382942709710091
+        ],
+        "after_rmse_mrad": 7.394709648524548,
+        "peak_error_mrad": 31.741594660110387,
+        "knee_lag_ms": 66,
+        "knee_at_apex_mrad": 11.387882500570292,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.16527041186158656,
+          0.9746930655467031,
+          0.16543360107920935
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 5.574177839079868,
+        "rms_by_axis_mrad": [
+          3.1338173365937583,
+          7.853201521871317,
+          4.66055688762725
+        ],
+        "after_rmse_mrad": 3.327844816794232,
+        "peak_error_mrad": 12.297822325333014,
+        "knee_lag_ms": 26,
+        "knee_at_apex_mrad": 29.786981110729098,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          0.9586461186408997,
+          4.0,
+          0.9896866679191589
+        ],
+        "motor_peak_nm": [
+          0.3601332787077133,
+          2.2897465013074054,
+          0.3095369650076455
+        ],
+        "cap_joint_ticks": 40,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.4,
+      "profile": "light_early",
+      "rise_ms": 44,
+      "position": {
+        "tracking_rmse_mrad": 14.12196146592058,
+        "rms_by_axis_mrad": [
+          8.116450189051852,
+          19.607899599729798,
+          12.163177896848886
+        ],
+        "after_rmse_mrad": 5.659792601564657,
+        "peak_error_mrad": 33.932255502687994,
+        "knee_lag_ms": 56,
+        "knee_at_apex_mrad": 8.31937228536065,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.1304037272914793,
+          1.0347307233293224,
+          0.10850841102125781
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 6.711411415796098,
+        "rms_by_axis_mrad": [
+          1.6262494342123401,
+          11.365148222391342,
+          1.8214961534501153
+        ],
+        "after_rmse_mrad": 2.2429638930355433,
+        "peak_error_mrad": 22.096305227848113,
+        "knee_lag_ms": 20,
+        "knee_at_apex_mrad": 21.580946394680115,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          2.40466570854187,
+          4.0,
+          2.3434011936187744
+        ],
+        "motor_peak_nm": [
+          1.5344526536115217,
+          1.8150478264901955,
+          0.9375612304449081
+        ],
+        "cap_joint_ticks": 28,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.4,
+      "profile": "light_early",
+      "rise_ms": 64,
+      "position": {
+        "tracking_rmse_mrad": 13.476105883229014,
+        "rms_by_axis_mrad": [
+          7.798951491360143,
+          18.663547110936396,
+          11.647517083106946
+        ],
+        "after_rmse_mrad": 5.8794929313308355,
+        "peak_error_mrad": 31.131407495585275,
+        "knee_lag_ms": 54,
+        "knee_at_apex_mrad": 12.007208249029759,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.11426259703248405,
+          0.7429857805860943,
+          0.07636848065168203
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 4.699080236262787,
+        "rms_by_axis_mrad": [
+          1.2193844678750845,
+          7.826872426145129,
+          1.8700895018315626
+        ],
+        "after_rmse_mrad": 2.4050666378735954,
+        "peak_error_mrad": 13.883415141367081,
+        "knee_lag_ms": 18,
+        "knee_at_apex_mrad": 26.82553656043694,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          1.4242942333221436,
+          4.0,
+          1.3916165828704834
+        ],
+        "motor_peak_nm": [
+          0.7182886663628103,
+          1.8522328755143906,
+          0.40563815659690483
+        ],
+        "cap_joint_ticks": 34,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.4,
+      "profile": "light_early",
+      "rise_ms": 96,
+      "position": {
+        "tracking_rmse_mrad": 12.583293264928407,
+        "rms_by_axis_mrad": [
+          7.3771888561715,
+          17.352288552951634,
+          10.931284221401462
+        ],
+        "after_rmse_mrad": 6.166423861714322,
+        "peak_error_mrad": 27.548779763303035,
+        "knee_lag_ms": 52,
+        "knee_at_apex_mrad": 16.675114703009548,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.10711732240175731,
+          0.50478162813116,
+          0.061985116539891257
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 2.694442190227212,
+        "rms_by_axis_mrad": [
+          1.4321471991554426,
+          3.9171370070485962,
+          2.0940506721163263
+        ],
+        "after_rmse_mrad": 2.5943412524035763,
+        "peak_error_mrad": 6.636316458222463,
+        "knee_lag_ms": 16,
+        "knee_at_apex_mrad": 31.413083477240885,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          0.9495859742164612,
+          4.0,
+          0.9912433624267578
+        ],
+        "motor_peak_nm": [
+          0.2478301890810619,
+          1.7903697288170832,
+          0.172489426285127
+        ],
+        "cap_joint_ticks": 39,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.95,
+      "profile": "ideal",
+      "rise_ms": 44,
+      "position": {
+        "tracking_rmse_mrad": 13.11875948451753,
+        "rms_by_axis_mrad": [
+          7.220130436374227,
+          18.630237818600335,
+          10.820790476762417
+        ],
+        "after_rmse_mrad": 4.181248007551878,
+        "peak_error_mrad": 32.10867771718633,
+        "knee_lag_ms": 52,
+        "knee_at_apex_mrad": 10.289963710096108,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.16392268385363284,
+          1.211097058633193,
+          0.09855393725221293
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 5.882729092636367,
+        "rms_by_axis_mrad": [
+          1.7746894753183942,
+          10.029826624119707,
+          0.2693694272638919
+        ],
+        "after_rmse_mrad": 0.480233868801364,
+        "peak_error_mrad": 20.145449527433467,
+        "knee_lag_ms": 18,
+        "knee_at_apex_mrad": 22.95684731365787,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          1.9109539985656738,
+          4.0,
+          1.9240416288375854
+        ],
+        "motor_peak_nm": [
+          1.1685541035032474,
+          2.384562547786179,
+          0.6624948913152537
+        ],
+        "cap_joint_ticks": 24,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.95,
+      "profile": "ideal",
+      "rise_ms": 64,
+      "position": {
+        "tracking_rmse_mrad": 12.371151317112366,
+        "rms_by_axis_mrad": [
+          6.754184570014686,
+          17.583936331903743,
+          10.21383026109227
+        ],
+        "after_rmse_mrad": 4.374791353775018,
+        "peak_error_mrad": 29.148301651946042,
+        "knee_lag_ms": 50,
+        "knee_at_apex_mrad": 14.363545467417588,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.1411805137151546,
+          0.8642671757694096,
+          0.06161847250203381
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 3.575666718786595,
+        "rms_by_axis_mrad": [
+          0.8975734324555562,
+          6.12616949602929,
+          0.1434806286035968
+        ],
+        "after_rmse_mrad": 0.5596166054071572,
+        "peak_error_mrad": 11.522515166491345,
+        "knee_lag_ms": 14,
+        "knee_at_apex_mrad": 29.4029189210228,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          1.2989133596420288,
+          4.0,
+          1.298842430114746
+        ],
+        "motor_peak_nm": [
+          0.4979778398070659,
+          2.5298283069785237,
+          0.28810069364396274
+        ],
+        "cap_joint_ticks": 30,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.95,
+      "profile": "ideal",
+      "rise_ms": 96,
+      "position": {
+        "tracking_rmse_mrad": 11.342085754097283,
+        "rms_by_axis_mrad": [
+          6.149785181012801,
+          16.122556572261324,
+          9.389996781762918
+        ],
+        "after_rmse_mrad": 4.614746881959458,
+        "peak_error_mrad": 25.202554998288335,
+        "knee_lag_ms": 46,
+        "knee_at_apex_mrad": 19.683635576827804,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.13727805672914753,
+          0.7295367146883339,
+          0.04581531336486141
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 1.1466604524070232,
+        "rms_by_axis_mrad": [
+          0.22796447117337115,
+          1.9659793932302374,
+          0.1656737897784405
+        ],
+        "after_rmse_mrad": 0.7046217197116437,
+        "peak_error_mrad": 3.132775962962763,
+        "knee_lag_ms": 10,
+        "knee_at_apex_mrad": 35.80113835984751,
+        "max_step_nm": 0.4907647967338562,
+        "feedforward_peak_nm": [
+          0.8824446797370911,
+          4.0,
+          0.9364698529243469
+        ],
+        "motor_peak_nm": [
+          0.2324005367227575,
+          1.9192680870191985,
+          0.12142606990580751
+        ],
+        "cap_joint_ticks": 33,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.95,
+      "profile": "nominal",
+      "rise_ms": 44,
+      "position": {
+        "tracking_rmse_mrad": 15.15836275025642,
+        "rms_by_axis_mrad": [
+          8.62388034609612,
+          21.186084789617905,
+          12.888226521458336
+        ],
+        "after_rmse_mrad": 6.251085197853758,
+        "peak_error_mrad": 35.90002264506981,
+        "knee_lag_ms": 64,
+        "knee_at_apex_mrad": 5.030656743992987,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.1931602248590117,
+          1.4597882866775858,
+          0.15842791193846792
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 8.18363240465368,
+        "rms_by_axis_mrad": [
+          3.098335481975384,
+          13.597539888405997,
+          2.534313364174511
+        ],
+        "after_rmse_mrad": 2.543610082901928,
+        "peak_error_mrad": 27.41525946433481,
+        "knee_lag_ms": 26,
+        "knee_at_apex_mrad": 17.561998793035965,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          2.429379940032959,
+          4.0,
+          2.350159168243408
+        ],
+        "motor_peak_nm": [
+          1.7118268059524075,
+          2.308474466965601,
+          1.084172928533172
+        ],
+        "cap_joint_ticks": 26,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.95,
+      "profile": "nominal",
+      "rise_ms": 64,
+      "position": {
+        "tracking_rmse_mrad": 14.494975881933536,
+        "rms_by_axis_mrad": [
+          8.283332768220381,
+          20.219904591453364,
+          12.363447497237757
+        ],
+        "after_rmse_mrad": 6.504117387201485,
+        "peak_error_mrad": 33.5812015455447,
+        "knee_lag_ms": 62,
+        "knee_at_apex_mrad": 8.76638739292635,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.1469517496870467,
+          1.1211763240642718,
+          0.1211788515487712
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 5.949118703922468,
+        "rms_by_axis_mrad": [
+          2.0725821826082296,
+          9.841453490893047,
+          2.241926926330219
+        ],
+        "after_rmse_mrad": 2.7836406189110705,
+        "peak_error_mrad": 19.043787637606723,
+        "knee_lag_ms": 24,
+        "knee_at_apex_mrad": 25.924580716363415,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          1.5542658567428589,
+          4.0,
+          1.4280201196670532
+        ],
+        "motor_peak_nm": [
+          0.8660721032670127,
+          2.2395458835400417,
+          0.5029186813500879
+        ],
+        "cap_joint_ticks": 33,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.95,
+      "profile": "nominal",
+      "rise_ms": 96,
+      "position": {
+        "tracking_rmse_mrad": 13.562157259023985,
+        "rms_by_axis_mrad": [
+          7.837903804118005,
+          18.842998586948106,
+          11.632067604908208
+        ],
+        "after_rmse_mrad": 6.8360201397657265,
+        "peak_error_mrad": 30.079496305178026,
+        "knee_lag_ms": 60,
+        "knee_at_apex_mrad": 13.910252272116669,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.1408702692095612,
+          0.8112226607017409,
+          0.09858241182301733
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 3.8099474243041054,
+        "rms_by_axis_mrad": [
+          1.955391269420179,
+          5.711736577586664,
+          2.664509031626347
+        ],
+        "after_rmse_mrad": 2.9371118057066696,
+        "peak_error_mrad": 8.240593894679064,
+        "knee_lag_ms": 22,
+        "knee_at_apex_mrad": 30.57401407490651,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          0.9493768215179443,
+          4.0,
+          0.9827535152435303
+        ],
+        "motor_peak_nm": [
+          0.2907245287562792,
+          2.3181390115304463,
+          0.24308321481265463
+        ],
+        "cap_joint_ticks": 40,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.95,
+      "profile": "dynamic",
+      "rise_ms": 44,
+      "position": {
+        "tracking_rmse_mrad": 15.162591864375427,
+        "rms_by_axis_mrad": [
+          8.62599957338655,
+          21.192776309365705,
+          12.890730770518573
+        ],
+        "after_rmse_mrad": 6.2514642978422374,
+        "peak_error_mrad": 35.9040008357634,
+        "knee_lag_ms": 64,
+        "knee_at_apex_mrad": 5.014974082656216,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.193154941746101,
+          1.4527057922476239,
+          0.1580618037382753
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 8.20267931807689,
+        "rms_by_axis_mrad": [
+          3.10675339571475,
+          13.625839433707734,
+          2.5566437081942315
+        ],
+        "after_rmse_mrad": 2.5461000537914145,
+        "peak_error_mrad": 27.457284333171607,
+        "knee_lag_ms": 26,
+        "knee_at_apex_mrad": 17.499864411467232,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          2.429379940032959,
+          4.0,
+          2.350159168243408
+        ],
+        "motor_peak_nm": [
+          1.7030916060338195,
+          2.2932083306283833,
+          1.0748958879068427
+        ],
+        "cap_joint_ticks": 26,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.95,
+      "profile": "dynamic",
+      "rise_ms": 64,
+      "position": {
+        "tracking_rmse_mrad": 14.499439848005755,
+        "rms_by_axis_mrad": [
+          8.285266112582331,
+          20.2270941090729,
+          12.366094656932498
+        ],
+        "after_rmse_mrad": 6.505040234642066,
+        "peak_error_mrad": 33.58872006283555,
+        "knee_lag_ms": 62,
+        "knee_at_apex_mrad": 8.741702981764076,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.14675807834447535,
+          1.1164395725549272,
+          0.12103392460259513
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 5.9704956987044815,
+        "rms_by_axis_mrad": [
+          2.0833652599401056,
+          9.874175947149048,
+          2.2584718778776165
+        ],
+        "after_rmse_mrad": 2.7882958103961895,
+        "peak_error_mrad": 19.099057832691024,
+        "knee_lag_ms": 24,
+        "knee_at_apex_mrad": 25.867324366516346,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          1.5542864799499512,
+          4.0,
+          1.4280993938446045
+        ],
+        "motor_peak_nm": [
+          0.8631461380635402,
+          2.2263811241053917,
+          0.500093651605429
+        ],
+        "cap_joint_ticks": 33,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.95,
+      "profile": "dynamic",
+      "rise_ms": 96,
+      "position": {
+        "tracking_rmse_mrad": 13.566699550843223,
+        "rms_by_axis_mrad": [
+          7.839568807737362,
+          18.85042377367301,
+          11.634805308652309
+        ],
+        "after_rmse_mrad": 6.837723931783168,
+        "peak_error_mrad": 30.092953619194432,
+        "knee_lag_ms": 60,
+        "knee_at_apex_mrad": 13.882058437622922,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.14084885577530162,
+          0.8085651394358409,
+          0.09853180579627582
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 3.8295143470422834,
+        "rms_by_axis_mrad": [
+          1.9624415819118888,
+          5.742638404673383,
+          2.6770258858220974
+        ],
+        "after_rmse_mrad": 2.9434406180667887,
+        "peak_error_mrad": 8.292943710008702,
+        "knee_lag_ms": 22,
+        "knee_at_apex_mrad": 30.53987228916206,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          0.9495638608932495,
+          4.0,
+          0.9828173518180847
+        ],
+        "motor_peak_nm": [
+          0.29066894443058944,
+          2.3051741875523994,
+          0.2421989485434719
+        ],
+        "cap_joint_ticks": 40,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.95,
+      "profile": "heavy_late",
+      "rise_ms": 44,
+      "position": {
+        "tracking_rmse_mrad": 15.938758105574575,
+        "rms_by_axis_mrad": [
+          9.088225691073903,
+          22.24159963272426,
+          13.595860745453448
+        ],
+        "after_rmse_mrad": 6.758550719995869,
+        "peak_error_mrad": 36.94367078649934,
+        "knee_lag_ms": 72,
+        "knee_at_apex_mrad": 2.874678108047998,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.24073932018113367,
+          1.7219353609808872,
+          0.22157816198683655
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 9.869347077049026,
+        "rms_by_axis_mrad": [
+          4.6851219384013705,
+          15.620999973893465,
+          5.123087684170453
+        ],
+        "after_rmse_mrad": 3.0678316543724256,
+        "peak_error_mrad": 31.300158920910864,
+        "knee_lag_ms": 32,
+        "knee_at_apex_mrad": 13.316585603664,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          2.429379940032959,
+          4.0,
+          2.350159168243408
+        ],
+        "motor_peak_nm": [
+          1.8174446254032668,
+          2.6727816609818986,
+          1.2243437590059725
+        ],
+        "cap_joint_ticks": 27,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.95,
+      "profile": "heavy_late",
+      "rise_ms": 64,
+      "position": {
+        "tracking_rmse_mrad": 15.306959126234101,
+        "rms_by_axis_mrad": [
+          8.751945704892256,
+          21.325378355210002,
+          13.097353834357651
+        ],
+        "after_rmse_mrad": 7.0728646664837225,
+        "peak_error_mrad": 35.16790931133719,
+        "knee_lag_ms": 70,
+        "knee_at_apex_mrad": 6.024433767022509,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.19355216027270314,
+          1.3913999615083177,
+          0.18896153394815132
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 7.942134862204916,
+        "rms_by_axis_mrad": [
+          3.6195862593494406,
+          12.455910693641735,
+          4.580546104069059
+        ],
+        "after_rmse_mrad": 3.2740259226105177,
+        "peak_error_mrad": 23.739185357559244,
+        "knee_lag_ms": 30,
+        "knee_at_apex_mrad": 22.461219711821844,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          1.6109964847564697,
+          4.0,
+          1.519502878189087
+        ],
+        "motor_peak_nm": [
+          0.9674887517438702,
+          2.5121294352322283,
+          0.6098233256166324
+        ],
+        "cap_joint_ticks": 33,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.95,
+      "profile": "heavy_late",
+      "rise_ms": 96,
+      "position": {
+        "tracking_rmse_mrad": 14.397149298192682,
+        "rms_by_axis_mrad": [
+          8.303609821045804,
+          19.98261748745967,
+          12.392690831012162
+        ],
+        "after_rmse_mrad": 7.4929078743507604,
+        "peak_error_mrad": 32.07272525482775,
+        "knee_lag_ms": 68,
+        "knee_at_apex_mrad": 10.946531827602994,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.1704824255485725,
+          1.0675711038022881,
+          0.1660116408770696
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 5.825455064875907,
+        "rms_by_axis_mrad": [
+          3.1370186360884422,
+          8.384873488409228,
+          4.6541154690092235
+        ],
+        "after_rmse_mrad": 3.4711993486170427,
+        "peak_error_mrad": 12.99305913026803,
+        "knee_lag_ms": 26,
+        "knee_at_apex_mrad": 29.22582430347229,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          0.9726079702377319,
+          4.0,
+          0.9933918714523315
+        ],
+        "motor_peak_nm": [
+          0.3888596366309879,
+          2.528360367369683,
+          0.32031940891748506
+        ],
+        "cap_joint_ticks": 40,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.95,
+      "profile": "light_early",
+      "rise_ms": 44,
+      "position": {
+        "tracking_rmse_mrad": 14.253187226762773,
+        "rms_by_axis_mrad": [
+          8.12933186031644,
+          19.879607630588477,
+          12.172723701873501
+        ],
+        "after_rmse_mrad": 5.701833580530723,
+        "peak_error_mrad": 34.26446388050563,
+        "knee_lag_ms": 58,
+        "knee_at_apex_mrad": 7.808172149115104,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.14628339529788847,
+          1.1755093087377073,
+          0.1133899794979787
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 7.0863557397344925,
+        "rms_by_axis_mrad": [
+          1.6350594971416639,
+          12.026177091698965,
+          1.8294693247239482
+        ],
+        "after_rmse_mrad": 2.3478198287504313,
+        "peak_error_mrad": 23.043664311900322,
+        "knee_lag_ms": 20,
+        "knee_at_apex_mrad": 20.263747832252424,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          2.429379940032959,
+          4.0,
+          2.350159168243408
+        ],
+        "motor_peak_nm": [
+          1.5859272178845716,
+          2.007004248333636,
+          0.951224965359334
+        ],
+        "cap_joint_ticks": 26,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.95,
+      "profile": "light_early",
+      "rise_ms": 64,
+      "position": {
+        "tracking_rmse_mrad": 13.596707277252738,
+        "rms_by_axis_mrad": [
+          7.806023310582455,
+          18.916593142488036,
+          11.65503540561378
+        ],
+        "after_rmse_mrad": 5.920735193309371,
+        "peak_error_mrad": 31.514818470191823,
+        "knee_lag_ms": 56,
+        "knee_at_apex_mrad": 11.61893603514584,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.12370213977198039,
+          0.8535875540095315,
+          0.07901511568411469
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 4.773509620133328,
+        "rms_by_axis_mrad": [
+          1.158512496317945,
+          7.970809024429755,
+          1.8663425656777555
+        ],
+        "after_rmse_mrad": 2.581555835810768,
+        "peak_error_mrad": 14.560405261798085,
+        "knee_lag_ms": 18,
+        "knee_at_apex_mrad": 27.12717934606452,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          1.4471508264541626,
+          4.0,
+          1.3920161724090576
+        ],
+        "motor_peak_nm": [
+          0.7579188002398086,
+          2.032211067681535,
+          0.4148678189091158
+        ],
+        "cap_joint_ticks": 33,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    },
+    {
+      "knee_rad": 0.95,
+      "profile": "light_early",
+      "rise_ms": 96,
+      "position": {
+        "tracking_rmse_mrad": 12.687706861403386,
+        "rms_by_axis_mrad": [
+          7.381776182847396,
+          17.573405255678804,
+          10.93702538667325
+        ],
+        "after_rmse_mrad": 6.205636947935662,
+        "peak_error_mrad": 27.872684709046258,
+        "knee_lag_ms": 54,
+        "knee_at_apex_mrad": 16.48006675412727,
+        "max_step_nm": 0.0,
+        "feedforward_peak_nm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_peak_nm": [
+          0.11715777093097451,
+          0.5849974324132695,
+          0.06242241017245331
+        ],
+        "cap_joint_ticks": 0,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      },
+      "inverse": {
+        "tracking_rmse_mrad": 2.844046440981029,
+        "rms_by_axis_mrad": [
+          1.3981947001969068,
+          4.237570426432591,
+          2.0865878694020443
+        ],
+        "after_rmse_mrad": 2.735292030148279,
+        "peak_error_mrad": 7.2668909655561436,
+        "knee_lag_ms": 16,
+        "knee_at_apex_mrad": 30.76359947256436,
+        "max_step_nm": 0.6000000238418579,
+        "feedforward_peak_nm": [
+          0.95364910364151,
+          4.0,
+          0.9907436370849609
+        ],
+        "motor_peak_nm": [
+          0.23138932263924983,
+          2.037102477505152,
+          0.1820276040264298
+        ],
+        "cap_joint_ticks": 40,
+        "pd_clipped": 0,
+        "motor_clipped": 0
+      }
+    }
+  ],
+  "sources": {
+    "runs/g1_foresight/eval/flat_foresight.mjb": "13a7c0a502d7f1ed21fb11d99577a5cad7cfa43e7d707049a779ba004174bdd7",
+    "runs/g1_relay/eval/relay_s1/meta.txt": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef",
+    "tools/arc_inverse.py": "83784f350157211610af83d539b8cb192415edb78687f2f7cb0734a60576619c",
+    "tools/arc_rt/inverse_model.hpp": "439a74e037f76f664aeeb4782c45e0520e5b1d04f5286a3eb28af306e38ce1ae",
+    "tools/arc_rt/inverse.hpp": "ff7fad7db5166a9a01cd9f386ab203bfad3139540e45149fa5ad5048c7132412",
+    "tools/arc_inverse_probe.cpp": "509ddd054bdb53269544a2b83e7d452394faada215d45e9aea9e9650bfb8c92b",
+    "tools/cadence_rt/dynamic.hpp": "cd4f6fdfd22b1d55cdbdda4b5a3a807bb416090b8531e793c215db6e2b5f067d",
+    "cpp_deploy/include/servo_stress.hpp": "80599b5cef73e154cfc2397113c79fe8cc5a0e3c16eb25ad37865245830dde56"
+  },
+  "header_sha256": "ff7fad7db5166a9a01cd9f386ab203bfad3139540e45149fa5ad5048c7132412",
+  "model_sha256": "439a74e037f76f664aeeb4782c45e0520e5b1d04f5286a3eb28af306e38ce1ae",
+  "source_sha256": "83784f350157211610af83d539b8cb192415edb78687f2f7cb0734a60576619c",
+  "probe_sha256": "509ddd054bdb53269544a2b83e7d452394faada215d45e9aea9e9650bfb8c92b"
+}

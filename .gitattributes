@@ -2,6 +2,16 @@
 *.py text eol=lf
 *.cpp text eol=lf
 *.hpp text eol=lf
+cpp_deploy/CMakeLists.txt text eol=lf
+tools/pivot_rt/CMakeLists.txt text eol=lf
+tools/cadence_rt/CMakeLists.txt text eol=lf
+tools/foresight_rt/CMakeLists.txt text eol=lf
+tools/arc_rt/CMakeLists.txt text eol=lf
+tools/span_rt/CMakeLists.txt text eol=lf
+tools/tide_rt/CMakeLists.txt text eol=lf
+tools/reach_rt/CMakeLists.txt text eol=lf
+tools/foresight_rt/*.cmake text eol=lf
+cpp_deploy/include/ort_c_api_min.h text eol=lf
 *.yml text eol=lf
 *.html text eol=lf
 *.md text eol=lf
@@ -13,6 +23,17 @@
 # Preserve byte-for-byte audit records, including original CSV record separators.
 review/** -text
 tools/*.lock.json -text
+tools/horizon_screen.json -text
 docs/** -text
 releases/g1-step-v1/G1-Step.zip.sha256 -text
 releases/g1-step-v1/G1-Step.zip filter=lfs diff=lfs merge=lfs -text
+tools/reach_priority/* text eol=lf
+tools/anchor_rt/* text eol=lf
+tools/landing_rt/* text eol=lf
+tools/tempo_rt/* text eol=lf
+tools/tempo_refine.inc text eol=lf
+tools/strata_rt/* text eol=lf
+tools/strata_retime.inc text eol=lf
+tools/pact_rt/* text eol=lf
+tools/pact_release.inc text eol=lf
+tools/accord_rt/* text eol=lf

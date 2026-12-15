@@ -51,7 +51,7 @@ void replay_episode(std::istream& in, std::ostream& out, OnnxPolicyRunner& runne
   G1LowState state;
   Command4D command;
   std::array<float, kHeightScanDim> scan{};
-  std::array<float, kPerceptiveInputDim> obs{};
+  std::array<float, kFusionInputDim> obs{};
   for (uint32_t tick = 0; tick < frames; ++tick) {
     uint64_t now_us{};
     read_field(in, state.timestamp_us);

@@ -1,0 +1,3891 @@
+{
+  "schema": 1,
+  "summary_sha256": "b12347fa71602cd48f1493e72b68be6ad9089b1be2ed394a7e084876297f5aee",
+  "matrix_sha256": "832c86e1567619a1417287cd27e7738f4b3d763e727c5eb0ca9981dfdcf3f991",
+  "script_sha256": "c735a90d749278c6e72e1615c2408a2c79328ce7fa8a6a0845d1b6450304f622",
+  "scope": "Frozen deterministic primary + noise. Verified CSV, diagnostics and pose for 120 episodes.",
+  "clock": "Simulation ms. Receiver at 2*k before integration, wall first observed at 2*(k+1). Relation uses earlier arm wall. Equal timestamps do not establish causation.",
+  "limits": "First exact difference in received peak gain cut and absolute bias, common prefix only. No joint, side or bias sign inference. Poses include initial and pre-integration state. No difference checks all shared poses. Outcomes are paired associations.",
+  "summary": {
+    "pivot_to_stagger": {
+      "n": 30,
+      "relation": {
+        "after": 21,
+        "before": 7,
+        "never_wall": 1,
+        "no_difference": 1
+      },
+      "pass_change": {
+        "both": 14,
+        "gain": 1,
+        "loss": 3,
+        "neither": 12
+      },
+      "clean_change": {
+        "both": 2,
+        "neither": 28
+      },
+      "pose_prefix_equal": 30,
+      "directions": {
+        "less_bias_magnitude": 29,
+        "none": 1
+      },
+      "by_relation": {
+        "after": {
+          "both": 9,
+          "neither": 9,
+          "gain": 1,
+          "loss": 2
+        },
+        "before": {
+          "both": 3,
+          "neither": 3,
+          "loss": 1
+        },
+        "never_wall": {
+          "both": 1
+        },
+        "no_difference": {
+          "both": 1
+        }
+      },
+      "flips": [
+        "s1/gap242_offset36_v81_clean",
+        "s1/gap261_offset-101_v80_noise",
+        "s1/gap274_offset126_v83_clean",
+        "s2/gap274_offset126_v83_combined"
+      ],
+      "clean_flips": [],
+      "identical_full_poses": 1
+    },
+    "stagger_to_cadence": {
+      "n": 30,
+      "relation": {
+        "after": 14,
+        "before": 4,
+        "no_difference": 12
+      },
+      "pass_change": {
+        "both": 15,
+        "gain": 2,
+        "neither": 13
+      },
+      "clean_change": {
+        "both": 1,
+        "loss": 1,
+        "neither": 28
+      },
+      "pose_prefix_equal": 30,
+      "directions": {
+        "none": 12,
+        "less_unload": 18
+      },
+      "by_relation": {
+        "after": {
+          "both": 3,
+          "neither": 9,
+          "gain": 2
+        },
+        "before": {
+          "both": 3,
+          "neither": 1
+        },
+        "no_difference": {
+          "both": 9,
+          "neither": 3
+        }
+      },
+      "flips": [
+        "s1/gap261_offset-101_v80_noise",
+        "s2/gap274_offset126_v83_combined"
+      ],
+      "clean_flips": [
+        "s2/gap201_offset78_v82_combined"
+      ],
+      "identical_full_poses": 12
+    },
+    "pivot_to_filtered": {
+      "n": 30,
+      "relation": {
+        "after": 14,
+        "before": 3,
+        "never_wall": 1,
+        "no_difference": 12
+      },
+      "pass_change": {
+        "both": 17,
+        "neither": 13
+      },
+      "clean_change": {
+        "both": 2,
+        "neither": 28
+      },
+      "pose_prefix_equal": 30,
+      "directions": {
+        "none": 12,
+        "less_unload+less_bias_magnitude": 12,
+        "less_unload": 6
+      },
+      "by_relation": {
+        "after": {
+          "neither": 9,
+          "both": 5
+        },
+        "before": {
+          "both": 2,
+          "neither": 1
+        },
+        "never_wall": {
+          "both": 1
+        },
+        "no_difference": {
+          "both": 9,
+          "neither": 3
+        }
+      },
+      "flips": [],
+      "clean_flips": [],
+      "identical_full_poses": 12
+    }
+  },
+  "highlights": [
+    {
+      "pair": "pivot_to_stagger",
+      "id": "s1/gap242_offset36_v81_clean",
+      "pass_change": "gain",
+      "clean_change": "neither",
+      "first_wall_ms": 1520,
+      "sensor_ms": 1526.0,
+      "send_ms": 1526,
+      "rx_ms": 1526,
+      "pose_ms": 1528,
+      "direction": [
+        "less_bias_magnitude"
+      ]
+    },
+    {
+      "pair": "pivot_to_stagger",
+      "id": "s1/gap261_offset-101_v80_noise",
+      "pass_change": "loss",
+      "clean_change": "neither",
+      "first_wall_ms": 1590,
+      "sensor_ms": 1596.0,
+      "send_ms": 1604,
+      "rx_ms": 1612,
+      "pose_ms": 1614,
+      "direction": [
+        "less_bias_magnitude"
+      ]
+    },
+    {
+      "pair": "pivot_to_stagger",
+      "id": "s1/gap274_offset126_v83_clean",
+      "pass_change": "loss",
+      "clean_change": "neither",
+      "first_wall_ms": 1962,
+      "sensor_ms": 1946.0,
+      "send_ms": 1946,
+      "rx_ms": 1946,
+      "pose_ms": 1948,
+      "direction": [
+        "less_bias_magnitude"
+      ]
+    },
+    {
+      "pair": "pivot_to_stagger",
+      "id": "s2/gap274_offset126_v83_combined",
+      "pass_change": "loss",
+      "clean_change": "neither",
+      "first_wall_ms": 1848,
+      "sensor_ms": 1840.0,
+      "send_ms": 1848,
+      "rx_ms": 1856,
+      "pose_ms": 1870,
+      "direction": [
+        "less_bias_magnitude"
+      ]
+    },
+    {
+      "pair": "stagger_to_cadence",
+      "id": "s2/gap201_offset78_v82_combined",
+      "pass_change": "both",
+      "clean_change": "loss",
+      "first_wall_ms": 3854,
+      "sensor_ms": 3562.0,
+      "send_ms": 3570,
+      "rx_ms": 3578,
+      "pose_ms": 3580,
+      "direction": [
+        "less_unload"
+      ]
+    },
+    {
+      "pair": "stagger_to_cadence",
+      "id": "s1/gap261_offset-101_v80_noise",
+      "pass_change": "gain",
+      "clean_change": "neither",
+      "first_wall_ms": 1590,
+      "sensor_ms": 1578.0,
+      "send_ms": 1586,
+      "rx_ms": 1594,
+      "pose_ms": 1596,
+      "direction": [
+        "less_unload"
+      ]
+    },
+    {
+      "pair": "stagger_to_cadence",
+      "id": "s2/gap274_offset126_v83_combined",
+      "pass_change": "gain",
+      "clean_change": "neither",
+      "first_wall_ms": 1848,
+      "sensor_ms": 1840.0,
+      "send_ms": 1848,
+      "rx_ms": 1856,
+      "pose_ms": 1858,
+      "direction": [
+        "less_unload"
+      ]
+    }
+  ],
+  "pairs": {
+    "pivot_to_stagger": [
+      {
+        "id": "s1/gap201_offset78_v82_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1536,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1544,
+          "sensor_ms": 1544.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1536,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1544,
+          "sensor_ms": 1544.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1544,
+        "first_wall_ms": 1536,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1546,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap201_offset78_v82_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": true,
+          "stop": false,
+          "pit": false,
+          "wall_ms": null,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": true,
+          "stop": false,
+          "pit": false,
+          "wall_ms": null,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "both",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": null,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap201_offset78_v82_combined",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1744,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1758,
+          "sensor_ms": 1750.0,
+          "cut": 0.1765902042,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1744,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1758,
+          "sensor_ms": 1750.0,
+          "cut": 0.1765902042,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1766,
+        "first_wall_ms": 1744,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1770,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap201_offset78_v82_combined",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": true,
+          "stop": false,
+          "pit": false,
+          "wall_ms": null,
+          "relation": "never_wall",
+          "ticks": 3500,
+          "send_ms": 1866,
+          "sensor_ms": 1858.0,
+          "cut": 0.0921690464,
+          "bias_rad": 2.598057472e-05
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": true,
+          "stop": false,
+          "pit": false,
+          "wall_ms": null,
+          "relation": "never_wall",
+          "ticks": 3500,
+          "send_ms": 1866,
+          "sensor_ms": 1858.0,
+          "cut": 0.0921690464,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "both",
+        "first_rx_difference_ms": 1874,
+        "first_wall_ms": null,
+        "relation": "never_wall",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1876,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap201_offset78_v82_noise",
+        "group": "noise",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1668,
+          "relation": "after",
+          "ticks": 1293,
+          "send_ms": 1668,
+          "sensor_ms": 1660.0,
+          "cut": 0.1226100326,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1668,
+          "relation": "after",
+          "ticks": 1444,
+          "send_ms": 1668,
+          "sensor_ms": 1660.0,
+          "cut": 0.1226100326,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1676,
+        "first_wall_ms": 1668,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1690,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap201_offset78_v82_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1740,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1740,
+          "sensor_ms": 1732.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1740,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1740,
+          "sensor_ms": 1732.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1748,
+        "first_wall_ms": 1740,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1750,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap217_offset-117_v79_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3436,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 3440,
+          "sensor_ms": 3440.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3436,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 3440,
+          "sensor_ms": 3440.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 3440,
+        "first_wall_ms": 3436,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 3442,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap217_offset-117_v79_clean",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1520,
+          "relation": "after",
+          "ticks": 1863,
+          "send_ms": 1536,
+          "sensor_ms": 1536.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1520,
+          "relation": "after",
+          "ticks": 1768,
+          "send_ms": 1536,
+          "sensor_ms": 1536.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1536,
+        "first_wall_ms": 1520,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1538,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s1/gap217_offset-117_v79_combined",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1582,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1586,
+          "sensor_ms": 1578.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1582,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1586,
+          "sensor_ms": 1578.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1594,
+        "first_wall_ms": 1582,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1596,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap217_offset-117_v79_combined",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1804,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1814,
+          "sensor_ms": 1806.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1804,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1814,
+          "sensor_ms": 1806.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1822,
+        "first_wall_ms": 1804,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1824,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap217_offset-117_v79_noise",
+        "group": "noise",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1576,
+          "relation": "after",
+          "ticks": 2067,
+          "send_ms": 1576,
+          "sensor_ms": 1568.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1576,
+          "relation": "after",
+          "ticks": 2322,
+          "send_ms": 1576,
+          "sensor_ms": 1568.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1584,
+        "first_wall_ms": 1576,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1586,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap217_offset-117_v79_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1646,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1794,
+          "sensor_ms": 1786.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1646,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1794,
+          "sensor_ms": 1786.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1802,
+        "first_wall_ms": 1646,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1804,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap242_offset36_v81_clean",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1520,
+          "relation": "after",
+          "ticks": 2310,
+          "send_ms": 1526,
+          "sensor_ms": 1526.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1520,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1526,
+          "sensor_ms": 1526.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "gain",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1526,
+        "first_wall_ms": 1520,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1528,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap242_offset36_v81_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 4168,
+          "relation": "before",
+          "ticks": 3500,
+          "send_ms": 3942,
+          "sensor_ms": 3942.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 4168,
+          "relation": "before",
+          "ticks": 3500,
+          "send_ms": 3942,
+          "sensor_ms": 3942.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 3942,
+        "first_wall_ms": 4168,
+        "relation": "before",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 3944,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap242_offset36_v81_combined",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1764,
+          "relation": "after",
+          "ticks": 2110,
+          "send_ms": 1768,
+          "sensor_ms": 1760.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1764,
+          "relation": "after",
+          "ticks": 2386,
+          "send_ms": 1768,
+          "sensor_ms": 1760.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1776,
+        "first_wall_ms": 1764,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1778,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap242_offset36_v81_combined",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3932,
+          "relation": "after",
+          "ticks": 2098,
+          "send_ms": 3992,
+          "sensor_ms": 3984.0,
+          "cut": 0.03600001335,
+          "bias_rad": 5.773134399e-05
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3932,
+          "relation": "after",
+          "ticks": 2098,
+          "send_ms": 3992,
+          "sensor_ms": 3984.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 4000,
+        "first_wall_ms": 3932,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 4002,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap242_offset36_v81_noise",
+        "group": "noise",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1684,
+          "relation": "before",
+          "ticks": 1224,
+          "send_ms": 1658,
+          "sensor_ms": 1650.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1684,
+          "relation": "before",
+          "ticks": 1253,
+          "send_ms": 1658,
+          "sensor_ms": 1650.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1666,
+        "first_wall_ms": 1684,
+        "relation": "before",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1670,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap242_offset36_v81_noise",
+        "group": "noise",
+        "old": {
+          "passed": false,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1854,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1902,
+          "sensor_ms": 1894.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1854,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1902,
+          "sensor_ms": 1894.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1910,
+        "first_wall_ms": 1854,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1912,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap261_offset-101_v80_clean",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1666,
+          "relation": "before",
+          "ticks": 2098,
+          "send_ms": 1408,
+          "sensor_ms": 1408.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1666,
+          "relation": "before",
+          "ticks": 2135,
+          "send_ms": 1408,
+          "sensor_ms": 1408.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1408,
+        "first_wall_ms": 1666,
+        "relation": "before",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1410,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap261_offset-101_v80_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1860,
+          "relation": "before",
+          "ticks": 3500,
+          "send_ms": 1508,
+          "sensor_ms": 1508.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1860,
+          "relation": "before",
+          "ticks": 3500,
+          "send_ms": 1508,
+          "sensor_ms": 1508.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1508,
+        "first_wall_ms": 1860,
+        "relation": "before",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1510,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap261_offset-101_v80_combined",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1584,
+          "relation": "after",
+          "ticks": 2073,
+          "send_ms": 1586,
+          "sensor_ms": 1578.0,
+          "cut": 0.1080000401,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1584,
+          "relation": "after",
+          "ticks": 2117,
+          "send_ms": 1586,
+          "sensor_ms": 1578.0,
+          "cut": 0.1080000401,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1594,
+        "first_wall_ms": 1584,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1598,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap261_offset-101_v80_combined",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3644,
+          "relation": "after",
+          "ticks": 1920,
+          "send_ms": 3654,
+          "sensor_ms": 3646.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3644,
+          "relation": "after",
+          "ticks": 1920,
+          "send_ms": 3654,
+          "sensor_ms": 3646.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 3662,
+        "first_wall_ms": 3644,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 3670,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap261_offset-101_v80_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1590,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1604,
+          "sensor_ms": 1596.0,
+          "cut": 0.1799393892,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1590,
+          "relation": "after",
+          "ticks": 2186,
+          "send_ms": 1604,
+          "sensor_ms": 1596.0,
+          "cut": 0.1799393892,
+          "bias_rad": 0.0
+        },
+        "pass_change": "loss",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1612,
+        "first_wall_ms": 1590,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1614,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap261_offset-101_v80_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3856,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 3856,
+          "sensor_ms": 3848.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3856,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 3856,
+          "sensor_ms": 3848.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 3864,
+        "first_wall_ms": 3856,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 3866,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap274_offset126_v83_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1962,
+          "relation": "before",
+          "ticks": 3500,
+          "send_ms": 1946,
+          "sensor_ms": 1946.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1962,
+          "relation": "before",
+          "ticks": 2230,
+          "send_ms": 1946,
+          "sensor_ms": 1946.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "loss",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1946,
+        "first_wall_ms": 1962,
+        "relation": "before",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1948,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap274_offset126_v83_clean",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1880,
+          "relation": "after",
+          "ticks": 2716,
+          "send_ms": 2114,
+          "sensor_ms": 2114.0,
+          "cut": 0.1039714217,
+          "bias_rad": 3.895276279e-07
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1880,
+          "relation": "after",
+          "ticks": 2764,
+          "send_ms": 2114,
+          "sensor_ms": 2114.0,
+          "cut": 0.1039714217,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 2114,
+        "first_wall_ms": 1880,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 2116,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s1/gap274_offset126_v83_combined",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1780,
+          "relation": "before",
+          "ticks": 1162,
+          "send_ms": 1758,
+          "sensor_ms": 1750.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1780,
+          "relation": "before",
+          "ticks": 1160,
+          "send_ms": 1758,
+          "sensor_ms": 1750.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1766,
+        "first_wall_ms": 1780,
+        "relation": "before",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1768,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap274_offset126_v83_combined",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1848,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1848,
+          "sensor_ms": 1840.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1848,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1848,
+          "sensor_ms": 1840.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "loss",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1856,
+        "first_wall_ms": 1848,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1870,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap274_offset126_v83_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3800,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 3820,
+          "sensor_ms": 3812.0,
+          "cut": 0.1798752546,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3800,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 3820,
+          "sensor_ms": 3812.0,
+          "cut": 0.1798752546,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 3828,
+        "first_wall_ms": 3800,
+        "relation": "after",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 3830,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap274_offset126_v83_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 2062,
+          "relation": "before",
+          "ticks": 3500,
+          "send_ms": 1666,
+          "sensor_ms": 1658.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 2062,
+          "relation": "before",
+          "ticks": 3500,
+          "send_ms": 1666,
+          "sensor_ms": 1658.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1674,
+        "first_wall_ms": 2062,
+        "relation": "before",
+        "direction": [
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1676,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      }
+    ],
+    "stagger_to_cadence": [
+      {
+        "id": "s1/gap201_offset78_v82_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1536,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1536,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 1536,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap201_offset78_v82_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": true,
+          "stop": false,
+          "pit": false,
+          "wall_ms": null,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": true,
+          "stop": false,
+          "pit": false,
+          "wall_ms": null,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "both",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": null,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap201_offset78_v82_combined",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1744,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1744,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 1744,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap201_offset78_v82_combined",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": true,
+          "stop": false,
+          "pit": false,
+          "wall_ms": null,
+          "relation": "never_wall",
+          "ticks": 3500,
+          "send_ms": 3570,
+          "sensor_ms": 3562.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3854,
+          "relation": "before",
+          "ticks": 3500,
+          "send_ms": 3570,
+          "sensor_ms": 3562.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "loss",
+        "first_rx_difference_ms": 3578,
+        "first_wall_ms": 3854,
+        "relation": "before",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 3580,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap201_offset78_v82_noise",
+        "group": "noise",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1668,
+          "relation": "no_difference",
+          "ticks": 1444
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1668,
+          "relation": "no_difference",
+          "ticks": 1444
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 1668,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap201_offset78_v82_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1740,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1740,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 1740,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap217_offset-117_v79_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3436,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 3440,
+          "sensor_ms": 3440.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3436,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 3440,
+          "sensor_ms": 3440.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 3440,
+        "first_wall_ms": 3436,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 3442,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap217_offset-117_v79_clean",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1520,
+          "relation": "after",
+          "ticks": 1768,
+          "send_ms": 2166,
+          "sensor_ms": 2166.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1520,
+          "relation": "after",
+          "ticks": 1992,
+          "send_ms": 2166,
+          "sensor_ms": 2166.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 2166,
+        "first_wall_ms": 1520,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 2168,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s1/gap217_offset-117_v79_combined",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1582,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1582,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 1582,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap217_offset-117_v79_combined",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1804,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1804,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 1804,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap217_offset-117_v79_noise",
+        "group": "noise",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1576,
+          "relation": "after",
+          "ticks": 2322,
+          "send_ms": 3610,
+          "sensor_ms": 3602.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1576,
+          "relation": "after",
+          "ticks": 2308,
+          "send_ms": 3610,
+          "sensor_ms": 3602.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 3618,
+        "first_wall_ms": 1576,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 3620,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap217_offset-117_v79_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1646,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1646,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 1646,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap242_offset36_v81_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1520,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 3842,
+          "sensor_ms": 3842.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1520,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 3842,
+          "sensor_ms": 3842.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 3842,
+        "first_wall_ms": 1520,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 3844,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap242_offset36_v81_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 4168,
+          "relation": "before",
+          "ticks": 3500,
+          "send_ms": 3942,
+          "sensor_ms": 3942.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 4166,
+          "relation": "before",
+          "ticks": 3500,
+          "send_ms": 3942,
+          "sensor_ms": 3942.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 3942,
+        "first_wall_ms": 4166,
+        "relation": "before",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 3944,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap242_offset36_v81_combined",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1764,
+          "relation": "after",
+          "ticks": 2386,
+          "send_ms": 4122,
+          "sensor_ms": 4114.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1764,
+          "relation": "after",
+          "ticks": 2288,
+          "send_ms": 4122,
+          "sensor_ms": 4114.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 4130,
+        "first_wall_ms": 1764,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 4132,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap242_offset36_v81_combined",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3932,
+          "relation": "after",
+          "ticks": 2098,
+          "send_ms": 4182,
+          "sensor_ms": 4174.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3932,
+          "relation": "after",
+          "ticks": 2098,
+          "send_ms": 4182,
+          "sensor_ms": 4174.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 4190,
+        "first_wall_ms": 3932,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 4192,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap242_offset36_v81_noise",
+        "group": "noise",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1684,
+          "relation": "before",
+          "ticks": 1253,
+          "send_ms": 1658,
+          "sensor_ms": 1650.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1684,
+          "relation": "before",
+          "ticks": 1211,
+          "send_ms": 1658,
+          "sensor_ms": 1650.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1666,
+        "first_wall_ms": 1684,
+        "relation": "before",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 1668,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap242_offset36_v81_noise",
+        "group": "noise",
+        "old": {
+          "passed": false,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1854,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1902,
+          "sensor_ms": 1894.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": false,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1854,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1902,
+          "sensor_ms": 1894.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1910,
+        "first_wall_ms": 1854,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 1912,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap261_offset-101_v80_clean",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1666,
+          "relation": "no_difference",
+          "ticks": 2135
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1666,
+          "relation": "no_difference",
+          "ticks": 2135
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 1666,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap261_offset-101_v80_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1860,
+          "relation": "before",
+          "ticks": 3500,
+          "send_ms": 1508,
+          "sensor_ms": 1508.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1860,
+          "relation": "before",
+          "ticks": 3500,
+          "send_ms": 1508,
+          "sensor_ms": 1508.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1508,
+        "first_wall_ms": 1860,
+        "relation": "before",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 1510,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap261_offset-101_v80_combined",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1584,
+          "relation": "after",
+          "ticks": 2117,
+          "send_ms": 3764,
+          "sensor_ms": 3756.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1584,
+          "relation": "after",
+          "ticks": 2115,
+          "send_ms": 3764,
+          "sensor_ms": 3756.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 3772,
+        "first_wall_ms": 1584,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 3774,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap261_offset-101_v80_combined",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3644,
+          "relation": "no_difference",
+          "ticks": 1920
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3644,
+          "relation": "no_difference",
+          "ticks": 1920
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 3644,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap261_offset-101_v80_noise",
+        "group": "noise",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1590,
+          "relation": "after",
+          "ticks": 2186,
+          "send_ms": 1586,
+          "sensor_ms": 1578.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1590,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1586,
+          "sensor_ms": 1578.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "gain",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1594,
+        "first_wall_ms": 1590,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 1596,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap261_offset-101_v80_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3856,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3856,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 3856,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap274_offset126_v83_clean",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1962,
+          "relation": "after",
+          "ticks": 2230,
+          "send_ms": 4248,
+          "sensor_ms": 4248.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1962,
+          "relation": "after",
+          "ticks": 2230,
+          "send_ms": 4248,
+          "sensor_ms": 4248.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 4248,
+        "first_wall_ms": 1962,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 4250,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap274_offset126_v83_clean",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1880,
+          "relation": "after",
+          "ticks": 2764,
+          "send_ms": 2104,
+          "sensor_ms": 2104.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1880,
+          "relation": "after",
+          "ticks": 2725,
+          "send_ms": 2104,
+          "sensor_ms": 2104.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 2104,
+        "first_wall_ms": 1880,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 2106,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s1/gap274_offset126_v83_combined",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1780,
+          "relation": "after",
+          "ticks": 1160,
+          "send_ms": 2212,
+          "sensor_ms": 2204.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1780,
+          "relation": "after",
+          "ticks": 1160,
+          "send_ms": 2212,
+          "sensor_ms": 2204.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 2220,
+        "first_wall_ms": 1780,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 2222,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap274_offset126_v83_combined",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1848,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1848,
+          "sensor_ms": 1840.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1848,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1848,
+          "sensor_ms": 1840.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "gain",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1856,
+        "first_wall_ms": 1848,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 1858,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap274_offset126_v83_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3800,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3800,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 3800,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap274_offset126_v83_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 2062,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 4136,
+          "sensor_ms": 4128.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 2062,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 4136,
+          "sensor_ms": 4128.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 4144,
+        "first_wall_ms": 2062,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 4146,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      }
+    ],
+    "pivot_to_filtered": [
+      {
+        "id": "s1/gap201_offset78_v82_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1536,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1536,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 1536,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap201_offset78_v82_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": true,
+          "stop": false,
+          "pit": false,
+          "wall_ms": null,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": true,
+          "stop": false,
+          "pit": false,
+          "wall_ms": null,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "both",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": null,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap201_offset78_v82_combined",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1744,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1744,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 1744,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap201_offset78_v82_combined",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": true,
+          "stop": false,
+          "pit": false,
+          "wall_ms": null,
+          "relation": "never_wall",
+          "ticks": 3500,
+          "send_ms": 3570,
+          "sensor_ms": 3562.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": true,
+          "stop": false,
+          "pit": false,
+          "wall_ms": null,
+          "relation": "never_wall",
+          "ticks": 3500,
+          "send_ms": 3570,
+          "sensor_ms": 3562.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "both",
+        "first_rx_difference_ms": 3578,
+        "first_wall_ms": null,
+        "relation": "never_wall",
+        "direction": [
+          "less_unload",
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 3580,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap201_offset78_v82_noise",
+        "group": "noise",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1668,
+          "relation": "after",
+          "ticks": 1293,
+          "send_ms": 1964,
+          "sensor_ms": 1956.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.004108310211
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1668,
+          "relation": "after",
+          "ticks": 1289,
+          "send_ms": 1964,
+          "sensor_ms": 1956.0,
+          "cut": 0.0,
+          "bias_rad": 0.004108310211
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1972,
+        "first_wall_ms": 1668,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 1974,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap201_offset78_v82_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1740,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1740,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 1740,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap217_offset-117_v79_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3436,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 3440,
+          "sensor_ms": 3440.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3436,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 3440,
+          "sensor_ms": 3440.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 3440,
+        "first_wall_ms": 3436,
+        "relation": "after",
+        "direction": [
+          "less_unload",
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 3442,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap217_offset-117_v79_clean",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1520,
+          "relation": "after",
+          "ticks": 1863,
+          "send_ms": 2172,
+          "sensor_ms": 2172.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1520,
+          "relation": "after",
+          "ticks": 2086,
+          "send_ms": 2172,
+          "sensor_ms": 2172.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 2172,
+        "first_wall_ms": 1520,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 2174,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s1/gap217_offset-117_v79_combined",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1582,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1582,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 1582,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap217_offset-117_v79_combined",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1804,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 3886,
+          "sensor_ms": 3878.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1804,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 3886,
+          "sensor_ms": 3878.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 3894,
+        "first_wall_ms": 1804,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 3896,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap217_offset-117_v79_noise",
+        "group": "noise",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1576,
+          "relation": "no_difference",
+          "ticks": 2067
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1576,
+          "relation": "no_difference",
+          "ticks": 2067
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 1576,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap217_offset-117_v79_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1646,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 3608,
+          "sensor_ms": 3600.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1646,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 3608,
+          "sensor_ms": 3600.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 3616,
+        "first_wall_ms": 1646,
+        "relation": "after",
+        "direction": [
+          "less_unload",
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 3618,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap242_offset36_v81_clean",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1520,
+          "relation": "after",
+          "ticks": 2310,
+          "send_ms": 4022,
+          "sensor_ms": 4022.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1520,
+          "relation": "after",
+          "ticks": 2472,
+          "send_ms": 4022,
+          "sensor_ms": 4022.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 4022,
+        "first_wall_ms": 1520,
+        "relation": "after",
+        "direction": [
+          "less_unload",
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 4024,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap242_offset36_v81_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 4168,
+          "relation": "before",
+          "ticks": 3500,
+          "send_ms": 3942,
+          "sensor_ms": 3942.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 4166,
+          "relation": "before",
+          "ticks": 3500,
+          "send_ms": 3942,
+          "sensor_ms": 3942.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 3942,
+        "first_wall_ms": 4166,
+        "relation": "before",
+        "direction": [
+          "less_unload",
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 3944,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap242_offset36_v81_combined",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1764,
+          "relation": "after",
+          "ticks": 2110,
+          "send_ms": 3834,
+          "sensor_ms": 3826.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1764,
+          "relation": "after",
+          "ticks": 2109,
+          "send_ms": 3834,
+          "sensor_ms": 3826.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 3842,
+        "first_wall_ms": 1764,
+        "relation": "after",
+        "direction": [
+          "less_unload",
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 3844,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap242_offset36_v81_combined",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3932,
+          "relation": "after",
+          "ticks": 2098,
+          "send_ms": 4182,
+          "sensor_ms": 4174.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3932,
+          "relation": "after",
+          "ticks": 2098,
+          "send_ms": 4182,
+          "sensor_ms": 4174.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 4190,
+        "first_wall_ms": 3932,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 4192,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap242_offset36_v81_noise",
+        "group": "noise",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1684,
+          "relation": "before",
+          "ticks": 1224,
+          "send_ms": 1658,
+          "sensor_ms": 1650.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1684,
+          "relation": "before",
+          "ticks": 1202,
+          "send_ms": 1658,
+          "sensor_ms": 1650.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1666,
+        "first_wall_ms": 1684,
+        "relation": "before",
+        "direction": [
+          "less_unload",
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1668,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap242_offset36_v81_noise",
+        "group": "noise",
+        "old": {
+          "passed": false,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1854,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1902,
+          "sensor_ms": 1894.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1854,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1902,
+          "sensor_ms": 1894.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1910,
+        "first_wall_ms": 1854,
+        "relation": "after",
+        "direction": [
+          "less_unload",
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1912,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap261_offset-101_v80_clean",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1666,
+          "relation": "no_difference",
+          "ticks": 2098
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1666,
+          "relation": "no_difference",
+          "ticks": 2098
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 1666,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap261_offset-101_v80_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1860,
+          "relation": "before",
+          "ticks": 3500,
+          "send_ms": 1508,
+          "sensor_ms": 1508.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1860,
+          "relation": "before",
+          "ticks": 3500,
+          "send_ms": 1508,
+          "sensor_ms": 1508.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1508,
+        "first_wall_ms": 1860,
+        "relation": "before",
+        "direction": [
+          "less_unload",
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1510,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap261_offset-101_v80_combined",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1584,
+          "relation": "after",
+          "ticks": 2073,
+          "send_ms": 3762,
+          "sensor_ms": 3754.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1584,
+          "relation": "after",
+          "ticks": 2072,
+          "send_ms": 3762,
+          "sensor_ms": 3754.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 3770,
+        "first_wall_ms": 1584,
+        "relation": "after",
+        "direction": [
+          "less_unload",
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 3772,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap261_offset-101_v80_combined",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3644,
+          "relation": "no_difference",
+          "ticks": 1920
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3644,
+          "relation": "no_difference",
+          "ticks": 1920
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 3644,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap261_offset-101_v80_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1590,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1586,
+          "sensor_ms": 1578.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1590,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1586,
+          "sensor_ms": 1578.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1594,
+        "first_wall_ms": 1590,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 1596,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap261_offset-101_v80_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3856,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3856,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 3856,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap274_offset126_v83_clean",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1962,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1962,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 1962,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap274_offset126_v83_clean",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1880,
+          "relation": "after",
+          "ticks": 2716,
+          "send_ms": 2104,
+          "sensor_ms": 2104.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1880,
+          "relation": "after",
+          "ticks": 2712,
+          "send_ms": 2104,
+          "sensor_ms": 2104.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 2104,
+        "first_wall_ms": 1880,
+        "relation": "after",
+        "direction": [
+          "less_unload"
+        ],
+        "first_pose_difference_ms": 2106,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s1/gap274_offset126_v83_combined",
+        "group": "primary",
+        "old": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1780,
+          "relation": "after",
+          "ticks": 1162,
+          "send_ms": 2006,
+          "sensor_ms": 1998.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": false,
+          "fall": true,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1780,
+          "relation": "after",
+          "ticks": 1161,
+          "send_ms": 2006,
+          "sensor_ms": 1998.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "neither",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 2014,
+        "first_wall_ms": 1780,
+        "relation": "after",
+        "direction": [
+          "less_unload",
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 2016,
+        "pose_prefix_equal": true,
+        "equal_length": false
+      },
+      {
+        "id": "s2/gap274_offset126_v83_combined",
+        "group": "primary",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1848,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1848,
+          "sensor_ms": 1840.0,
+          "cut": 0.03600001335,
+          "bias_rad": 0.0006399999838
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 1848,
+          "relation": "after",
+          "ticks": 3500,
+          "send_ms": 1848,
+          "sensor_ms": 1840.0,
+          "cut": 0.0,
+          "bias_rad": 0.0
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": 1856,
+        "first_wall_ms": 1848,
+        "relation": "after",
+        "direction": [
+          "less_unload",
+          "less_bias_magnitude"
+        ],
+        "first_pose_difference_ms": 1858,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s1/gap274_offset126_v83_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3800,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 3800,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 3800,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      },
+      {
+        "id": "s2/gap274_offset126_v83_noise",
+        "group": "noise",
+        "old": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 2062,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "new": {
+          "passed": true,
+          "fall": false,
+          "clean_pass": false,
+          "stop": false,
+          "pit": false,
+          "wall_ms": 2062,
+          "relation": "no_difference",
+          "ticks": 3500
+        },
+        "pass_change": "both",
+        "clean_change": "neither",
+        "first_rx_difference_ms": null,
+        "first_wall_ms": 2062,
+        "relation": "no_difference",
+        "direction": [],
+        "first_pose_difference_ms": null,
+        "pose_prefix_equal": true,
+        "equal_length": true
+      }
+    ]
+  }
+}

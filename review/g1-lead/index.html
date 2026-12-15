@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G1 Lead · 双沟落脚实验</title>
+<style>
+:root{color-scheme:light;--paper:#f5f6f2;--ink:#11252c;--muted:#52646a;--rule:#d4dcd9;--teal:#006758;--hint:#dcf0e9;--warm:#a04418;--hit:#fee6d8;--panel:white}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#11282d;color:#f3faf6}
+header section{padding:26px 0 32px}
+section,main,footer{width:min(1130px,93%);margin:auto}
+nav,footer,.controls,.split,.section-title{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+nav,.section-title,footer{justify-content:space-between}
+nav,small,.eyebrow{font:600 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.08em}
+nav{padding-bottom:17px;border-bottom:1px solid #416166;color:#a6e6d6}
+h1{font-size:clamp(24px,3.9vw,43px);line-height:1.28;margin:23px 0 10px;letter-spacing:-.025em}
+header p{color:#c7d7d7;margin:0;max-width:800px}
+h2{font-size:22px;line-height:1.35;margin:0}
+h3{font-size:16px;margin:0 0 10px}
+a{color:var(--teal);text-underline-offset:4px}
+small,.eyebrow{color:var(--teal)}
+main>article{margin:30px 0}
+.section-title{margin-bottom:13px}
+.controls{gap:6px}
+button,select{background:var(--panel);font:inherit;color:inherit;padding:8px 13px;border:1px solid var(--rule);border-radius:6px;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+label{display:flex;align-items:center;gap:8px}
+.table-box{background:var(--panel);border-radius:10px;border:1px solid var(--rule);overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;white-space:nowrap}
+td,th{padding:12px 16px;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+th{color:var(--muted);font-weight:500}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+td small{margin-left:10px;font:inherit;font-weight:400;color:var(--muted)}
+tr.focus{background:var(--hint)}
+.pill{display:inline-block;min-width:64px;text-align:center;padding:2px 7px;border-radius:4px;background:var(--paper);font-size:13px}
+.ok{background:var(--hint);color:var(--teal)}.bad{background:var(--hit);color:var(--warm)}
+p.note{font-size:14px;color:var(--muted);margin:9px 0}
+.split{align-items:flex-start;gap:20px}.split>div:first-child{flex:6 1 500px}.split>div+div{flex:4 1 320px}.split td,.split th{padding:11px}
+figure{margin:0}img{display:block;width:100%;height:auto;border-radius:10px}
+figcaption{margin-top:8px;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--rule);margin-top:34px;padding:18px 0 40px;color:var(--muted)}
+footer div{display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:700px){td,th{padding:9px 10px}td small{display:block;margin:0;font-size:12px}button,select{font-size:14px;padding:10px}header section{padding-top:17px}main>article{margin:23px 0}h2{font-size:19px}.controls{width:100%}.split>div{max-width:100%}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#101b21;--panel:#19282e;--ink:#e4f2ed;--muted:#aec3c5;--rule:#33484c;--teal:#91e4c8;--hint:#164138;--warm:#ffc69a;--hit:#513226}}
+</style>
+</head>
+<body>
+<header><section>
+<nav><span>SUPERMIMIC &nbsp; / &nbsp; G1 LEAD</span><span>MUJOCO &nbsp; · &nbsp; 软件在环</span></nav>
+<h1>预测落脚与执行器补偿</h1>
+<p>新双沟上，联合方案比 Fusion 多通过两场。加入感知噪声后，联合方案少通过三场。保留原默认策略，所有数据来自仿真。</p>
+</section></header>
+<main>
+<article>
+<div class="section-title"><h2>同一路线，五种控制方式</h2>
+<div class="controls" id="modes" role="group" aria-label="场景组">
+<button data-mode="primary" aria-pressed="true">新双沟</button>
+<button data-mode="noise" aria-pressed="false">感知退化</button>
+<button data-mode="regression" aria-pressed="false">旧路线</button>
+<label>种子<select id="seed"><option value="">全部</option><option value="s1">S1</option><option value="s2">S2</option></select></label>
+</div></div>
+<div class="table-box"><table aria-label="配对成绩">
+<thead><tr><th>控制方式</th><th>通过</th><th>无碰通过</th><th>跌倒</th><th>比 Fusion 新增通过</th><th>失去通过</th></tr></thead><tbody id="summary"></tbody>
+</table></div>
+<p class="note" id="description" aria-live="polite"></p>
+</article>
+<article>
+<div class="section-title"><h2>逐场核对</h2><label>沟宽、链路与种子<select id="course" aria-label="选择双沟场次"></select></label></div>
+<div class="split">
+<div><h3>完整轨迹</h3><div class="table-box"><table aria-label="所选场次"><thead><tr><th>控制方式</th><th>结果</th><th>触壁时间</th><th>终点 X</th></tr></thead>
+<tbody id="episodes"></tbody></table></div></div>
+<div><h3>撤掉一拍指令后，脚踝相差多少</h3>
+<div class="table-box"><table aria-label="单拍撤销响应"><thead><tr><th>策略</th><th>撤去分量</th><th>承重前位移差</th></tr></thead><tbody id="pulse"></tbody></table></div>
+<p class="note" id="moment"></p></div></div>
+</article>
+<article>
+<div class="section-title"><h2>同步回放</h2><a href="comparison.gif">打开原图</a></div>
+<figure><img src="comparison.gif" width="1108" height="468" alt="三组同步回放。先看仅联合方案擦壁通过，再看仅 Fusion 擦壁通过。">
+<figcaption>两个固定片段来自标称链路的 S2，独立于上方筛选。先看 221 / 261 mm 双沟，再看 202 / 242 mm 双沟。两次通过均有触壁。</figcaption></figure>
+</article>
+<article>
+<div class="section-title"><h2>单独改变执行器参数</h2><small>每格通过数 / 10</small></div>
+<div class="table-box"><table aria-label="执行器工况"><thead><tr><th>工况</th><th>Fusion</th><th>Plan</th><th>Servo</th><th>Lead</th></tr></thead><tbody id="lag"></tbody></table></div>
+<p class="note">固定五条新路线与两个种子，每次只改变一个参数。传感延迟均为 8 ms。此组不随上方筛选变化。</p>
+</article>
+</main>
+<footer><span>400 场主试验 · 80 场附加时序试验 · 未经实机验证</span><div>
+<a href="scores.csv">逐场成绩</a><a href="pulse.csv">响应明细</a><a href="lag.json">执行器试验</a><a href="decision.json">验收判定</a></div></footer>
+<script src="data.js"></script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const {trials,signals,lag}=window.leadStudy;
+const names=['base','fusion','plan','servo','lead'];
+const labels=['Base','Fusion','Plan','Servo','Lead'];
+const roles=['原策略','多帧沟沿','预测落脚','单独补偿','预测与补偿'];
+const links={clean:'标称',combined:'组合扰动',noise:'感知退化'};
+let mode='primary', current=[];
+function row(values,focus=false){
+ const tr=document.createElement('tr');
+ if(focus)tr.className='focus';
+ for(const value of values){
+  const cell=document.createElement('td');
+  if(value instanceof Node)cell.append(value);else cell.textContent=value;
+  tr.append(cell);
+ }
+ return tr;
+}
+function choose(){
+ const key=get('course').value;
+ const trial=current.find(t=>t.id===key);
+ get('episodes').replaceChildren();get('pulse').replaceChildren();
+ names.forEach((arm,i)=>{
+  const r=trial.results[arm];
+  const pill=document.createElement('span');
+  pill.className='pill '+(r.fall?'bad':r.clean?'ok':'');
+  pill.textContent=r.fall?'跌倒':r.clean?'无碰通过':r.pass?'接触通过':'未通过';
+  get('episodes').append(row([labels[i],pill,r.wall+' ms',r.x.toFixed(2)+' m']));
+  if(i && signals[key]){
+   const e=signals[key][arm];
+   const mm=e.mm==null?'—':(e.mm>0?'+':'')+e.mm.toFixed(2)+' mm';
+   get('pulse').append(row([labels[i],e.eligible?(i<3?'前后修正':'仅补偿'):'未触发',mm]));
+  }
+ });
+ if(!signals[key])get('pulse').append(row(['—','本组未做撤销试验','—']));
+ get('moment').textContent=signals[key]?'数值取两分支较早承重前 2 ms。正值表示原指令让脚踝更接近请求方向。各组独立选取触发时刻，缺少有效承重记录时显示横线。':'单拍撤销仅覆盖新双沟主试验。请切换至新双沟查看。';
+}
+function refresh(){
+ current=trials.filter(t=>t.mode===mode&&(!get('seed').value||t.seed===get('seed').value));
+ get('summary').replaceChildren();get('course').replaceChildren();
+ names.forEach((arm,i)=>{
+  const seq=current.map(t=>t.results[arm]);
+  const score=k=>seq.filter(r=>r[k]).length+'/'+seq.length;
+  const won=current.filter(t=>t.results[arm].pass&&!t.results.fusion.pass).length;
+  const lost=current.filter(t=>!t.results[arm].pass&&t.results.fusion.pass).length;
+  const label=document.createElement('span'),hint=document.createElement('small');
+  label.textContent=labels[i];hint.textContent=roles[i];label.append(hint);
+  get('summary').append(row([label,score('pass'),score('clean'),score('fall'),i===1?'—':won,i===1?'—':lost],i===4));
+ });
+ current.forEach(t=>get('course').add(new Option(t.width+' / '+(t.width+40)+' mm · '+links[t.profile]+' · '+t.seed.toUpperCase(),t.id)));
+ get('description').textContent='每组 '+current.length+' 场，同路线、同链路、同种子配对。'+(mode==='noise'?'组合扰动叠加噪声、缺测与遮挡。':'含标称和组合扰动两种链路。')+'无碰通过要求全程未触壁或触底。';
+ choose();
+}
+const buttons=get('modes').querySelectorAll('button');
+buttons.forEach(b=>b.addEventListener('click',()=>{
+ mode=b.dataset.mode;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));refresh();
+}));
+get('seed').addEventListener('change',refresh);get('course').addEventListener('change',choose);
+for(const [key,title] of [['combined','组合扰动 · 电机时间常数 4 ms，指令延迟 8 ms'],['motor8','时间常数增至 8 ms'],['actuator16','指令延迟增至 16 ms']]){
+ get('lag').append(row([title,...names.slice(1).map(n=>lag[key][n].passed+'/10')]));
+}
+refresh();
+</script>
+</body></html>

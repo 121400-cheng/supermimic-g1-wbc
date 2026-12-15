@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "scope": "offline_sil_only",
+  "candidates": [
+    "plan",
+    "servo",
+    "lead"
+  ],
+  "references": [
+    "base",
+    "fusion"
+  ],
+  "strata": {
+    "regression": {
+      "split": "regression",
+      "noise": false,
+      "expected_gaps": 20,
+      "expected_nongap": 12,
+      "min_clean_net": 0
+    },
+    "primary": {
+      "split": "holdout",
+      "noise": false,
+      "expected_gaps": 20,
+      "expected_nongap": 12,
+      "min_clean_net": 1
+    },
+    "noise": {
+      "split": "holdout",
+      "noise": true,
+      "expected_gaps": 10,
+      "expected_nongap": 6,
+      "min_clean_net": 0
+    }
+  },
+  "rules": {
+    "min_pass_net": 0,
+    "max_fall_net": 0,
+    "max_stop_net": 0,
+    "require_identical_nongap": true,
+    "max_target_error_rad": 0.0001,
+    "max_delta_rad": 0.1401,
+    "max_lead_rad": 0.020001,
+    "require_native_repeat": true,
+    "require_no_nongap_corrections": true
+  },
+  "compensation": {
+    "pairs": [
+      "lead_vs_plan",
+      "servo_vs_fusion"
+    ],
+    "require_noninferior_in_all_strata": [
+      "passed",
+      "clean_pass",
+      "fall",
+      "stop"
+    ],
+    "require_primary_improvement_in_at_least_one": [
+      "passed",
+      "clean_pass",
+      "fall"
+    ]
+  },
+  "note": "Counts are paired by scenario, link and training seed. Added falls or stops count against the candidate. Non-inferiority here is a descriptive count rule, without a statistical guarantee. No automatic promotion to hardware."
+}

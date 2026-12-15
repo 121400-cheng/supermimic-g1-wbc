@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G1 Pact · 接触动力学与收发协同</title>
+<style>
+:root{color-scheme:light;--deep:#122e3b;--green:#007664;--rust:#a74026;--ink:#182f2d;--line:#d2dfe3;--gray:#536862;--paper:#f1f5f5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}header{background:var(--deep);color:white}main,.wrap{max-width:1216px;overflow-wrap:anywhere;margin:auto;padding:0 clamp(16px,4vw,50px)}
+header .wrap{padding-top:25px;padding-bottom:34px}nav,.row,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px}nav{justify-content:space-between;font-size:13px;color:#bddcd1}nav strong,.id{font:600 13px/1.7 Consolas,monospace;letter-spacing:.1em}
+nav strong{color:#8de3df}.tag{color:#fcda90;border:1px solid #68735c;padding:2px 10px;border-radius:3px}
+h1{font-size:clamp(30px,4.8vw,51px);line-height:1.3;margin:25px 0 9px;letter-spacing:-.03em}header p{max-width:810px;color:#d5e7e1;font-size:16px}
+h2{font-size:clamp(21px,3vw,27px);line-height:1.35;margin:6px 0 12px}h3{font-size:17px;margin-bottom:9px}
+section{padding:31px 0;border-bottom:1px solid var(--line)}.id,.good{color:var(--green)}.bad{color:var(--rust)}.note,figcaption,small{color:var(--gray);font-size:13px}p+p,.note{margin-top:9px}
+button,select{color:var(--deep);background:#fff;border:1px solid #bdcdc5;font:inherit;border-radius:5px;padding:6px 12px;cursor:pointer;max-width:100%;min-width:0}
+button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}button:hover,select:hover{border-color:var(--green)}:focus-visible{outline:3px solid #df8733;outline-offset:2px}
+#tiles,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}#tiles{margin:21px 0 0}
+article{padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:8px;min-width:0}
+article b{display:block;font-size:clamp(22px,3vw,32px);line-height:1.35;margin:4px 0;letter-spacing:-.025em}
+.grid{grid-template-columns:1fr 1fr;margin:16px 0}.controls{margin:13px 0 8px}
+.scroll{overflow:auto;max-height:335px;scrollbar-color:#aabeb3 transparent}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;background:#fff;font-size:14px}
+th{position:sticky;top:0;background:#dfecef;color:#345953;z-index:1;font-weight:500}td,th{padding:8px 13px;border-bottom:1px solid #e5ebe7}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}td em{font-style:normal;font-weight:600}tr.highlight{background:#ecf6ef}
+.track{width:23%;min-width:100px}.track div{display:flex;height:9px;background:#e0e8e2;border-radius:3px;overflow:hidden}
+.track i{background:#338775}.track i:first-child{background:#0d574d}.track i:last-child{background:#bd5c3e}
+#caseChart{width:100%;display:block}.box{margin:14px 0;border-left:3px solid #1c826e;padding:12px 16px;background:#e9f2ec}.heat{border-color:#b9502a;background:#f8ede4}
+figure{margin:18px 0 10px}img{display:block;width:100%;height:auto;border-radius:6px;background:#e5ebe6}figcaption{margin:8px 0}
+a{color:#075d55;text-underline-offset:4px}#links{display:flex;gap:10px 18px;flex-wrap:wrap;margin:13px 0 24px}details{margin-top:14px}summary{cursor:pointer;color:#15584c;font-weight:600}footer{font-size:13px;padding:22px 0 45px;overflow-wrap:anywhere}
+@media(max-width:840px){#tiles{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.controls{gap:6px}article{padding:13px}button,select{font-size:14px}td,th{padding:7px 9px}.note{font-size:13px}}
+@media(max-width:390px){#tiles{gap:6px}article{padding:10px}#tiles small{font-size:12px}header p{font-size:15px}}
+#scorebox{max-height:none} .plot{display:grid;gap:5px}.plot label{display:flex;align-items:center;gap:8px} .plot strong{min-width:55px;text-align:right}.plot span{flex:1;text-align:center;background:#e4ecea;padding:4px;} .plot .win{background:#c8ebdc;color:#154e41}.plot .fail{background:#ffe1d4;color:#912c17}.plot .chosen{outline:2px solid #147261;outline-offset:1px} .track .pass{background:#408874!important}.track .other{background:#dce4e6!important}.track .fall{background:#bd5734!important}
+#log tr:has(button):hover{background:#f1f9f6}#log button{font-size:13px;padding:2px 8px}#pairNote{font-weight:600}form{margin:0} select{max-width:100%}#first>*{min-width:0}#detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rail{position:relative;background:#dce7e9;height:4px;margin:20px 0 8px;border-radius:4px}.rail i{position:absolute;height:16px;width:4px;bottom:-6px;background:#19765e;border-radius:2px}.rail i:first-child{background:#b35c21}.rail i:last-child{background:#234454}#detail small{display:block}#detail .rail{margin-right:6px}h3+table{margin-top:10px}#set{color:#d2f4ec}summary,button{touch-action:manipulation}
+@media(max-width:655px){#detail{grid-template-columns:1fr}#log button{font-size:12px}#trial{width:100%}.id{letter-spacing:.04em}}
+</style></head>
+<body><header><div class="wrap"><nav><strong>SUPERMIMIC &nbsp; / &nbsp; G1 PACT</strong><span class="tag">仅软件在环 · 部署保持不变</span></nav>
+<h1>支撑脚的反力，会改变跨沟结果吗？</h1>
+<p>五条新路线、两份冻结策略、五种链路工况。把全身接触预测、发送端提前减力、接收端持包修正和风险代价拆开比较。下方数字为整场通过数，无碰通过另行统计。</p></div></header>
+<main>
+<div id="tiles"></div>
+<p class="box">接触规划比 Strata 多通过 4 场。再加双端补偿和风险约束后，优势缩至 1 场。四个预设候选均未通过全部晋级检查。第 03 节另列事后设计的支撑切换试验。</p>
+<section><span class="id">01 &nbsp; / &nbsp; 同步回放</span><h2>同一条沟，只换执行器模型</h2>
+<figure><img id="preview" src="comparison.gif" width="1108" height="468" alt="227 毫米双沟，Strata、Contact 和 Pact 三路同步回放"><figcaption>事后选取的 227 mm 路线 S1。两场使用相同的控制时钟和地形，执行器模型变化后，Strata 和 Contact 的通过结果互换。终止后保留最后姿态。</figcaption></figure>
+<div class="grid" id="examples"></div></section>
+<section><span class="id">02 &nbsp; / &nbsp; 主试验</span><h2>五条新路线，十种控制方案</h2>
+<p>每条路线固定 2 个策略种子和 5 种链路工况。标称指组合扰动下固定 8 ms 的执行延迟。下表的绿色、灰色、橙色分别表示通过、未通过但未跌倒、跌倒。无碰通过还要求双足没有触壁或落坑。</p>
+<div class="controls" id="groups"></div><div id="scorebox" class="scroll"><table><thead><tr><th>版本</th><th>通过</th><th>整场结局</th><th>跌倒</th><th>无碰</th><th>计划调整</th><th>规划数</th><th>收到 / 发出</th></tr></thead><tbody id="scores"></tbody></table></div>
+<details><summary>十组对照分别改了什么</summary><p>Relay 是原策略，Landing 是历史参照，Strata 是本轮主对照。Contact 在 Strata 上加入增量动力学与新的支撑候选，Cautious 再增加风险代价。Send 只替换发送端，Listen 只替换接收端，Duplex 同时更换两端。Fusion 组合 Contact 和 Duplex，Pact 再加入首次动作风险代价。</p><p>13 个历史工况和两个非沟对照各跑两个策略，单列于筛选栏。不同控制器复用同一批策略和地形，同一条件复跑只计一次。</p></details>
+<div class="controls"><label for="pair">候选与参照</label><select id="pair"></select><label for="filter">筛选</label><select id="filter"><option value="all">全部场次</option><option value="win">新增通过</option><option value="lose">丢失通过</option><option value="fall">新增跌倒</option><option value="save">避免跌倒</option></select></div>
+<p id="pairNote" aria-live="polite"></p><div class="scroll"><table><thead><tr><th>查看实例</th><th>种子</th><th>候选</th><th>参照</th><th>候选峰值横移</th><th>参照峰值横移</th></tr></thead><tbody id="log"></tbody></table></div>
+<div class="controls"><label for="trial">逐场核查</label><select id="trial"></select></div><div id="detail"></div><p class="note">时间线从发送端首警开始，橙色表示首次获准修正，绿色表示预警脚重新承重，深色表示对侧脚随后跨过支撑阈值。未观测到的事件留空。标尺为 1 秒，之后的事件只显示数值。</p>
+</section>
+<section><span class="id">03 &nbsp; / &nbsp; 接触动力学</span><h2>支撑腿能帮摆腿抬高多少？</h2>
+<p>每个候选都从传感器姿态建立 35 自由度增量模型，在支撑脚上施加 5 个约束，同时跟踪摆腿 3 个关节。50 步预测覆盖 200 ms。压力中心和摩擦利用率依赖假设的预载荷。</p>
+<div class="grid"><article><h3>模型参与了哪些决策</h3><div class="scroll"><table><thead><tr><th>方案</th><th>计划</th><th>低支撑</th><th>求解</th><th>反力否决</th><th>净空否决</th></tr></thead><tbody id="solves"></tbody></table></div><p class="note">“低支撑”指预计支撑概率不超过 0.35，此时不计额外抬升。两类否决只统计通过原关节与净空检查后的候选。</p></article>
+<article><h3>运动重建 · 相对 Strata</h3><div class="scroll"><table><thead><tr><th>方案</th><th>有效配对</th><th>净空差 mm</th><th>升 / 降</th></tr></thead><tbody id="sole"></tbody></table></div><p class="note">采用 Landing 首次获准时刻和相同脚侧，在 240 ms 窗口内重建 7 段胶囊扫过对应沟沿的最小净空，取逐对差值的中位数。缺测不填零。</p></article></div>
+<h3>把候选数量和动力学评分分开比较</h3>
+<div class="scroll"><table><thead><tr><th>支撑姿态候选</th><th>动力学检查与评分</th><th>通过</th><th>跌倒</th><th>无碰</th><th>相对 Strata 新增 / 丢失通过</th></tr></thead><tbody id="factors"></tbody></table></div>
+<p class="note">四组在相同 50 个条件下使用原收发链路。中间两组为事后追加的单项试验。动力学检查与评分还包含预测净空、支撑反力和侧向运动代价。</p>
+<div class="controls"><label for="lift">骨盆预测验证</label><select id="lift"></select></div>
+<div class="grid"><article><h3>同起点骨盆高度变化 · mm</h3><div id="scatter"></div><p class="note">横轴为预计过沿时的高度差预测，纵轴为同一时刻的仿真高度差。横纵轴量程相同，虚线表示完全一致。只显示实际轨迹变化的配对，圆点可查看场次。</p></article>
+<article><h3>预测是否优于假设高度不变</h3><div class="scroll"><table><thead><tr><th>范围</th><th>配对</th><th>零变化误差</th><th>模型误差</th></tr></thead><tbody id="liftTable"></tbody></table></div><p class="note">两种误差均为平均绝对误差，单位 mm。“有支撑”限于轨迹改变且承重概率大于 0.35 的条件。误差较大时应收窄采用范围。</p><div class="box" id="liftText"></div></article></div>
+<h3>对侧脚何时卸载？</h3><p id="bearing"></p>
+<p class="note">依据仿真接触标志和垂直力判定。当前帧接触且超过 60 N，最近 7 帧至少有 5 帧符合。真值仅用于复盘，低概率组以 0.35 为界。对侧脚卸载时，摆动脚仍可能触地。</p>
+<h3>追加复核 · 在对侧脚承重和卸载之间切换</h3>
+<div class="scroll"><table><thead><tr><th>版本</th><th>通过</th><th>跌倒</th><th>无碰</th><th>轨迹变化</th><th>非零预测</th><th>零变化误差 mm</th><th>切换模型误差 mm</th></tr></thead><tbody id="release"></tbody></table></div>
+<p class="note">对照 Strata。第一行保留 Contact 的动作，仅在决策后用新模型复算。第二行允许切换模型影响动作。下图只显示发生轨迹变化的配对，横轴为预测值，纵轴为仿真值，单位 mm。两图的样本不同，误差应与各自的零变化基线比较。</p>
+<div class="grid"><article><h3>保持 Contact 轨迹，只复算预测</h3><div id="postContact"></div></article>
+<article><h3>切换模型参与规划</h3><div id="postRelease"></div></article></div>
+<p class="box" id="challenge"></p>
+<div class="controls"><label for="clock">运动窗口</label><select id="clock"><option value="reference">统一用 Relay 触地</option><option value="actual">按各自触地对齐</option></select><select id="motionPair" aria-label="选择运动对照"></select></div><p class="box" id="motion"></p><p class="note">首警由 Relay 选定，触地要求连续 5 拍达到 40 N，随后对侧重新承重需先连续卸载 20 ms。只比较双方均有完整记录的 600 ms 窗口。数值为候选减参照的逐场中位差。</p></section>
+<section><span class="id">04 &nbsp; / &nbsp; 发送、到达与实装</span><h2>提前减力和持包修正各做了什么？</h2>
+<p>新发送端根据当前制动趋势和距离释放的剩余时间收窄前馈。接收端结合到包年龄、连续持包与跳号处理实际收到的命令。两端均保留原命令的方向及幅值权限，撤回授权时立即服从。</p>
+<div class="controls"><label for="line">链路工况</label><select id="line"></select></div>
+<div class="scroll"><table><thead><tr><th>方案</th><th>发端修改</th><th>收端修改</th><th>其中持包</th><th>超过 0.60</th><th>受授权约束</th><th>超过 0.95</th><th>峰值 N·m</th></tr></thead><tbody id="packet"></tbody></table></div>
+<p class="note">按相邻两拍间左右腿六轴的最大变化统计。受授权约束表示上一拍输出到当前许可区间的最短距离仍超过 0.60 N·m。发送端早一拍减力可以改变这个下界。</p>
+<h3 style="margin-top:20px">交叉试验 · 规划与收发组合</h3><div class="scroll"><table><thead><tr><th>前馈链路</th><th>原规划通过 / 跌倒 / 无碰</th><th>接触规划通过 / 跌倒 / 无碰</th></tr></thead><tbody id="interact"></tbody></table></div><p class="note">接触规划只换发送端、只换接收端为事后补测。其余六组属于主试验。八组均关闭新增的首次规划风险项。</p>
+<h3 style="margin-top:20px">峰值附近连续丢失 8 个包</h3>
+<div class="controls"><label for="phase">注入时刻</label><select id="phase"><option value="loss">两种时刻合计</option><option value="first">第一峰</option><option value="second">第二峰</option><option value="clean">同场无丢包</option></select></div>
+<div class="scroll"><table><thead><tr><th>方案</th><th>通过</th><th>跌倒</th><th>新增 / 避免跌倒</th><th>动作中丢包</th><th>最大包龄 ms</th><th>48 ms 内峰值 N·m</th></tr></thead><tbody id="outages"></tbody></table></div>
+<p class="note">五条历史路线，两个种子，动态执行器与推理排队。按历史 Strata 首次动作的两个峰值各提前 8 ms 注入，持续 16 ms。两种时刻重复使用同一批无故障对照，不能算作独立地形。</p>
+<div class="controls"><label for="profile">独立驱动台架</label><select id="profile"><option value="nonideal">全部非理想</option><option value="nominal">标称</option><option value="dynamic">动态驱动</option><option value="jitter">抖动</option><option value="loaded">重载</option><option value="burst">延时突变</option><option value="mixed">混合抖动</option><option value="ideal">零延迟</option></select><strong id="ns"></strong></div>
+<div class="scroll"><table><thead><tr><th>指标</th><th>Strata</th><th>Send</th><th>Listen</th><th>双端</th></tr></thead><tbody id="drive"></tbody></table></div>
+<p class="note">台架以三轴关节分别计数。两类跟踪误差分别对齐发送时刻与接收端实装目标。这里的双端只改变前馈链路，对应整机实验的 Duplex。</p></section>
+<section><span class="id">05 &nbsp; / &nbsp; 首次规划与有源平衡</span><h2>风险约束与保持代价</h2>
+<div class="grid"><article><h3>新路线 · 首次获准动作的跌倒风险</h3><div class="scroll"><table><thead><tr><th>方案</th><th>配对</th><th>常量 Brier</th><th>预测 Brier</th><th>AUROC</th></tr></thead><tbody id="risk"></tbody></table></div>
+<p class="note">Brier 越低越好。两组对照各有 46 个匹配动作，其中 26 次改选全部退回原解。这些改选的惩罚约 79% 来自历史数据覆盖不足。首次动作的风险估计不等于精确的候选动作因果效应。</p></article>
+<article><h3>保持至 21 秒 · 单次受扰的 28 对</h3><div class="scroll"><table><thead><tr><th>指标中位数</th><th>Tempo</th><th>Strata</th><th>Pact</th></tr></thead><tbody id="hold"></tbody></table></div><p class="note">机械绝对功和力矩平方积分分别表示运动与持续出力的代价，未测量电池消耗。</p></article></div>
+<p class="box heat">44 条受扰轨迹均有源保持至第 21 秒。Pact 在第 15–21 秒的 132,000 拍未观察到力矩越限，但切到全阻尼后 44 场均在 1 秒内失稳。主动阶段的结论无法外推至退出过程。</p></section>
+<footer><strong>离线复核</strong><p id="audit"></p><div id="links"></div><p>所有结果来自仿真。尚无真实驱动器回执、传动标定或目标机器人试验，控制器保留原部署配置。</p></footer>
+</main><script>
+const D=__PACT__;
+const $=id=>document.getElementById(id),cap=a=>a[0].toUpperCase()+a.slice(1),fmt=(x,n=1)=>x==null?"—":Number(x).toFixed(n),labels=["全部新路线","标称","链路抖动","动态执行器","动态与推理排队","高延时与抖动","历史回归","非沟对照"];
+const row=xs=>"<tr>"+xs.map(x=>"<td>"+x+"</td>").join("")+"</tr>",fill=(id,s)=>$(id).innerHTML=s;
+const names=Object.fromEntries(D.arms.map(a=>[a,cap(a)]));
+const state=r=>r.passed?'<em class="good">通过</em>':r.fall?'<em class="bad">跌倒</em>':r.stop?"停机":"未通过";
+const options=D.pairs.map(([a,b])=>'<option value="'+a+'_vs_'+b+'">'+cap(a)+' − '+cap(b)+'</option>').join("");
+for(const id of ["pair","motionPair"]){fill(id,options);$(id).value="pact_vs_strata"}
+let group="gaps";
+fill("groups",D.groups.map((g,i)=>'<button data-group="'+g+'">'+labels[i]+'</button>').join(""));
+const track=r=>'<div class="track" style="width:100%"><div>'+["pass","other","fall"].map((k,i)=>'<i class="'+k+'" style="width:'+100*[r.passed,r.n-r.passed-r.fall,r.fall][i]/r.n+'%"></i>').join("")+'</div></div>';
+function draw(){
+ for(const b of document.querySelectorAll("[data-group]"))b.setAttribute("aria-pressed",String(b.dataset.group===group));
+ const stats=D.stats[group],key=$("pair").value,[a,b]=key.split("_vs_"),p=stats.pairs[key];
+ fill("scores",D.arms.map(k=>{const r=stats.arms[k];return row([names[k],r.passed+" / "+r.n,track(r),r.fall,r.clean_pass,r.adjusted,r.plans,r.received+" / "+r.sent]).replace("<tr>",k===a?'<tr class="highlight">':"<tr>")}).join(""));
+ const list=D.rows.map((r,i)=>({...r,i})).filter(r=>group==="gaps"?!["regression","nongap"].includes(r.group):r.group===group);
+ const chosen=list.filter(r=>{const x=r.arms[a],y=r.arms[b];return {all:true,win:x.passed&&!y.passed,lose:!x.passed&&y.passed,fall:x.fall&&!y.fall,save:!x.fall&&y.fall}[$("filter").value]});
+ $("pairNote").textContent=cap(a)+" 相对 "+cap(b)+" 新增通过 "+p.passed.gains+" 场，丢失通过 "+p.passed.losses+" 场，新增跌倒 "+p.fall.gains+" 场，避免跌倒 "+p.fall.losses+" 场。筛选后剩 "+chosen.length+" 场。";
+ fill("log",chosen.map(r=>row(['<button data-idx="'+r.i+'">'+r.case+'</button>',r.seed,state(r.arms[a]),state(r.arms[b]),fmt(r.arms[a].max_lateral_m*1000,0)+" mm",fmt(r.arms[b].max_lateral_m*1000,0)+" mm"])).join("")||'<tr><td colspan="6">当前筛选没有符合条件的场次</td></tr>');
+ const prior=$("trial").value;
+ fill("trial",chosen.map(r=>'<option value="'+r.i+'">'+r.case+" · "+r.seed+'</option>').join(""));
+ if(chosen.some(r=>String(r.i)===prior))$("trial").value=prior;
+ detail()
+}
+function detail(){
+ const r=D.rows[$("trial").value];if(!r){fill("detail","");return}
+ fill("detail",$("pair").value.split("_vs_").map(a=>{
+ const s=r.arms[a],c=r.contact,z=c?.arms[a],f=z?.first;
+ let txt="<h3>"+cap(a)+" · "+state(s)+'</h3><small>终点 x '+fmt(s.end_x_m,2)+' m　发送峰值 '+fmt(s.ff,2)+' N·m　获准 '+s.plans+' 次</small>';
+ txt+="<p>收包修正 "+s.corrected+" 拍，前馈跳变峰值 "+fmt(s.before_max,3)+" → "+fmt(s.after_max,3)+" N·m。</p>";
+ if(s.first_install_ms!=null)txt+="<small>首次收包修正 "+s.first_install_ms+" ms</small>";
+ if(!c)return "<article>"+txt+"<p>无可对齐的 Relay 预警</p></article>";
+ const times=[s.first_ms,z.touch_ms,z.transfer_ms!=null?z.touch_ms+z.transfer_ms:null];
+ txt+='<div class="rail">'+times.map((t,i)=>'<i style="background:'+["#b35c21","#19765e","#234454"][i]+';'+(t==null||t-c.alarm_ms>1000?'display:none':'left:'+Math.max(0,t-c.alarm_ms)/10+'%')+'"></i>').join("")+'</div>';
+ txt+="<small>首警 "+c.alarm_ms+" ms　修正 / 承重 / 对侧　"+times.map(t=>t??"—").join(" / ")+" ms</small>";
+ if(f)txt+="<p>首次足底前移 "+fmt(f.fore_mm,2)+" mm，预测横移 "+fmt(f.drift_mm,2)+" mm，风险 "+fmt(f.hazard,3)+"。</p>";
+ if(f?.tested)txt+="<p>原检查可行 "+f.feasible+" / "+f.tested+"，摆腿与支撑腿上升时间 "+fmt(f.rise)+" / "+fmt(f.stance_rise)+" ms。局部预测净空 "+fmt(f.initialZ,2)+" → "+fmt(f.chosenZ,2)+" mm。</p>";
+ if(f?.projected)txt+="<small>动力学求解 "+f.projected+" 次，支撑概率 "+fmt(f.supportProb,2)+"，利用率 "+fmt(f.loadRatio,3)+"，骨盆响应 "+fmt(f.pelvisLift,3)+" mm。</small>";
+ txt+="<p>发送端修正 "+s.tx_changed+" 拍，超过 0.60 N·m 的跳变 "+s.after_high+" 拍，其中 "+s.forced600+" 拍受授权约束。</p>";
+ if(r.geo?.arms?.[a])txt+="<small>共同窗口内仿真扫掠净空 "+fmt(r.geo.arms[a].swept_mm,2)+" mm，时间基准见下节。</small>";
+ return "<article>"+txt+"</article>"
+ }).join(""))
+}
+$("log").onclick=e=>{const b=e.target.closest("[data-idx]");if(b){$("trial").value=b.dataset.idx;detail();$("trial").focus()}};
+for(const b of document.querySelectorAll("[data-group]"))b.onclick=()=>{group=b.dataset.group;draw()};
+$("trial").onchange=detail;$("pair").onchange=$("filter").onchange=draw;draw();
+function motion(){
+ const y=D.stats.motion[$("clock").value][$("motionPair").value];
+ $("motion").textContent=y.n+" 对完整窗口　前移 "+fmt(y.advance_mm.median,3)+" mm　横移峰值 "+fmt(y.drift_mm.median,3)+" mm　倾角峰值 "+fmt(y.tilt_deg.median,3)+"°　末段速度 "+fmt(y.speed_mps.median,3)+" m/s";
+}
+$("clock").onchange=$("motionPair").onchange=motion;motion();
+const t=D.stats.gaps.arms;
+fill("tiles",[["Strata · 原方案",t.strata.passed+" / 50","跌倒 "+t.strata.fall+" 场"],["Contact · 接触动力学",t.contact.passed+" / 50","跌倒 "+t.contact.fall+" 场"],["Duplex · 收发协同",t.duplex.passed+" / 50","跌倒 "+t.duplex.fall+" 场"],["Pact · 全部启用",t.pact.passed+" / 50","跌倒 "+t.pact.fall+" 场"]].map(([a,b,c])=>"<article><small>"+a+"</small><b>"+b+"</b><small>"+c+"</small></article>").join(""));
+fill("examples",D.demo.map(([code,seed])=>{
+ const e=D.rows.find(r=>r.case===code&&r.seed===seed);
+ return "<article><h3>"+(e.group==="primary"?"固定 8 ms · 标称执行器":"固定 8 ms · 动态执行器")+"</h3>"+D.roles.map(a=>cap(a)+"　"+state(e.arms[a])).join("　")+"<p class='note'>"+code+" · "+seed+"</p></article>"
+}).join(""));
+fill("solves",["contact","cautious","fusion","pact"].map(a=>{const r=t[a];return row([cap(a),r.plans,r.low_support,r.projected,r.wrenchVeto,r.heightVeto])}).join(""));
+fill("sole",["contact","cautious","duplex","fusion","pact"].map(a=>{const r=D.geometry.pairs[a+"_vs_strata"].swept_mm;return row([cap(a),r.n,fmt(r.median,3),r.up+" / "+r.down])}).join(""));
+fill("factors",["strata","lattice","loads","contact"].map((k,i)=>{const x=D.factor[k],p=x.paired.strata?.passed;return row([i%2?"扩展":"原有",i>1?"启用":"关闭",x.passed,x.fall,x.clean_pass,p?p.gains+" / "+p.losses:"—"])}).join(""));
+const liftKeys=Object.keys(D.geometry.pelvis);
+fill("lift",liftKeys.map(k=>'<option value="'+k+'">'+k.split("_vs_").map(cap).join(" − ")+'</option>').join(""));
+function lift(){
+ const k=$("lift").value,o=D.geometry.pelvis[k],[a,b]=k.split("_vs_");
+ fill("liftTable",[["all","全部"],["changed","轨迹改变"],["supported","有支撑"]].map(([n,label])=>{const r=o[n];return row([label,r.n,fmt(r.zero_mae_mm,4),fmt(r.model_mae_mm,4)])}).join(""));
+ const v=o.changed;
+ $("liftText").textContent="轨迹改变的 "+v.n+" 对中，有 "+v.nonzero+" 对预测高度差非零，"+v.sign_match+" 对预测和实际变化同向。";
+ const pts=[];
+ for(const r of D.rows){
+  const x=r.geo?.arms?.[a],y=r.geo?.arms?.[b];
+  if(!x?.shadow||!y?.shadow||x.signature===y.signature)continue;
+  pts.push([x.prediction_mm-y.prediction_mm,x.z_eta_mm-y.z_eta_mm,r.case+" · "+r.seed])
+ }
+ scatter("scatter",pts);
+}
+function scatter(id,pts){
+ const lim=Math.max(.01,...pts.flatMap(([x,y])=>[Math.abs(x),Math.abs(y)]))*1.1;
+ const coord=x=>150+113*x/lim;
+ let s='<svg viewBox="0 0 300 298" style="display:block;width:100%;max-height:300px" role="img" aria-label="骨盆预测与仿真高度差"><path d="M37 37V263H263V37Z" fill="#f4f8f6"/><path d="M37 150H263M150 37V263" stroke="#a8bdbb"/><path d="M37 263L263 37" stroke="#a9472e" stroke-dasharray="4 4"/><g font-size="10" fill="#38505b" text-anchor="middle"><text x="150" y="14">仿真高度差</text><text x="150" y="293">预测高度差</text><text x="37" y="277">−'+fmt(lim,2)+'</text><text x="263" y="277">'+fmt(lim,2)+'</text><text x="150" y="30">'+fmt(lim,2)+'</text><text x="17" y="263">−'+fmt(lim,2)+'</text></g>';
+ fill(id,s+pts.map(([x,y,n])=>'<circle cx="'+coord(x)+'" cy="'+coord(-y)+'" r="3.6" fill="#007664" fill-opacity=".56"><title>'+n+"　预测 "+fmt(x,4)+"　仿真 "+fmt(y,4)+'</title></circle>').join("")+"</svg>");
+}
+$("lift").onchange=lift;lift();
+for (const [a,id] of [["contact","postContact"],["release","postRelease"]]){
+ const points=[];
+ for (const r of D.rows) {
+  const x=r.switched?.[a],y=r.switched?.strata;
+  if(x&&y&&x.signature!==y.signature)points.push([x.lift-y.lift,x.height-y.height,r.case+" · "+r.seed]);
+ }
+ scatter(id,points);
+}
+{
+ const b=D.challenge.regression.strata,c=D.challenge.regression.release,n=D.challenge.nongap.release;
+ $("challenge").textContent="补测 26 个历史条件，Strata → 切换模型的通过数为 "+b.passed+" → "+c.passed+"，跌倒数为 "+b.fall+" → "+c.fall+"。新增跌倒 "+c.added_falls+" 场，丢失原有通过 "+c.lost_passes+" 场。非沟对照中 "+n.matched+" / 4 场物理轨迹与 Strata 一致。";
+}
+fill("line",D.groups.map((g,i)=>'<option value="'+g+'">'+labels[i]+'</option>').join(""));
+function line(){
+ const data=D.stats[$("line").value].arms;
+ fill("packet",["strata","send","listen","duplex","fusion","pact"].map(a=>{const v=data[a];return row([cap(a),v.tx_changed,v.corrected,v.hold_corrected,v.after_high,v.forced600,v.above950,fmt(v.after_max,3)])}).join(""))
+}
+$("line").onchange=line;line();
+const outcome=r=>[r.passed,r.fall,r.clean_pass].join(" / ");
+fill("interact",[["保持原链路","strata","contact"],["仅改发送端","send","csend"],["仅改接收端","listen","clisten"],["双端协同","duplex","fusion"]].map(([label,a,b])=>row([label,outcome(D.interaction[a]),outcome(D.interaction[b])])).join(""));
+{
+ const {all:b,low:l,changed:c}=D.bearing;
+ fill("bearing","Contact 的 "+b.n+" 次计划中，对侧脚在发令前有 "+b.at_start+" 次承重，到预计过沿时还有 "+b.at_eta+" 次，全程保持承重仅 "+b.continuous+" 次。低概率组在预计过沿时承重 "+l.at_eta+" / "+l.n+"。与 Strata 首段轨迹不同的 "+c.n+" 对里，仅 "+c.at_eta+" 对在该时刻仍承重。");
+}
+fill("release",["contact","release"].map((a,i)=>{const r=D.release[a];return row([i?"切换模型参与决策":"只复算 Contact",r.passed,r.fall,r.clean_pass,r.changed,r.nonzero,fmt(r.zero_mae,4),fmt(r.mae,4)])}).join(""));
+function outage(){
+ const k=$("phase").value;
+ fill("outages",Object.entries(D.loss[k]).map(([a,x])=>row([cap(a),x.passed+" / "+x.n,x.fall,x.added_fall+" / "+x.avoided_fall,x.overlap+" / "+x.lost,x.max_age,k==="clean"?"—":fmt(x.outage_peak,3)])).join(""));
+}
+$("phase").onchange=outage;outage();
+function drive(){
+ const g=D.drive[$("profile").value];$("ns").textContent=g.n+" 条仿真轨迹";
+ fill("drive",[["installed_rmse_mrad","安装目标 RMSE · mrad"],["tracking_rmse_mrad","发送目标 RMSE · mrad"],["window_rmse_mrad","40–120 ms RMSE · mrad"],["delivered_max_step_nm","最大跳变均值 · N·m"],["worst_delivered_max_step_nm","最大跳变最坏值 · N·m"],["above_600_joint_ticks","超过 0.60 N·m 的关节拍"],["above_950_joint_ticks","超过 0.95 N·m 的关节拍"]].map(([k,name])=>row([name,...["strata","send","listen","pact"].map(a=>fmt(g[a][k],k.endsWith("ticks")?0:3))])).join(""));
+}
+$("profile").onchange=drive;drive();
+fill("risk",["contact","cautious","fusion","pact"].map(a=>{const r=D.risk[a].scores.fall;return row([cap(a),r.n,fmt(r.course_constant,3),fmt(r.course_brier,3),fmt(r.auc,3)])}).join(""));
+fill("hold",[["effort_nm2_s","6 秒力矩平方积分 · (N·m)²s"],["work_j","6 秒机械绝对功 · J"],["steady_w","末秒机械功率 · W"],["loss_after_stop_ms","退出至失稳 · ms"]].map(([k,name])=>row([name,...["tempo","strata","pact"].map(a=>fmt(D.hold.forward.all[a][k].median,k.endsWith("ms")?0:3))])).join(""));
+$("audit").textContent="原生重演 "+D.audit.episodes+" 场，共 "+D.audit.ticks.toLocaleString("zh-CN")+" 拍。"+D.audit.historical_matches+" 组历史轨迹与报告摘要匹配。";
+fill("links",D.files.map(f=>'<a href="'+f+'">'+f+'</a>').join(""));
+</script></body></html>

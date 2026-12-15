@@ -1,0 +1,4717 @@
+{
+  "schema": 1,
+  "summary_sha256": "fb715b29b9e9110111ae3f0576222210068e6820eb82330f1254188e96fa564b",
+  "matrix_sha256": "7b6c615f3eca42a472b1177db0917c77927bbcb3d736b518388925038583743e",
+  "impulse_sha256": "66e74fb44f1ef239b7cefc619e9f375b83cfe1369ee19c9da9bbf0368081db11",
+  "source_sha256": "e3c0027227c63f50bedb191eb5b9f89f68adfbce241afed19c2010890cdc02bd",
+  "branch_repeats": 2,
+  "times_ms": [
+    20,
+    40,
+    60,
+    80,
+    100,
+    120,
+    140,
+    160
+  ],
+  "axes": [
+    "ankle_x",
+    "sole_z"
+  ],
+  "min_rad": 0.01,
+  "method": "SIL only. First free foot (<20 N at the last physical tick), no prior wall/pit on either leg, full 160 ms available, max(abs(lift), abs(reach)) >= 10 mrad. Break ties by larger magnitude, then left foot. One pulse per rollout, chosen separately per arm. Remove both terms on that foot for one decision and resume the original policy with feedback. Original minus muted, in mm.",
+  "prediction": "Unchanged old swing kernels times the actual lift/reach issued relative to Base on the same history. Zero predicts no effect. relative_mae = model/zero. Agreement excludes exact-zero directions. No fitting on these rollouts.",
+  "contact": "First >=20 N or wall/pit on this foot in either branch. contact/free stratify entire windows through each endpoint. before_contact and at_or_after_contact stratify individual samples. Repeated samples are not independent trials.",
+  "overall": {
+    "trials": 40,
+    "eligible": 40,
+    "uncovered": 0,
+    "80ms": {
+      "all": {
+        "windows": 40,
+        "points": 160,
+        "ankle_x": {
+          "zero_mae_mm": 0.34041808312499294,
+          "model_mae_mm": 0.17282095493959265,
+          "relative_mae": 0.50767266342939,
+          "signed_points": 160,
+          "same_direction": 146,
+          "agreement": 0.9125
+        },
+        "sole_z": {
+          "zero_mae_mm": 0.6965383487812502,
+          "model_mae_mm": 0.27714382616560684,
+          "relative_mae": 0.3978873907668286,
+          "signed_points": 160,
+          "same_direction": 143,
+          "agreement": 0.89375
+        }
+      },
+      "contact": {
+        "windows": 2,
+        "points": 8,
+        "ankle_x": {
+          "zero_mae_mm": 0.39194896249999944,
+          "model_mae_mm": 0.31632599618633384,
+          "relative_mae": 0.8070591491521917,
+          "signed_points": 8,
+          "same_direction": 7,
+          "agreement": 0.875
+        },
+        "sole_z": {
+          "zero_mae_mm": 0.5221814693749993,
+          "model_mae_mm": 0.15952373069748893,
+          "relative_mae": 0.3054948136869418,
+          "signed_points": 8,
+          "same_direction": 7,
+          "agreement": 0.875
+        }
+      },
+      "free": {
+        "windows": 38,
+        "points": 152,
+        "ankle_x": {
+          "zero_mae_mm": 0.33770593157894,
+          "model_mae_mm": 0.1652680580318695,
+          "relative_mae": 0.489384528305916,
+          "signed_points": 152,
+          "same_direction": 139,
+          "agreement": 0.9144736842105263
+        },
+        "sole_z": {
+          "zero_mae_mm": 0.7057150266447372,
+          "model_mae_mm": 0.2833343575060341,
+          "relative_mae": 0.4014855101684932,
+          "signed_points": 152,
+          "same_direction": 136,
+          "agreement": 0.8947368421052632
+        }
+      },
+      "before_contact": {
+        "windows": 40,
+        "points": 158,
+        "ankle_x": {
+          "zero_mae_mm": 0.33572743924049925,
+          "model_mae_mm": 0.16608632951040667,
+          "relative_mae": 0.4947058539097553,
+          "signed_points": 158,
+          "same_direction": 145,
+          "agreement": 0.9177215189873418
+        },
+        "sole_z": {
+          "zero_mae_mm": 0.700116785822785,
+          "model_mae_mm": 0.2762179806451963,
+          "relative_mae": 0.3945312928336404,
+          "signed_points": 158,
+          "same_direction": 142,
+          "agreement": 0.8987341772151899
+        }
+      },
+      "at_or_after_contact": {
+        "windows": 2,
+        "points": 2,
+        "ankle_x": {
+          "zero_mae_mm": 0.7109789499999963,
+          "model_mae_mm": 0.7048563638452894,
+          "relative_mae": 0.9913885127615846,
+          "signed_points": 2,
+          "same_direction": 1,
+          "agreement": 0.5
+        },
+        "sole_z": {
+          "zero_mae_mm": 0.41384182249999985,
+          "model_mae_mm": 0.35028562227803905,
+          "relative_mae": 0.846423931157995,
+          "signed_points": 2,
+          "same_direction": 1,
+          "agreement": 0.5
+        }
+      }
+    },
+    "160ms": {
+      "all": {
+        "windows": 40,
+        "points": 320,
+        "ankle_x": {
+          "zero_mae_mm": 0.8489415659374963,
+          "model_mae_mm": 0.5960201059691717,
+          "relative_mae": 0.7020743592769894,
+          "signed_points": 320,
+          "same_direction": 282,
+          "agreement": 0.88125
+        },
+        "sole_z": {
+          "zero_mae_mm": 0.7827511320676875,
+          "model_mae_mm": 0.5474883966920955,
+          "relative_mae": 0.6994412071252706,
+          "signed_points": 320,
+          "same_direction": 226,
+          "agreement": 0.70625
+        }
+      },
+      "contact": {
+        "windows": 33,
+        "points": 264,
+        "ankle_x": {
+          "zero_mae_mm": 0.9462123011363592,
+          "model_mae_mm": 0.6662959350621742,
+          "relative_mae": 0.7041717110018356,
+          "signed_points": 264,
+          "same_direction": 237,
+          "agreement": 0.8977272727272727
+        },
+        "sole_z": {
+          "zero_mae_mm": 0.7436571557286363,
+          "model_mae_mm": 0.5158441605391925,
+          "relative_mae": 0.6936585717833477,
+          "signed_points": 264,
+          "same_direction": 188,
+          "agreement": 0.7121212121212122
+        }
+      },
+      "free": {
+        "windows": 7,
+        "points": 56,
+        "ankle_x": {
+          "zero_mae_mm": 0.39037952857142894,
+          "model_mae_mm": 0.2647197688164451,
+          "relative_mae": 0.6781087363499095,
+          "signed_points": 56,
+          "same_direction": 45,
+          "agreement": 0.8035714285714286
+        },
+        "sole_z": {
+          "zero_mae_mm": 0.9670513062375007,
+          "model_mae_mm": 0.6966683671272099,
+          "relative_mae": 0.7204047630499899,
+          "signed_points": 56,
+          "same_direction": 38,
+          "agreement": 0.6785714285714286
+        }
+      },
+      "before_contact": {
+        "windows": 40,
+        "points": 242,
+        "ankle_x": {
+          "zero_mae_mm": 0.5389268429752034,
+          "model_mae_mm": 0.27246091128845745,
+          "relative_mae": 0.5055619604774328,
+          "signed_points": 242,
+          "same_direction": 221,
+          "agreement": 0.9132231404958677
+        },
+        "sole_z": {
+          "zero_mae_mm": 0.8554612239351244,
+          "model_mae_mm": 0.5178483273275866,
+          "relative_mae": 0.6053440095688764,
+          "signed_points": 242,
+          "same_direction": 187,
+          "agreement": 0.7727272727272727
+        }
+      },
+      "at_or_after_contact": {
+        "windows": 33,
+        "points": 78,
+        "ankle_x": {
+          "zero_mae_mm": 1.8107821166666607,
+          "model_mae_mm": 1.5998832484401049,
+          "relative_mae": 0.8835316152697684,
+          "signed_points": 78,
+          "same_direction": 61,
+          "agreement": 0.782051282051282
+        },
+        "sole_z": {
+          "zero_mae_mm": 0.557163411145641,
+          "model_mae_mm": 0.6394486118999311,
+          "relative_mae": 1.1476859375691864,
+          "signed_points": 78,
+          "same_direction": 39,
+          "agreement": 0.5
+        }
+      }
+    }
+  },
+  "by_arm": {
+    "mpc": {
+      "trials": 20,
+      "eligible": 20,
+      "uncovered": 0,
+      "80ms": {
+        "all": {
+          "windows": 20,
+          "points": 80,
+          "ankle_x": {
+            "zero_mae_mm": 0.3748826974999911,
+            "model_mae_mm": 0.1702625226863677,
+            "relative_mae": 0.4541754629429697,
+            "signed_points": 80,
+            "same_direction": 74,
+            "agreement": 0.925
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.7145064137750005,
+            "model_mae_mm": 0.2951968506672135,
+            "relative_mae": 0.4131479367799932,
+            "signed_points": 80,
+            "same_direction": 71,
+            "agreement": 0.8875
+          }
+        },
+        "contact": {
+          "windows": 1,
+          "points": 4,
+          "ankle_x": {
+            "zero_mae_mm": 0.3268046749999587,
+            "model_mae_mm": 0.2292186521494389,
+            "relative_mae": 0.7013934306462044,
+            "signed_points": 4,
+            "same_direction": 4,
+            "agreement": 1.0
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.6574078280000009,
+            "model_mae_mm": 0.11406822281500548,
+            "relative_mae": 0.1735121152451585,
+            "signed_points": 4,
+            "same_direction": 4,
+            "agreement": 1.0
+          }
+        },
+        "free": {
+          "windows": 19,
+          "points": 76,
+          "ankle_x": {
+            "zero_mae_mm": 0.3774131197368349,
+            "model_mae_mm": 0.16715956850410083,
+            "relative_mae": 0.44290873783258766,
+            "signed_points": 76,
+            "same_direction": 70,
+            "agreement": 0.9210526315789473
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.7175116025000007,
+            "model_mae_mm": 0.3047299363436455,
+            "relative_mae": 0.42470384490213897,
+            "signed_points": 76,
+            "same_direction": 67,
+            "agreement": 0.881578947368421
+          }
+        },
+        "before_contact": {
+          "windows": 20,
+          "points": 79,
+          "ankle_x": {
+            "zero_mae_mm": 0.3751739367088519,
+            "model_mae_mm": 0.16873288186872606,
+            "relative_mae": 0.4497457455304756,
+            "signed_points": 79,
+            "same_direction": 73,
+            "agreement": 0.9240506329113924
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.7139146887341778,
+            "model_mae_mm": 0.2972827010882695,
+            "relative_mae": 0.41641208085432885,
+            "signed_points": 79,
+            "same_direction": 70,
+            "agreement": 0.8860759493670886
+          }
+        },
+        "at_or_after_contact": {
+          "windows": 1,
+          "points": 1,
+          "ankle_x": {
+            "zero_mae_mm": 0.35187479999998494,
+            "model_mae_mm": 0.2911041472800593,
+            "relative_mae": 0.8272946720824331,
+            "signed_points": 1,
+            "same_direction": 1,
+            "agreement": 1.0
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.7612526920000003,
+            "model_mae_mm": 0.13041466740379049,
+            "relative_mae": 0.17131587024166534,
+            "signed_points": 1,
+            "same_direction": 1,
+            "agreement": 1.0
+          }
+        }
+      },
+      "160ms": {
+        "all": {
+          "windows": 20,
+          "points": 160,
+          "ankle_x": {
+            "zero_mae_mm": 0.9138941212499917,
+            "model_mae_mm": 0.6126626159224016,
+            "relative_mae": 0.670386866133271,
+            "signed_points": 160,
+            "same_direction": 143,
+            "agreement": 0.89375
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.8658689824443752,
+            "model_mae_mm": 0.6188087564506048,
+            "relative_mae": 0.7146678874021892,
+            "signed_points": 160,
+            "same_direction": 112,
+            "agreement": 0.7
+          }
+        },
+        "contact": {
+          "windows": 16,
+          "points": 128,
+          "ankle_x": {
+            "zero_mae_mm": 1.0146375398437413,
+            "model_mae_mm": 0.6871296686968783,
+            "relative_mae": 0.6772168796383182,
+            "signed_points": 128,
+            "same_direction": 114,
+            "agreement": 0.890625
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.7898194245765624,
+            "model_mae_mm": 0.5764665538546676,
+            "relative_mae": 0.7298713299735855,
+            "signed_points": 128,
+            "same_direction": 91,
+            "agreement": 0.7109375
+          }
+        },
+        "free": {
+          "windows": 4,
+          "points": 32,
+          "ankle_x": {
+            "zero_mae_mm": 0.5109204468749934,
+            "model_mae_mm": 0.31479440482449467,
+            "relative_mae": 0.6161319374668034,
+            "signed_points": 32,
+            "same_direction": 29,
+            "agreement": 0.90625
+          },
+          "sole_z": {
+            "zero_mae_mm": 1.1700672139156263,
+            "model_mae_mm": 0.788177566834354,
+            "relative_mae": 0.6736173422009837,
+            "signed_points": 32,
+            "same_direction": 21,
+            "agreement": 0.65625
+          }
+        },
+        "before_contact": {
+          "windows": 20,
+          "points": 123,
+          "ankle_x": {
+            "zero_mae_mm": 0.653271315447147,
+            "model_mae_mm": 0.33008812764046047,
+            "relative_mae": 0.5052848944003057,
+            "signed_points": 123,
+            "same_direction": 115,
+            "agreement": 0.9349593495934959
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.96034961106748,
+            "model_mae_mm": 0.6240740244782351,
+            "relative_mae": 0.6498404511087826,
+            "signed_points": 123,
+            "same_direction": 92,
+            "agreement": 0.7479674796747967
+          }
+        },
+        "at_or_after_contact": {
+          "windows": 16,
+          "points": 37,
+          "ankle_x": {
+            "zero_mae_mm": 1.780288854054043,
+            "model_mae_mm": 1.5520318607515566,
+            "relative_mae": 0.8717865402669328,
+            "signed_points": 37,
+            "same_direction": 28,
+            "agreement": 0.7567567567567568
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.5517847305351351,
+            "model_mae_mm": 0.6013052978722667,
+            "relative_mae": 1.0897461720064368,
+            "signed_points": 37,
+            "same_direction": 20,
+            "agreement": 0.5405405405405406
+          }
+        }
+      }
+    },
+    "horizon": {
+      "trials": 20,
+      "eligible": 20,
+      "uncovered": 0,
+      "80ms": {
+        "all": {
+          "windows": 20,
+          "points": 80,
+          "ankle_x": {
+            "zero_mae_mm": 0.30595346874999485,
+            "model_mae_mm": 0.17537938719281765,
+            "relative_mae": 0.5732224181322363,
+            "signed_points": 80,
+            "same_direction": 72,
+            "agreement": 0.9
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.6785702837875001,
+            "model_mae_mm": 0.2590908016640001,
+            "relative_mae": 0.3818186676520255,
+            "signed_points": 80,
+            "same_direction": 72,
+            "agreement": 0.9
+          }
+        },
+        "contact": {
+          "windows": 1,
+          "points": 4,
+          "ankle_x": {
+            "zero_mae_mm": 0.4570932500000402,
+            "model_mae_mm": 0.40343334022322874,
+            "relative_mae": 0.8826062083025581,
+            "signed_points": 4,
+            "same_direction": 3,
+            "agreement": 0.75
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.3869551107499977,
+            "model_mae_mm": 0.2049792385799724,
+            "relative_mae": 0.5297235593624309,
+            "signed_points": 4,
+            "same_direction": 3,
+            "agreement": 0.75
+          }
+        },
+        "free": {
+          "windows": 19,
+          "points": 76,
+          "ankle_x": {
+            "zero_mae_mm": 0.29799874342104515,
+            "model_mae_mm": 0.16337654755963818,
+            "relative_mae": 0.5482457599789338,
+            "signed_points": 76,
+            "same_direction": 69,
+            "agreement": 0.9078947368421053
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.6939184507894738,
+            "model_mae_mm": 0.2619387786684227,
+            "relative_mae": 0.37747775458400606,
+            "signed_points": 76,
+            "same_direction": 69,
+            "agreement": 0.9078947368421053
+          }
+        },
+        "before_contact": {
+          "windows": 20,
+          "points": 79,
+          "ankle_x": {
+            "zero_mae_mm": 0.2962809417721467,
+            "model_mae_mm": 0.1634397771520873,
+            "relative_mae": 0.5516378345988241,
+            "signed_points": 79,
+            "same_direction": 72,
+            "agreement": 0.9113924050632911
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.6863188829113924,
+            "model_mae_mm": 0.2551532602021231,
+            "relative_mae": 0.37177071264563294,
+            "signed_points": 79,
+            "same_direction": 72,
+            "agreement": 0.9113924050632911
+          }
+        },
+        "at_or_after_contact": {
+          "windows": 1,
+          "points": 1,
+          "ankle_x": {
+            "zero_mae_mm": 1.0700831000000077,
+            "model_mae_mm": 1.1186085804105195,
+            "relative_mae": 1.0453473944318077,
+            "signed_points": 1,
+            "same_direction": 0,
+            "agreement": 0.0
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.06643095299999936,
+            "model_mae_mm": 0.5701565771522876,
+            "relative_mae": 8.582694533259113,
+            "signed_points": 1,
+            "same_direction": 0,
+            "agreement": 0.0
+          }
+        }
+      },
+      "160ms": {
+        "all": {
+          "windows": 20,
+          "points": 160,
+          "ankle_x": {
+            "zero_mae_mm": 0.783989010625001,
+            "model_mae_mm": 0.5793775960159417,
+            "relative_mae": 0.7390123945156556,
+            "signed_points": 160,
+            "same_direction": 139,
+            "agreement": 0.86875
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.699633281691,
+            "model_mae_mm": 0.47616803693358617,
+            "relative_mae": 0.6805966059571913,
+            "signed_points": 160,
+            "same_direction": 114,
+            "agreement": 0.7125
+          }
+        },
+        "contact": {
+          "windows": 17,
+          "points": 136,
+          "ankle_x": {
+            "zero_mae_mm": 0.8818120764705877,
+            "model_mae_mm": 0.6466877151706881,
+            "relative_mae": 0.733362280270674,
+            "signed_points": 136,
+            "same_direction": 123,
+            "agreement": 0.9044117647058824
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.7002103144600001,
+            "model_mae_mm": 0.4587877903599217,
+            "relative_mae": 0.6552142704634925,
+            "signed_points": 136,
+            "same_direction": 97,
+            "agreement": 0.7132352941176471
+          }
+        },
+        "free": {
+          "windows": 3,
+          "points": 24,
+          "ankle_x": {
+            "zero_mae_mm": 0.2296583041666763,
+            "model_mae_mm": 0.19795358747237915,
+            "relative_mae": 0.8619483113866102,
+            "signed_points": 24,
+            "same_direction": 16,
+            "agreement": 0.6666666666666666
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.6963634293333331,
+            "model_mae_mm": 0.5746561008510179,
+            "relative_mae": 0.8252244110538196,
+            "signed_points": 24,
+            "same_direction": 17,
+            "agreement": 0.7083333333333334
+          }
+        },
+        "before_contact": {
+          "windows": 20,
+          "points": 119,
+          "ankle_x": {
+            "zero_mae_mm": 0.42073885882353085,
+            "model_mae_mm": 0.21289664564731156,
+            "relative_mae": 0.506006614750567,
+            "signed_points": 119,
+            "same_direction": 106,
+            "agreement": 0.8907563025210085
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.7470471767310928,
+            "model_mae_mm": 0.40805201850800865,
+            "relative_mae": 0.5462198790356866,
+            "signed_points": 119,
+            "same_direction": 95,
+            "agreement": 0.7983193277310925
+          }
+        },
+        "at_or_after_contact": {
+          "windows": 17,
+          "points": 41,
+          "ankle_x": {
+            "zero_mae_mm": 1.8383004268292686,
+            "model_mae_mm": 1.6430662080614782,
+            "relative_mae": 0.8937963480188417,
+            "signed_points": 41,
+            "same_direction": 33,
+            "agreement": 0.8048780487804879
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.5620173424282926,
+            "model_mae_mm": 0.6738706269980671,
+            "relative_mae": 1.1990210552693856,
+            "signed_points": 41,
+            "same_direction": 19,
+            "agreement": 0.4634146341463415
+          }
+        }
+      }
+    }
+  },
+  "by_profile": {
+    "clean": {
+      "trials": 20,
+      "eligible": 20,
+      "uncovered": 0,
+      "80ms": {
+        "all": {
+          "windows": 20,
+          "points": 80,
+          "ankle_x": {
+            "zero_mae_mm": 0.4662167549999916,
+            "model_mae_mm": 0.22082830698666256,
+            "relative_mae": 0.47366016904876473,
+            "signed_points": 80,
+            "same_direction": 76,
+            "agreement": 0.95
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.841239425625,
+            "model_mae_mm": 0.36213339341277184,
+            "relative_mae": 0.430476012395311,
+            "signed_points": 80,
+            "same_direction": 73,
+            "agreement": 0.9125
+          }
+        },
+        "contact": {
+          "windows": 0,
+          "points": 0,
+          "ankle_x": {
+            "zero_mae_mm": null,
+            "model_mae_mm": null,
+            "relative_mae": null,
+            "signed_points": 0,
+            "same_direction": 0,
+            "agreement": null
+          },
+          "sole_z": {
+            "zero_mae_mm": null,
+            "model_mae_mm": null,
+            "relative_mae": null,
+            "signed_points": 0,
+            "same_direction": 0,
+            "agreement": null
+          }
+        },
+        "free": {
+          "windows": 20,
+          "points": 80,
+          "ankle_x": {
+            "zero_mae_mm": 0.4662167549999916,
+            "model_mae_mm": 0.22082830698666256,
+            "relative_mae": 0.47366016904876473,
+            "signed_points": 80,
+            "same_direction": 76,
+            "agreement": 0.95
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.841239425625,
+            "model_mae_mm": 0.36213339341277184,
+            "relative_mae": 0.430476012395311,
+            "signed_points": 80,
+            "same_direction": 73,
+            "agreement": 0.9125
+          }
+        },
+        "before_contact": {
+          "windows": 20,
+          "points": 80,
+          "ankle_x": {
+            "zero_mae_mm": 0.4662167549999916,
+            "model_mae_mm": 0.22082830698666256,
+            "relative_mae": 0.47366016904876473,
+            "signed_points": 80,
+            "same_direction": 76,
+            "agreement": 0.95
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.841239425625,
+            "model_mae_mm": 0.36213339341277184,
+            "relative_mae": 0.430476012395311,
+            "signed_points": 80,
+            "same_direction": 73,
+            "agreement": 0.9125
+          }
+        },
+        "at_or_after_contact": {
+          "windows": 0,
+          "points": 0,
+          "ankle_x": {
+            "zero_mae_mm": null,
+            "model_mae_mm": null,
+            "relative_mae": null,
+            "signed_points": 0,
+            "same_direction": 0,
+            "agreement": null
+          },
+          "sole_z": {
+            "zero_mae_mm": null,
+            "model_mae_mm": null,
+            "relative_mae": null,
+            "signed_points": 0,
+            "same_direction": 0,
+            "agreement": null
+          }
+        }
+      },
+      "160ms": {
+        "all": {
+          "windows": 20,
+          "points": 160,
+          "ankle_x": {
+            "zero_mae_mm": 1.0148861993749925,
+            "model_mae_mm": 0.6757658219881031,
+            "relative_mae": 0.6658537897197407,
+            "signed_points": 160,
+            "same_direction": 142,
+            "agreement": 0.8875
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.8566156459522499,
+            "model_mae_mm": 0.6066920235368816,
+            "relative_mae": 0.7082429866926575,
+            "signed_points": 160,
+            "same_direction": 117,
+            "agreement": 0.73125
+          }
+        },
+        "contact": {
+          "windows": 19,
+          "points": 152,
+          "ankle_x": {
+            "zero_mae_mm": 1.0421121177631516,
+            "model_mae_mm": 0.7010853271892995,
+            "relative_mae": 0.6727542221600386,
+            "signed_points": 152,
+            "same_direction": 134,
+            "agreement": 0.881578947368421
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.8797046960484209,
+            "model_mae_mm": 0.6140804038123665,
+            "relative_mae": 0.698052888168925,
+            "signed_points": 152,
+            "same_direction": 114,
+            "agreement": 0.75
+          }
+        },
+        "free": {
+          "windows": 1,
+          "points": 8,
+          "ankle_x": {
+            "zero_mae_mm": 0.4975937499999694,
+            "model_mae_mm": 0.1946952231653712,
+            "relative_mae": 0.39127344980796713,
+            "signed_points": 8,
+            "same_direction": 8,
+            "agreement": 1.0
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.41792369412500235,
+            "model_mae_mm": 0.46631279830266803,
+            "relative_mae": 1.115784543585108,
+            "signed_points": 8,
+            "same_direction": 3,
+            "agreement": 0.375
+          }
+        },
+        "before_contact": {
+          "windows": 20,
+          "points": 118,
+          "ankle_x": {
+            "zero_mae_mm": 0.7288148677966023,
+            "model_mae_mm": 0.3501425727388857,
+            "relative_mae": 0.4804273186652437,
+            "signed_points": 118,
+            "same_direction": 112,
+            "agreement": 0.9491525423728814
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.9594239051016951,
+            "model_mae_mm": 0.5886785676908273,
+            "relative_mae": 0.613575047026194,
+            "signed_points": 118,
+            "same_direction": 93,
+            "agreement": 0.788135593220339
+          }
+        },
+        "at_or_after_contact": {
+          "windows": 19,
+          "points": 42,
+          "ankle_x": {
+            "zero_mae_mm": 1.81861041666666,
+            "model_mae_mm": 1.5906120936882853,
+            "relative_mae": 0.8746304756154021,
+            "signed_points": 42,
+            "same_direction": 30,
+            "agreement": 0.7142857142857143
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.5677733940561904,
+            "model_mae_mm": 0.6573012566281774,
+            "relative_mae": 1.1576823843970518,
+            "signed_points": 42,
+            "same_direction": 24,
+            "agreement": 0.5714285714285714
+          }
+        }
+      }
+    },
+    "combined": {
+      "trials": 20,
+      "eligible": 20,
+      "uncovered": 0,
+      "80ms": {
+        "all": {
+          "windows": 20,
+          "points": 80,
+          "ankle_x": {
+            "zero_mae_mm": 0.2146194112499944,
+            "model_mae_mm": 0.12481360289252279,
+            "relative_mae": 0.5815578477528138,
+            "signed_points": 80,
+            "same_direction": 70,
+            "agreement": 0.875
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.5518372719375005,
+            "model_mae_mm": 0.19215425891844182,
+            "relative_mae": 0.3482081923241398,
+            "signed_points": 80,
+            "same_direction": 70,
+            "agreement": 0.875
+          }
+        },
+        "contact": {
+          "windows": 2,
+          "points": 8,
+          "ankle_x": {
+            "zero_mae_mm": 0.39194896249999944,
+            "model_mae_mm": 0.31632599618633384,
+            "relative_mae": 0.8070591491521917,
+            "signed_points": 8,
+            "same_direction": 7,
+            "agreement": 0.875
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.5221814693749993,
+            "model_mae_mm": 0.15952373069748893,
+            "relative_mae": 0.3054948136869418,
+            "signed_points": 8,
+            "same_direction": 7,
+            "agreement": 0.875
+          }
+        },
+        "free": {
+          "windows": 18,
+          "points": 72,
+          "ankle_x": {
+            "zero_mae_mm": 0.19491612777777162,
+            "model_mae_mm": 0.10353444808209937,
+            "relative_mae": 0.5311743531050513,
+            "signed_points": 72,
+            "same_direction": 63,
+            "agreement": 0.875
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.5551323611111116,
+            "model_mae_mm": 0.1957798731652144,
+            "relative_mae": 0.3526724199132545,
+            "signed_points": 72,
+            "same_direction": 63,
+            "agreement": 0.875
+          }
+        },
+        "before_contact": {
+          "windows": 20,
+          "points": 78,
+          "ankle_x": {
+            "zero_mae_mm": 0.20189224358973795,
+            "model_mae_mm": 0.10994071158604161,
+            "relative_mae": 0.5445514380901646,
+            "signed_points": 78,
+            "same_direction": 69,
+            "agreement": 0.8846153846153846
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.5553756167948722,
+            "model_mae_mm": 0.1880996085758881,
+            "relative_mae": 0.33868899333649105,
+            "signed_points": 78,
+            "same_direction": 69,
+            "agreement": 0.8846153846153846
+          }
+        },
+        "at_or_after_contact": {
+          "windows": 2,
+          "points": 2,
+          "ankle_x": {
+            "zero_mae_mm": 0.7109789499999963,
+            "model_mae_mm": 0.7048563638452894,
+            "relative_mae": 0.9913885127615846,
+            "signed_points": 2,
+            "same_direction": 1,
+            "agreement": 0.5
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.41384182249999985,
+            "model_mae_mm": 0.35028562227803905,
+            "relative_mae": 0.846423931157995,
+            "signed_points": 2,
+            "same_direction": 1,
+            "agreement": 0.5
+          }
+        }
+      },
+      "160ms": {
+        "all": {
+          "windows": 20,
+          "points": 160,
+          "ankle_x": {
+            "zero_mae_mm": 0.6829969325000004,
+            "model_mae_mm": 0.5162743899502401,
+            "relative_mae": 0.7558956202929064,
+            "signed_points": 160,
+            "same_direction": 140,
+            "agreement": 0.875
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.7088866181831254,
+            "model_mae_mm": 0.48828476984730945,
+            "relative_mae": 0.6888051732430528,
+            "signed_points": 160,
+            "same_direction": 109,
+            "agreement": 0.68125
+          }
+        },
+        "contact": {
+          "windows": 14,
+          "points": 112,
+          "ankle_x": {
+            "zero_mae_mm": 0.8160625499999983,
+            "model_mae_mm": 0.6190817600325041,
+            "relative_mae": 0.7586204758844839,
+            "signed_points": 112,
+            "same_direction": 103,
+            "agreement": 0.9196428571428571
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.5590212081517859,
+            "model_mae_mm": 0.3825235446684561,
+            "relative_mae": 0.6842737611568271,
+            "signed_points": 112,
+            "same_direction": 74,
+            "agreement": 0.6607142857142857
+          }
+        },
+        "free": {
+          "windows": 6,
+          "points": 48,
+          "ankle_x": {
+            "zero_mae_mm": 0.37251049166667216,
+            "model_mae_mm": 0.2763905264249575,
+            "relative_mae": 0.7419670924927284,
+            "signed_points": 48,
+            "same_direction": 37,
+            "agreement": 0.7708333333333334
+          },
+          "sole_z": {
+            "zero_mae_mm": 1.058572574922917,
+            "model_mae_mm": 0.7350609619313002,
+            "relative_mae": 0.6943888207049251,
+            "signed_points": 48,
+            "same_direction": 35,
+            "agreement": 0.7291666666666666
+          }
+        },
+        "before_contact": {
+          "windows": 20,
+          "points": 124,
+          "ankle_x": {
+            "zero_mae_mm": 0.3582269483870983,
+            "model_mae_mm": 0.19853803990821142,
+            "relative_mae": 0.554224188889531,
+            "signed_points": 124,
+            "same_direction": 109,
+            "agreement": 0.8790322580645161
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.7565289950830649,
+            "model_mae_mm": 0.4504453566593413,
+            "relative_mae": 0.5954105653410992,
+            "signed_points": 124,
+            "same_direction": 94,
+            "agreement": 0.7580645161290323
+          }
+        },
+        "at_or_after_contact": {
+          "windows": 14,
+          "points": 36,
+          "ankle_x": {
+            "zero_mae_mm": 1.8016490999999968,
+            "model_mae_mm": 1.6106995956505614,
+            "relative_mae": 0.894014042829186,
+            "signed_points": 36,
+            "same_direction": 31,
+            "agreement": 0.8611111111111112
+          },
+          "sole_z": {
+            "zero_mae_mm": 0.5447850977499998,
+            "model_mae_mm": 0.6186205263836437,
+            "relative_mae": 1.135531292868673,
+            "signed_points": 36,
+            "same_direction": 15,
+            "agreement": 0.4166666666666667
+          }
+        }
+      }
+    }
+  },
+  "episodes": [
+    {
+      "actor": "horizon_s1",
+      "case": "gap200_offset112_v79_clean",
+      "profile": "clean",
+      "trace_sha256": "b824a4da75f967f4344056c1568f2cb0ebecc8b9d4bbdbce2b7d3a39dbe67d89",
+      "eligible": true,
+      "tick": 840,
+      "foot": "right",
+      "lift_rad": 0.007231889292597771,
+      "reach_rad": -0.026061953976750374,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=92, sim_s=1.84, link=none",
+        "csv_sha256": "8abcb85b8956ae266dfd35800508bdc5e1449c9a30a578fc3edf90a1574ebb66",
+        "servo_sha256": "c965efb0493ad3195ab87cf977423a12a361266dbe45c0913534bbd6d2c2e196",
+        "trace_sha256": "2f58dfad4e042e2fe08cb1d22355e553547e9944685a072219ad3ec5a9eda218"
+      },
+      "test_graph_sha256": "47710621fc73a9a0f1947d1015cc9a97b0afd6d10c9f3e9b054bbf7457a50769",
+      "predicted_mm": [
+        [
+          -0.07414556428603014,
+          0.14085845301388572
+        ],
+        [
+          -0.2842759485592853,
+          0.306726608694394
+        ],
+        [
+          -0.40107760955057614,
+          0.22877857750831493
+        ],
+        [
+          -0.5421165825866058,
+          0.12444194983581645
+        ],
+        [
+          -0.6688574717510319,
+          0.09599453807499682
+        ],
+        [
+          -0.6721734458634103,
+          0.046050687005880955
+        ],
+        [
+          -0.6721491371668511,
+          0.1083263229750402
+        ],
+        [
+          -0.5764384841649624,
+          0.17548715084089905
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.14094799999986307,
+          0.22776787999999326
+        ],
+        [
+          -0.4107550000000959,
+          0.3349805899999919
+        ],
+        [
+          -0.6705510000000192,
+          0.13859719000000603
+        ],
+        [
+          -0.905578000000018,
+          -0.12281857000000229
+        ],
+        [
+          -1.187535999999989,
+          -0.2794477200000062
+        ],
+        [
+          -1.457551999999973,
+          -0.41792836
+        ],
+        [
+          -1.8897089999998506,
+          -0.9241676979999999
+        ],
+        [
+          -5.172090999999934,
+          -1.0269341700000003
+        ]
+      ],
+      "original_load_ms": 136,
+      "original_impact_ms": null,
+      "muted_load_ms": 138,
+      "muted_impact_ms": null,
+      "first_contact_ms": 136
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap200_offset112_v79_combined",
+      "profile": "combined",
+      "trace_sha256": "514ebd428c2266a7bd7a0404cf0d9384d287acdf2f5debc4bcd42bad6894dc7b",
+      "eligible": true,
+      "tick": 790,
+      "foot": "left",
+      "lift_rad": 0.020312728360295296,
+      "reach_rad": 0.009809883311390877,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=87, sim_s=1.74, link=none",
+        "csv_sha256": "81ab0009b3ae10ebc85d019ad3c7e11f7f14b3ef7d98c70d7fca6090b7cdb103",
+        "servo_sha256": "2289ab1a9f7937786bd87117533d8696245499886b26b088a518510c37a2419b",
+        "trace_sha256": "1bb5c8b08d40d2b875270b6b32e2901bad705447440ec54f8d91ac948793e536"
+      },
+      "test_graph_sha256": "63825a39542f8fdc55b675281cd937b70370266e041579c6d1ddd0fcd886579b",
+      "predicted_mm": [
+        [
+          -0.03775070752942158,
+          0.3608494847655021
+        ],
+        [
+          -0.06679622927665335,
+          0.7621624879968983
+        ],
+        [
+          0.010953251007505323,
+          0.767227025813358
+        ],
+        [
+          0.13408416042019258,
+          0.6795119412917633
+        ],
+        [
+          0.25295334707881734,
+          0.5667461069601166
+        ],
+        [
+          0.3218684564164589,
+          0.5286983308232213
+        ],
+        [
+          0.3958367573472613,
+          0.35219031921024874
+        ],
+        [
+          0.40169859346869285,
+          0.23300379859341414
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.0662384999999821,
+          0.20483919000000017
+        ],
+        [
+          -0.20067799999989866,
+          0.7584162200000022
+        ],
+        [
+          -0.011574999999819369,
+          0.5385081300000039
+        ],
+        [
+          0.23340800000015705,
+          0.29131036999999194
+        ],
+        [
+          0.3277390000000491,
+          0.33334305000000397
+        ],
+        [
+          0.4067859999998813,
+          0.36671351999999907
+        ],
+        [
+          0.48679699999998327,
+          0.38397547100000107
+        ],
+        [
+          0.5340119999999171,
+          0.3995895999999999
+        ]
+      ],
+      "original_load_ms": null,
+      "original_impact_ms": null,
+      "muted_load_ms": null,
+      "muted_impact_ms": null,
+      "first_contact_ms": null
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap217_offset-47_v84_clean",
+      "profile": "clean",
+      "trace_sha256": "b4fe87053067ea92429be6e7eb55c3b7a376af010953c509333b39509554ef6d",
+      "eligible": true,
+      "tick": 650,
+      "foot": "left",
+      "lift_rad": 0.018185023218393326,
+      "reach_rad": -1.210719347000122e-08,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=73, sim_s=1.46, link=none",
+        "csv_sha256": "9437c18f9b5af0685d81724f7b1b87cd4afdcc05c2fd912c3bc930d4b1257c6e",
+        "servo_sha256": "4d7d8234612ea3c4f9a551cacf8c3c1556214bbd5ae58d0119ec00df807c6d9e",
+        "trace_sha256": "637fa7ae9d59977c5b9baac5ae973acfff0df1b36b75b0cfc388fb16df43da13"
+      },
+      "test_graph_sha256": "82a680a67e020663006e310ac626c4d4e1973c9012f8f7c65d301fd6e1ff2790",
+      "predicted_mm": [
+        [
+          -0.051835410644763304,
+          0.3267320675474088
+        ],
+        [
+          -0.13720728134534652,
+          0.6928401323279573
+        ],
+        [
+          -0.11053585949019865,
+          0.6736755704717416
+        ],
+        [
+          -0.055240053187620576,
+          0.5734239700749819
+        ],
+        [
+          0.0009400821188104649,
+          0.4759468934127507
+        ],
+        [
+          0.05436020548823381,
+          0.4310686658689434
+        ],
+        [
+          0.11276219237063131,
+          0.3102288855029541
+        ],
+        [
+          0.14583093773750266,
+          0.2360936029846282
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.1843406000000547,
+          0.4901081400000007
+        ],
+        [
+          -0.2901638000000206,
+          0.7263189899999883
+        ],
+        [
+          -0.2544450999999448,
+          0.6798123699999978
+        ],
+        [
+          -0.1751424000000501,
+          0.5686016699999984
+        ],
+        [
+          0.013489899999941102,
+          0.409461171
+        ],
+        [
+          0.15870299999987125,
+          0.2457287780000001
+        ],
+        [
+          0.15322699999997802,
+          0.12013928799999973
+        ],
+        [
+          0.14142999999999795,
+          0.05572132600000033
+        ]
+      ],
+      "original_load_ms": 94,
+      "original_impact_ms": null,
+      "muted_load_ms": 94,
+      "muted_impact_ms": null,
+      "first_contact_ms": 94
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap217_offset-47_v84_combined",
+      "profile": "combined",
+      "trace_sha256": "3b4c1ae28d14330ca3c422e7899419a6d2c39e876bf8610f06d9680407f22e07",
+      "eligible": true,
+      "tick": 720,
+      "foot": "left",
+      "lift_rad": 0.05093352124094963,
+      "reach_rad": 0.031201481819152832,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=80, sim_s=1.6, link=none",
+        "csv_sha256": "217c5b736b88fb1af3781304c691bdf62f77e4ac19ddf0813cc3ea0bf7d52b73",
+        "servo_sha256": "7b03ea993aad24d214535ab44755ae54448dcf2e585af8e6ef46037f1de278c3",
+        "trace_sha256": "386b4ff839212d9ca971332c52e7f5de7d71663862f6f8e3e04fe42b524399dc"
+      },
+      "test_graph_sha256": "3bc2e0ef71df4563fc2e14b2e8cf008fd3ef436f161af18f58c6376ae2153730",
+      "predicted_mm": [
+        [
+          -0.08109503361784172,
+          0.9020511324664304
+        ],
+        [
+          -0.109285871419156,
+          1.9031940447172853
+        ],
+        [
+          0.11795091387059038,
+          1.9337123878433446
+        ],
+        [
+          0.4680056913605739,
+          1.7301043864943688
+        ],
+        [
+          0.8038406305855639,
+          1.4447333798402884
+        ],
+        [
+          0.9828661034641092,
+          1.3574623214832282
+        ],
+        [
+          1.1742179344355874,
+          0.8869185303098193
+        ],
+        [
+          1.1679975214355907,
+          0.563574897362877
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.15042259999997754,
+          0.5197245700000047
+        ],
+        [
+          -0.4579596999999547,
+          1.9011962900000041
+        ],
+        [
+          -0.004146300000007486,
+          1.618157130000006
+        ],
+        [
+          0.30703700000001,
+          1.7842166600000042
+        ],
+        [
+          0.645875000000018,
+          1.8889291099999996
+        ],
+        [
+          1.0067449999999756,
+          1.879654065
+        ],
+        [
+          1.4548350000000987,
+          1.8528084199999975
+        ],
+        [
+          2.291279000000035,
+          2.735319939999998
+        ]
+      ],
+      "original_load_ms": 134,
+      "original_impact_ms": 142,
+      "muted_load_ms": 134,
+      "muted_impact_ms": 140,
+      "first_contact_ms": 134
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap243_offset96_v77_clean",
+      "profile": "clean",
+      "trace_sha256": "5984ab3b8c06e54e39f10f656368a9b85a1f2f6ec7627fd8e987f4e8f21a200c",
+      "eligible": true,
+      "tick": 840,
+      "foot": "right",
+      "lift_rad": 0.0033443353604525328,
+      "reach_rad": -0.011502436362206936,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=92, sim_s=1.84, link=none",
+        "csv_sha256": "45c3abc4d97dcab5db5c44a643ec94ae4f95facecdb8dde90d31ced56fbea404",
+        "servo_sha256": "c965efb0493ad3195ab87cf977423a12a361266dbe45c0913534bbd6d2c2e196",
+        "trace_sha256": "94d15b22295c608a2dea59edc189350cd402dedf6f902fb97c52f9563842d7b8"
+      },
+      "test_graph_sha256": "1d0c2b7a1c12985af5025af8e26e771e7c2fe0bcff5e1914abd7feb931bb5d65",
+      "predicted_mm": [
+        [
+          -0.03315893996774095,
+          0.06490859450269988
+        ],
+        [
+          -0.12661605983055835,
+          0.14118551551206288
+        ],
+        [
+          -0.1779427107795748,
+          0.10662241351675573
+        ],
+        [
+          -0.2397263803784458,
+          0.05973252227888783
+        ],
+        [
+          -0.29519217647732654,
+          0.04635958950747354
+        ],
+        [
+          -0.29620757211638576,
+          0.023940428588835244
+        ],
+        [
+          -0.2957069450557463,
+          0.05041211274096931
+        ],
+        [
+          -0.253187681117604,
+          0.07943165036860761
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.06396210000003677,
+          0.10318559999999977
+        ],
+        [
+          -0.17998800000018633,
+          0.14499129999999416
+        ],
+        [
+          -0.29252199999985073,
+          0.0918126699999966
+        ],
+        [
+          -0.37252199999993074,
+          0.0034243300000014187
+        ],
+        [
+          -0.4148319999999206,
+          -0.034991859999999875
+        ],
+        [
+          -0.46170499999997894,
+          -0.06181028000000477
+        ],
+        [
+          -0.4850499999999869,
+          -0.11462080699999999
+        ],
+        [
+          -0.4502270000001918,
+          -0.16052350999999979
+        ]
+      ],
+      "original_load_ms": null,
+      "original_impact_ms": 152,
+      "muted_load_ms": null,
+      "muted_impact_ms": 152,
+      "first_contact_ms": 152
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap243_offset96_v77_combined",
+      "profile": "combined",
+      "trace_sha256": "664757ae0d73d7eaa1a82a0e17001044e56705b47fa7e5b8ea601384fb9b0bc2",
+      "eligible": true,
+      "tick": 790,
+      "foot": "left",
+      "lift_rad": 0.011125629767775536,
+      "reach_rad": -0.010156367905437946,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=87, sim_s=1.74, link=none",
+        "csv_sha256": "97081bd1bae6a36355cd6885fd26ce92d14b127bbde45117c33f023a821a9e6f",
+        "servo_sha256": "94b9cd8c5c32e7b9d2cc9413c9519d259207de26e4123fd8c43710eb5f593f22",
+        "trace_sha256": "b434c162df40a17198b0a2d8830656307ee7d76243c44dccd4ef43cdf9f6ec69"
+      },
+      "test_graph_sha256": "7a087e92b27ff300660f3571afcc02818a9b24897406867b74339b9d7c44149b",
+      "predicted_mm": [
+        [
+          -0.052574246150566904,
+          0.20415173119135624
+        ],
+        [
+          -0.17346213923312784,
+          0.43603766701760094
+        ],
+        [
+          -0.20679568240113605,
+          0.39690642856616426
+        ],
+        [
+          -0.2364982143692312,
+          0.310449019739639
+        ],
+        [
+          -0.2602247898576223,
+          0.2548331627857059
+        ],
+        [
+          -0.23711342642600505,
+          0.21486855089675394
+        ],
+        [
+          -0.21042451693546477,
+          0.18393488486503937
+        ],
+        [
+          -0.15801940545156062,
+          0.1762407228773391
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.04654140000004414,
+          0.11078886999998927
+        ],
+        [
+          -0.04316149999994412,
+          -0.005616650000012102
+        ],
+        [
+          0.4870139999999523,
+          -1.290338540000005
+        ],
+        [
+          0.5380329999999933,
+          -1.6174042199999934
+        ],
+        [
+          0.46744799999998143,
+          -1.7398322999999938
+        ],
+        [
+          0.16368600000005173,
+          -1.5675434799999992
+        ],
+        [
+          0.03387200000015689,
+          -1.4701145340000004
+        ],
+        [
+          0.41070600000003843,
+          -1.5257413200000027
+        ]
+      ],
+      "original_load_ms": null,
+      "original_impact_ms": null,
+      "muted_load_ms": null,
+      "muted_impact_ms": null,
+      "first_contact_ms": null
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap259_offset-155_v82_clean",
+      "profile": "clean",
+      "trace_sha256": "f2bfb947e2f6e2b287b7a5e974a87ba0b1b37aae5ef9e60af393312d239ba4f9",
+      "eligible": true,
+      "tick": 620,
+      "foot": "left",
+      "lift_rad": 0.0,
+      "reach_rad": -0.02664398029446602,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=70, sim_s=1.4, link=none",
+        "csv_sha256": "4ce4eba06a6a9c04b39e433f7eaa42f5f4137563adff33412faece69c5a7de3f",
+        "servo_sha256": "b18698851417d6d059798d1d1a16bf8d3e467e872a9aacda46c4d984ec8735af",
+        "trace_sha256": "856ebddfa0843b202896a1b607a97bbdd2ed7cff7035ed553fce8f42acc6facd"
+      },
+      "test_graph_sha256": "3dd92c0ff8c405ca1b354aaf64bb0f76564244602cafd0e38d70a23afdf7614a",
+      "predicted_mm": [
+        [
+          -0.0547269575580562,
+          0.01116632561652634
+        ],
+        [
+          -0.23484087493979766,
+          0.03189197848312019
+        ],
+        [
+          -0.3650946908141614,
+          -0.040005192601027785
+        ],
+        [
+          -0.5317647773471889,
+          -0.10591312441389175
+        ],
+        [
+          -0.6841770039250956,
+          -0.09536506125843754
+        ],
+        [
+          -0.7092857913800481,
+          -0.12817836637682228
+        ],
+        [
+          -0.7330051507707234,
+          -0.015382713294813765
+        ],
+        [
+          -0.648601628386245,
+          0.0834188108303955
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.07562389999993258,
+          0.026577829999999136
+        ],
+        [
+          -0.28726450000005066,
+          -0.012064600000000203
+        ],
+        [
+          -0.515894299999986,
+          -0.16031360000000328
+        ],
+        [
+          -0.6573179000000096,
+          -0.2908750399999993
+        ],
+        [
+          -0.7220443000000021,
+          -0.2506122100000008
+        ],
+        [
+          -0.7812306000000158,
+          -0.10196867000000082
+        ],
+        [
+          -0.7624008000000071,
+          -0.03704378999999994
+        ],
+        [
+          -0.6750598999999413,
+          -0.013605682000000612
+        ]
+      ],
+      "original_load_ms": 152,
+      "original_impact_ms": null,
+      "muted_load_ms": 152,
+      "muted_impact_ms": 160,
+      "first_contact_ms": 152
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap259_offset-155_v82_combined",
+      "profile": "combined",
+      "trace_sha256": "a490e0f67b54ac1b33ae07dff995ae4987e40346e2b2f367b552ca036861dcfe",
+      "eligible": true,
+      "tick": 610,
+      "foot": "right",
+      "lift_rad": 0.013893325813114643,
+      "reach_rad": -3.259629011154175e-09,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=69, sim_s=1.38, link=none",
+        "csv_sha256": "7e97ce2924fcedf8ce8fba45555d63bd73fd90295998e4ba45252026536f927a",
+        "servo_sha256": "5010e35d0427ff5afbebd2812d6c65206ff5d0ae2cdaed874ceed8a23650f3af",
+        "trace_sha256": "c082a8865c43e7fc4ba66eb4e72cb9329851b56a754914d70dfdfd0f0b5c977b"
+      },
+      "test_graph_sha256": "c64c55cee14817ddc33b00d68a63c02b0903b6c7ec313a3642bea1f0172fc656",
+      "predicted_mm": [
+        [
+          -0.0396021504260213,
+          0.249622723482932
+        ],
+        [
+          -0.10482606926769197,
+          0.5293286375740611
+        ],
+        [
+          -0.08444912051049401,
+          0.5146869621256501
+        ],
+        [
+          -0.04220318410129824,
+          0.43809493024262963
+        ],
+        [
+          0.0007183749087776605,
+          0.3636226124325631
+        ],
+        [
+          0.04153126102341724,
+          0.3293357327548517
+        ],
+        [
+          0.08615028180340023,
+          0.2370143273429561
+        ],
+        [
+          0.11141472623193648,
+          0.18037507943821038
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.021970799999992963,
+          0.1318282799999959
+        ],
+        [
+          -0.09058760000002497,
+          0.5230407800000114
+        ],
+        [
+          -0.04040010000005978,
+          0.5659891000000041
+        ],
+        [
+          0.013276099999903757,
+          0.600046180000001
+        ],
+        [
+          0.09559709999995558,
+          0.6258545700000007
+        ],
+        [
+          1.7106689000000452,
+          -0.32874336600000054
+        ],
+        [
+          2.3649905000000526,
+          -0.6553779350000005
+        ],
+        [
+          2.1472502000000615,
+          -0.4258130180000005
+        ]
+      ],
+      "original_load_ms": 114,
+      "original_impact_ms": null,
+      "muted_load_ms": 112,
+      "muted_impact_ms": null,
+      "first_contact_ms": 112
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap275_offset29_v80_clean",
+      "profile": "clean",
+      "trace_sha256": "eb58ad2ecdf424f0cc644841d3268d8d42f1eb2b349a550a77c1a869045d360c",
+      "eligible": true,
+      "tick": 700,
+      "foot": "left",
+      "lift_rad": 0.010292012244462967,
+      "reach_rad": 9.778887033462524e-09,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=78, sim_s=1.56, link=none",
+        "csv_sha256": "efd217102f1d39d59986f6420e5a4d650d467b66a7bcc2d308985c5d8ff15681",
+        "servo_sha256": "7d602f423cda9ec14df51d349ec9ae6ca22d853ce82012e1307e26f5a10f8fa1",
+        "trace_sha256": "0f72b660506dc65189dee241e2462efbf5ad78d8ee7695b167a84ff35cd2619c"
+      },
+      "test_graph_sha256": "7755276db32ae0332db794e05262b2b5d3348f9f83e3784735dbea55c5c25105",
+      "predicted_mm": [
+        [
+          -0.029336781891244768,
+          0.1849175705041754
+        ],
+        [
+          -0.07765381088549829,
+          0.3921204101711245
+        ],
+        [
+          -0.0625587474627585,
+          0.38127406222820004
+        ],
+        [
+          -0.03126337870923197,
+          0.3245356166240276
+        ],
+        [
+          0.0005324767901766874,
+          0.2693673952670808
+        ],
+        [
+          0.030766193966483456,
+          0.24396809335920044
+        ],
+        [
+          0.06381945027059678,
+          0.17557743118868935
+        ],
+        [
+          0.0825350147255021,
+          0.13361969774170404
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.09600869999992767,
+          0.27941807999999624
+        ],
+        [
+          -0.15034359999999136,
+          0.4290861500000076
+        ],
+        [
+          -0.14585580000003873,
+          0.4096351400000031
+        ],
+        [
+          -0.1231388000000333,
+          0.346966490000003
+        ],
+        [
+          -0.07314399999991394,
+          0.2583715200000017
+        ],
+        [
+          -0.0006459999999375299,
+          0.174579737999999
+        ],
+        [
+          0.023628000000108784,
+          0.11624015000000036
+        ],
+        [
+          -0.0056840000000057955,
+          0.0624898359999999
+        ]
+      ],
+      "original_load_ms": 110,
+      "original_impact_ms": 126,
+      "muted_load_ms": 110,
+      "muted_impact_ms": 126,
+      "first_contact_ms": 110
+    },
+    {
+      "actor": "horizon_s1",
+      "case": "gap275_offset29_v80_combined",
+      "profile": "combined",
+      "trace_sha256": "1c33666ebef2cff6db9d16aa24b508681b561313f53fa0fb4326e851431f7f43",
+      "eligible": true,
+      "tick": 710,
+      "foot": "right",
+      "lift_rad": 0.0217511598020792,
+      "reach_rad": -4.656612873077393e-10,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=79, sim_s=1.58, link=none",
+        "csv_sha256": "716d8a6e79e8758164e14cc4f3b9c075bf93c204a295fc70e3d3764c1e8be379",
+        "servo_sha256": "de0f9db50aa904f9e2d17e78d62afe1460e23945e65db7a4d2d07d2d5d9e2fc5",
+        "trace_sha256": "534a04345c7a5ad5f3fa6322dee257532907992b31301653a4f8fe041e2b4e7b"
+      },
+      "test_graph_sha256": "cc62760f9d7543c2e979e2d4eb5d2f5046167630aa1fd2785a261aa736c2ed91",
+      "predicted_mm": [
+        [
+          -0.06200045846957547,
+          0.39080518190824615
+        ],
+        [
+          -0.16411390957341002,
+          0.8287081049880867
+        ],
+        [
+          -0.13221207486215703,
+          0.8057853539586362
+        ],
+        [
+          -0.0660725104964244,
+          0.6858741542874424
+        ],
+        [
+          0.0011247948937834747,
+          0.5692815304034978
+        ],
+        [
+          0.06502077491494575,
+          0.5156025675931215
+        ],
+        [
+          0.13487557581800375,
+          0.37106569125093203
+        ],
+        [
+          0.1744291550949282,
+          0.282392209628047
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.035118199999906174,
+          0.19270176000001082
+        ],
+        [
+          -0.21039720000004536,
+          0.816927120000005
+        ],
+        [
+          -0.2118007999999394,
+          0.9457418199999984
+        ],
+        [
+          -0.15051079999994776,
+          0.956937330000001
+        ],
+        [
+          1.3786280000001039,
+          0.003838324000000372
+        ],
+        [
+          1.7718089999998465,
+          -0.2716961900000002
+        ],
+        [
+          1.5361339999999668,
+          -0.18029285400000036
+        ],
+        [
+          1.3617689999998461,
+          -0.07054233799999934
+        ]
+      ],
+      "original_load_ms": 92,
+      "original_impact_ms": null,
+      "muted_load_ms": 90,
+      "muted_impact_ms": null,
+      "first_contact_ms": 90
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap200_offset112_v79_clean",
+      "profile": "clean",
+      "trace_sha256": "11e5f4a1aa88c899a658c08f63b4e0e32395445583f01a2ff58fb346e4a60299",
+      "eligible": true,
+      "tick": 850,
+      "foot": "right",
+      "lift_rad": 0.022477660328149796,
+      "reach_rad": 0.030600083991885185,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=93, sim_s=1.86, link=none",
+        "csv_sha256": "965032cba2028b2b759b49eeb730bf25efdf116b9b7e09ea62d5fe11977d0489",
+        "servo_sha256": "e559fbfa1d9068c2c9bb66731e1c8d6a05efb18d49f46c84650dd185a9a23d3f",
+        "trace_sha256": "d9cc2fbabc623e33b9fab829ee11825908053f50372869fb27a3424cf19f69d5"
+      },
+      "test_graph_sha256": "02878323a0849c8f6a2da29e7355d969895ae1b396293736753205722033cc1b",
+      "predicted_mm": [
+        [
+          -0.0012184788769194835,
+          0.391033982640211
+        ],
+        [
+          0.10011469769900523,
+          0.8197600982258738
+        ],
+        [
+          0.28267600269148563,
+          0.878644194083945
+        ],
+        [
+          0.5424419627705808,
+          0.8304218516863661
+        ],
+        [
+          0.7869261227939236,
+          0.6978207290319149
+        ],
+        [
+          0.8817932090340546,
+          0.6800342918033462
+        ],
+        [
+          0.9812224133477542,
+          0.40112622846862733
+        ],
+        [
+          0.9251613272637309,
+          0.1960194078811782
+        ]
+      ],
+      "observed_mm": [
+        [
+          0.025982999999896172,
+          0.6627049000000051
+        ],
+        [
+          -0.01053399999983995,
+          2.368717199999995
+        ],
+        [
+          0.10826799999996695,
+          3.407036320000001
+        ],
+        [
+          0.4114559999999212,
+          3.774240440000007
+        ],
+        [
+          0.8066070000001258,
+          3.772917279999996
+        ],
+        [
+          1.3550530000001615,
+          3.4599145499999984
+        ],
+        [
+          2.112244999999957,
+          3.0005652350000007
+        ],
+        [
+          6.152344999999837,
+          1.4098258299999993
+        ]
+      ],
+      "original_load_ms": 150,
+      "original_impact_ms": null,
+      "muted_load_ms": 148,
+      "muted_impact_ms": null,
+      "first_contact_ms": 148
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap200_offset112_v79_combined",
+      "profile": "combined",
+      "trace_sha256": "942552e6b01b80e577013b6cccb63f113cf2b05bc6bf02b2397282a1e8eb5f50",
+      "eligible": true,
+      "tick": 820,
+      "foot": "left",
+      "lift_rad": 0.015612040646374226,
+      "reach_rad": 0.00158194568939507,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=90, sim_s=1.8, link=none",
+        "csv_sha256": "bdd50e62cf95cae7ce30c5585a97f96489253c6b37545ac0a157be76172d4184",
+        "servo_sha256": "6ec244b3f4f946e358190169d64ee6181d36a3eb60181de04a3495337c2d57d7",
+        "trace_sha256": "32ce6bf8e2422ed31eb693b6d25c29ddbe239dd2c9ebafc274a79ed5f431a497"
+      },
+      "test_graph_sha256": "202d32cb5c9d553e9e5c1828695abf8236d0e9af42a1624424b23404ecc2f849",
+      "predicted_mm": [
+        [
+          -0.04125191405631302,
+          0.2798400534010552
+        ],
+        [
+          -0.10385053621236345,
+          0.5929172554141766
+        ],
+        [
+          -0.0732191573836579,
+          0.5807330830853962
+        ],
+        [
+          -0.015851257775991865,
+          0.4985792000531564
+        ],
+        [
+          0.041429303671290475,
+          0.4142677879809365
+        ],
+        [
+          0.08878186760485494,
+          0.37768759321172557
+        ],
+        [
+          0.14032891995166882,
+          0.26724821078097205
+        ],
+        [
+          0.16370743496621085,
+          0.19773603434338788
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.03547030000006224,
+          0.16355269999999977
+        ],
+        [
+          -0.16118560000000226,
+          0.654078080000009
+        ],
+        [
+          -0.13247399999993803,
+          0.60468679999999
+        ],
+        [
+          -0.043052999999959596,
+          0.4956422499999974
+        ],
+        [
+          -0.012220000000118247,
+          0.5626270800000027
+        ],
+        [
+          0.060075000000159307,
+          0.5924625199999964
+        ],
+        [
+          0.21521000000013224,
+          0.5442356499999988
+        ],
+        [
+          0.39441600000000854,
+          0.49136175900000006
+        ]
+      ],
+      "original_load_ms": null,
+      "original_impact_ms": null,
+      "muted_load_ms": null,
+      "muted_impact_ms": null,
+      "first_contact_ms": null
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap217_offset-47_v84_clean",
+      "profile": "clean",
+      "trace_sha256": "9a2287e30ab0d0b6aa5a77068f6c38657711f0bc721cbded1cb2b00c80dc9cbf",
+      "eligible": true,
+      "tick": 690,
+      "foot": "left",
+      "lift_rad": 0.05253918096423149,
+      "reach_rad": -0.015589088201522827,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=77, sim_s=1.54, link=none",
+        "csv_sha256": "a2bcbf456dc0e6a7bfaefb391785b4456b7d9a1b5165f96d66f525e8f23213eb",
+        "servo_sha256": "0f85fd940f06fe61f963fa2c59188d0b67340651f6d5a2f188be012ceebe33d9",
+        "trace_sha256": "6904ad724422231b4f7f568467229882bd4f8bd3df8f1b6c2d9dcfb67cfd3a6d"
+      },
+      "test_graph_sha256": "3cf4e3c596fbaa1e2a6adc64db2a0511dfeae46c02e8380f4ef053961c36c7ad",
+      "predicted_mm": [
+        [
+          -0.18178009708467763,
+          0.9505098107139734
+        ],
+        [
+          -0.533814224097703,
+          2.0203756535781205
+        ],
+        [
+          -0.5329664485546632,
+          1.9229403245254681
+        ],
+        [
+          -0.4707253525677117,
+          1.594736957291172
+        ],
+        [
+          -0.3975872091690618,
+          1.3192830212930429
+        ],
+        [
+          -0.257939522877461,
+          1.1704246382864847
+        ],
+        [
+          -0.10308557057488714,
+          0.8872962096543074
+        ],
+        [
+          0.04183827668528963,
+          0.7309160919642025
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.5735650000000536,
+          1.4683332199999928
+        ],
+        [
+          -1.0813186000000474,
+          2.1840061199999985
+        ],
+        [
+          -1.2014853000000825,
+          1.9659796800000005
+        ],
+        [
+          -1.1127561000000563,
+          1.5314839199999999
+        ],
+        [
+          -0.34605600000015,
+          0.7984610544599999
+        ],
+        [
+          2.3779049999999025,
+          -0.46160421800000084
+        ],
+        [
+          3.1265820000001554,
+          -0.4242085349999997
+        ],
+        [
+          3.6236809999998787,
+          -0.3227446940000005
+        ]
+      ],
+      "original_load_ms": 100,
+      "original_impact_ms": null,
+      "muted_load_ms": 98,
+      "muted_impact_ms": null,
+      "first_contact_ms": 98
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap217_offset-47_v84_combined",
+      "profile": "combined",
+      "trace_sha256": "c6fa8f8e7938c7ff9cc6542e7b8c75b2a6ab3b647494c3c9f75ebad613bb8956",
+      "eligible": true,
+      "tick": 650,
+      "foot": "right",
+      "lift_rad": 0.015974674373865128,
+      "reach_rad": 2.7939677238464355e-09,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=73, sim_s=1.46, link=none",
+        "csv_sha256": "a0d40efa2dc1e213604cb847606914a80419da861a42b2e9ddad4d2be2519d4f",
+        "servo_sha256": "3c4da58893e1d422ff06244041692196d10061d0a9e0e1cfde6be1a3ffba2533",
+        "trace_sha256": "9cad64a713bdae8f33bb5c7f70de797837198734da2915ac766cdfaec07a002d"
+      },
+      "test_graph_sha256": "a227f9d39a40f8fdb9356b4da3b814de747d641ca75408e5236a813e7ce07cb5",
+      "predicted_mm": [
+        [
+          -0.045534904988447346,
+          0.28701851086671065
+        ],
+        [
+          -0.12052992522238815,
+          0.6086269498721589
+        ],
+        [
+          -0.0971002893069221,
+          0.5917918338269512
+        ],
+        [
+          -0.04852548041051165,
+          0.5037256241522883
+        ],
+        [
+          0.0008261620934077677,
+          0.4180966625294496
+        ],
+        [
+          0.047753201764188534,
+          0.3786732995722342
+        ],
+        [
+          0.09905656989513353,
+          0.2725212670204935
+        ],
+        [
+          0.12810584078179343,
+          0.2073969122572459
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.06780640000003668,
+          0.15911441999999498
+        ],
+        [
+          -0.3251333000000578,
+          0.6406509699999965
+        ],
+        [
+          -0.3653502000000586,
+          0.6816241000000001
+        ],
+        [
+          1.0700831000000077,
+          -0.06643095299999936
+        ],
+        [
+          3.7214730000001417,
+          -0.7550450169999997
+        ],
+        [
+          4.514211999999906,
+          -0.4781893419999999
+        ],
+        [
+          4.827469999999945,
+          -0.2727444120000002
+        ],
+        [
+          4.9946750000000595,
+          -0.15783667599999965
+        ]
+      ],
+      "original_load_ms": 78,
+      "original_impact_ms": 106,
+      "muted_load_ms": 76,
+      "muted_impact_ms": null,
+      "first_contact_ms": 76
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap243_offset96_v77_clean",
+      "profile": "clean",
+      "trace_sha256": "762d4288b1f63064bf01812297ad45b7277b76f8166364f3af3bc6dba462224e",
+      "eligible": true,
+      "tick": 850,
+      "foot": "right",
+      "lift_rad": 0.014185878448188305,
+      "reach_rad": 0.02839898318052292,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=93, sim_s=1.86, link=none",
+        "csv_sha256": "432d3f1f6c01ee0ac102994af29e00e7f0f4c3634cca374019dbab4697c5bf98",
+        "servo_sha256": "e559fbfa1d9068c2c9bb66731e1c8d6a05efb18d49f46c84650dd185a9a23d3f",
+        "trace_sha256": "269b5a830840011242edeb972053b0cf0960d94d3d588c210060c85d7a710b58"
+      },
+      "test_graph_sha256": "f4c839b36c5e5946a4f337749f1088a4dee34203ecf5088595545a2a04ba04ba",
+      "predicted_mm": [
+        [
+          0.017895699550136566,
+          0.24297720711209728
+        ],
+        [
+          0.14327615615846806,
+          0.5064820800886141
+        ],
+        [
+          0.3029156581421161,
+          0.5681650432816892
+        ],
+        [
+          0.523699610046563,
+          0.5602094143937866
+        ],
+        [
+          0.7299764035239069,
+          0.47292607720263047
+        ],
+        [
+          0.7984113615522022,
+          0.4728918937156591
+        ],
+        [
+          0.8692516522806627,
+          0.25840110663547405
+        ],
+        [
+          0.8050850131021978,
+          0.09525974351701302
+        ]
+      ],
+      "observed_mm": [
+        [
+          0.05908740000004631,
+          0.41345169999999765
+        ],
+        [
+          0.3886251000000396,
+          0.6339201000000044
+        ],
+        [
+          0.89103700000015,
+          0.9517329000000019
+        ],
+        [
+          1.3587439999998008,
+          1.4784542799999993
+        ],
+        [
+          1.7343869999999484,
+          1.9292302299999953
+        ],
+        [
+          2.125729999999937,
+          2.092733450000002
+        ],
+        [
+          2.5520560000000803,
+          2.07515099
+        ],
+        [
+          4.3430889999998,
+          1.4886050299999996
+        ]
+      ],
+      "original_load_ms": 158,
+      "original_impact_ms": null,
+      "muted_load_ms": 156,
+      "muted_impact_ms": null,
+      "first_contact_ms": 156
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap243_offset96_v77_combined",
+      "profile": "combined",
+      "trace_sha256": "def8a20776bba3aab3a36dcd851d64de1bf0f9062ced739d0c4ac021b468c7e9",
+      "eligible": true,
+      "tick": 810,
+      "foot": "left",
+      "lift_rad": 0.00668553588911891,
+      "reach_rad": -0.01703866571187973,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=89, sim_s=1.78, link=none",
+        "csv_sha256": "336c72b3ca487fed11672c660ae49441a95a29e0a646d7ccd5e4aa007d787c84",
+        "servo_sha256": "b75adc84de16ac50f6b8497d54d0f70070c72e3fd4b78613664f9ab77008c51a",
+        "trace_sha256": "feb0917564216d53d7511fb52bfa95361ad32af3d46c97dc763ac36e3f0ca1f0"
+      },
+      "test_graph_sha256": "bf2fbfdccba475ae45e9475214055de7b133dfa42b767d005d28238fc3c0ac9a",
+      "predicted_mm": [
+        [
+          -0.05405430535166078,
+          0.12726046511081282
+        ],
+        [
+          -0.2006221321003894,
+          0.2751102396382549
+        ],
+        [
+          -0.274113172274698,
+          0.22208678849690092
+        ],
+        [
+          -0.3603687340164493,
+          0.14308260708748588
+        ],
+        [
+          -0.43718136773007,
+          0.11399158844414845
+        ],
+        [
+          -0.4335989262351408,
+          0.07650866531267284
+        ],
+        [
+          -0.4272964234071972,
+          0.10421529392047138
+        ],
+        [
+          -0.36116350825094734,
+          0.14014318932831377
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.027290799999968307,
+          0.06912809999999603
+        ],
+        [
+          -0.18729419999996555,
+          0.2745447400000073
+        ],
+        [
+          -0.31250100000002057,
+          0.18989746000000474
+        ],
+        [
+          -0.4214419999999386,
+          -0.0426952199999997
+        ],
+        [
+          -0.5070389999999314,
+          -0.3301190800000034
+        ],
+        [
+          -0.5918090000001097,
+          -0.53858356
+        ],
+        [
+          -0.7691729999999009,
+          -0.5745610500000001
+        ],
+        [
+          -0.9708489999999959,
+          -0.42782478700000015
+        ]
+      ],
+      "original_load_ms": 150,
+      "original_impact_ms": 152,
+      "muted_load_ms": 150,
+      "muted_impact_ms": null,
+      "first_contact_ms": 150
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap259_offset-155_v82_clean",
+      "profile": "clean",
+      "trace_sha256": "6ea69063892d9e6ec1075a25caa3ebfc6200e12cd5eb9f1516491e11bd47aeaf",
+      "eligible": true,
+      "tick": 690,
+      "foot": "left",
+      "lift_rad": 0.020004186779260635,
+      "reach_rad": -0.015772419050335884,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=77, sim_s=1.54, link=none",
+        "csv_sha256": "ec585617d7d4ed03515b4e47f3398d63defc4cb1b46a8bd0253981edbf78ea1d",
+        "servo_sha256": "0f85fd940f06fe61f963fa2c59188d0b67340651f6d5a2f188be012ceebe33d9",
+        "trace_sha256": "5acccf16fd945c9b6ae45049799a33840bf35e2984021f64d3f3dde3251e5c9c"
+      },
+      "test_graph_sha256": "ec712c289d6b41ec6af4301bde042e885d595a601301399eb231815ddf726006",
+      "predicted_mm": [
+        [
+          -0.0894174893450375,
+          0.3660272715123279
+        ],
+        [
+          -0.2899514755843024,
+          0.781028395489289
+        ],
+        [
+          -0.3377181401754114,
+          0.7173857966391173
+        ],
+        [
+          -0.37555423802715854,
+          0.5680899498681967
+        ],
+        [
+          -0.40397733320157514,
+          0.4671057456654971
+        ],
+        [
+          -0.36007687447600306,
+          0.39831360981247177
+        ],
+        [
+          -0.3098736866370792,
+          0.3321569677861804
+        ],
+        [
+          -0.22353261024948562,
+          0.30909288356105086
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.2080617999999923,
+          0.5925457300000048
+        ],
+        [
+          -0.41988960000005626,
+          0.8074746099999974
+        ],
+        [
+          -0.5041793000000183,
+          0.602313499999993
+        ],
+        [
+          -0.5498269999999472,
+          0.37146776000000076
+        ],
+        [
+          -0.5717855000000327,
+          0.16881466999999623
+        ],
+        [
+          -0.5678740000001348,
+          -0.0028951800000003025
+        ],
+        [
+          -0.5265910000000762,
+          -0.14741299999999902
+        ],
+        [
+          -0.5032150000001678,
+          -0.228156979999998
+        ]
+      ],
+      "original_load_ms": 156,
+      "original_impact_ms": null,
+      "muted_load_ms": 156,
+      "muted_impact_ms": null,
+      "first_contact_ms": 156
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap259_offset-155_v82_combined",
+      "profile": "combined",
+      "trace_sha256": "1f4ed40c416be21074aa6550b71331988630b22b0338a1a49bf3af53732d9ed8",
+      "eligible": true,
+      "tick": 620,
+      "foot": "right",
+      "lift_rad": 0.0029691196978092194,
+      "reach_rad": -0.015199514105916023,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=70, sim_s=1.4, link=none",
+        "csv_sha256": "26d767cfd84466f149ee147b51a4e0e6f947db77841bdf53202ca865f91dfeaf",
+        "servo_sha256": "8daa95a4867fcf3eb4eb1cc278f6aca46f616d8635c0edaa85a7988476f42ad2",
+        "trace_sha256": "c04574061a36b9f5841471afe1d6ae653c3b6442459778fba3823f39da34adbb"
+      },
+      "test_graph_sha256": "3557094139187f2ab749ba645bfda9ee98ad5d3d9d16908553a7c96cca8e907b",
+      "predicted_mm": [
+        [
+          -0.03968323732182408,
+          0.05971648075313144
+        ],
+        [
+          -0.15637119218996692,
+          0.13131527187319433
+        ],
+        [
+          -0.22632198103026563,
+          0.0871712549805531
+        ],
+        [
+          -0.3123734679370095,
+          0.033204593587637485
+        ],
+        [
+          -0.39014692904115067,
+          0.023306560327330004
+        ],
+        [
+          -0.3957486110477687,
+          -0.0027397421363324244
+        ],
+        [
+          -0.39974426734674917,
+          0.041876608775627246
+        ],
+        [
+          -0.346195614451446,
+          0.08613534483306617
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.013192900000014163,
+          0.03165389999999768
+        ],
+        [
+          -0.09785719999999554,
+          0.12809499999999474
+        ],
+        [
+          -0.16401999999993144,
+          0.08571326999999573
+        ],
+        [
+          -0.2062914000000582,
+          -0.025739289999993087
+        ],
+        [
+          -0.23197369999994333,
+          -0.13283008000000707
+        ],
+        [
+          -0.2294162999999516,
+          -0.2162350800000018
+        ],
+        [
+          -0.22637950000004015,
+          -0.2520904699999972
+        ],
+        [
+          -0.21895899999990753,
+          -0.2723203880000006
+        ]
+      ],
+      "original_load_ms": 156,
+      "original_impact_ms": null,
+      "muted_load_ms": 156,
+      "muted_impact_ms": null,
+      "first_contact_ms": 156
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap275_offset29_v80_clean",
+      "profile": "clean",
+      "trace_sha256": "4dbfe3bf6c3adb7a9d3c71c494b1cbd7fd5ca01c70fa08e78d32b0b217152d18",
+      "eligible": true,
+      "tick": 740,
+      "foot": "left",
+      "lift_rad": 0.03341091796755791,
+      "reach_rad": -0.002268269658088684,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=82, sim_s=1.64, link=none",
+        "csv_sha256": "0068813a6c61b7629cb32a9ca992e65e641da2ee21da70c49b0bc3505753acad",
+        "servo_sha256": "aa722b1212c3915cf17b225378ee5203ab9de64a89afca33ef69618fb4f06108",
+        "trace_sha256": "890f63a701a82f5d216bc123189d07dea4eb36552e3828b2374101db1513d151"
+      },
+      "test_graph_sha256": "652fd52a064bd2f6ba1928e39c402f0c45cb8ec8cd8009bf8f531b74eafe59f4",
+      "predicted_mm": [
+        [
+          -0.09989498708237769,
+          0.60124779656099
+        ],
+        [
+          -0.272080133503443,
+          1.2756539939789826
+        ],
+        [
+          -0.2341660828958937,
+          1.2343226639688945
+        ],
+        [
+          -0.14676129915524103,
+          1.0445218881161469
+        ],
+        [
+          -0.056517962515346756,
+          0.86632750889518
+        ],
+        [
+          0.03949202728000125,
+          0.7810803382037864
+        ],
+        [
+          0.14477336280184613,
+          0.5686667211662746
+        ],
+        [
+          0.212715211059506,
+          0.44087084197863385
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.3425276999999838,
+          0.9500129000000052
+        ],
+        [
+          -0.6047906999999686,
+          1.4637692599999974
+        ],
+        [
+          -0.6406172999999793,
+          1.4478802000000013
+        ],
+        [
+          -0.558529999999946,
+          1.2680370699999985
+        ],
+        [
+          -0.35627299999996254,
+          0.9360131480999999
+        ],
+        [
+          -0.0843060000002005,
+          0.5915507659999992
+        ],
+        [
+          -0.17303800000001424,
+          0.24357229100000105
+        ],
+        [
+          -0.1897440000000472,
+          0.09365840000000007
+        ]
+      ],
+      "original_load_ms": 100,
+      "original_impact_ms": 116,
+      "muted_load_ms": 100,
+      "muted_impact_ms": 116,
+      "first_contact_ms": 100
+    },
+    {
+      "actor": "horizon_s2",
+      "case": "gap275_offset29_v80_combined",
+      "profile": "combined",
+      "trace_sha256": "43efd76fbb3336e7762a7e6a212b153c1159ed751a3c65b5cf58ef8c89b071bd",
+      "eligible": true,
+      "tick": 720,
+      "foot": "right",
+      "lift_rad": 0.006961220409721136,
+      "reach_rad": -0.011334575712680817,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=80, sim_s=1.6, link=none",
+        "csv_sha256": "e6105c9ee3c09fca50783823703a1ba1fdd88e3aab5fa8f978c57798edef76d3",
+        "servo_sha256": "00d875d65a2cd45af1daf1a456454a1e7d70fd9da719b1a92378b6efd3241dfb",
+        "trace_sha256": "b4fe9e7a6f133f50c446a9852715675c4dd73b5e0d5209f712cd300265c46635"
+      },
+      "test_graph_sha256": "34f666c9ff7c853df45a1c664ec4e35073d920fdd755435d1936a397bd40ff30",
+      "predicted_mm": [
+        [
+          -0.0431238801779339,
+          0.129823166959008
+        ],
+        [
+          -0.1524261621072085,
+          0.2787860690428459
+        ],
+        [
+          -0.1976274092012471,
+          0.2408642263343973
+        ],
+        [
+          -0.24736303689754296,
+          0.17445016641686703
+        ],
+        [
+          -0.2906947314180383,
+          0.1416232100946633
+        ],
+        [
+          -0.2809270144835276,
+          0.11048478734915812
+        ],
+        [
+          -0.26866116770288107,
+          0.1122115725284213
+        ],
+        [
+          -0.22009650251797583,
+          0.12586360386021533
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.020820699999979375,
+          0.07007895999999736
+        ],
+        [
+          -0.1257358000000819,
+          0.27769905999999733
+        ],
+        [
+          -0.16743370000005253,
+          0.2321687900000008
+        ],
+        [
+          -0.16791690000006465,
+          0.08778138999999963
+        ],
+        [
+          -0.14693200000004403,
+          -0.05659512999999991
+        ],
+        [
+          -0.12282500000004859,
+          -0.16185125600000003
+        ],
+        [
+          -4.069813000000089,
+          1.5307594199999996
+        ],
+        [
+          -4.882465999999974,
+          2.0872841100000006
+        ]
+      ],
+      "original_load_ms": 120,
+      "original_impact_ms": null,
+      "muted_load_ms": 122,
+      "muted_impact_ms": null,
+      "first_contact_ms": 120
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap200_offset112_v79_clean",
+      "profile": "clean",
+      "trace_sha256": "221120d3bd2a4d2b09a628d620a1842a54ccbf3a7d28a74c78b3110fe89c6f64",
+      "eligible": true,
+      "tick": 840,
+      "foot": "right",
+      "lift_rad": 0.01450562197715044,
+      "reach_rad": -0.05514519289135933,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=92, sim_s=1.84, link=none",
+        "csv_sha256": "077443808ea6c3ae08aca07b19ee4be73d5caf134ebd3cdc83efcef04cb5f269",
+        "servo_sha256": "c965efb0493ad3195ab87cf977423a12a361266dbe45c0913534bbd6d2c2e196",
+        "trace_sha256": "3db37dca47ab9bf58debbfcd4d6e6faad7575d012eaa7e40847d78c8ecf6a0b2"
+      },
+      "test_graph_sha256": "1c8441ad1f3aa30d71381491b4e3fe0419cfaa17b45e6b32c11db6a9f782e11e",
+      "predicted_mm": [
+        [
+          -0.15461614524687906,
+          0.2837349119128764
+        ],
+        [
+          -0.5954973080706946,
+          0.6186638091784311
+        ],
+        [
+          -0.8438093459214868,
+          0.45457089472090223
+        ],
+        [
+          -1.14465955408703,
+          0.238193355270908
+        ],
+        [
+          -1.4152947945977088,
+          0.18227033281833538
+        ],
+        [
+          -1.4246510263864818,
+          0.07855851337360768
+        ],
+        [
+          -1.427157675670616,
+          0.2156221592629586
+        ],
+        [
+          -1.2260893709494427,
+          0.3609767957030875
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.2922199999999542,
+          0.46044990000000674
+        ],
+        [
+          -0.8311229999999892,
+          0.5542703599999976
+        ],
+        [
+          -1.3307019999999614,
+          -0.042393290000011796
+        ],
+        [
+          -1.7779799999999568,
+          -0.8009076900000051
+        ],
+        [
+          -2.262591000000036,
+          -1.4533895299999946
+        ],
+        [
+          -2.937623999999861,
+          -2.031434380000002
+        ],
+        [
+          -4.2918300000001075,
+          -1.6466347990000003
+        ],
+        [
+          -7.9721829999999105,
+          -1.7114561300000004
+        ]
+      ],
+      "original_load_ms": 138,
+      "original_impact_ms": 140,
+      "muted_load_ms": 138,
+      "muted_impact_ms": null,
+      "first_contact_ms": 138
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap200_offset112_v79_combined",
+      "profile": "combined",
+      "trace_sha256": "2e2edeb5718c0e2cb77839f70f9e7dad39ff53b0ec6824e0376f71c2de259945",
+      "eligible": true,
+      "tick": 790,
+      "foot": "left",
+      "lift_rad": 0.032793790102005005,
+      "reach_rad": 0.015843478962779045,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=87, sim_s=1.74, link=none",
+        "csv_sha256": "e9825d805df5507347e3a3b870cf514ab49c673326f0f84217ec30abe7a07bcb",
+        "servo_sha256": "dd2ebff148031d2f278c62d49e45b8a233b5c7d527c61a4ad482a232cca4f337",
+        "trace_sha256": "9390f36a5599908932ec385da2e084aa93918f8b0a044c0387b407134b0cc4e9"
+      },
+      "test_graph_sha256": "cd2f9dc64f430e487c4a71c9da730ad8b96bd57193ec21a77cbbdbb6fb2bcbbd",
+      "predicted_mm": [
+        [
+          -0.06093421621652371,
+          0.5825692801534723
+        ],
+        [
+          -0.10778634556520691,
+          1.2304625623121406
+        ],
+        [
+          0.01776507073776351,
+          1.2386550601334745
+        ],
+        [
+          0.21659046854574898,
+          1.0970585875696568
+        ],
+        [
+          0.40853235935837295,
+          0.9150019504352488
+        ],
+        [
+          0.5197976530693607,
+          0.8535832326738606
+        ],
+        [
+          0.6392207377987975,
+          0.5685954675912345
+        ],
+        [
+          0.6486654769389884,
+          0.3761532473026654
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.10685510000008058,
+          0.3307944600000057
+        ],
+        [
+          -0.3396752000000003,
+          1.2798754899999987
+        ],
+        [
+          -0.1276809999999351,
+          1.2137157100000073
+        ],
+        [
+          0.14350500000004374,
+          1.2170720700000053
+        ],
+        [
+          0.4276400000000624,
+          1.3400398800000046
+        ],
+        [
+          0.8126950000000299,
+          1.3998220200000036
+        ],
+        [
+          1.3912000000000369,
+          1.3458158700000011
+        ],
+        [
+          2.18698500000003,
+          1.2903796499999995
+        ]
+      ],
+      "original_load_ms": null,
+      "original_impact_ms": null,
+      "muted_load_ms": null,
+      "muted_impact_ms": null,
+      "first_contact_ms": null
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap217_offset-47_v84_clean",
+      "profile": "clean",
+      "trace_sha256": "654bafddb063bd871623d3e52ee0d2b5df1a756dc4101b0f54f73b8cd628f89a",
+      "eligible": true,
+      "tick": 650,
+      "foot": "left",
+      "lift_rad": 0.028518984094262123,
+      "reach_rad": -2.1420419216156006e-08,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=73, sim_s=1.46, link=none",
+        "csv_sha256": "da27b24294a564fabdfe914cd6a023dcaf434ea7f5330273359b2d47d1516096",
+        "servo_sha256": "4d7d8234612ea3c4f9a551cacf8c3c1556214bbd5ae58d0119ec00df807c6d9e",
+        "trace_sha256": "e6cbb5a7309e32dde014345baf121f45896fb6b919f6b6cf071c5aa968d1b5b6"
+      },
+      "test_graph_sha256": "ac6668f8c615d4a55370c3f006c4c3d704af42019f78b2e08ee9cf56c7f6145c",
+      "predicted_mm": [
+        [
+          -0.08129180396557865,
+          0.5124033411509936
+        ],
+        [
+          -0.21517776564246283,
+          1.086558786831959
+        ],
+        [
+          -0.17334984877817536,
+          1.056503617389384
+        ],
+        [
+          -0.08663123837523833,
+          0.8992822670368146
+        ],
+        [
+          0.0014742379210889052,
+          0.7464121195542944
+        ],
+        [
+          0.08525128833742275,
+          0.6760310429606202
+        ],
+        [
+          0.17684123439251076,
+          0.4865219317809593
+        ],
+        [
+          0.22870188653315132,
+          0.3702579736050974
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.28879760000000143,
+          0.769033740000008
+        ],
+        [
+          -0.4657085000000505,
+          1.1653780499999988
+        ],
+        [
+          -0.43970540000004554,
+          1.130198290000002
+        ],
+        [
+          -0.177368700000069,
+          0.8006115799999991
+        ],
+        [
+          2.1366676999999834,
+          -0.24296553500000018
+        ],
+        [
+          4.874566999999885,
+          -0.8038176129999998
+        ],
+        [
+          6.0514889999998545,
+          -0.3713178639999995
+        ],
+        [
+          6.30044399999985,
+          -0.20346009499999998
+        ]
+      ],
+      "original_load_ms": 96,
+      "original_impact_ms": 114,
+      "muted_load_ms": 94,
+      "muted_impact_ms": null,
+      "first_contact_ms": 94
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap217_offset-47_v84_combined",
+      "profile": "combined",
+      "trace_sha256": "f716bfa210c975fb2e631f27012cb56bd55264cd8975f08348fa7e22e904fb72",
+      "eligible": true,
+      "tick": 710,
+      "foot": "left",
+      "lift_rad": 0.011177590116858482,
+      "reach_rad": 0.020306695252656937,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=79, sim_s=1.58, link=none",
+        "csv_sha256": "951033042c88c0aa0d860eb85480a9b533d1e2191d054220b7c37129dc9e7ccf",
+        "servo_sha256": "5a519d1a2d3c87d380e676247e3987a378e848e298b00b932c929361224a18e1",
+        "trace_sha256": "6281d5b0b8b184918006868f83b5b998710ec63828dc5d8b507a0b2b098ee706"
+      },
+      "test_graph_sha256": "803105fec0ee9a1ac5308d83e3f07dce7a376281650b3882fd800979b337ee33",
+      "predicted_mm": [
+        [
+          0.009849029382789903,
+          0.1923184284091089
+        ],
+        [
+          0.09464820722342937,
+          0.4015540332888419
+        ],
+        [
+          0.210314951641302,
+          0.44457077118611465
+        ],
+        [
+          0.3713305858874925,
+          0.4331819252906516
+        ],
+        [
+          0.5220231567293363,
+          0.3652275488712145
+        ],
+        [
+          0.5739949778790098,
+          0.36265138965758353
+        ],
+        [
+          0.6279699945625156,
+          0.20240894042876606
+        ],
+        [
+          0.5839678772628554,
+          0.08153945786769841
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.021997299999965136,
+          0.11373976000000896
+        ],
+        [
+          0.021934700000003637,
+          0.42919447999999194
+        ],
+        [
+          0.4069458000000026,
+          0.4418162000000003
+        ],
+        [
+          0.8694381999999612,
+          0.7652165999999933
+        ],
+        [
+          1.2083439999999168,
+          1.474667839999999
+        ],
+        [
+          1.5306369999998903,
+          2.031823600000003
+        ],
+        [
+          1.9859120000000896,
+          2.24705377
+        ],
+        [
+          4.978230000000083,
+          1.538447739999999
+        ]
+      ],
+      "original_load_ms": 158,
+      "original_impact_ms": null,
+      "muted_load_ms": 156,
+      "muted_impact_ms": null,
+      "first_contact_ms": 156
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap243_offset96_v77_clean",
+      "profile": "clean",
+      "trace_sha256": "9bf0e9c2add44615b9d6e8eb2624528792668a5915034dc519040fa900537a75",
+      "eligible": true,
+      "tick": 840,
+      "foot": "right",
+      "lift_rad": 0.009280777536332607,
+      "reach_rad": -0.03290003910660744,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=92, sim_s=1.84, link=none",
+        "csv_sha256": "ff8a88af65231fae25ea98e3e3b230b27fad18ccd071f6ff7e48b55b0e98e439",
+        "servo_sha256": "c965efb0493ad3195ab87cf977423a12a361266dbe45c0913534bbd6d2c2e196",
+        "trace_sha256": "81e5f81cbc000581b274a5c6d3963c42f5f022203a3989397acb6f607a4d439e"
+      },
+      "test_graph_sha256": "31347aa97a3d85bea96bef90c198925a3797f66a16d564ade63bc9159c50e923",
+      "predicted_mm": [
+        [
+          -0.09403128881561702,
+          0.18053682403445234
+        ],
+        [
+          -0.36000603870701164,
+          0.392973172364064
+        ],
+        [
+          -0.5072318408701677,
+          0.29441373339520305
+        ],
+        [
+          -0.6848159822157326,
+          0.16186682018573115
+        ],
+        [
+          -0.8443431736566743,
+          0.1251438876938186
+        ],
+        [
+          -0.8480844382191458,
+          0.061722232676205156
+        ],
+        [
+          -0.8475675266077077,
+          0.1393315797084735
+        ],
+        [
+          -0.7264691844324609,
+          0.2234967234102457
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.1828704999999875,
+          0.28756939999999287
+        ],
+        [
+          -0.5071609999998117,
+          0.3360246799999911
+        ],
+        [
+          -0.8370650000000257,
+          0.03838054000000757
+        ],
+        [
+          -1.1367689999999264,
+          -0.28410412999999024
+        ],
+        [
+          -1.36370600000002,
+          -0.4165692700000001
+        ],
+        [
+          -1.594040999999935,
+          -0.5120278400000053
+        ],
+        [
+          -1.8214540000001112,
+          -0.5896898450000001
+        ],
+        [
+          -1.8577049999999318,
+          -0.7003482600000006
+        ]
+      ],
+      "original_load_ms": null,
+      "original_impact_ms": 154,
+      "muted_load_ms": null,
+      "muted_impact_ms": 154,
+      "first_contact_ms": 154
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap243_offset96_v77_combined",
+      "profile": "combined",
+      "trace_sha256": "1b1fa52cabd5be4adef32204ac4ae871652ad47c3f006813bae28c45b1593d34",
+      "eligible": true,
+      "tick": 780,
+      "foot": "left",
+      "lift_rad": 0.0064568365924060345,
+      "reach_rad": -0.0226462259888649,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=86, sim_s=1.72, link=none",
+        "csv_sha256": "a02c4e93b1ff01d50875b1049ee10e9e1bccdd75fa94d317b95c7242af923ff1",
+        "servo_sha256": "daf703fe29bd3f88bd13280f467fcdd7b7cc714f21ce31f1e4beb7383ede665d",
+        "trace_sha256": "72c2429e24ca3f38197503ae1bed127353947f0bd658b50c179a2a903aa76ce7"
+      },
+      "test_graph_sha256": "70c3cf098285b53cac84bcdc680aecfa5efb88dced31f33d894f1567a73ba984",
+      "predicted_mm": [
+        [
+          -0.06492038640932386,
+          0.1255014962992964
+        ],
+        [
+          -0.248321792654132,
+          0.2731089803806874
+        ],
+        [
+          -0.34956181131250186,
+          0.20519488442515227
+        ],
+        [
+          -0.4715906005166604,
+          0.11358033927548004
+        ],
+        [
+          -0.5811868374556743,
+          0.0879351885986124
+        ],
+        [
+          -0.5835606802957766,
+          0.04411069267093057
+        ],
+        [
+          -0.5829846923420402,
+          0.09707629433774492
+        ],
+        [
+          -0.4995038760108954,
+          0.15473055535193764
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.035670499999973515,
+          0.06419703000000443
+        ],
+        [
+          -0.23379210000007422,
+          0.25994109999999404
+        ],
+        [
+          -0.16010879999994732,
+          -0.42588323000000705
+        ],
+        [
+          0.4970220000000136,
+          -2.476984250000008
+        ],
+        [
+          0.3287679999999238,
+          -2.9346953500000024
+        ],
+        [
+          -0.1503499999999658,
+          -2.9673451999999987
+        ],
+        [
+          -0.8037960000000233,
+          -2.805406320000002
+        ],
+        [
+          -1.6144579999999298,
+          -2.5758554250000003
+        ]
+      ],
+      "original_load_ms": null,
+      "original_impact_ms": null,
+      "muted_load_ms": null,
+      "muted_impact_ms": null,
+      "first_contact_ms": null
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap259_offset-155_v82_clean",
+      "profile": "clean",
+      "trace_sha256": "1505eee3e534814287b33701d6cfa0b2e82621c3f08c90a298c888ee169d5364",
+      "eligible": true,
+      "tick": 620,
+      "foot": "left",
+      "lift_rad": 0.0,
+      "reach_rad": -0.04435238987207413,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=70, sim_s=1.4, link=none",
+        "csv_sha256": "c61a7c5d84d6da6bfc006e5523ce4b41166622f2e8d07a6deab6be4809521f65",
+        "servo_sha256": "b18698851417d6d059798d1d1a16bf8d3e467e872a9aacda46c4d984ec8735af",
+        "trace_sha256": "4daf6f5c5cab14309e52ecabdfd45c47435dbca6396f21345127ac633da65027"
+      },
+      "test_graph_sha256": "1f9e8b9c8d08decd12a4573f6219db85640dfd116cad7f9d01a03e279960ab5d",
+      "predicted_mm": [
+        [
+          -0.09110017840057888,
+          0.018587809392937034
+        ],
+        [
+          -0.39092335034462816,
+          0.05308836922420844
+        ],
+        [
+          -0.6077478623033403,
+          -0.06659387522204138
+        ],
+        [
+          -0.8851920195286233,
+          -0.17630624758982033
+        ],
+        [
+          -1.1389021041235379,
+          -0.15874761692369815
+        ],
+        [
+          -1.1806989647318007,
+          -0.21336965482935605
+        ],
+        [
+          -1.2201829406086924,
+          -0.02560653812987634
+        ],
+        [
+          -1.0796822387615945,
+          0.13886152067838592
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.12551709999997218,
+          0.04454186999999776
+        ],
+        [
+          -0.44775569999999654,
+          -0.029692799999994635
+        ],
+        [
+          -0.7315426999999763,
+          -0.25362009999999047
+        ],
+        [
+          -0.8781131999999747,
+          -0.28462140000000413
+        ],
+        [
+          -0.9447296999999244,
+          -0.08407961999999658
+        ],
+        [
+          -0.9375803999999155,
+          0.14133809999999913
+        ],
+        [
+          -0.7085065999999918,
+          0.2525958800000012
+        ],
+        [
+          -0.3275469999999281,
+          0.2730297089999999
+        ]
+      ],
+      "original_load_ms": 154,
+      "original_impact_ms": null,
+      "muted_load_ms": 154,
+      "muted_impact_ms": null,
+      "first_contact_ms": 154
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap259_offset-155_v82_combined",
+      "profile": "combined",
+      "trace_sha256": "e16f1976946a644645d9c7fe175d0c123867901e9b6377f3252ca176a94f1d2d",
+      "eligible": true,
+      "tick": 610,
+      "foot": "right",
+      "lift_rad": 0.012559421360492706,
+      "reach_rad": 2.7939677238464355e-09,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=69, sim_s=1.38, link=none",
+        "csv_sha256": "d78897fa2d003ca64e34fbc0c54b03a08f593aaea6abe43406d90cc456e7f41c",
+        "servo_sha256": "184dd80bde76be7d4f23da8a26461d575779cdd82f029dd9ace8fa116eb1ddec",
+        "trace_sha256": "184a405191e8cdcab86cee9c33f7d9e634e9d139873aefe6878283302698132e"
+      },
+      "test_graph_sha256": "524a17fff9a2af6830e32528d1ab50e9d622dbe1b0f3035e4fad59832bf73caa",
+      "predicted_mm": [
+        [
+          -0.03579991838180884,
+          0.22565633125734538
+        ],
+        [
+          -0.09476162066807488,
+          0.4785075504186839
+        ],
+        [
+          -0.0763410438508742,
+          0.46527164429832657
+        ],
+        [
+          -0.03815112286420992,
+          0.3960332620042075
+        ],
+        [
+          0.0006495508219546793,
+          0.3287110626096606
+        ],
+        [
+          0.03754397881620702,
+          0.29771608872238003
+        ],
+        [
+          0.07787911247738927,
+          0.21425847861502634
+        ],
+        [
+          0.10071788806143495,
+          0.16305716905818615
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.019869700000008095,
+          0.11937584999999196
+        ],
+        [
+          -0.08201419999998016,
+          0.4728762500000039
+        ],
+        [
+          -0.03867590000006249,
+          0.5145470299999997
+        ],
+        [
+          0.004363800000017903,
+          0.5537446500000001
+        ],
+        [
+          0.07703689999993824,
+          0.5770547500000001
+        ],
+        [
+          1.6436595000000054,
+          -0.3506966440000002
+        ],
+        [
+          2.2904773999999906,
+          -0.6575262169999998
+        ],
+        [
+          2.0779551999999812,
+          -0.4235240439999996
+        ]
+      ],
+      "original_load_ms": 114,
+      "original_impact_ms": null,
+      "muted_load_ms": 112,
+      "muted_impact_ms": null,
+      "first_contact_ms": 112
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap275_offset29_v80_clean",
+      "profile": "clean",
+      "trace_sha256": "e121dfc895ebc4e85935c9099bc319e859c2e4c8ddf34bc7fdab315c71b3e900",
+      "eligible": true,
+      "tick": 700,
+      "foot": "left",
+      "lift_rad": 0.015030782669782639,
+      "reach_rad": -6.752088665962219e-09,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=78, sim_s=1.56, link=none",
+        "csv_sha256": "95d6fa35ecdc99efdd313c936ad15519368f5b96d35225ca89a12992433bf365",
+        "servo_sha256": "7d602f423cda9ec14df51d349ec9ae6ca22d853ce82012e1307e26f5a10f8fa1",
+        "trace_sha256": "7e3bb5a787d65fcb8eda107d71d70be64a464a787772a86d2c7f4cba7f5b5ff4"
+      },
+      "test_graph_sha256": "415e5bc346897a3d2751ffe7a4f1b3cba3fe7f0835c3eb117c8822803bd6b277",
+      "predicted_mm": [
+        [
+          -0.04284441438754727,
+          0.2700595217705765
+        ],
+        [
+          -0.11340828549465405,
+          0.5726651683644162
+        ],
+        [
+          -0.09136307664541589,
+          0.5568247594173222
+        ],
+        [
+          -0.04565845436442548,
+          0.4739620732749777
+        ],
+        [
+          0.0007771059654107551,
+          0.3933926530199657
+        ],
+        [
+          0.044931370202460096,
+          0.35629867717978475
+        ],
+        [
+          0.09320338033226512,
+          0.25641886370221706
+        ],
+        [
+          0.12053625372412649,
+          0.1951425306551624
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.1401374999999705,
+          0.40816991999999275
+        ],
+        [
+          -0.21238050000005337,
+          0.6103897400000086
+        ],
+        [
+          -0.19902609999999932,
+          0.5745427699999917
+        ],
+        [
+          -0.15984719999995178,
+          0.47843283999999403
+        ],
+        [
+          -0.09611099999995432,
+          0.3619817799999994
+        ],
+        [
+          6.900000015797048e-05,
+          0.25470327100000045
+        ],
+        [
+          -0.006257999999981223,
+          0.13483397199999872
+        ],
+        [
+          -0.06844900000002596,
+          0.04097346599999958
+        ]
+      ],
+      "original_load_ms": 110,
+      "original_impact_ms": 128,
+      "muted_load_ms": 110,
+      "muted_impact_ms": 128,
+      "first_contact_ms": 110
+    },
+    {
+      "actor": "mpc_s1",
+      "case": "gap275_offset29_v80_combined",
+      "profile": "combined",
+      "trace_sha256": "cf241b7dbf2b1d70d478aabca251f95a7c827ba87ab230b252c0614ca5786ee0",
+      "eligible": true,
+      "tick": 710,
+      "foot": "right",
+      "lift_rad": 0.023130860179662704,
+      "reach_rad": -4.190951585769653e-09,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=79, sim_s=1.58, link=none",
+        "csv_sha256": "cc842707818054a11e043c8033fa6ccb2e7cd38ca02d83bd188f8f0092d3f422",
+        "servo_sha256": "a812fbb1c5ff7457f789381200450c2d04fa8e757bc359fe0a0592fa6b461fbd",
+        "trace_sha256": "7adcb50acf1c58a798faf021a340beee6babdb69c87376716a29c66750de9634"
+      },
+      "test_graph_sha256": "e76ea208c762379b5db9483366ac500aae7f406ac06e8c78b12994fdb7002b44",
+      "predicted_mm": [
+        [
+          -0.0659332244395093,
+          0.4155943929496963
+        ],
+        [
+          -0.17452387086274987,
+          0.8812739907607523
+        ],
+        [
+          -0.1405984851863266,
+          0.8568972140399091
+        ],
+        [
+          -0.0702636374470802,
+          0.729379903806452
+        ],
+        [
+          0.0011960469897540436,
+          0.6053916809367265
+        ],
+        [
+          0.06914501695758209,
+          0.5483077969666553
+        ],
+        [
+          0.14343078266876255,
+          0.3946028006545163
+        ],
+        [
+          0.18549330139588452,
+          0.3003046746863056
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.037397500000091455,
+          0.20470932999999691
+        ],
+        [
+          -0.22681460000006926,
+          0.8657701500000003
+        ],
+        [
+          -0.2265140000000665,
+          0.9902348700000021
+        ],
+        [
+          -0.11200640000008644,
+          0.9064257600000027
+        ],
+        [
+          0.20414799999990407,
+          0.677541514
+        ],
+        [
+          0.3935689999998715,
+          0.3835908940000004
+        ],
+        [
+          0.42634900000004805,
+          0.19073364000000026
+        ],
+        [
+          0.4303050000000752,
+          0.07578838799999957
+        ]
+      ],
+      "original_load_ms": 92,
+      "original_impact_ms": null,
+      "muted_load_ms": 92,
+      "muted_impact_ms": null,
+      "first_contact_ms": 92
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap200_offset112_v79_clean",
+      "profile": "clean",
+      "trace_sha256": "bfd07b3f93e06a5d0520fca0ff2691c2f83c945f5ed9841d0392a6486ca43c5d",
+      "eligible": true,
+      "tick": 850,
+      "foot": "right",
+      "lift_rad": 0.030988149344921112,
+      "reach_rad": 0.04185494780540466,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=93, sim_s=1.86, link=none",
+        "csv_sha256": "92bcd34a953487e136923c0cf33d72c5cf1c680b025ae47d9d4682295678fa71",
+        "servo_sha256": "e559fbfa1d9068c2c9bb66731e1c8d6a05efb18d49f46c84650dd185a9a23d3f",
+        "trace_sha256": "69b7fc7361a5a40d3f9ea9b3a789031ce89e0fe8e4fed053dd7d74fbce38c1ac"
+      },
+      "test_graph_sha256": "20d47dab7e0e4f67ce66cd28ddc387961b281e5e96296cc0787044994d1d2386",
+      "predicted_mm": [
+        [
+          -0.0023595650407014115,
+          0.539225914857766
+        ],
+        [
+          0.1351032297985808,
+          1.1305336867597906
+        ],
+        [
+          0.3851680333407184,
+          1.2108194603137776
+        ],
+        [
+          0.7412163943587244,
+          1.1435205594039715
+        ],
+        [
+          1.0763740543115925,
+          0.9608450299153274
+        ],
+        [
+          1.2068478370656555,
+          0.9359167305385636
+        ],
+        [
+          1.3436283041194703,
+          0.552809528547308
+        ],
+        [
+          1.2673897253011102,
+          0.27127237029721524
+        ]
+      ],
+      "observed_mm": [
+        [
+          0.03489609999995924,
+          0.9141925000000078
+        ],
+        [
+          0.05164400000001734,
+          3.0201816999999993
+        ],
+        [
+          0.33591199999993826,
+          4.245155119999996
+        ],
+        [
+          0.840393999999911,
+          4.8687426600000085
+        ],
+        [
+          1.4736939999999699,
+          5.1067352499999945
+        ],
+        [
+          2.3361490000000096,
+          4.931221799999996
+        ],
+        [
+          3.352248999999974,
+          4.624964182
+        ],
+        [
+          7.591110999999984,
+          3.1378410699999977
+        ]
+      ],
+      "original_load_ms": 152,
+      "original_impact_ms": null,
+      "muted_load_ms": 150,
+      "muted_impact_ms": null,
+      "first_contact_ms": 150
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap200_offset112_v79_combined",
+      "profile": "combined",
+      "trace_sha256": "1242143904ecfce34451d7a3d1de53f9d39cc95545c75dea345d0afb3f4e481c",
+      "eligible": true,
+      "tick": 820,
+      "foot": "left",
+      "lift_rad": 0.035389285534620285,
+      "reach_rad": 0.003614288754761219,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=90, sim_s=1.8, link=none",
+        "csv_sha256": "d315c8398ed0da802398b58bf7ec66dcfc09f86f9cdb97942cd786322a5a0f51",
+        "servo_sha256": "a0eef4371ad8ec824f891ca7df58f7341df6a9ec472d990a9f97b04009488cfe",
+        "trace_sha256": "af1befda7a723f860ae6845ca7bfacb5e0784b125c7151f8aad487a4b8a64e1e"
+      },
+      "test_graph_sha256": "04de0d9f62cba8ca3cfb7cbcf1b1d776892ccb8800a4ea58bd13d514a9cb5b77",
+      "predicted_mm": [
+        [
+          -0.09345138854778906,
+          0.6343279735914447
+        ],
+        [
+          -0.2351579908856903,
+          1.3439875589038863
+        ],
+        [
+          -0.16558439364405184,
+          1.3164450283275206
+        ],
+        [
+          -0.03536586342978666,
+          1.1302891816292417
+        ],
+        [
+          0.09463952197918783,
+          0.9391613283067788
+        ],
+        [
+          0.2020047564818583,
+          0.8562764554470353
+        ],
+        [
+          0.3188765555832735,
+          0.6058130980869559
+        ],
+        [
+          0.37178105497017006,
+          0.4481381866540506
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.07895979999994474,
+          0.37305489999998886
+        ],
+        [
+          -0.34370779999992607,
+          1.4705734599999993
+        ],
+        [
+          -0.2478790000000064,
+          1.417052060000007
+        ],
+        [
+          -0.02745900000000745,
+          1.2899978899999915
+        ],
+        [
+          0.15262900000001522,
+          1.4170553099999983
+        ],
+        [
+          0.41548600000007596,
+          1.4834185799999997
+        ],
+        [
+          0.714120999999901,
+          1.4137606499999982
+        ],
+        [
+          1.0282610000000858,
+          1.3060253873
+        ]
+      ],
+      "original_load_ms": null,
+      "original_impact_ms": null,
+      "muted_load_ms": null,
+      "muted_impact_ms": null,
+      "first_contact_ms": null
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap217_offset-47_v84_clean",
+      "profile": "clean",
+      "trace_sha256": "d3f8c468a7e4d357b308fa7a1a58d4c84694a9e64d9f77f630ec9407e8f8fb35",
+      "eligible": true,
+      "tick": 680,
+      "foot": "left",
+      "lift_rad": 0.014904748648405075,
+      "reach_rad": -0.013482857495546341,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=76, sim_s=1.52, link=none",
+        "csv_sha256": "bce3d8b5e8c37451c20e18a9a79aef57e28f091524abc461231e33744a31820d",
+        "servo_sha256": "e7bb8e0d685b8be01e7f14c2cc0edec89858e7e6cc91dcbc98b13191a80924e0",
+        "trace_sha256": "6d267b98970bad645489a6ce8fa333546a314c3ee9208d635cf7ab0b425d7fab"
+      },
+      "test_graph_sha256": "b721c60e96ba60a10a0b95b08564ef03af7b362cb0d903687c463393db57b246",
+      "predicted_mm": [
+        [
+          -0.070179049283203,
+          0.2734456348564734
+        ],
+        [
+          -0.23129561845557992,
+          0.5840018705220393
+        ],
+        [
+          -0.2753485637396313,
+          0.5319116260665026
+        ],
+        [
+          -0.31436847651688665,
+          0.41639186939500883
+        ],
+        [
+          -0.3454485696706126,
+          0.3418357431672186
+        ],
+        [
+          -0.31437052739913013,
+          0.28844804259699036
+        ],
+        [
+          -0.2785061642030834,
+          0.24648454762228303
+        ],
+        [
+          -0.20869113868207975,
+          0.23571928777800216
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.16802790000003398,
+          0.4347180699999925
+        ],
+        [
+          -0.3261406999999217,
+          0.5414842400000008
+        ],
+        [
+          -0.37908639999995053,
+          0.35958570999999884
+        ],
+        [
+          -0.3991523999999913,
+          0.19502153999999966
+        ],
+        [
+          -0.4024375000000191,
+          0.0688201200000002
+        ],
+        [
+          -0.39462200000017766,
+          -0.029747069999999827
+        ],
+        [
+          -0.40832000000001756,
+          -0.05323247800000097
+        ],
+        [
+          -0.4486099999998494,
+          -0.025200457000000738
+        ]
+      ],
+      "original_load_ms": 120,
+      "original_impact_ms": null,
+      "muted_load_ms": 120,
+      "muted_impact_ms": null,
+      "first_contact_ms": 120
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap217_offset-47_v84_combined",
+      "profile": "combined",
+      "trace_sha256": "7800acb03041d857e503140778bc674ecb37f12073cd2ba70332987dd27e104c",
+      "eligible": true,
+      "tick": 650,
+      "foot": "right",
+      "lift_rad": 0.02000579610466957,
+      "reach_rad": 1.862645149230957e-09,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=73, sim_s=1.46, link=none",
+        "csv_sha256": "0b2a7326e5af072e775b9b766afd4b16979386eb87fcba8ea94b9f504520fd56",
+        "servo_sha256": "b56947be627e68f458c107484844b0bbcd7a25f708cc3436ddc7d86e82032345",
+        "trace_sha256": "c337e21b6dd3d3a03e45cce073f0eddf12c0ba2b867624b4204ff4ff65a8539a"
+      },
+      "test_graph_sha256": "fe5fce8f820c2299dc94d3eafc8a98b3edb8daf561e36fb5ac7bc28fefdc239c",
+      "predicted_mm": [
+        [
+          -0.05702539264445523,
+          0.3594460633898525
+        ],
+        [
+          -0.150945007233286,
+          0.7622106347381231
+        ],
+        [
+          -0.12160303880441233,
+          0.7411272647954984
+        ],
+        [
+          -0.060770652719925634,
+          0.6308380245962099
+        ],
+        [
+          0.0010345975609596812,
+          0.5236010633636848
+        ],
+        [
+          0.059803417559636717,
+          0.47422942831077397
+        ],
+        [
+          0.12405290866153901,
+          0.3412905176975511
+        ],
+        [
+          0.16043260940253654,
+          0.25973239416928234
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.08488039999998698,
+          0.1993142800000014
+        ],
+        [
+          -0.4079092999998979,
+          0.804952830000004
+        ],
+        [
+          -0.46255419999996494,
+          0.8641115099999979
+        ],
+        [
+          -0.35187479999998494,
+          0.7612526920000003
+        ],
+        [
+          -0.06370299999991502,
+          0.5149851109999999
+        ],
+        [
+          -0.14649899999996663,
+          0.2641094770000005
+        ],
+        [
+          -0.20143400000005585,
+          0.13122039399999977
+        ],
+        [
+          -0.2274740000001163,
+          0.06640265000000013
+        ]
+      ],
+      "original_load_ms": 78,
+      "original_impact_ms": null,
+      "muted_load_ms": 78,
+      "muted_impact_ms": null,
+      "first_contact_ms": 78
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap243_offset96_v77_clean",
+      "profile": "clean",
+      "trace_sha256": "97a50301aa6c3abee8aa279d5d73b49c3f6984cb5e23b138e67bb6fa3fbfc221",
+      "eligible": true,
+      "tick": 850,
+      "foot": "right",
+      "lift_rad": 0.028233977034687996,
+      "reach_rad": 0.02279002219438553,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=93, sim_s=1.86, link=none",
+        "csv_sha256": "da1957677cbc536c6260e2e8a49b411bb87cddb91ae43de6fe307b9c98dcd4fc",
+        "servo_sha256": "e559fbfa1d9068c2c9bb66731e1c8d6a05efb18d49f46c84650dd185a9a23d3f",
+        "trace_sha256": "8bcd48c18487a445747001b4d54706f73ffe42f813b3515fcb06e6973eaf24cb"
+      },
+      "test_graph_sha256": "f7555b431ab583c29bb74916b3e0b58ec2e2b657fcb6ec2189b22b64c191c726",
+      "predicted_mm": [
+        [
+          -0.033668467872024356,
+          0.4977314270385102
+        ],
+        [
+          -0.012155212361527175,
+          1.048421221566525
+        ],
+        [
+          0.14066785631530776,
+          1.080163966409865
+        ],
+        [
+          0.3690818133946723,
+          0.980888455501111
+        ],
+        [
+          0.5866732546222141,
+          0.8205236984412801
+        ],
+        [
+          0.6910899810585077,
+          0.7789129835166966
+        ],
+        [
+          0.8020530709666192,
+          0.49481750076473136
+        ],
+        [
+          0.7812005322515033,
+          0.2952051274514917
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.020138999999974594,
+          0.8480887999999936
+        ],
+        [
+          0.3813750000000171,
+          0.5712939000000056
+        ],
+        [
+          0.9958999999999385,
+          0.4612568000000039
+        ],
+        [
+          1.4968120000000695,
+          0.9755980900000016
+        ],
+        [
+          1.9227710000000453,
+          1.439850389999997
+        ],
+        [
+          2.3942919999999646,
+          1.601061960000004
+        ],
+        [
+          2.794557999999947,
+          1.7039146899999988
+        ],
+        [
+          3.052556000000095,
+          1.8440674100000005
+        ]
+      ],
+      "original_load_ms": null,
+      "original_impact_ms": null,
+      "muted_load_ms": 160,
+      "muted_impact_ms": null,
+      "first_contact_ms": 160
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap243_offset96_v77_combined",
+      "profile": "combined",
+      "trace_sha256": "9595a65af0aaad8d661bef7336355b665b05d50259b6bc2560d7a75d5edccbc5",
+      "eligible": true,
+      "tick": 810,
+      "foot": "left",
+      "lift_rad": 0.014495381154119968,
+      "reach_rad": -0.03694567084312439,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=89, sim_s=1.78, link=none",
+        "csv_sha256": "79270d5dd2fde600762fcb76eaaafd9614e58c89adc55d860afcc5daabea4ca2",
+        "servo_sha256": "fdf0c63a2674bd2a797af4210a646a3fa7810e93f84ebb6b9c335f1bfa588fd9",
+        "trace_sha256": "1efa3452d1d69aa3529ea815d67421a47af850a5573165446216541c7ce18ea6"
+      },
+      "test_graph_sha256": "0dcae7fab7a5a5fa0e43c42f408c2c805bf91fa2bdfb93ac99faebfbd4c8af32",
+      "predicted_mm": [
+        [
+          -0.11720498440708188,
+          0.2759236081164114
+        ],
+        [
+          -0.43500888433134327,
+          0.5964894026322496
+        ],
+        [
+          -0.5943643557550772,
+          0.4815175912953257
+        ],
+        [
+          -0.781399503378602,
+          0.3102157899546371
+        ],
+        [
+          -0.9479592005860441,
+          0.24714266771287974
+        ],
+        [
+          -0.9401946273726048,
+          0.1658696819673803
+        ],
+        [
+          -0.9265323443299556,
+          0.22595482024526853
+        ],
+        [
+          -0.7831356009667938,
+          0.30386352191967364
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.059022900000038625,
+          0.15035559999999892
+        ],
+        [
+          -0.4114130000000271,
+          0.6132389199999949
+        ],
+        [
+          -0.7087369999998483,
+          0.4713924799999991
+        ],
+        [
+          -0.9138319999999478,
+          -0.10325849000000775
+        ],
+        [
+          -1.0523390000001243,
+          -0.7948779999999989
+        ],
+        [
+          -1.2545560000001288,
+          -1.1960162000000039
+        ],
+        [
+          -1.5298900000000337,
+          -1.3418758100000003
+        ],
+        [
+          -4.751447999999936,
+          -0.047512463999999435
+        ]
+      ],
+      "original_load_ms": 150,
+      "original_impact_ms": 154,
+      "muted_load_ms": 152,
+      "muted_impact_ms": null,
+      "first_contact_ms": 150
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap259_offset-155_v82_clean",
+      "profile": "clean",
+      "trace_sha256": "1031d8931ec7525863279b17cd35d47a059bc400fe92c569c55eac77fa68e41b",
+      "eligible": true,
+      "tick": 680,
+      "foot": "left",
+      "lift_rad": 0.010294520296156406,
+      "reach_rad": -0.01614191010594368,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=76, sim_s=1.52, link=none",
+        "csv_sha256": "ca8d50a822d9d7b2b268361744cfd500a43279bde4d890165df63db08fcbce82",
+        "servo_sha256": "e7bb8e0d685b8be01e7f14c2cc0edec89858e7e6cc91dcbc98b13191a80924e0",
+        "trace_sha256": "b46f76321d28d253cd586c2bfc9ff7568551e8ba0f78655060dfb9b649d50b76"
+      },
+      "test_graph_sha256": "4e880a1242baf6d4a85b705c8a7f094f21be46af7c9683f1cb9a39dab6c80e64",
+      "predicted_mm": [
+        [
+          -0.06249956891099298,
+          0.1917276106470801
+        ],
+        [
+          -0.21994812059739186,
+          0.41153731915233166
+        ],
+        [
+          -0.2837620125051481,
+          0.3571303324974622
+        ],
+        [
+          -0.3534339901683558,
+          0.26044856995472754
+        ],
+        [
+          -0.4139674142428204,
+          0.21165731591347636
+        ],
+        [
+          -0.39893817207849847,
+          0.1663722968406582
+        ],
+        [
+          -0.3802469362020352,
+          0.16630079439499398
+        ],
+        [
+          -0.3103919999715431,
+          0.18419049531476678
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.12485439999998516,
+          0.31413349999999396
+        ],
+        [
+          -0.2859317999999167,
+          0.3891535600000079
+        ],
+        [
+          -0.4067435999999258,
+          0.20024477999999735
+        ],
+        [
+          -0.5007236000000859,
+          -0.05309540000000834
+        ],
+        [
+          -0.5803128000000379,
+          -0.3176073100000093
+        ],
+        [
+          -0.6308997999999733,
+          -0.5601157700000012
+        ],
+        [
+          -0.691054999999885,
+          -0.7137148800000006
+        ],
+        [
+          -0.7602289999999456,
+          -0.7953243529999999
+        ]
+      ],
+      "original_load_ms": null,
+      "original_impact_ms": null,
+      "muted_load_ms": null,
+      "muted_impact_ms": null,
+      "first_contact_ms": null
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap259_offset-155_v82_combined",
+      "profile": "combined",
+      "trace_sha256": "e99257139490a2f269300ccdfce19b292188a64e238abc7ed655dc65668ed1f5",
+      "eligible": true,
+      "tick": 620,
+      "foot": "right",
+      "lift_rad": 0.006020338740199804,
+      "reach_rad": -0.030824996531009674,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=70, sim_s=1.4, link=none",
+        "csv_sha256": "287c0378131e5789a3ef6beb10609dfdabdf2065bcde68c0ce125870e4be4647",
+        "servo_sha256": "af770d15fcf45cda61b43dbbcbfa829f57513e7258065a284af15079d6b1e7b8",
+        "trace_sha256": "c9e628027b2568fbfad891cc87555d153bc0df5c4134034eea10dc29c1c00c23"
+      },
+      "test_graph_sha256": "686826e70d6b88df1f4dfd0d35a1f9014feb67d96806ed99707a187896d0cce0",
+      "predicted_mm": [
+        [
+          -0.08047543668461697,
+          0.12108656899268343
+        ],
+        [
+          -0.31711632731379086,
+          0.26626835717256636
+        ],
+        [
+          -0.458979913669405,
+          0.17674435212462383
+        ],
+        [
+          -0.6334978684492987,
+          0.06730472943831085
+        ],
+        [
+          -0.7912278329044752,
+          0.04723722248854676
+        ],
+        [
+          -0.8025914472953589,
+          -0.005582592538214501
+        ],
+        [
+          -0.8106983054530243,
+          0.08490786825022256
+        ],
+        [
+          -0.7021023114469719,
+          0.17467022474542235
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.032389699999968435,
+          0.06433504000000201
+        ],
+        [
+          -0.23687940000005625,
+          0.2730802900000051
+        ],
+        [
+          -0.4050331999999601,
+          0.19174878000000062
+        ],
+        [
+          -0.4905049999999189,
+          -0.13663176000000554
+        ],
+        [
+          -0.4885648000000353,
+          -0.5288536199999916
+        ],
+        [
+          -0.508982100000055,
+          -0.6465184099999979
+        ],
+        [
+          -0.5333751999999636,
+          -0.6506046599999982
+        ],
+        [
+          -0.6061729999999876,
+          -0.6388091739999999
+        ]
+      ],
+      "original_load_ms": 156,
+      "original_impact_ms": 160,
+      "muted_load_ms": 156,
+      "muted_impact_ms": 160,
+      "first_contact_ms": 156
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap275_offset29_v80_clean",
+      "profile": "clean",
+      "trace_sha256": "f672feacb0321fbd934fc74962d5a6bb40e89814c4779e4f9a0b4d4a2ea16ecc",
+      "eligible": true,
+      "tick": 740,
+      "foot": "left",
+      "lift_rad": 0.037251442670822144,
+      "reach_rad": -0.002550586126744747,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=82, sim_s=1.64, link=none",
+        "csv_sha256": "69b0e1a64151893e2800a5c038d7f5df5e6652abcf6ccaa541898205feb7f1e0",
+        "servo_sha256": "aa722b1212c3915cf17b225378ee5203ab9de64a89afca33ef69618fb4f06108",
+        "trace_sha256": "a9938d81170ecf826f0f030a686d5f3ac5040f493e9355779bf89847d648f12e"
+      },
+      "test_graph_sha256": "7879745c003ca0ebf6cb84de3165a71c544b166efa6c591b8827d2e76e4e0fb2",
+      "predicted_mm": [
+        [
+          -0.11142206709877794,
+          0.6703691906225775
+        ],
+        [
+          -0.3035454866005767,
+          1.4223139517436667
+        ],
+        [
+          -0.2613787964755409,
+          1.3761734196339979
+        ],
+        [
+          -0.16406200180385472,
+          1.164501998501173
+        ],
+        [
+          -0.06356881811674037,
+          0.9658330415476549
+        ],
+        [
+          0.043457007294820035,
+          0.870760282052647
+        ],
+        [
+          0.16082102839320625,
+          0.634021473371134
+        ],
+        [
+          0.2366410405573738,
+          0.4916157227944849
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.38195920000005934,
+          1.0602880700000124
+        ],
+        [
+          -0.6630598000000321,
+          1.610610150000011
+        ],
+        [
+          -0.69091440000002,
+          1.5720218899999971
+        ],
+        [
+          -0.608235000000068,
+          1.3800364399999994
+        ],
+        [
+          -0.4122250000000438,
+          1.0439359768
+        ],
+        [
+          -0.011713999999996005,
+          0.6437579909999991
+        ],
+        [
+          -0.09211999999991782,
+          0.27061708400000045
+        ],
+        [
+          -0.12302200000013919,
+          0.1065500059999995
+        ]
+      ],
+      "original_load_ms": 100,
+      "original_impact_ms": 118,
+      "muted_load_ms": 100,
+      "muted_impact_ms": 116,
+      "first_contact_ms": 100
+    },
+    {
+      "actor": "mpc_s2",
+      "case": "gap275_offset29_v80_combined",
+      "profile": "combined",
+      "trace_sha256": "c59c89ba1c92757f7c4e6ed9b1491819719017e967ed2f24016100254702cf4b",
+      "eligible": true,
+      "tick": 720,
+      "foot": "right",
+      "lift_rad": 0.009602068923413754,
+      "reach_rad": -0.015430818311870098,
+      "branch": {
+        "cpp": "MuJoCo 4.0.1, ORT 1.32.0, dim=999, policy_ticks=80, sim_s=1.6, link=none",
+        "csv_sha256": "b35bbd745ce6838942f3c260360eb676f0f08dfd6b3e7dbcb5e5cedea2b15bf9",
+        "servo_sha256": "e9e67621912c44870e1851b643db593dd6d6a746ade203e329f9a7f2a0e703a5",
+        "trace_sha256": "8a3cf5d2e28cf2d4e9a2d2d44bf40127b31a2db7a852159866cc029af0778df4"
+      },
+      "test_graph_sha256": "aa39fb78104f7accaac3dd8c0fca1b93e9c9d8950dfc193575916fbd028e10c4",
+      "predicted_mm": [
+        [
+          -0.05906518675258574,
+          0.17898825605799581
+        ],
+        [
+          -0.20845594497464895,
+          0.38430412094549227
+        ],
+        [
+          -0.26980913839907855,
+          0.3325457216469847
+        ],
+        [
+          -0.3371384797550727,
+          0.2414403433024308
+        ],
+        [
+          -0.39574346385184483,
+          0.19607931906593437
+        ],
+        [
+          -0.38207824005329033,
+          0.15337892038288084
+        ],
+        [
+          -0.36497780443699673,
+          0.15489840731764268
+        ],
+        [
+          -0.29863467801969656,
+          0.17297416259217882
+        ]
+      ],
+      "observed_mm": [
+        [
+          -0.03181780000005574,
+          0.0965861999999984
+        ],
+        [
+          -0.19089610000000423,
+          0.3887067399999944
+        ],
+        [
+          -0.2630701999999374,
+          0.33676574000000153
+        ],
+        [
+          -0.2758213999999315,
+          0.13975315999999877
+        ],
+        [
+          -0.2606290000000122,
+          -0.05756449999999927
+        ],
+        [
+          -0.2519850000000101,
+          -0.1907739989999999
+        ],
+        [
+          -0.32098999999985445,
+          -0.14669542999999965
+        ],
+        [
+          -0.3348899999999766,
+          -0.008708300000000169
+        ]
+      ],
+      "original_load_ms": 122,
+      "original_impact_ms": null,
+      "muted_load_ms": 122,
+      "muted_impact_ms": null,
+      "first_contact_ms": 122
+    }
+  ]
+}

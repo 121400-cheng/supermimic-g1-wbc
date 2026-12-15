@@ -1,0 +1,259 @@
+{
+  "actor": "relay_s1",
+  "case": "gap228_offset135_v78_combined",
+  "tick": 1090,
+  "episode_frames": 131,
+  "replay_frames": 12820,
+  "replay_sha256": "1f8fa06789c4b06e7acd2db2b79f160e9a1dd23ceddc7fb968cc7c40cba4c3bc",
+  "summary_sha256": "938bcb872a66b736d13a3cdd5d5d5561e140c59effaa8c72d55c2b2a9fe7ff79",
+  "matrix_sha256": "771c628a4f6ec27ca6c995caafda4599cc765423b8f0bd316d42873a44bf7e3e",
+  "trace_sha256": "d08298c7c036256991790b1c26451ed8f9a4ff80078876daace4a0874621284e",
+  "csv_sha256": "8488c71dc69413558ed4b11681f4e9eadf95a98df514e039aa844d4f4337096f",
+  "model_sha256": "f40dfdd99e62431a0270c94b3879b40dcef860572df22f515d7d060d62efab4c",
+  "direct_sha256": "676c4da63928e51df5f881b46f25f001f883dc18bb1372b09bebc16c9bf9aff1",
+  "torch": "2.15.0+cu132",
+  "ort": "1.32.0",
+  "cpu_threads": 1,
+  "action_limit": 0.0001,
+  "original_batch_pass": false,
+  "episode_ort_cpp_exact": true,
+  "frame_direct_and_probe_exact": true,
+  "selection": {
+    "torch_batch": {
+      "winner_left_right": [
+        30,
+        0
+      ],
+      "left_min_cost": 56.23740768432617,
+      "left_cutoff": 56.237979888916016,
+      "left_eligible": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "left_candidates": [
+        {
+          "index": 30,
+          "cost": 56.237979888916016,
+          "eligible": true,
+          "cost_minus_cutoff": 0.0,
+          "margin_ulp": 0.0,
+          "lift_rad": 0.014319461770355701,
+          "reach_rad": 0.00035327186924405396
+        },
+        {
+          "index": 31,
+          "cost": 56.23757553100586,
+          "eligible": true,
+          "cost_minus_cutoff": -0.00040435791015625,
+          "margin_ulp": -106.0,
+          "lift_rad": 0.014319461770355701,
+          "reach_rad": 0.0005046740989200771
+        }
+      ]
+    },
+    "torch_single": {
+      "winner_left_right": [
+        31,
+        0
+      ],
+      "left_min_cost": 56.23746109008789,
+      "left_cutoff": 56.238033294677734,
+      "left_eligible": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "left_candidates": [
+        {
+          "index": 30,
+          "cost": 56.23804473876953,
+          "eligible": true,
+          "cost_minus_cutoff": 1.1444091796875e-05,
+          "margin_ulp": 3.0,
+          "lift_rad": 0.01431939098984003,
+          "reach_rad": 0.00035326843499206007
+        },
+        {
+          "index": 31,
+          "cost": 56.23764419555664,
+          "eligible": true,
+          "cost_minus_cutoff": -0.00038909912109375,
+          "margin_ulp": -102.0,
+          "lift_rad": 0.01431939098984003,
+          "reach_rad": 0.0005046692094765604
+        }
+      ]
+    },
+    "ort_direct": {
+      "winner_left_right": [
+        31,
+        0
+      ],
+      "left_min_cost": 56.237396240234375,
+      "left_cutoff": 56.23796844482422,
+      "left_eligible": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "left_candidates": [
+        {
+          "index": 30,
+          "cost": 56.237972259521484,
+          "eligible": true,
+          "cost_minus_cutoff": 3.814697265625e-06,
+          "margin_ulp": 1.0,
+          "lift_rad": 0.014319432899355888,
+          "reach_rad": 0.00035327108344063163
+        },
+        {
+          "index": 31,
+          "cost": 56.237571716308594,
+          "eligible": true,
+          "cost_minus_cutoff": -0.000396728515625,
+          "margin_ulp": -104.0,
+          "lift_rad": 0.014319432899355888,
+          "reach_rad": 0.0005046729929745197
+        }
+      ]
+    }
+  },
+  "feasible_masks_identical": true,
+  "ort_costs_alone_flip_batch_winner": true,
+  "differences_vs_cpp": {
+    "torch_batch": {
+      "max_action_error": 0.0003452301025390625,
+      "max_scaled_error_rad": 0.0001514324831077829,
+      "max_q_des_error_rad": 0.00015151500701904297,
+      "max_q_des_error_deg": 0.008681169711053371,
+      "changed_joints": [
+        {
+          "index": 0,
+          "action_delta": 0.0002765655517578125,
+          "scaled_delta_rad": 0.0001514324831077829,
+          "q_des_delta_rad": 0.00015151500701904297,
+          "name": "left_hip_pitch_joint"
+        },
+        {
+          "index": 3,
+          "action_delta": 1.1920928955078125e-07,
+          "scaled_delta_rad": 4.180210311233168e-08,
+          "q_des_delta_rad": 0.0,
+          "name": "left_knee_joint"
+        },
+        {
+          "index": 4,
+          "action_delta": -0.0003452301025390625,
+          "scaled_delta_rad": -0.00015141008771024644,
+          "q_des_delta_rad": -0.0001513957977294922,
+          "name": "left_ankle_pitch_joint"
+        }
+      ]
+    },
+    "torch_single": {
+      "max_action_error": 2.384185791015625e-07,
+      "max_scaled_error_rad": 1.3054524572453374e-07,
+      "max_q_des_error_rad": 2.384185791015625e-07,
+      "max_q_des_error_deg": 1.3660377589985728e-05,
+      "changed_joints": [
+        {
+          "index": 0,
+          "action_delta": 2.384185791015625e-07,
+          "scaled_delta_rad": 1.3054524572453374e-07,
+          "q_des_delta_rad": 2.384185791015625e-07,
+          "name": "left_hip_pitch_joint"
+        },
+        {
+          "index": 3,
+          "action_delta": -1.1920928955078125e-07,
+          "scaled_delta_rad": -4.180210311233168e-08,
+          "q_des_delta_rad": 0.0,
+          "name": "left_knee_joint"
+        }
+      ]
+    },
+    "torch_batch_with_ort_winner": {
+      "max_action_error": 1.1920928955078125e-07,
+      "max_scaled_error_rad": 4.180210311233168e-08,
+      "max_q_des_error_rad": 0.0,
+      "max_q_des_error_deg": 0.0,
+      "changed_joints": [
+        {
+          "index": 3,
+          "action_delta": 1.1920928955078125e-07,
+          "scaled_delta_rad": 4.180210311233168e-08,
+          "q_des_delta_rad": 0.0,
+          "name": "left_knee_joint"
+        }
+      ]
+    },
+    "ort": {
+      "max_action_error": 0.0,
+      "max_scaled_error_rad": 0.0,
+      "max_q_des_error_rad": 0.0,
+      "max_q_des_error_deg": 0.0,
+      "changed_joints": []
+    }
+  },
+  "timing": {
+    "policy_seq": 110,
+    "decision_ms": 2180,
+    "applied_tick": 1094,
+    "applied_start_ms": 2188,
+    "first_events": {
+      "left_wall": {
+        "tick": 879,
+        "logged_ms": 1760,
+        "logged_ms_minus_decision_ms": -420
+      },
+      "right_wall": {
+        "tick": 992,
+        "logged_ms": 1986,
+        "logged_ms_minus_decision_ms": -194
+      },
+      "fail_tilt": {
+        "tick": 1305,
+        "logged_ms": 2612,
+        "logged_ms_minus_decision_ms": 432
+      }
+    },
+    "passed": false,
+    "fall": true,
+    "clock": "Zero-based 2 ms ticks. Decisions and actuation start at tick entry. CSV contact and termination timestamps are at tick end."
+  },
+  "scope": "One frozen simulation trajectory. The batch is the entire episode. Single-frame PyTorch and the instrumented direct ONNX graph use only the flagged packet. C++ logged actions, not plan indices. Candidate IDs are zero-based. Float32 cost differences cross the protected near-tie cutoff. Negative margin means inside. Joint differences are requested targets, not measured motion. No counterfactual rollout, hardware claim or change to the failed replay screen."
+}

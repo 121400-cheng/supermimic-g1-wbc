@@ -1,0 +1,300 @@
+{
+  "data": {
+    "index_sha256": "53f76e54f912425a39a8039b27e175c282f2a5e3e3587955b4a98dabbda34cd2",
+    "counts": {
+      "regression": {
+        "frames": 36231,
+        "truncated": 414,
+        "unhealthy": 2103,
+        "healthy": 33714,
+        "loaded_feet": 41303,
+        "free_feet": 26125,
+        "events": 19972,
+        "no_load": 6153,
+        "episodes": 138,
+        "courses": 13,
+        "time_bins": [
+          3245,
+          2480,
+          2451,
+          2424,
+          2387,
+          2373,
+          2342,
+          2270,
+          6153
+        ]
+      },
+      "holdout": {
+        "frames": 16051,
+        "truncated": 210,
+        "unhealthy": 844,
+        "healthy": 14997,
+        "loaded_feet": 18564,
+        "free_feet": 11430,
+        "events": 8812,
+        "no_load": 2618,
+        "episodes": 70,
+        "courses": 7,
+        "time_bins": [
+          1402,
+          1096,
+          1086,
+          1074,
+          1060,
+          1043,
+          1037,
+          1014,
+          2618
+        ]
+      }
+    },
+    "physics_hz": 500,
+    "policy_hz": 50,
+    "labels": "Unloaded feet with healthy full windows. First load >= 20 N at 2 ms resolution.",
+    "x": "Ankle world X at first load minus pelvis world X at the decision, metres."
+  },
+  "models": {
+    "s1": {
+      "recipe": {
+        "version": 1,
+        "seed": 31103,
+        "index_sha256": "53f76e54f912425a39a8039b27e175c282f2a5e3e3587955b4a98dabbda34cd2",
+        "epochs": 42,
+        "batch": 768,
+        "horizon_ms": 160,
+        "load_n": 20.0,
+        "bin_ms": 20,
+        "phase_sha256": "423a4d4cacd74b36a792a060dfa47848bace32dd65a47404c4cb6fc91b2eb804"
+      },
+      "epoch": 42,
+      "last": {
+        "epoch": 42,
+        "train": 0.3716206460820431,
+        "lr": 0.00025
+      },
+      "training": {
+        "gap": {
+          "free_feet": 24306,
+          "events": 18461,
+          "bin_accuracy": 0.9051674604415894,
+          "load_brier": 0.018155129626393318,
+          "x_mae_mm": 7.5747833251953125,
+          "x_p90_mm": 15.667064666748047,
+          "phase100_x_mae_mm": 49.948036193847656,
+          "phase100_x_p90_mm": 116.57099151611328,
+          "time_mae_ms": 4.623116493225098,
+          "fixed100_time_mae_ms": 44.498130798339844
+        },
+        "flat": {
+          "free_feet": 406,
+          "events": 360,
+          "bin_accuracy": 0.9605911374092102,
+          "load_brier": 0.008029581047594547,
+          "x_mae_mm": 4.361586093902588,
+          "x_p90_mm": 7.952230930328369,
+          "phase100_x_mae_mm": 56.38344192504883,
+          "phase100_x_p90_mm": 110.52424621582031,
+          "time_mae_ms": 3.593851327896118,
+          "fixed100_time_mae_ms": 46.022220611572266
+        },
+        "stairs": {
+          "free_feet": 1413,
+          "events": 1151,
+          "bin_accuracy": 0.8096249103546143,
+          "load_brier": 0.02332703024148941,
+          "x_mae_mm": 13.399264335632324,
+          "x_p90_mm": 33.19038391113281,
+          "phase100_x_mae_mm": 39.21345138549805,
+          "phase100_x_p90_mm": 90.62731170654297,
+          "time_mae_ms": 7.58678674697876,
+          "fixed100_time_mae_ms": 45.76715850830078
+        },
+        "all": {
+          "free_feet": 26125,
+          "events": 19972,
+          "bin_accuracy": 0.9008612632751465,
+          "load_brier": 0.018277499824762344,
+          "x_mae_mm": 7.852534294128418,
+          "x_p90_mm": 16.25522232055664,
+          "phase100_x_mae_mm": 49.44540023803711,
+          "phase100_x_p90_mm": 115.13554382324219,
+          "time_mae_ms": 4.775362491607666,
+          "fixed100_time_mae_ms": 44.59873962402344
+        }
+      },
+      "validation": {
+        "gap": {
+          "free_feet": 10429,
+          "events": 7957,
+          "bin_accuracy": 0.8448556661605835,
+          "load_brier": 0.03549368306994438,
+          "x_mae_mm": 10.830512046813965,
+          "x_p90_mm": 22.848447799682617,
+          "phase100_x_mae_mm": 50.10157012939453,
+          "phase100_x_p90_mm": 117.90159606933594,
+          "time_mae_ms": 5.4508376121521,
+          "fixed100_time_mae_ms": 44.24205017089844
+        },
+        "flat": {
+          "free_feet": 383,
+          "events": 352,
+          "bin_accuracy": 0.9268929362297058,
+          "load_brier": 0.01311476994305849,
+          "x_mae_mm": 4.172043323516846,
+          "x_p90_mm": 9.587276458740234,
+          "phase100_x_mae_mm": 52.8965950012207,
+          "phase100_x_p90_mm": 103.52735900878906,
+          "time_mae_ms": 3.330216407775879,
+          "fixed100_time_mae_ms": 45.09659194946289
+        },
+        "stairs": {
+          "free_feet": 618,
+          "events": 503,
+          "bin_accuracy": 0.6359223127365112,
+          "load_brier": 0.047911155968904495,
+          "x_mae_mm": 28.863948822021484,
+          "x_p90_mm": 71.29275512695312,
+          "phase100_x_mae_mm": 44.113243103027344,
+          "phase100_x_p90_mm": 97.01097106933594,
+          "time_mae_ms": 12.952771186828613,
+          "fixed100_time_mae_ms": 46.75546646118164
+        },
+        "all": {
+          "free_feet": 11430,
+          "events": 8812,
+          "bin_accuracy": 0.836307942867279,
+          "load_brier": 0.03541519492864609,
+          "x_mae_mm": 11.593907356262207,
+          "x_p90_mm": 25.323997497558594,
+          "phase100_x_mae_mm": 49.871395111083984,
+          "phase100_x_p90_mm": 115.92113494873047,
+          "time_mae_ms": 5.794348239898682,
+          "fixed100_time_mae_ms": 44.419654846191406
+        }
+      },
+      "sha256": "2dedd541cada2349a094805056844fd61e87d44eb90c0bf8f9d4547315fca1d7"
+    },
+    "s2": {
+      "recipe": {
+        "version": 1,
+        "seed": 37039,
+        "index_sha256": "53f76e54f912425a39a8039b27e175c282f2a5e3e3587955b4a98dabbda34cd2",
+        "epochs": 42,
+        "batch": 768,
+        "horizon_ms": 160,
+        "load_n": 20.0,
+        "bin_ms": 20,
+        "phase_sha256": "7160c029f33c151774e36c74b523d0071ec35656037a239ce3899587432d9af3"
+      },
+      "epoch": 42,
+      "last": {
+        "epoch": 42,
+        "train": 0.3946772349371294,
+        "lr": 0.00025
+      },
+      "training": {
+        "gap": {
+          "free_feet": 24306,
+          "events": 18461,
+          "bin_accuracy": 0.8947996497154236,
+          "load_brier": 0.019121771678328514,
+          "x_mae_mm": 7.571165084838867,
+          "x_p90_mm": 15.669792175292969,
+          "phase100_x_mae_mm": 49.721527099609375,
+          "phase100_x_p90_mm": 117.0814208984375,
+          "time_mae_ms": 4.644754409790039,
+          "fixed100_time_mae_ms": 44.498130798339844
+        },
+        "flat": {
+          "free_feet": 406,
+          "events": 360,
+          "bin_accuracy": 0.9458128213882446,
+          "load_brier": 0.007281720172613859,
+          "x_mae_mm": 3.8043792247772217,
+          "x_p90_mm": 8.295862197875977,
+          "phase100_x_mae_mm": 55.413963317871094,
+          "phase100_x_p90_mm": 110.659912109375,
+          "time_mae_ms": 3.562019109725952,
+          "fixed100_time_mae_ms": 46.022220611572266
+        },
+        "stairs": {
+          "free_feet": 1413,
+          "events": 1151,
+          "bin_accuracy": 0.788393497467041,
+          "load_brier": 0.027451368048787117,
+          "x_mae_mm": 13.676170349121094,
+          "x_p90_mm": 33.19816589355469,
+          "phase100_x_mae_mm": 39.59808349609375,
+          "phase100_x_p90_mm": 91.43766021728516,
+          "time_mae_ms": 7.882139682769775,
+          "fixed100_time_mae_ms": 45.76715850830078
+        },
+        "all": {
+          "free_feet": 26125,
+          "events": 19972,
+          "bin_accuracy": 0.8898373246192932,
+          "load_brier": 0.019388286396861076,
+          "x_mae_mm": 7.855103969573975,
+          "x_p90_mm": 16.37104034423828,
+          "phase100_x_mae_mm": 49.240718841552734,
+          "phase100_x_p90_mm": 115.49712371826172,
+          "time_mae_ms": 4.811810493469238,
+          "fixed100_time_mae_ms": 44.59873962402344
+        }
+      },
+      "validation": {
+        "gap": {
+          "free_feet": 10429,
+          "events": 7957,
+          "bin_accuracy": 0.8432255983352661,
+          "load_brier": 0.03628668934106827,
+          "x_mae_mm": 10.873064994812012,
+          "x_p90_mm": 22.99456787109375,
+          "phase100_x_mae_mm": 49.94773483276367,
+          "phase100_x_p90_mm": 116.91742706298828,
+          "time_mae_ms": 5.477625846862793,
+          "fixed100_time_mae_ms": 44.24205017089844
+        },
+        "flat": {
+          "free_feet": 383,
+          "events": 352,
+          "bin_accuracy": 0.9112271666526794,
+          "load_brier": 0.012109501287341118,
+          "x_mae_mm": 3.8024256229400635,
+          "x_p90_mm": 8.498688697814941,
+          "phase100_x_mae_mm": 52.27792739868164,
+          "phase100_x_p90_mm": 105.0633773803711,
+          "time_mae_ms": 3.4455671310424805,
+          "fixed100_time_mae_ms": 45.09659194946289
+        },
+        "stairs": {
+          "free_feet": 618,
+          "events": 503,
+          "bin_accuracy": 0.6391585469245911,
+          "load_brier": 0.05743000656366348,
+          "x_mae_mm": 27.162281036376953,
+          "x_p90_mm": 64.76939392089844,
+          "phase100_x_mae_mm": 44.16960144042969,
+          "phase100_x_p90_mm": 101.14946746826172,
+          "time_mae_ms": 12.389805793762207,
+          "fixed100_time_mae_ms": 46.75546646118164
+        },
+        "all": {
+          "free_feet": 11430,
+          "events": 8812,
+          "bin_accuracy": 0.8344706892967224,
+          "load_brier": 0.03661973029375076,
+          "x_mae_mm": 11.52043342590332,
+          "x_p90_mm": 24.88021469116211,
+          "phase100_x_mae_mm": 49.71099090576172,
+          "phase100_x_p90_mm": 115.35989379882812,
+          "time_mae_ms": 5.791009902954102,
+          "fixed100_time_mae_ms": 44.419654846191406
+        }
+      },
+      "sha256": "f1776ce4270e9134dd33c15da9370b017a4794fdaf6e75dcdda803178b456dad"
+    }
+  },
+  "torch": "2.15.0+cu132"
+}

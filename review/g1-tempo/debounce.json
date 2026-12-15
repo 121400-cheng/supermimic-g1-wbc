@@ -1,0 +1,4898 @@
+{
+  "summary": {
+    "relay": {
+      "n": 50,
+      "alarms": 49,
+      "touches": 46,
+      "complete": 41,
+      "raw_n": 41,
+      "raw_ms": 32,
+      "filtered_n": 38,
+      "filtered_ms": 263.0,
+      "short_unload_n": 19,
+      "already_loaded_n": 19,
+      "first_still_loaded_n": 37,
+      "raw_under_20ms_n": 16,
+      "unchanged_n": 22,
+      "delayed_n": 16,
+      "lost_n": 3
+    },
+    "tide": {
+      "n": 50,
+      "alarms": 49,
+      "touches": 46,
+      "complete": 42,
+      "raw_n": 42,
+      "raw_ms": 29.0,
+      "filtered_n": 39,
+      "filtered_ms": 258,
+      "short_unload_n": 19,
+      "already_loaded_n": 20,
+      "first_still_loaded_n": 34,
+      "raw_under_20ms_n": 16,
+      "unchanged_n": 23,
+      "delayed_n": 16,
+      "lost_n": 3
+    },
+    "balance": {
+      "n": 50,
+      "alarms": 49,
+      "touches": 47,
+      "complete": 43,
+      "raw_n": 43,
+      "raw_ms": 40,
+      "filtered_n": 38,
+      "filtered_ms": 269.0,
+      "short_unload_n": 23,
+      "already_loaded_n": 25,
+      "first_still_loaded_n": 37,
+      "raw_under_20ms_n": 12,
+      "unchanged_n": 20,
+      "delayed_n": 18,
+      "lost_n": 5
+    },
+    "landing": {
+      "n": 50,
+      "alarms": 49,
+      "touches": 46,
+      "complete": 42,
+      "raw_n": 42,
+      "raw_ms": 41.0,
+      "filtered_n": 38,
+      "filtered_ms": 270.0,
+      "short_unload_n": 23,
+      "already_loaded_n": 23,
+      "first_still_loaded_n": 38,
+      "raw_under_20ms_n": 13,
+      "unchanged_n": 19,
+      "delayed_n": 19,
+      "lost_n": 4
+    },
+    "guard": {
+      "n": 50,
+      "alarms": 49,
+      "touches": 46,
+      "complete": 42,
+      "raw_n": 42,
+      "raw_ms": 41.0,
+      "filtered_n": 38,
+      "filtered_ms": 270.0,
+      "short_unload_n": 23,
+      "already_loaded_n": 23,
+      "first_still_loaded_n": 38,
+      "raw_under_20ms_n": 12,
+      "unchanged_n": 19,
+      "delayed_n": 19,
+      "lost_n": 4
+    },
+    "smooth": {
+      "n": 50,
+      "alarms": 49,
+      "touches": 46,
+      "complete": 42,
+      "raw_n": 42,
+      "raw_ms": 112.0,
+      "filtered_n": 39,
+      "filtered_ms": 264,
+      "short_unload_n": 19,
+      "already_loaded_n": 21,
+      "first_still_loaded_n": 36,
+      "raw_under_20ms_n": 12,
+      "unchanged_n": 23,
+      "delayed_n": 16,
+      "lost_n": 3
+    },
+    "blend": {
+      "n": 50,
+      "alarms": 49,
+      "touches": 46,
+      "complete": 42,
+      "raw_n": 42,
+      "raw_ms": 112.0,
+      "filtered_n": 39,
+      "filtered_ms": 264,
+      "short_unload_n": 19,
+      "already_loaded_n": 22,
+      "first_still_loaded_n": 36,
+      "raw_under_20ms_n": 11,
+      "unchanged_n": 23,
+      "delayed_n": 16,
+      "lost_n": 3
+    },
+    "pace": {
+      "n": 50,
+      "alarms": 49,
+      "touches": 46,
+      "complete": 42,
+      "raw_n": 42,
+      "raw_ms": 41.0,
+      "filtered_n": 38,
+      "filtered_ms": 270.0,
+      "short_unload_n": 23,
+      "already_loaded_n": 23,
+      "first_still_loaded_n": 38,
+      "raw_under_20ms_n": 12,
+      "unchanged_n": 19,
+      "delayed_n": 19,
+      "lost_n": 4
+    },
+    "tempo": {
+      "n": 50,
+      "alarms": 49,
+      "touches": 46,
+      "complete": 42,
+      "raw_n": 42,
+      "raw_ms": 112.0,
+      "filtered_n": 39,
+      "filtered_ms": 264,
+      "short_unload_n": 19,
+      "already_loaded_n": 22,
+      "first_still_loaded_n": 36,
+      "raw_under_20ms_n": 11,
+      "unchanged_n": 23,
+      "delayed_n": 16,
+      "lost_n": 3
+    }
+  },
+  "pairs": {
+    "guard_vs_landing": {
+      "raw_ms": {
+        "paired_n": 42,
+        "median_delta_ms": 0.0,
+        "earlier_n": 1,
+        "later_n": 1,
+        "lost_n": 0,
+        "gained_n": 0
+      },
+      "filtered_ms": {
+        "paired_n": 38,
+        "median_delta_ms": 0.0,
+        "earlier_n": 1,
+        "later_n": 2,
+        "lost_n": 0,
+        "gained_n": 0
+      }
+    },
+    "smooth_vs_landing": {
+      "raw_ms": {
+        "paired_n": 42,
+        "median_delta_ms": 0.0,
+        "earlier_n": 11,
+        "later_n": 7,
+        "lost_n": 0,
+        "gained_n": 0
+      },
+      "filtered_ms": {
+        "paired_n": 38,
+        "median_delta_ms": 0.0,
+        "earlier_n": 11,
+        "later_n": 4,
+        "lost_n": 0,
+        "gained_n": 1
+      }
+    },
+    "blend_vs_guard": {
+      "raw_ms": {
+        "paired_n": 42,
+        "median_delta_ms": 0.0,
+        "earlier_n": 8,
+        "later_n": 7,
+        "lost_n": 0,
+        "gained_n": 0
+      },
+      "filtered_ms": {
+        "paired_n": 38,
+        "median_delta_ms": 0.0,
+        "earlier_n": 9,
+        "later_n": 4,
+        "lost_n": 0,
+        "gained_n": 1
+      }
+    },
+    "blend_vs_smooth": {
+      "raw_ms": {
+        "paired_n": 42,
+        "median_delta_ms": 0.0,
+        "earlier_n": 0,
+        "later_n": 3,
+        "lost_n": 0,
+        "gained_n": 0
+      },
+      "filtered_ms": {
+        "paired_n": 39,
+        "median_delta_ms": 0,
+        "earlier_n": 0,
+        "later_n": 3,
+        "lost_n": 0,
+        "gained_n": 0
+      }
+    },
+    "pace_vs_guard": {
+      "raw_ms": {
+        "paired_n": 42,
+        "median_delta_ms": 0.0,
+        "earlier_n": 0,
+        "later_n": 0,
+        "lost_n": 0,
+        "gained_n": 0
+      },
+      "filtered_ms": {
+        "paired_n": 38,
+        "median_delta_ms": 0.0,
+        "earlier_n": 0,
+        "later_n": 0,
+        "lost_n": 0,
+        "gained_n": 0
+      }
+    },
+    "tempo_vs_pace": {
+      "raw_ms": {
+        "paired_n": 42,
+        "median_delta_ms": 0.0,
+        "earlier_n": 8,
+        "later_n": 7,
+        "lost_n": 0,
+        "gained_n": 0
+      },
+      "filtered_ms": {
+        "paired_n": 38,
+        "median_delta_ms": 0.0,
+        "earlier_n": 9,
+        "later_n": 4,
+        "lost_n": 0,
+        "gained_n": 1
+      }
+    },
+    "tempo_vs_blend": {
+      "raw_ms": {
+        "paired_n": 42,
+        "median_delta_ms": 0.0,
+        "earlier_n": 0,
+        "later_n": 0,
+        "lost_n": 0,
+        "gained_n": 0
+      },
+      "filtered_ms": {
+        "paired_n": 39,
+        "median_delta_ms": 0,
+        "earlier_n": 0,
+        "later_n": 0,
+        "lost_n": 0,
+        "gained_n": 0
+      }
+    },
+    "tempo_vs_guard": {
+      "raw_ms": {
+        "paired_n": 42,
+        "median_delta_ms": 0.0,
+        "earlier_n": 8,
+        "later_n": 7,
+        "lost_n": 0,
+        "gained_n": 0
+      },
+      "filtered_ms": {
+        "paired_n": 38,
+        "median_delta_ms": 0.0,
+        "earlier_n": 9,
+        "later_n": 4,
+        "lost_n": 0,
+        "gained_n": 1
+      }
+    },
+    "tempo_vs_landing": {
+      "raw_ms": {
+        "paired_n": 42,
+        "median_delta_ms": 0.0,
+        "earlier_n": 9,
+        "later_n": 8,
+        "lost_n": 0,
+        "gained_n": 0
+      },
+      "filtered_ms": {
+        "paired_n": 38,
+        "median_delta_ms": 0.0,
+        "earlier_n": 10,
+        "later_n": 6,
+        "lost_n": 0,
+        "gained_n": 1
+      }
+    },
+    "guard_vs_tide": {
+      "raw_ms": {
+        "paired_n": 42,
+        "median_delta_ms": 5.0,
+        "earlier_n": 6,
+        "later_n": 33,
+        "lost_n": 0,
+        "gained_n": 0
+      },
+      "filtered_ms": {
+        "paired_n": 37,
+        "median_delta_ms": 4,
+        "earlier_n": 5,
+        "later_n": 27,
+        "lost_n": 2,
+        "gained_n": 1
+      }
+    },
+    "tempo_vs_tide": {
+      "raw_ms": {
+        "paired_n": 42,
+        "median_delta_ms": 5.0,
+        "earlier_n": 6,
+        "later_n": 34,
+        "lost_n": 0,
+        "gained_n": 0
+      },
+      "filtered_ms": {
+        "paired_n": 38,
+        "median_delta_ms": 4.0,
+        "earlier_n": 7,
+        "later_n": 28,
+        "lost_n": 1,
+        "gained_n": 1
+      }
+    },
+    "landing_vs_balance": {
+      "raw_ms": {
+        "paired_n": 42,
+        "median_delta_ms": 0.0,
+        "earlier_n": 13,
+        "later_n": 7,
+        "lost_n": 1,
+        "gained_n": 0
+      },
+      "filtered_ms": {
+        "paired_n": 38,
+        "median_delta_ms": 0.0,
+        "earlier_n": 16,
+        "later_n": 10,
+        "lost_n": 0,
+        "gained_n": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "case": "gap218_offset114_v81_primary",
+      "seed": "s1",
+      "group": "primary",
+      "alarm_ms": 1648,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1746,
+          "csv_sha256": "903809b9833ae1b2aca0f461bd787e1b061828a48c54bb5ae30a6e444e67f3d1",
+          "raw_ms": 6,
+          "filtered_ms": 6,
+          "raw_unload_ms": 42,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1748,
+          "csv_sha256": "92299f1f9fb4d38afaf5f9a049c4f12fdae6180b377e4cbd2529559eb7229e49",
+          "raw_ms": 12,
+          "filtered_ms": 556,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1748,
+          "csv_sha256": "5d7aa26452c47cba4f85182a7b7570900c6a8b7f7bc1bc3fa72493e2528bb59d",
+          "raw_ms": 22,
+          "filtered_ms": 280,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1748,
+          "csv_sha256": "e240bda55bd76bee0ae3f32328237b46fbd0a17b51180b39c71a1a90d4356541",
+          "raw_ms": 8,
+          "filtered_ms": 278,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1748,
+          "csv_sha256": "22d735435ff57a859af42225f29828a9b6c9153e0247bfd26bba5f847bbba7bf",
+          "raw_ms": 22,
+          "filtered_ms": 280,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1748,
+          "csv_sha256": "b9f9f27c2aa49a71e51340bd42840ac0d7d6305f334f24ec581575cfa61146e5",
+          "raw_ms": 2,
+          "filtered_ms": 278,
+          "raw_unload_ms": 8,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1748,
+          "csv_sha256": "822131dc0fc866d6f1402e3bfe6224c1d0d616ae344a4f26a484d6fcc1251fca",
+          "raw_ms": 22,
+          "filtered_ms": 280,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1748,
+          "csv_sha256": "22d735435ff57a859af42225f29828a9b6c9153e0247bfd26bba5f847bbba7bf",
+          "raw_ms": 22,
+          "filtered_ms": 280,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1748,
+          "csv_sha256": "822131dc0fc866d6f1402e3bfe6224c1d0d616ae344a4f26a484d6fcc1251fca",
+          "raw_ms": 22,
+          "filtered_ms": 280,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap218_offset114_v81_primary",
+      "seed": "s2",
+      "group": "primary",
+      "alarm_ms": 1748,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1832,
+          "csv_sha256": "60ce17c66f218b7153454918e554d22b4dfed261e03faad36d609ad8c8c6867c",
+          "raw_ms": 4,
+          "filtered_ms": 276,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1834,
+          "csv_sha256": "89294774bd1cbcfeddf23357721f6eda7aecdddc4b2fa8b5c2e6c96924d4ebcb",
+          "raw_ms": 274,
+          "filtered_ms": 274,
+          "raw_unload_ms": 214,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "balance": {
+          "touch_ms": 1834,
+          "csv_sha256": "f64182996f1f0c018459e845dc8b360cdfa2be94c784d371ff1f198b2da91d9e",
+          "raw_ms": 4,
+          "filtered_ms": 278,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1834,
+          "csv_sha256": "230ffb76840ba0c9452a3cb37ea47ef23397ac2e689f5d0bd54c9cf39354e369",
+          "raw_ms": 4,
+          "filtered_ms": 278,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1834,
+          "csv_sha256": "230ffb76840ba0c9452a3cb37ea47ef23397ac2e689f5d0bd54c9cf39354e369",
+          "raw_ms": 4,
+          "filtered_ms": 278,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1834,
+          "csv_sha256": "9276d2e8da2887d0109d674c5a892cc7f6b56c277e0ff4e968785df656e0ab89",
+          "raw_ms": 2,
+          "filtered_ms": 278,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1834,
+          "csv_sha256": "9276d2e8da2887d0109d674c5a892cc7f6b56c277e0ff4e968785df656e0ab89",
+          "raw_ms": 2,
+          "filtered_ms": 278,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1834,
+          "csv_sha256": "230ffb76840ba0c9452a3cb37ea47ef23397ac2e689f5d0bd54c9cf39354e369",
+          "raw_ms": 4,
+          "filtered_ms": 278,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1834,
+          "csv_sha256": "9276d2e8da2887d0109d674c5a892cc7f6b56c277e0ff4e968785df656e0ab89",
+          "raw_ms": 2,
+          "filtered_ms": 278,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap218_offset114_v81_jitter",
+      "seed": "s1",
+      "group": "jitter",
+      "alarm_ms": 1674,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1772,
+          "csv_sha256": "f0e9cd33edbe58275e5bd3a7375fe66cce93b3df9947f532883dabc32f78c0a3",
+          "raw_ms": 24,
+          "filtered_ms": 268,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1774,
+          "csv_sha256": "2414b19579e55e2e4b61d314e83854173915655dc5b5e3709e3574280dbe70c3",
+          "raw_ms": 20,
+          "filtered_ms": 268,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1774,
+          "csv_sha256": "00e647fbc868692d3701cfc2afb191079ceccc9e1a6b47db0dfa43b69166f1a2",
+          "raw_ms": 26,
+          "filtered_ms": 270,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1774,
+          "csv_sha256": "cae49b41781d99689185b267a79e70eb4c1799c2950da1e4e0e6da60a1da1864",
+          "raw_ms": 26,
+          "filtered_ms": 268,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1774,
+          "csv_sha256": "cae49b41781d99689185b267a79e70eb4c1799c2950da1e4e0e6da60a1da1864",
+          "raw_ms": 26,
+          "filtered_ms": 268,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1774,
+          "csv_sha256": "4baf836461a002e416d882cdb8a61e6a3a33e80f86047596c4bc98da6b868ffe",
+          "raw_ms": 26,
+          "filtered_ms": 266,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1774,
+          "csv_sha256": "4baf836461a002e416d882cdb8a61e6a3a33e80f86047596c4bc98da6b868ffe",
+          "raw_ms": 26,
+          "filtered_ms": 266,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1774,
+          "csv_sha256": "cae49b41781d99689185b267a79e70eb4c1799c2950da1e4e0e6da60a1da1864",
+          "raw_ms": 26,
+          "filtered_ms": 268,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1774,
+          "csv_sha256": "4baf836461a002e416d882cdb8a61e6a3a33e80f86047596c4bc98da6b868ffe",
+          "raw_ms": 26,
+          "filtered_ms": 266,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap218_offset114_v81_jitter",
+      "seed": "s2",
+      "group": "jitter",
+      "alarm_ms": 1790,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1868,
+          "csv_sha256": "6f305ef918c65ca7ec26f9af28e144ef49a222d2a3bfa0b512b5bf3bfe077263",
+          "raw_ms": 12,
+          "filtered_ms": 264,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1870,
+          "csv_sha256": "90b522d84499bee509a69f49de4d0448030379bf08300209a3ebc2710481ac2f",
+          "raw_ms": 10,
+          "filtered_ms": 258,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1870,
+          "csv_sha256": "f702884fdc00665c3e6b84ac48053779762ad51bf28ee1fc3242a63103fb1ada",
+          "raw_ms": 14,
+          "filtered_ms": 262,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1870,
+          "csv_sha256": "e71425cd6fa7cb3abb07361faef5d3cbc34638e1ead3a5388af31b81e455edad",
+          "raw_ms": 12,
+          "filtered_ms": 262,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1870,
+          "csv_sha256": "e71425cd6fa7cb3abb07361faef5d3cbc34638e1ead3a5388af31b81e455edad",
+          "raw_ms": 12,
+          "filtered_ms": 262,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1870,
+          "csv_sha256": "05f0fbed3f31d58ed9ef56d68c7f17bb813d8500916aec87fc269382d0256509",
+          "raw_ms": 12,
+          "filtered_ms": 262,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1870,
+          "csv_sha256": "05f0fbed3f31d58ed9ef56d68c7f17bb813d8500916aec87fc269382d0256509",
+          "raw_ms": 12,
+          "filtered_ms": 262,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1870,
+          "csv_sha256": "e71425cd6fa7cb3abb07361faef5d3cbc34638e1ead3a5388af31b81e455edad",
+          "raw_ms": 12,
+          "filtered_ms": 262,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1870,
+          "csv_sha256": "05f0fbed3f31d58ed9ef56d68c7f17bb813d8500916aec87fc269382d0256509",
+          "raw_ms": 12,
+          "filtered_ms": 262,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap218_offset114_v81_dynamic",
+      "seed": "s1",
+      "group": "dynamic",
+      "alarm_ms": 1646,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1736,
+          "csv_sha256": "26e889b7391d315a1f36b2f73e7be89ad94e9779650e5783171b0e48025735d6",
+          "raw_ms": 34,
+          "filtered_ms": 248,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1738,
+          "csv_sha256": "7d84624f8844580ea75d1acae31b1f0ea35796bc8cb8bcd87ededb3e86ba4be0",
+          "raw_ms": 20,
+          "filtered_ms": 250,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1738,
+          "csv_sha256": "168f69f0a8e043ae1f8c1569750028e7ec1329948b43973f653d37dc4b5ab778",
+          "raw_ms": 34,
+          "filtered_ms": 254,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1740,
+          "csv_sha256": "d0edde3e95b392d99a9c46a5be8e13a51150e2d5193ee6624a9f26f9a0b1ba20",
+          "raw_ms": 32,
+          "filtered_ms": 264,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1740,
+          "csv_sha256": "d0edde3e95b392d99a9c46a5be8e13a51150e2d5193ee6624a9f26f9a0b1ba20",
+          "raw_ms": 32,
+          "filtered_ms": 264,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1738,
+          "csv_sha256": "1bc573422bcce63b112d1c08ec9bcb309b8351ccb241b49ddb848d08ae6ea338",
+          "raw_ms": 28,
+          "filtered_ms": 254,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1738,
+          "csv_sha256": "1bc573422bcce63b112d1c08ec9bcb309b8351ccb241b49ddb848d08ae6ea338",
+          "raw_ms": 28,
+          "filtered_ms": 254,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1740,
+          "csv_sha256": "d0edde3e95b392d99a9c46a5be8e13a51150e2d5193ee6624a9f26f9a0b1ba20",
+          "raw_ms": 32,
+          "filtered_ms": 264,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1738,
+          "csv_sha256": "1bc573422bcce63b112d1c08ec9bcb309b8351ccb241b49ddb848d08ae6ea338",
+          "raw_ms": 28,
+          "filtered_ms": 254,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap218_offset114_v81_dynamic",
+      "seed": "s2",
+      "group": "dynamic",
+      "alarm_ms": 1748,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1828,
+          "csv_sha256": "4a3c435c7c08594d825f4a47082042ba1a8566154a3996cbe9a1cccc7b62ab64",
+          "raw_ms": 4,
+          "filtered_ms": 274,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1832,
+          "csv_sha256": "6f46a578f805611cd9e244928c3cd408294da8c5fa37e4f6574e89dc770475bf",
+          "raw_ms": 272,
+          "filtered_ms": 272,
+          "raw_unload_ms": 212,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "balance": {
+          "touch_ms": 1832,
+          "csv_sha256": "dcefc89fe90c7483e83c717b1b33db4163f055ad7300eaacb1480b015f620d44",
+          "raw_ms": 2,
+          "filtered_ms": 276,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1832,
+          "csv_sha256": "a23e9aa24fffd3a4f825587e7ed6562c0972596b41be57c0bb4a205164970215",
+          "raw_ms": 2,
+          "filtered_ms": 276,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1832,
+          "csv_sha256": "a23e9aa24fffd3a4f825587e7ed6562c0972596b41be57c0bb4a205164970215",
+          "raw_ms": 2,
+          "filtered_ms": 276,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1832,
+          "csv_sha256": "1dd0a3249ad5ce18acacf290362193fec9c649ff1f5af1b3c1db83616f2159b4",
+          "raw_ms": 2,
+          "filtered_ms": 276,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1832,
+          "csv_sha256": "1dd0a3249ad5ce18acacf290362193fec9c649ff1f5af1b3c1db83616f2159b4",
+          "raw_ms": 2,
+          "filtered_ms": 276,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1832,
+          "csv_sha256": "a23e9aa24fffd3a4f825587e7ed6562c0972596b41be57c0bb4a205164970215",
+          "raw_ms": 2,
+          "filtered_ms": 276,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1832,
+          "csv_sha256": "1dd0a3249ad5ce18acacf290362193fec9c649ff1f5af1b3c1db83616f2159b4",
+          "raw_ms": 2,
+          "filtered_ms": 276,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap218_offset114_v81_both",
+      "seed": "s1",
+      "group": "both",
+      "alarm_ms": 1702,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1796,
+          "csv_sha256": "e02e5a1d72e51ec00798415eba5046bdfe2ce311f62139c78cbd56fad8af5d04",
+          "raw_ms": 10,
+          "filtered_ms": 272,
+          "raw_unload_ms": 12,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1798,
+          "csv_sha256": "737ad9e52f707757c527ccb1907f72ce44f317401dcb1478ec6b238f43e4fc31",
+          "raw_ms": 16,
+          "filtered_ms": 272,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1798,
+          "csv_sha256": "b027c96ddae7fe057c3823339d29ea1370c65eeaff3e5283c4ecd4a201f7c8f2",
+          "raw_ms": 20,
+          "filtered_ms": 276,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1798,
+          "csv_sha256": "9a92567508e6a07538d1cfbe948afecf274c5f545e8240343f5c516cb548e0c9",
+          "raw_ms": 20,
+          "filtered_ms": 278,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1798,
+          "csv_sha256": "9a92567508e6a07538d1cfbe948afecf274c5f545e8240343f5c516cb548e0c9",
+          "raw_ms": 20,
+          "filtered_ms": 278,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1798,
+          "csv_sha256": "8f984d096dedc935e66c151720ba57c372bc13243baa58f7de4623007602e59d",
+          "raw_ms": 20,
+          "filtered_ms": 278,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1798,
+          "csv_sha256": "8f984d096dedc935e66c151720ba57c372bc13243baa58f7de4623007602e59d",
+          "raw_ms": 20,
+          "filtered_ms": 278,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1798,
+          "csv_sha256": "9a92567508e6a07538d1cfbe948afecf274c5f545e8240343f5c516cb548e0c9",
+          "raw_ms": 20,
+          "filtered_ms": 278,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1798,
+          "csv_sha256": "8f984d096dedc935e66c151720ba57c372bc13243baa58f7de4623007602e59d",
+          "raw_ms": 20,
+          "filtered_ms": 278,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap218_offset114_v81_both",
+      "seed": "s2",
+      "group": "both",
+      "alarm_ms": 3856,
+      "foot": 1,
+      "arms": {
+        "relay": {
+          "touch_ms": 3942,
+          "csv_sha256": "2c8bd3d6f82a66ded4e8088d7344c911f49f2d63a7443e1a54e9c3ced06ddb7a",
+          "raw_ms": 232,
+          "filtered_ms": 232,
+          "raw_unload_ms": 266,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 3944,
+          "csv_sha256": "34a0b87257162d51a604a241daaf98292a45353c9bc6d24bf42eb6e18fbb2a77",
+          "raw_ms": 232,
+          "filtered_ms": 232,
+          "raw_unload_ms": 94,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 3946,
+          "csv_sha256": "c678fd12e6809868fd70deb028386e55e1e860f84db3e3c2d31506be287019df",
+          "raw_ms": 246,
+          "filtered_ms": 246,
+          "raw_unload_ms": 98,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 3946,
+          "csv_sha256": "3567885f520da62ff61233dca754a6f75c3231ae49b6e12a7fcde2c558da0633",
+          "raw_ms": 242,
+          "filtered_ms": 242,
+          "raw_unload_ms": 96,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 3946,
+          "csv_sha256": "3567885f520da62ff61233dca754a6f75c3231ae49b6e12a7fcde2c558da0633",
+          "raw_ms": 242,
+          "filtered_ms": 242,
+          "raw_unload_ms": 96,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 3946,
+          "csv_sha256": "c3bd27e5d9e27bb4700bcf1fce499c1883f2acb327e2f674ec92158ceced102d",
+          "raw_ms": 242,
+          "filtered_ms": 242,
+          "raw_unload_ms": 96,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 3946,
+          "csv_sha256": "c3bd27e5d9e27bb4700bcf1fce499c1883f2acb327e2f674ec92158ceced102d",
+          "raw_ms": 242,
+          "filtered_ms": 242,
+          "raw_unload_ms": 96,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 3946,
+          "csv_sha256": "3567885f520da62ff61233dca754a6f75c3231ae49b6e12a7fcde2c558da0633",
+          "raw_ms": 242,
+          "filtered_ms": 242,
+          "raw_unload_ms": 96,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 3946,
+          "csv_sha256": "c3bd27e5d9e27bb4700bcf1fce499c1883f2acb327e2f674ec92158ceced102d",
+          "raw_ms": 242,
+          "filtered_ms": 242,
+          "raw_unload_ms": 96,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap218_offset114_v81_stress",
+      "seed": "s1",
+      "group": "stress",
+      "alarm_ms": 1726,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1818,
+          "csv_sha256": "71eb6d73d4311ee1c11e3bc8d19cf01aba78d3f6b26b167d43fc4688bb2fc2ba",
+          "raw_ms": 264,
+          "filtered_ms": 264,
+          "raw_unload_ms": 298,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1820,
+          "csv_sha256": "810f06dae6d73fe376fc90d86930fff96ca0a3e2bc700836b9be8d343f6f2c7f",
+          "raw_ms": 264,
+          "filtered_ms": 264,
+          "raw_unload_ms": 300,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1820,
+          "csv_sha256": "acaa1aacb3f07d20f55bb31a1725e6b03c63d2f5f38e419f056da63467f508f4",
+          "raw_ms": 292,
+          "filtered_ms": 292,
+          "raw_unload_ms": 256,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1820,
+          "csv_sha256": "f49d010982e50fc7beba83588fd8c7ad46dc752e0291b7d29118f3c8beb67898",
+          "raw_ms": 294,
+          "filtered_ms": 294,
+          "raw_unload_ms": 258,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1820,
+          "csv_sha256": "f49d010982e50fc7beba83588fd8c7ad46dc752e0291b7d29118f3c8beb67898",
+          "raw_ms": 294,
+          "filtered_ms": 294,
+          "raw_unload_ms": 258,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1820,
+          "csv_sha256": "8ce634c7f377a4a249ae655f1b6643bbac2464986fa74cbfe18dadafca6b8d3b",
+          "raw_ms": 294,
+          "filtered_ms": 294,
+          "raw_unload_ms": 260,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1820,
+          "csv_sha256": "8ce634c7f377a4a249ae655f1b6643bbac2464986fa74cbfe18dadafca6b8d3b",
+          "raw_ms": 294,
+          "filtered_ms": 294,
+          "raw_unload_ms": 260,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1820,
+          "csv_sha256": "f49d010982e50fc7beba83588fd8c7ad46dc752e0291b7d29118f3c8beb67898",
+          "raw_ms": 294,
+          "filtered_ms": 294,
+          "raw_unload_ms": 258,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1820,
+          "csv_sha256": "8ce634c7f377a4a249ae655f1b6643bbac2464986fa74cbfe18dadafca6b8d3b",
+          "raw_ms": 294,
+          "filtered_ms": 294,
+          "raw_unload_ms": 260,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap218_offset114_v81_stress",
+      "seed": "s2",
+      "group": "stress",
+      "alarm_ms": 3996,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 4076,
+          "csv_sha256": "74f68ecbc6069f3140372473c224ebb8f813caecd4bea6ed6ff0ffd08a9588c6",
+          "raw_ms": 312,
+          "filtered_ms": 312,
+          "raw_unload_ms": 166,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "tide": {
+          "touch_ms": 4078,
+          "csv_sha256": "add587981eef0b0c174841b85e49fc1c535204d5a0cc83c1cc0f322553cf41a4",
+          "raw_ms": 324,
+          "filtered_ms": 324,
+          "raw_unload_ms": 168,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "balance": {
+          "touch_ms": 4078,
+          "csv_sha256": "519954d7bdf1a4e6f142d7aafb2fb761c415995ab2ad403499d3474b3a91d062",
+          "raw_ms": 334,
+          "filtered_ms": 334,
+          "raw_unload_ms": 334,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "landing": {
+          "touch_ms": 4080,
+          "csv_sha256": "c4358ef2eed2247c37cf564c8358aaa8ef1e2cf45afe6bf9f89b6d42f69af4e8",
+          "raw_ms": 324,
+          "filtered_ms": 324,
+          "raw_unload_ms": 298,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "guard": {
+          "touch_ms": 4080,
+          "csv_sha256": "c4358ef2eed2247c37cf564c8358aaa8ef1e2cf45afe6bf9f89b6d42f69af4e8",
+          "raw_ms": 324,
+          "filtered_ms": 324,
+          "raw_unload_ms": 298,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "smooth": {
+          "touch_ms": 4080,
+          "csv_sha256": "eac6f7c7d44fc4127cd265ba677c4188010f095342a93ee080bbd305bcf35a3d",
+          "raw_ms": 326,
+          "filtered_ms": 326,
+          "raw_unload_ms": 174,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "blend": {
+          "touch_ms": 4080,
+          "csv_sha256": "eac6f7c7d44fc4127cd265ba677c4188010f095342a93ee080bbd305bcf35a3d",
+          "raw_ms": 326,
+          "filtered_ms": 326,
+          "raw_unload_ms": 174,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "pace": {
+          "touch_ms": 4080,
+          "csv_sha256": "c4358ef2eed2247c37cf564c8358aaa8ef1e2cf45afe6bf9f89b6d42f69af4e8",
+          "raw_ms": 324,
+          "filtered_ms": 324,
+          "raw_unload_ms": 298,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "tempo": {
+          "touch_ms": 4080,
+          "csv_sha256": "eac6f7c7d44fc4127cd265ba677c4188010f095342a93ee080bbd305bcf35a3d",
+          "raw_ms": 326,
+          "filtered_ms": 326,
+          "raw_unload_ms": 174,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        }
+      }
+    },
+    {
+      "case": "gap232_offset-99_v80_primary",
+      "seed": "s1",
+      "group": "primary",
+      "alarm_ms": 1482,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1576,
+          "csv_sha256": "ab5de35e551e31a0001fbd2d8472ca60178c1b488382757179135120d348fe9f",
+          "raw_ms": 4,
+          "filtered_ms": 4,
+          "raw_unload_ms": 48,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1578,
+          "csv_sha256": "7f62107dacfc2d56cdd0735da7cd35d47a048a4af024bc4f16e15d2efe0c8505",
+          "raw_ms": 8,
+          "filtered_ms": 8,
+          "raw_unload_ms": 54,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1578,
+          "csv_sha256": "07e042c9849192b2ee3a9075906c324a82e93d321898b4a65242bc919a5f939f",
+          "raw_ms": 4,
+          "filtered_ms": 4,
+          "raw_unload_ms": 50,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1578,
+          "csv_sha256": "79b8ebbea57fb84cd29a4cfe029cc734e0659c88c99f7aaab0032716f4b50f61",
+          "raw_ms": 4,
+          "filtered_ms": 4,
+          "raw_unload_ms": 50,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1578,
+          "csv_sha256": "79b8ebbea57fb84cd29a4cfe029cc734e0659c88c99f7aaab0032716f4b50f61",
+          "raw_ms": 4,
+          "filtered_ms": 4,
+          "raw_unload_ms": 50,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1578,
+          "csv_sha256": "4bd356ef41fe7a4d9e4fa21cb98f1b476acf8edaba3e7fb38ededaa9d59c0095",
+          "raw_ms": 4,
+          "filtered_ms": 4,
+          "raw_unload_ms": 50,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1578,
+          "csv_sha256": "4bd356ef41fe7a4d9e4fa21cb98f1b476acf8edaba3e7fb38ededaa9d59c0095",
+          "raw_ms": 4,
+          "filtered_ms": 4,
+          "raw_unload_ms": 50,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1578,
+          "csv_sha256": "79b8ebbea57fb84cd29a4cfe029cc734e0659c88c99f7aaab0032716f4b50f61",
+          "raw_ms": 4,
+          "filtered_ms": 4,
+          "raw_unload_ms": 50,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1578,
+          "csv_sha256": "4bd356ef41fe7a4d9e4fa21cb98f1b476acf8edaba3e7fb38ededaa9d59c0095",
+          "raw_ms": 4,
+          "filtered_ms": 4,
+          "raw_unload_ms": 50,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap232_offset-99_v80_primary",
+      "seed": "s2",
+      "group": "primary",
+      "alarm_ms": 3614,
+      "foot": 1,
+      "arms": {
+        "relay": {
+          "touch_ms": 3670,
+          "csv_sha256": "b68d6586ffe0e47aaa9bc7f9501e2896fb32e3ab34964ff5b2de7900c9adff19",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        },
+        "tide": {
+          "touch_ms": 3670,
+          "csv_sha256": "c3fdca2585d4898adee4fd50d1f57a12fdea8491cfc4e5bed3114c24e2126ea0",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        },
+        "balance": {
+          "touch_ms": 3670,
+          "csv_sha256": "4153befbe0cd5f93415062fdccb684e69de150b33a5486ca89efb63d301b1d8e",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        },
+        "landing": {
+          "touch_ms": 3670,
+          "csv_sha256": "777052fc8f343aaedd04822d181defafd06e4c6dae1e28821e20081eaeb193e8",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        },
+        "guard": {
+          "touch_ms": 3670,
+          "csv_sha256": "4153befbe0cd5f93415062fdccb684e69de150b33a5486ca89efb63d301b1d8e",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        },
+        "smooth": {
+          "touch_ms": 3670,
+          "csv_sha256": "bbbbcf48e7e715503933036ac3121e251db930f1a10b0483a956a68bd212f4b2",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        },
+        "blend": {
+          "touch_ms": 3670,
+          "csv_sha256": "4153befbe0cd5f93415062fdccb684e69de150b33a5486ca89efb63d301b1d8e",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        },
+        "pace": {
+          "touch_ms": 3670,
+          "csv_sha256": "4153befbe0cd5f93415062fdccb684e69de150b33a5486ca89efb63d301b1d8e",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        },
+        "tempo": {
+          "touch_ms": 3670,
+          "csv_sha256": "4153befbe0cd5f93415062fdccb684e69de150b33a5486ca89efb63d301b1d8e",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        }
+      }
+    },
+    {
+      "case": "gap232_offset-99_v80_jitter",
+      "seed": "s1",
+      "group": "jitter",
+      "alarm_ms": 1504,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1604,
+          "csv_sha256": "c1d4545297d652290479dc0957fe80cb5ef76cc1b6d984549916c69783020a66",
+          "raw_ms": 272,
+          "filtered_ms": 272,
+          "raw_unload_ms": 234,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1606,
+          "csv_sha256": "95ae13c8954d9ae4fa4d815ca4f4ed0079d2342a4e97ac6ed6a0da9b0b47e7ec",
+          "raw_ms": 266,
+          "filtered_ms": 266,
+          "raw_unload_ms": 220,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1606,
+          "csv_sha256": "a445abe940b9d487bff430ee69c4a3e56fd10011ecaca550cc67ab4d41af7029",
+          "raw_ms": 286,
+          "filtered_ms": 286,
+          "raw_unload_ms": 244,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1606,
+          "csv_sha256": "55671dab39a07a77c6a33e5cf114446e7e7676844002390194b700bb12749478",
+          "raw_ms": 286,
+          "filtered_ms": 286,
+          "raw_unload_ms": 254,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1606,
+          "csv_sha256": "55671dab39a07a77c6a33e5cf114446e7e7676844002390194b700bb12749478",
+          "raw_ms": 286,
+          "filtered_ms": 286,
+          "raw_unload_ms": 254,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1606,
+          "csv_sha256": "e9d25844f122ec11a19759123b7d18bde30746a2eb036aa8f9da4fc5b7e34e07",
+          "raw_ms": 288,
+          "filtered_ms": 288,
+          "raw_unload_ms": 256,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1606,
+          "csv_sha256": "e9d25844f122ec11a19759123b7d18bde30746a2eb036aa8f9da4fc5b7e34e07",
+          "raw_ms": 288,
+          "filtered_ms": 288,
+          "raw_unload_ms": 256,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1606,
+          "csv_sha256": "55671dab39a07a77c6a33e5cf114446e7e7676844002390194b700bb12749478",
+          "raw_ms": 286,
+          "filtered_ms": 286,
+          "raw_unload_ms": 254,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1606,
+          "csv_sha256": "e9d25844f122ec11a19759123b7d18bde30746a2eb036aa8f9da4fc5b7e34e07",
+          "raw_ms": 288,
+          "filtered_ms": 288,
+          "raw_unload_ms": 256,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap232_offset-99_v80_jitter",
+      "seed": "s2",
+      "group": "jitter",
+      "alarm_ms": 1728,
+      "foot": 1,
+      "arms": {
+        "relay": {
+          "touch_ms": 1978,
+          "csv_sha256": "29ffcb1a1bd7f4d9e919379743e0a12c3d431f17ba2defb0b0d2fbd6f42f4cd5",
+          "raw_ms": 360,
+          "filtered_ms": 360,
+          "raw_unload_ms": 444,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "tide": {
+          "touch_ms": 1978,
+          "csv_sha256": "dce6946eb6725fefe2a37899d13d5674a0b488347fb6bdd456a06b360dc19e63",
+          "raw_ms": 360,
+          "filtered_ms": 360,
+          "raw_unload_ms": 444,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "balance": {
+          "touch_ms": 1978,
+          "csv_sha256": "c9a7e2ca687a9b2045696be8102011f1402a45c10a6c9e3c93d98ff8fd105365",
+          "raw_ms": 360,
+          "filtered_ms": 360,
+          "raw_unload_ms": 444,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "landing": {
+          "touch_ms": 1978,
+          "csv_sha256": "9ffa2e4ccda78dfdf5a8106f8034d08c44341e6279c59ce22a83ba7e79881b60",
+          "raw_ms": 360,
+          "filtered_ms": 360,
+          "raw_unload_ms": 444,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "guard": {
+          "touch_ms": 1978,
+          "csv_sha256": "9ffa2e4ccda78dfdf5a8106f8034d08c44341e6279c59ce22a83ba7e79881b60",
+          "raw_ms": 360,
+          "filtered_ms": 360,
+          "raw_unload_ms": 444,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "smooth": {
+          "touch_ms": 1978,
+          "csv_sha256": "c53f67e6e5cb39e2c98b452cc811abf4aeb13efe63f40480e92b2bf1771999ad",
+          "raw_ms": 360,
+          "filtered_ms": 360,
+          "raw_unload_ms": 444,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "blend": {
+          "touch_ms": 1978,
+          "csv_sha256": "c53f67e6e5cb39e2c98b452cc811abf4aeb13efe63f40480e92b2bf1771999ad",
+          "raw_ms": 360,
+          "filtered_ms": 360,
+          "raw_unload_ms": 444,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "pace": {
+          "touch_ms": 1978,
+          "csv_sha256": "9ffa2e4ccda78dfdf5a8106f8034d08c44341e6279c59ce22a83ba7e79881b60",
+          "raw_ms": 360,
+          "filtered_ms": 360,
+          "raw_unload_ms": 444,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "tempo": {
+          "touch_ms": 1978,
+          "csv_sha256": "c53f67e6e5cb39e2c98b452cc811abf4aeb13efe63f40480e92b2bf1771999ad",
+          "raw_ms": 360,
+          "filtered_ms": 360,
+          "raw_unload_ms": 444,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        }
+      }
+    },
+    {
+      "case": "gap232_offset-99_v80_dynamic",
+      "seed": "s1",
+      "group": "dynamic",
+      "alarm_ms": 1480,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1578,
+          "csv_sha256": "bc6c258dff12d96127d8504ebb4786a70812af07e1d7afb2bb20e7a030bd487d",
+          "raw_ms": 20,
+          "filtered_ms": 292,
+          "raw_unload_ms": 4,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1580,
+          "csv_sha256": "5d37cda49f0849a2e5018963a1afb6269c6f1adebac9b83176b93fc4aa5a4cbb",
+          "raw_ms": 12,
+          "filtered_ms": 12,
+          "raw_unload_ms": 60,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1580,
+          "csv_sha256": "68527a476634e42c02d7126a8fdef0975c9ea99d3759100280575c0e8336dcaa",
+          "raw_ms": 6,
+          "filtered_ms": 6,
+          "raw_unload_ms": 52,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1580,
+          "csv_sha256": "ca5a134dc1881cd744eb4cd6c42fc36fff954ff89662b1cb5d9c57cae578955c",
+          "raw_ms": 16,
+          "filtered_ms": 296,
+          "raw_unload_ms": 4,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1580,
+          "csv_sha256": "ca5a134dc1881cd744eb4cd6c42fc36fff954ff89662b1cb5d9c57cae578955c",
+          "raw_ms": 16,
+          "filtered_ms": 296,
+          "raw_unload_ms": 4,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1580,
+          "csv_sha256": "aa95db84c04439bbec0d020a227e279f0acad629e748ec987fcb3d927b0f9459",
+          "raw_ms": 294,
+          "filtered_ms": 294,
+          "raw_unload_ms": 230,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1580,
+          "csv_sha256": "aa95db84c04439bbec0d020a227e279f0acad629e748ec987fcb3d927b0f9459",
+          "raw_ms": 294,
+          "filtered_ms": 294,
+          "raw_unload_ms": 230,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1580,
+          "csv_sha256": "ca5a134dc1881cd744eb4cd6c42fc36fff954ff89662b1cb5d9c57cae578955c",
+          "raw_ms": 16,
+          "filtered_ms": 296,
+          "raw_unload_ms": 4,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1580,
+          "csv_sha256": "aa95db84c04439bbec0d020a227e279f0acad629e748ec987fcb3d927b0f9459",
+          "raw_ms": 294,
+          "filtered_ms": 294,
+          "raw_unload_ms": 230,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap232_offset-99_v80_dynamic",
+      "seed": "s2",
+      "group": "dynamic",
+      "alarm_ms": 3624,
+      "foot": 1,
+      "arms": {
+        "relay": {
+          "touch_ms": null,
+          "csv_sha256": "d5c7f03356672e15aeab4b420c425baf4a3027965cfd621db0a553bdc84ba003",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "tide": {
+          "touch_ms": null,
+          "csv_sha256": "d5c7f03356672e15aeab4b420c425baf4a3027965cfd621db0a553bdc84ba003",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "balance": {
+          "touch_ms": null,
+          "csv_sha256": "d5c7f03356672e15aeab4b420c425baf4a3027965cfd621db0a553bdc84ba003",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "landing": {
+          "touch_ms": null,
+          "csv_sha256": "d5c7f03356672e15aeab4b420c425baf4a3027965cfd621db0a553bdc84ba003",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "guard": {
+          "touch_ms": null,
+          "csv_sha256": "d5c7f03356672e15aeab4b420c425baf4a3027965cfd621db0a553bdc84ba003",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "smooth": {
+          "touch_ms": null,
+          "csv_sha256": "d5c7f03356672e15aeab4b420c425baf4a3027965cfd621db0a553bdc84ba003",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "blend": {
+          "touch_ms": null,
+          "csv_sha256": "d5c7f03356672e15aeab4b420c425baf4a3027965cfd621db0a553bdc84ba003",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "pace": {
+          "touch_ms": null,
+          "csv_sha256": "d5c7f03356672e15aeab4b420c425baf4a3027965cfd621db0a553bdc84ba003",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "tempo": {
+          "touch_ms": null,
+          "csv_sha256": "d5c7f03356672e15aeab4b420c425baf4a3027965cfd621db0a553bdc84ba003",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        }
+      }
+    },
+    {
+      "case": "gap232_offset-99_v80_both",
+      "seed": "s1",
+      "group": "both",
+      "alarm_ms": 1532,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1628,
+          "csv_sha256": "9029a90bee3fbc776d9c002228096d7423d5fa360f636c5883b375a092ac730c",
+          "raw_ms": 308,
+          "filtered_ms": 308,
+          "raw_unload_ms": 276,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1630,
+          "csv_sha256": "250a587992e2cbcd986f8346ccbdd7045790795efe79841290bdf7617d526c5b",
+          "raw_ms": 312,
+          "filtered_ms": 312,
+          "raw_unload_ms": 278,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1630,
+          "csv_sha256": "1b6b2cd247b595451dda1761cdfdad60fd2c6d1e095261d97983a5fd51da72ec",
+          "raw_ms": 330,
+          "filtered_ms": 330,
+          "raw_unload_ms": 288,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1632,
+          "csv_sha256": "4804e6a4cfbd637ca56aba2f3859a9bb1355cc734658bd5f6dcaca06cf9e50e9",
+          "raw_ms": 320,
+          "filtered_ms": 320,
+          "raw_unload_ms": 280,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1632,
+          "csv_sha256": "4804e6a4cfbd637ca56aba2f3859a9bb1355cc734658bd5f6dcaca06cf9e50e9",
+          "raw_ms": 320,
+          "filtered_ms": 320,
+          "raw_unload_ms": 280,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1632,
+          "csv_sha256": "beee7b19b57372e9b6107f7f42f8e118fc123e011a44657a58ce6394152e241e",
+          "raw_ms": 320,
+          "filtered_ms": 320,
+          "raw_unload_ms": 282,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1632,
+          "csv_sha256": "beee7b19b57372e9b6107f7f42f8e118fc123e011a44657a58ce6394152e241e",
+          "raw_ms": 320,
+          "filtered_ms": 320,
+          "raw_unload_ms": 282,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1632,
+          "csv_sha256": "4804e6a4cfbd637ca56aba2f3859a9bb1355cc734658bd5f6dcaca06cf9e50e9",
+          "raw_ms": 320,
+          "filtered_ms": 320,
+          "raw_unload_ms": 280,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1632,
+          "csv_sha256": "beee7b19b57372e9b6107f7f42f8e118fc123e011a44657a58ce6394152e241e",
+          "raw_ms": 320,
+          "filtered_ms": 320,
+          "raw_unload_ms": 282,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap232_offset-99_v80_both",
+      "seed": "s2",
+      "group": "both",
+      "alarm_ms": 1394,
+      "foot": 1,
+      "arms": {
+        "relay": {
+          "touch_ms": null,
+          "csv_sha256": "8f9254edd006cb4941a3fea8963ca4322c56ce9c5cb032bfb9c240515e26ba62",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "tide": {
+          "touch_ms": null,
+          "csv_sha256": "06fae84714140656163159df6881199727899595fb0c01a83ad9ced9b5d9e288",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "balance": {
+          "touch_ms": 1474,
+          "csv_sha256": "b572f53e7759a47c4cab61e7701bfef2799bb5397d6edd762866a31a2bba64b3",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "landing": {
+          "touch_ms": null,
+          "csv_sha256": "90ba1c869d59e3f304dcfa84025cd95402ad0454ef4fb6c1aa39578f455fb3ce",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "guard": {
+          "touch_ms": null,
+          "csv_sha256": "90ba1c869d59e3f304dcfa84025cd95402ad0454ef4fb6c1aa39578f455fb3ce",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "smooth": {
+          "touch_ms": null,
+          "csv_sha256": "83fd75f478f099cbb350012559d5de56ab44cce54a9bb4434834f31b2c728ec4",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "blend": {
+          "touch_ms": null,
+          "csv_sha256": "83fd75f478f099cbb350012559d5de56ab44cce54a9bb4434834f31b2c728ec4",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "pace": {
+          "touch_ms": null,
+          "csv_sha256": "90ba1c869d59e3f304dcfa84025cd95402ad0454ef4fb6c1aa39578f455fb3ce",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "tempo": {
+          "touch_ms": null,
+          "csv_sha256": "83fd75f478f099cbb350012559d5de56ab44cce54a9bb4434834f31b2c728ec4",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        }
+      }
+    },
+    {
+      "case": "gap232_offset-99_v80_stress",
+      "seed": "s1",
+      "group": "stress",
+      "alarm_ms": 1588,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1682,
+          "csv_sha256": "cd1b92acb55d2c31deb7de9ba22ce4d19ee72adf4c319126bc2aa839bf13020e",
+          "raw_ms": 296,
+          "filtered_ms": 296,
+          "raw_unload_ms": 344,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1684,
+          "csv_sha256": "e77473b18087b0231156402f4959d3bc7da5215bedc2b48037b99738307389b5",
+          "raw_ms": 292,
+          "filtered_ms": 292,
+          "raw_unload_ms": 342,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1686,
+          "csv_sha256": "d2820d3c28a6c8b2b84cb38815261dba2d25c3d2cac8a8a72fcc3d3ef9513932",
+          "raw_ms": 296,
+          "filtered_ms": 296,
+          "raw_unload_ms": 348,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1686,
+          "csv_sha256": "fab3638dbaa762610b50f2dc40110ad34368ef689093b255e22f7d8db2009037",
+          "raw_ms": 296,
+          "filtered_ms": 296,
+          "raw_unload_ms": 348,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1686,
+          "csv_sha256": "fab3638dbaa762610b50f2dc40110ad34368ef689093b255e22f7d8db2009037",
+          "raw_ms": 296,
+          "filtered_ms": 296,
+          "raw_unload_ms": 348,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1686,
+          "csv_sha256": "277c2ab5dee1c4a0b6bc4cea7a5887fcef15d3dba0a9a33e2b3f2bae7d805938",
+          "raw_ms": 296,
+          "filtered_ms": 296,
+          "raw_unload_ms": 348,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1686,
+          "csv_sha256": "277c2ab5dee1c4a0b6bc4cea7a5887fcef15d3dba0a9a33e2b3f2bae7d805938",
+          "raw_ms": 296,
+          "filtered_ms": 296,
+          "raw_unload_ms": 348,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1686,
+          "csv_sha256": "fab3638dbaa762610b50f2dc40110ad34368ef689093b255e22f7d8db2009037",
+          "raw_ms": 296,
+          "filtered_ms": 296,
+          "raw_unload_ms": 348,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1686,
+          "csv_sha256": "277c2ab5dee1c4a0b6bc4cea7a5887fcef15d3dba0a9a33e2b3f2bae7d805938",
+          "raw_ms": 296,
+          "filtered_ms": 296,
+          "raw_unload_ms": 348,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap232_offset-99_v80_stress",
+      "seed": "s2",
+      "group": "stress",
+      "alarm_ms": 1416,
+      "foot": 1,
+      "arms": {
+        "relay": {
+          "touch_ms": 1484,
+          "csv_sha256": "b4e1695ca242b745b892be703d7340121b61498468f5fae14c946195ba4e24b7",
+          "raw_ms": 248,
+          "filtered_ms": 248,
+          "raw_unload_ms": 166,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1488,
+          "csv_sha256": "252f68ea5b84b57ce92828b70cc9c9c93ecec0fb9ed872474741c2d2e3e6481a",
+          "raw_ms": 252,
+          "filtered_ms": 252,
+          "raw_unload_ms": 174,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "balance": {
+          "touch_ms": 1488,
+          "csv_sha256": "7c545e04ea30b6e20ac5d5de87caec9e5ad2140ba06186468b86b0941c54ff7c",
+          "raw_ms": 252,
+          "filtered_ms": 252,
+          "raw_unload_ms": 182,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1488,
+          "csv_sha256": "766fd70253c042413597583313cf2f3d0390cbe6ccad95f29ba8c02789e6c697",
+          "raw_ms": 252,
+          "filtered_ms": 252,
+          "raw_unload_ms": 178,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1488,
+          "csv_sha256": "766fd70253c042413597583313cf2f3d0390cbe6ccad95f29ba8c02789e6c697",
+          "raw_ms": 252,
+          "filtered_ms": 252,
+          "raw_unload_ms": 178,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1488,
+          "csv_sha256": "8e08622d67934e30fa78e1faf04fbcd04d993cb5922f440c250e575517ca51d0",
+          "raw_ms": 252,
+          "filtered_ms": 252,
+          "raw_unload_ms": 178,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1488,
+          "csv_sha256": "8e08622d67934e30fa78e1faf04fbcd04d993cb5922f440c250e575517ca51d0",
+          "raw_ms": 252,
+          "filtered_ms": 252,
+          "raw_unload_ms": 178,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1488,
+          "csv_sha256": "766fd70253c042413597583313cf2f3d0390cbe6ccad95f29ba8c02789e6c697",
+          "raw_ms": 252,
+          "filtered_ms": 252,
+          "raw_unload_ms": 178,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1488,
+          "csv_sha256": "8e08622d67934e30fa78e1faf04fbcd04d993cb5922f440c250e575517ca51d0",
+          "raw_ms": 252,
+          "filtered_ms": 252,
+          "raw_unload_ms": 178,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap248_offset92_v82_primary",
+      "seed": "s1",
+      "group": "primary",
+      "alarm_ms": 1628,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1732,
+          "csv_sha256": "bc7c77fa462a516e30f724adfc197debf8e7bf27db4781d41c88cb6242da94ac",
+          "raw_ms": 32,
+          "filtered_ms": 264,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1734,
+          "csv_sha256": "b25cd20011f5c49ed1f2700c7bf91780147c3bda82e5ef9162d048a9c1aca3a3",
+          "raw_ms": 26,
+          "filtered_ms": 262,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1734,
+          "csv_sha256": "f5663bdfde669391917185651539b8b9910d7ea212f0181500d1a9f6ae676fe8",
+          "raw_ms": 40,
+          "filtered_ms": 264,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1734,
+          "csv_sha256": "8a07b65b80ffa60cdbd06d4de4f1ca8736047ddb00e08b76e3f7981a62d28469",
+          "raw_ms": 40,
+          "filtered_ms": 262,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1734,
+          "csv_sha256": "8a07b65b80ffa60cdbd06d4de4f1ca8736047ddb00e08b76e3f7981a62d28469",
+          "raw_ms": 40,
+          "filtered_ms": 262,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1734,
+          "csv_sha256": "3ea177d89dc2b4d80a24793910cebbd3068f60f836d25bd558711e21c1c4a567",
+          "raw_ms": 40,
+          "filtered_ms": 264,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1734,
+          "csv_sha256": "3ea177d89dc2b4d80a24793910cebbd3068f60f836d25bd558711e21c1c4a567",
+          "raw_ms": 40,
+          "filtered_ms": 264,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1734,
+          "csv_sha256": "8a07b65b80ffa60cdbd06d4de4f1ca8736047ddb00e08b76e3f7981a62d28469",
+          "raw_ms": 40,
+          "filtered_ms": 262,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1734,
+          "csv_sha256": "3ea177d89dc2b4d80a24793910cebbd3068f60f836d25bd558711e21c1c4a567",
+          "raw_ms": 40,
+          "filtered_ms": 264,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap248_offset92_v82_primary",
+      "seed": "s2",
+      "group": "primary",
+      "alarm_ms": 1750,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1836,
+          "csv_sha256": "6a1e8072166560614571854014d4d38743bf49dd839d34f453d65d37a8011189",
+          "raw_ms": 12,
+          "filtered_ms": 258,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1838,
+          "csv_sha256": "0b3b855629ffc53d81de824a36f955341345a5a00f6862d8754fcf5efb2b467d",
+          "raw_ms": 8,
+          "filtered_ms": 248,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1838,
+          "csv_sha256": "32432fcefb059bb315ca43cfda0ab0f61aa9b196cdcd00cf069baa49f9a354cb",
+          "raw_ms": 12,
+          "filtered_ms": 252,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1838,
+          "csv_sha256": "20d62471b1a7eb892927451a8296254f324ea51920b4cc0e264e3052a59e84be",
+          "raw_ms": 12,
+          "filtered_ms": 254,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1838,
+          "csv_sha256": "20d62471b1a7eb892927451a8296254f324ea51920b4cc0e264e3052a59e84be",
+          "raw_ms": 12,
+          "filtered_ms": 254,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1838,
+          "csv_sha256": "bd08a69d2d5cd33fd06f5b3ab304560a4640d6f75917187f4f74ec4b535cd811",
+          "raw_ms": 10,
+          "filtered_ms": 254,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1838,
+          "csv_sha256": "bd08a69d2d5cd33fd06f5b3ab304560a4640d6f75917187f4f74ec4b535cd811",
+          "raw_ms": 10,
+          "filtered_ms": 254,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1838,
+          "csv_sha256": "20d62471b1a7eb892927451a8296254f324ea51920b4cc0e264e3052a59e84be",
+          "raw_ms": 12,
+          "filtered_ms": 254,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1838,
+          "csv_sha256": "bd08a69d2d5cd33fd06f5b3ab304560a4640d6f75917187f4f74ec4b535cd811",
+          "raw_ms": 10,
+          "filtered_ms": 254,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap248_offset92_v82_jitter",
+      "seed": "s1",
+      "group": "jitter",
+      "alarm_ms": 1660,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1760,
+          "csv_sha256": "f9510ad867053191658462960fd19ae80fece6b63258b68ffbe196d4f4bb15c9",
+          "raw_ms": 280,
+          "filtered_ms": 280,
+          "raw_unload_ms": 246,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1762,
+          "csv_sha256": "7c155e67d360835cac5bd7f76627ef222dded7083c128df5f3e4035dbecba581",
+          "raw_ms": 16,
+          "filtered_ms": 16,
+          "raw_unload_ms": 46,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1762,
+          "csv_sha256": "b711186d487858e73fba4a9cd4c9b64bbbe0ea1a592fc72ff9e9297f1aec2a45",
+          "raw_ms": 10,
+          "filtered_ms": 280,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1762,
+          "csv_sha256": "0709663804168bef51c267c7280b5eab8166369c8ed7514785f3c26f03378d72",
+          "raw_ms": 14,
+          "filtered_ms": 282,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1762,
+          "csv_sha256": "0709663804168bef51c267c7280b5eab8166369c8ed7514785f3c26f03378d72",
+          "raw_ms": 14,
+          "filtered_ms": 282,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1762,
+          "csv_sha256": "15b02d72ddcf24918fa7a6167a6a16a1479e90bb566edcb9d5966f0a774b8a79",
+          "raw_ms": 10,
+          "filtered_ms": 10,
+          "raw_unload_ms": 38,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1762,
+          "csv_sha256": "15b02d72ddcf24918fa7a6167a6a16a1479e90bb566edcb9d5966f0a774b8a79",
+          "raw_ms": 10,
+          "filtered_ms": 10,
+          "raw_unload_ms": 38,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1762,
+          "csv_sha256": "0709663804168bef51c267c7280b5eab8166369c8ed7514785f3c26f03378d72",
+          "raw_ms": 14,
+          "filtered_ms": 282,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1762,
+          "csv_sha256": "15b02d72ddcf24918fa7a6167a6a16a1479e90bb566edcb9d5966f0a774b8a79",
+          "raw_ms": 10,
+          "filtered_ms": 10,
+          "raw_unload_ms": 38,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap248_offset92_v82_jitter",
+      "seed": "s2",
+      "group": "jitter",
+      "alarm_ms": 3792,
+      "foot": 1,
+      "arms": {
+        "relay": {
+          "touch_ms": 3860,
+          "csv_sha256": "8aca13db92ccfb1a833620c225d9ec5f9206c12fed589890630093da4ba7d2fb",
+          "raw_ms": 4,
+          "filtered_ms": 246,
+          "raw_unload_ms": 8,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 3862,
+          "csv_sha256": "5323b4b0ed8174a1e180f93621e69f803c0dc7be6f55dcb3608bdae8ccea75b0",
+          "raw_ms": 4,
+          "filtered_ms": 0,
+          "raw_unload_ms": 12,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 3864,
+          "csv_sha256": "4d9abb1e663e00f32e39c6862475fdc31bfe33ff7a82c2f185d9dc20450d9b95",
+          "raw_ms": 272,
+          "filtered_ms": 0,
+          "raw_unload_ms": 10,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "landing": {
+          "touch_ms": 3864,
+          "csv_sha256": "8cbfffd1c09bda10ffcddb9fc841e021d01acc48027f509e5c3d54b8a0d011b6",
+          "raw_ms": 270,
+          "filtered_ms": 0,
+          "raw_unload_ms": 10,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 3864,
+          "csv_sha256": "8cbfffd1c09bda10ffcddb9fc841e021d01acc48027f509e5c3d54b8a0d011b6",
+          "raw_ms": 270,
+          "filtered_ms": 0,
+          "raw_unload_ms": 10,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 3864,
+          "csv_sha256": "27c81f12e98ebe0c26087787b56dc7350f4be303f222612247912d75f81c45cb",
+          "raw_ms": 272,
+          "filtered_ms": 0,
+          "raw_unload_ms": 10,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "blend": {
+          "touch_ms": 3864,
+          "csv_sha256": "27c81f12e98ebe0c26087787b56dc7350f4be303f222612247912d75f81c45cb",
+          "raw_ms": 272,
+          "filtered_ms": 0,
+          "raw_unload_ms": 10,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "pace": {
+          "touch_ms": 3864,
+          "csv_sha256": "8cbfffd1c09bda10ffcddb9fc841e021d01acc48027f509e5c3d54b8a0d011b6",
+          "raw_ms": 270,
+          "filtered_ms": 0,
+          "raw_unload_ms": 10,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 3864,
+          "csv_sha256": "27c81f12e98ebe0c26087787b56dc7350f4be303f222612247912d75f81c45cb",
+          "raw_ms": 272,
+          "filtered_ms": 0,
+          "raw_unload_ms": 10,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        }
+      }
+    },
+    {
+      "case": "gap248_offset92_v82_dynamic",
+      "seed": "s1",
+      "group": "dynamic",
+      "alarm_ms": 1630,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1730,
+          "csv_sha256": "78d819b2f38fcf550532c65ade1aa4afaade801d0df2e60dbe6c0ed4e48ee7a1",
+          "raw_ms": 6,
+          "filtered_ms": 258,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1732,
+          "csv_sha256": "e16f9241d258dda58d0f3a1c5bdb4b2ab6c4b6c7de8fe9afef5b63751f6fc9cf",
+          "raw_ms": 4,
+          "filtered_ms": 262,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1732,
+          "csv_sha256": "1111930be1b3c8c3399629ecfba84a1fa679eeea9bdae31c9628c2f35f3b6676",
+          "raw_ms": 6,
+          "filtered_ms": 268,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1732,
+          "csv_sha256": "299acd9c336df7f60257d8b7cd0f2106aad1a42d1f6dd48178d03f12b4a5b397",
+          "raw_ms": 6,
+          "filtered_ms": 266,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1732,
+          "csv_sha256": "299acd9c336df7f60257d8b7cd0f2106aad1a42d1f6dd48178d03f12b4a5b397",
+          "raw_ms": 6,
+          "filtered_ms": 266,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1732,
+          "csv_sha256": "5af9a1bc65bf2e42b9e4f653f6ce4b41329887035975c887ba8eb9eba0aece75",
+          "raw_ms": 6,
+          "filtered_ms": 264,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1732,
+          "csv_sha256": "5af9a1bc65bf2e42b9e4f653f6ce4b41329887035975c887ba8eb9eba0aece75",
+          "raw_ms": 6,
+          "filtered_ms": 264,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1732,
+          "csv_sha256": "299acd9c336df7f60257d8b7cd0f2106aad1a42d1f6dd48178d03f12b4a5b397",
+          "raw_ms": 6,
+          "filtered_ms": 266,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1732,
+          "csv_sha256": "5af9a1bc65bf2e42b9e4f653f6ce4b41329887035975c887ba8eb9eba0aece75",
+          "raw_ms": 6,
+          "filtered_ms": 264,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap248_offset92_v82_dynamic",
+      "seed": "s2",
+      "group": "dynamic",
+      "alarm_ms": 1760,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1840,
+          "csv_sha256": "d5b5f8825ef93e7acaae45c35d7c0d681c6a56634dc8239bda42bb5a5c9293b0",
+          "raw_ms": 14,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1844,
+          "csv_sha256": "c3679098abe03a6f45c15a6abae9349cddb32b160c0649242de0fa84d2512d47",
+          "raw_ms": 6,
+          "filtered_ms": 254,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1844,
+          "csv_sha256": "8a75d23a2178806ee7283ec4da59a82b524c649d053f3a531a8c4a70bf40187d",
+          "raw_ms": 12,
+          "filtered_ms": 260,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1844,
+          "csv_sha256": "fa237a7fecf090c4ac5441464cecf8a21895baaa04fb68610e0b6ab529c4c4cb",
+          "raw_ms": 12,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1844,
+          "csv_sha256": "fa237a7fecf090c4ac5441464cecf8a21895baaa04fb68610e0b6ab529c4c4cb",
+          "raw_ms": 12,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1844,
+          "csv_sha256": "56bc51a468a4a1e26e1592b7e0bdce1da2069971cd48b2fb9f2a5e428c15258b",
+          "raw_ms": 12,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1844,
+          "csv_sha256": "56bc51a468a4a1e26e1592b7e0bdce1da2069971cd48b2fb9f2a5e428c15258b",
+          "raw_ms": 12,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1844,
+          "csv_sha256": "fa237a7fecf090c4ac5441464cecf8a21895baaa04fb68610e0b6ab529c4c4cb",
+          "raw_ms": 12,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1844,
+          "csv_sha256": "56bc51a468a4a1e26e1592b7e0bdce1da2069971cd48b2fb9f2a5e428c15258b",
+          "raw_ms": 12,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap248_offset92_v82_both",
+      "seed": "s1",
+      "group": "both",
+      "alarm_ms": 1708,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1808,
+          "csv_sha256": "884efdcf6c280d5454a8d36be3bbab3e7d07fa351076738bb6e6ee8ab38c4343",
+          "raw_ms": 270,
+          "filtered_ms": 270,
+          "raw_unload_ms": 316,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1810,
+          "csv_sha256": "3aa286d2ac0ea9f4bbcaa0ffc4328cb99978e163d6fd5910c1f00629c0fcc3a9",
+          "raw_ms": 270,
+          "filtered_ms": 270,
+          "raw_unload_ms": 316,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1810,
+          "csv_sha256": "accbdc19047a8bde4d665005dc7afa34b4191b9b360fdf6086fa203bd2b0e2aa",
+          "raw_ms": 284,
+          "filtered_ms": 284,
+          "raw_unload_ms": 316,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1810,
+          "csv_sha256": "da4786c5751c19597a9876f71b2f2b08e36c7db43f8368565ddd54ecc9a1c843",
+          "raw_ms": 288,
+          "filtered_ms": 288,
+          "raw_unload_ms": 320,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1810,
+          "csv_sha256": "7b1aee105a9b268fe4a0b13c5401ed38e23e6ea39d1088d826aa86b312b0b4cb",
+          "raw_ms": 284,
+          "filtered_ms": 284,
+          "raw_unload_ms": 316,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1812,
+          "csv_sha256": "c2fa83607d0de88c47c2cf2b3265d3bbf41a5a2c92f1b51b3b8d1bdec8d20bac",
+          "raw_ms": 272,
+          "filtered_ms": 272,
+          "raw_unload_ms": 306,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1810,
+          "csv_sha256": "7f536305efdbb7e0f6fa338f8c5551ec58590de43d307b7491cf6f0bd4a18eab",
+          "raw_ms": 284,
+          "filtered_ms": 284,
+          "raw_unload_ms": 316,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1810,
+          "csv_sha256": "7b1aee105a9b268fe4a0b13c5401ed38e23e6ea39d1088d826aa86b312b0b4cb",
+          "raw_ms": 284,
+          "filtered_ms": 284,
+          "raw_unload_ms": 316,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1810,
+          "csv_sha256": "7f536305efdbb7e0f6fa338f8c5551ec58590de43d307b7491cf6f0bd4a18eab",
+          "raw_ms": 284,
+          "filtered_ms": 284,
+          "raw_unload_ms": 316,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap248_offset92_v82_both",
+      "seed": "s2",
+      "group": "both",
+      "alarm_ms": 3618,
+      "foot": 1,
+      "arms": {
+        "relay": {
+          "touch_ms": 3706,
+          "csv_sha256": "b3906316a3dfdfe26af0c61d491a13b0afb3cf9903ceecad44f2c1069af70d32",
+          "raw_ms": 46,
+          "filtered_ms": 244,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 3710,
+          "csv_sha256": "edb576a19115eedec71fb1de30a5d22f7b7e3813309f8a9cf278b5f69a473153",
+          "raw_ms": 40,
+          "filtered_ms": 248,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 3710,
+          "csv_sha256": "4b320e2b6a46506f38e2ee4ba6a8e8136e9cc843c6d4720352d2fc757b4cb944",
+          "raw_ms": 40,
+          "filtered_ms": 252,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 3710,
+          "csv_sha256": "40bcd53a05ed16e7fc2c1e62fdd16b503a1e7228f80fbd7d03c4b03d78570c5e",
+          "raw_ms": 42,
+          "filtered_ms": 250,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 3710,
+          "csv_sha256": "40bcd53a05ed16e7fc2c1e62fdd16b503a1e7228f80fbd7d03c4b03d78570c5e",
+          "raw_ms": 42,
+          "filtered_ms": 250,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 3710,
+          "csv_sha256": "558408849c343b08a42e94bf605bf99d42c0e5af8b2a624881694554bef9fe4e",
+          "raw_ms": 42,
+          "filtered_ms": 248,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 3710,
+          "csv_sha256": "558408849c343b08a42e94bf605bf99d42c0e5af8b2a624881694554bef9fe4e",
+          "raw_ms": 42,
+          "filtered_ms": 248,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 3710,
+          "csv_sha256": "40bcd53a05ed16e7fc2c1e62fdd16b503a1e7228f80fbd7d03c4b03d78570c5e",
+          "raw_ms": 42,
+          "filtered_ms": 250,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 3710,
+          "csv_sha256": "558408849c343b08a42e94bf605bf99d42c0e5af8b2a624881694554bef9fe4e",
+          "raw_ms": 42,
+          "filtered_ms": 248,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap248_offset92_v82_stress",
+      "seed": "s1",
+      "group": "stress",
+      "alarm_ms": 1732,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1838,
+          "csv_sha256": "0be6acdecf4e0e031553972835cf4f933d58213a6651948cc01d6d980e25e42a",
+          "raw_ms": 304,
+          "filtered_ms": 304,
+          "raw_unload_ms": 348,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1842,
+          "csv_sha256": "9fb80e49e39fdaf25b5ef861ce41d05e392fac4f1c3e42c3bc7d84224d2578d7",
+          "raw_ms": 288,
+          "filtered_ms": 288,
+          "raw_unload_ms": 336,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1842,
+          "csv_sha256": "d929b4107fb215cb16d916b8bdf5d3d6299852c91c319ff88b71167c4b543a7a",
+          "raw_ms": 312,
+          "filtered_ms": 312,
+          "raw_unload_ms": 360,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1842,
+          "csv_sha256": "0ae833afbe2fb56a3dc186efb8e185c25465b9b72f00661db4812a2825f04ff3",
+          "raw_ms": 312,
+          "filtered_ms": 312,
+          "raw_unload_ms": 360,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1842,
+          "csv_sha256": "0ae833afbe2fb56a3dc186efb8e185c25465b9b72f00661db4812a2825f04ff3",
+          "raw_ms": 312,
+          "filtered_ms": 312,
+          "raw_unload_ms": 360,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1842,
+          "csv_sha256": "a724b9ebb81f351645f11d3e4cf5c02bc76dae04984a9ad43c82a307aa1dabe7",
+          "raw_ms": 312,
+          "filtered_ms": 312,
+          "raw_unload_ms": 360,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1842,
+          "csv_sha256": "a724b9ebb81f351645f11d3e4cf5c02bc76dae04984a9ad43c82a307aa1dabe7",
+          "raw_ms": 312,
+          "filtered_ms": 312,
+          "raw_unload_ms": 360,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1842,
+          "csv_sha256": "0ae833afbe2fb56a3dc186efb8e185c25465b9b72f00661db4812a2825f04ff3",
+          "raw_ms": 312,
+          "filtered_ms": 312,
+          "raw_unload_ms": 360,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1842,
+          "csv_sha256": "a724b9ebb81f351645f11d3e4cf5c02bc76dae04984a9ad43c82a307aa1dabe7",
+          "raw_ms": 312,
+          "filtered_ms": 312,
+          "raw_unload_ms": 360,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap248_offset92_v82_stress",
+      "seed": "s2",
+      "group": "stress",
+      "alarm_ms": 1700,
+      "foot": 1,
+      "arms": {
+        "relay": {
+          "touch_ms": null,
+          "csv_sha256": "4be62763205d68cb805894b16655b6558a63b3e05f3f84496b508e62e911c341",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "tide": {
+          "touch_ms": null,
+          "csv_sha256": "4be62763205d68cb805894b16655b6558a63b3e05f3f84496b508e62e911c341",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "balance": {
+          "touch_ms": null,
+          "csv_sha256": "4be62763205d68cb805894b16655b6558a63b3e05f3f84496b508e62e911c341",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "landing": {
+          "touch_ms": null,
+          "csv_sha256": "4be62763205d68cb805894b16655b6558a63b3e05f3f84496b508e62e911c341",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "guard": {
+          "touch_ms": null,
+          "csv_sha256": "4be62763205d68cb805894b16655b6558a63b3e05f3f84496b508e62e911c341",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "smooth": {
+          "touch_ms": null,
+          "csv_sha256": "4be62763205d68cb805894b16655b6558a63b3e05f3f84496b508e62e911c341",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "blend": {
+          "touch_ms": null,
+          "csv_sha256": "4be62763205d68cb805894b16655b6558a63b3e05f3f84496b508e62e911c341",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "pace": {
+          "touch_ms": null,
+          "csv_sha256": "4be62763205d68cb805894b16655b6558a63b3e05f3f84496b508e62e911c341",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "tempo": {
+          "touch_ms": null,
+          "csv_sha256": "4be62763205d68cb805894b16655b6558a63b3e05f3f84496b508e62e911c341",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        }
+      }
+    },
+    {
+      "case": "gap257_offset-121_v79_primary",
+      "seed": "s1",
+      "group": "primary",
+      "alarm_ms": 1468,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1570,
+          "csv_sha256": "7831c4595a556de23d957bb95f3304dec5ef1968930b69ddc7b8c70214528d9e",
+          "raw_ms": 8,
+          "filtered_ms": 8,
+          "raw_unload_ms": 48,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1572,
+          "csv_sha256": "78811135030f5946d0c40fa0e3ae711d73dafd0212f9b8d6e57d874e46517e0b",
+          "raw_ms": 12,
+          "filtered_ms": 12,
+          "raw_unload_ms": 54,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1572,
+          "csv_sha256": "287fb1c8bfa3b3dd514f45b3d3c8b764872cacdd8fd73fcf6d8ff4e9c329d181",
+          "raw_ms": 34,
+          "filtered_ms": 276,
+          "raw_unload_ms": 4,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1572,
+          "csv_sha256": "fd164734e2ee6229dc3ce786d85814bde10b0b38f119dcd8e4ea1fb36c031fca",
+          "raw_ms": 28,
+          "filtered_ms": 276,
+          "raw_unload_ms": 4,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1572,
+          "csv_sha256": "fd164734e2ee6229dc3ce786d85814bde10b0b38f119dcd8e4ea1fb36c031fca",
+          "raw_ms": 28,
+          "filtered_ms": 276,
+          "raw_unload_ms": 4,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1572,
+          "csv_sha256": "fb538e344226e29abc3d10bbcecae9636660527daaf145fd22a9c1da0f9e1591",
+          "raw_ms": 276,
+          "filtered_ms": 276,
+          "raw_unload_ms": 226,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1572,
+          "csv_sha256": "fb538e344226e29abc3d10bbcecae9636660527daaf145fd22a9c1da0f9e1591",
+          "raw_ms": 276,
+          "filtered_ms": 276,
+          "raw_unload_ms": 226,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1572,
+          "csv_sha256": "fd164734e2ee6229dc3ce786d85814bde10b0b38f119dcd8e4ea1fb36c031fca",
+          "raw_ms": 28,
+          "filtered_ms": 276,
+          "raw_unload_ms": 4,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1572,
+          "csv_sha256": "fb538e344226e29abc3d10bbcecae9636660527daaf145fd22a9c1da0f9e1591",
+          "raw_ms": 276,
+          "filtered_ms": 276,
+          "raw_unload_ms": 226,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap257_offset-121_v79_primary",
+      "seed": "s2",
+      "group": "primary",
+      "alarm_ms": 3684,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 3784,
+          "csv_sha256": "5aae99e5562884f4beaa7e0fc0a748e6d6e9601ca930d10ea191908d2f9459a6",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "tide": {
+          "touch_ms": 3788,
+          "csv_sha256": "46b83bf6df9df4724e0d30c21971cd94951d255206ecb034876a1ecbf425344e",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "balance": {
+          "touch_ms": 3788,
+          "csv_sha256": "0102ac332a992357fb475f1fc7d251a2d9bda380ca9d4bd2c31b7a3b5418922b",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "landing": {
+          "touch_ms": 3788,
+          "csv_sha256": "3f024798873a50df1d5f48feb40b533a281980350509fe54bd58eb82d537825e",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "guard": {
+          "touch_ms": 3788,
+          "csv_sha256": "3f024798873a50df1d5f48feb40b533a281980350509fe54bd58eb82d537825e",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "smooth": {
+          "touch_ms": 3788,
+          "csv_sha256": "26d5a1dc333880e95e7d917d708cdc39ce235daf05d03c078f289f76f9ce1526",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "blend": {
+          "touch_ms": 3788,
+          "csv_sha256": "26d5a1dc333880e95e7d917d708cdc39ce235daf05d03c078f289f76f9ce1526",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "pace": {
+          "touch_ms": 3788,
+          "csv_sha256": "3f024798873a50df1d5f48feb40b533a281980350509fe54bd58eb82d537825e",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "tempo": {
+          "touch_ms": 3788,
+          "csv_sha256": "26d5a1dc333880e95e7d917d708cdc39ce235daf05d03c078f289f76f9ce1526",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        }
+      }
+    },
+    {
+      "case": "gap257_offset-121_v79_jitter",
+      "seed": "s1",
+      "group": "jitter",
+      "alarm_ms": 1502,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1608,
+          "csv_sha256": "d67e0b68cc7bb8553b4d4ea2d5fb78eff7c4e0aef6ad6f05ef535e859bfeea79",
+          "raw_ms": 274,
+          "filtered_ms": 274,
+          "raw_unload_ms": 238,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1608,
+          "csv_sha256": "a78d959f7097942a2bc05cc4e7c757cc7932fbc16b652dc0cc00a627c4472d15",
+          "raw_ms": 274,
+          "filtered_ms": 274,
+          "raw_unload_ms": 238,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1610,
+          "csv_sha256": "1eed7cda58c23c97498ae0f963aa144cce100599dc0ccab799331420068efed0",
+          "raw_ms": 274,
+          "filtered_ms": 274,
+          "raw_unload_ms": 226,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1610,
+          "csv_sha256": "0a02e63fb6ca18d69b4cafe1a9c0c5633ae2a5d8222366cab1aaec4d9065d8c7",
+          "raw_ms": 270,
+          "filtered_ms": 270,
+          "raw_unload_ms": 230,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1610,
+          "csv_sha256": "0a02e63fb6ca18d69b4cafe1a9c0c5633ae2a5d8222366cab1aaec4d9065d8c7",
+          "raw_ms": 270,
+          "filtered_ms": 270,
+          "raw_unload_ms": 230,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1610,
+          "csv_sha256": "e490f6049ae4f686d2caa89f9420282bcfd752abbb6aeecf8060b6cfb3ec2570",
+          "raw_ms": 270,
+          "filtered_ms": 270,
+          "raw_unload_ms": 232,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1610,
+          "csv_sha256": "e490f6049ae4f686d2caa89f9420282bcfd752abbb6aeecf8060b6cfb3ec2570",
+          "raw_ms": 270,
+          "filtered_ms": 270,
+          "raw_unload_ms": 232,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1610,
+          "csv_sha256": "0a02e63fb6ca18d69b4cafe1a9c0c5633ae2a5d8222366cab1aaec4d9065d8c7",
+          "raw_ms": 270,
+          "filtered_ms": 270,
+          "raw_unload_ms": 230,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1610,
+          "csv_sha256": "e490f6049ae4f686d2caa89f9420282bcfd752abbb6aeecf8060b6cfb3ec2570",
+          "raw_ms": 270,
+          "filtered_ms": 270,
+          "raw_unload_ms": 232,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap257_offset-121_v79_jitter",
+      "seed": "s2",
+      "group": "jitter",
+      "alarm_ms": 1498,
+      "foot": 1,
+      "arms": {
+        "relay": {
+          "touch_ms": 1898,
+          "csv_sha256": "8d4f29eaf4eccc6a5eba7197a8c0369fd84e2547d4b28c2482ae359363ace838",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        },
+        "tide": {
+          "touch_ms": 1898,
+          "csv_sha256": "8d4f29eaf4eccc6a5eba7197a8c0369fd84e2547d4b28c2482ae359363ace838",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        },
+        "balance": {
+          "touch_ms": 1898,
+          "csv_sha256": "8d4f29eaf4eccc6a5eba7197a8c0369fd84e2547d4b28c2482ae359363ace838",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        },
+        "landing": {
+          "touch_ms": 1898,
+          "csv_sha256": "8d4f29eaf4eccc6a5eba7197a8c0369fd84e2547d4b28c2482ae359363ace838",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        },
+        "guard": {
+          "touch_ms": 1898,
+          "csv_sha256": "8d4f29eaf4eccc6a5eba7197a8c0369fd84e2547d4b28c2482ae359363ace838",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        },
+        "smooth": {
+          "touch_ms": 1898,
+          "csv_sha256": "8d4f29eaf4eccc6a5eba7197a8c0369fd84e2547d4b28c2482ae359363ace838",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        },
+        "blend": {
+          "touch_ms": 1898,
+          "csv_sha256": "8d4f29eaf4eccc6a5eba7197a8c0369fd84e2547d4b28c2482ae359363ace838",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        },
+        "pace": {
+          "touch_ms": 1898,
+          "csv_sha256": "8d4f29eaf4eccc6a5eba7197a8c0369fd84e2547d4b28c2482ae359363ace838",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        },
+        "tempo": {
+          "touch_ms": 1898,
+          "csv_sha256": "8d4f29eaf4eccc6a5eba7197a8c0369fd84e2547d4b28c2482ae359363ace838",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": false,
+          "first_still_loaded": null
+        }
+      }
+    },
+    {
+      "case": "gap257_offset-121_v79_dynamic",
+      "seed": "s1",
+      "group": "dynamic",
+      "alarm_ms": 1470,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1572,
+          "csv_sha256": "f0e0c810bfe3c07ce809715a8971cc5db9d5b4cc3081d2b1a586db510addb1ca",
+          "raw_ms": 4,
+          "filtered_ms": 4,
+          "raw_unload_ms": 46,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1574,
+          "csv_sha256": "8a60d61f63922d77afa322f90bcf132b4ecc22b2389117158277eb9f67fcee5c",
+          "raw_ms": 8,
+          "filtered_ms": 8,
+          "raw_unload_ms": 52,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1574,
+          "csv_sha256": "d17df553c3c05162cf1051d0ff37d4b7b53d8df479aeedaf08c68c46a9de7480",
+          "raw_ms": 294,
+          "filtered_ms": 294,
+          "raw_unload_ms": 238,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1574,
+          "csv_sha256": "e868fbee8638b47097bf3ed336225cc2a9b6a97c5892a574b177ea1a8c1518f4",
+          "raw_ms": 292,
+          "filtered_ms": 292,
+          "raw_unload_ms": 238,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1574,
+          "csv_sha256": "e868fbee8638b47097bf3ed336225cc2a9b6a97c5892a574b177ea1a8c1518f4",
+          "raw_ms": 292,
+          "filtered_ms": 292,
+          "raw_unload_ms": 238,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1574,
+          "csv_sha256": "1e9f49fed96464c94d703e8f0af0ec96d795ac89c251111700508b5f4165ac3e",
+          "raw_ms": 294,
+          "filtered_ms": 294,
+          "raw_unload_ms": 240,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1574,
+          "csv_sha256": "1e9f49fed96464c94d703e8f0af0ec96d795ac89c251111700508b5f4165ac3e",
+          "raw_ms": 294,
+          "filtered_ms": 294,
+          "raw_unload_ms": 240,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1574,
+          "csv_sha256": "e868fbee8638b47097bf3ed336225cc2a9b6a97c5892a574b177ea1a8c1518f4",
+          "raw_ms": 292,
+          "filtered_ms": 292,
+          "raw_unload_ms": 238,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1574,
+          "csv_sha256": "1e9f49fed96464c94d703e8f0af0ec96d795ac89c251111700508b5f4165ac3e",
+          "raw_ms": 294,
+          "filtered_ms": 294,
+          "raw_unload_ms": 240,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap257_offset-121_v79_dynamic",
+      "seed": "s2",
+      "group": "dynamic",
+      "alarm_ms": null,
+      "foot": null,
+      "arms": {
+        "relay": {
+          "touch_ms": null,
+          "csv_sha256": "d0fb8ce82e05bf4ba98cbc07e6d9636a0db29ca0a9a16822cd58f6b32ac001c9",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "tide": {
+          "touch_ms": null,
+          "csv_sha256": "d0fb8ce82e05bf4ba98cbc07e6d9636a0db29ca0a9a16822cd58f6b32ac001c9",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "balance": {
+          "touch_ms": null,
+          "csv_sha256": "d0fb8ce82e05bf4ba98cbc07e6d9636a0db29ca0a9a16822cd58f6b32ac001c9",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "landing": {
+          "touch_ms": null,
+          "csv_sha256": "d0fb8ce82e05bf4ba98cbc07e6d9636a0db29ca0a9a16822cd58f6b32ac001c9",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "guard": {
+          "touch_ms": null,
+          "csv_sha256": "d0fb8ce82e05bf4ba98cbc07e6d9636a0db29ca0a9a16822cd58f6b32ac001c9",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "smooth": {
+          "touch_ms": null,
+          "csv_sha256": "d0fb8ce82e05bf4ba98cbc07e6d9636a0db29ca0a9a16822cd58f6b32ac001c9",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "blend": {
+          "touch_ms": null,
+          "csv_sha256": "d0fb8ce82e05bf4ba98cbc07e6d9636a0db29ca0a9a16822cd58f6b32ac001c9",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "pace": {
+          "touch_ms": null,
+          "csv_sha256": "d0fb8ce82e05bf4ba98cbc07e6d9636a0db29ca0a9a16822cd58f6b32ac001c9",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        },
+        "tempo": {
+          "touch_ms": null,
+          "csv_sha256": "d0fb8ce82e05bf4ba98cbc07e6d9636a0db29ca0a9a16822cd58f6b32ac001c9",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": null,
+          "first_still_loaded": null
+        }
+      }
+    },
+    {
+      "case": "gap257_offset-121_v79_both",
+      "seed": "s1",
+      "group": "both",
+      "alarm_ms": 1570,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1660,
+          "csv_sha256": "2d23fef6e43f4fab3e7c263e2bde00f3e363776fe5ca82b388abbfa97c8b3fd5",
+          "raw_ms": 282,
+          "filtered_ms": 282,
+          "raw_unload_ms": 328,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1662,
+          "csv_sha256": "79bde20e6ee15dd0aba417e8fcfc7a4f1c0d9a017bd7f546d8eb0ba7b5076170",
+          "raw_ms": 288,
+          "filtered_ms": 288,
+          "raw_unload_ms": 336,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1664,
+          "csv_sha256": "7c3daeea2e3e5bf3ee5504c3f684e655fc9791ecbd2cb77ab276a0a0fbe92359",
+          "raw_ms": 290,
+          "filtered_ms": 290,
+          "raw_unload_ms": 340,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1664,
+          "csv_sha256": "3399c36ff665fd2ff7a8be3959d1a849bac7d975480a33ba6ac81a8ca6b9d15b",
+          "raw_ms": 292,
+          "filtered_ms": 292,
+          "raw_unload_ms": 342,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1664,
+          "csv_sha256": "3399c36ff665fd2ff7a8be3959d1a849bac7d975480a33ba6ac81a8ca6b9d15b",
+          "raw_ms": 292,
+          "filtered_ms": 292,
+          "raw_unload_ms": 342,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1664,
+          "csv_sha256": "bcdff9be13edda983088558a35a002de3fe09b0b64d718b557368fe5417afc58",
+          "raw_ms": 292,
+          "filtered_ms": 292,
+          "raw_unload_ms": 342,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1664,
+          "csv_sha256": "bcdff9be13edda983088558a35a002de3fe09b0b64d718b557368fe5417afc58",
+          "raw_ms": 292,
+          "filtered_ms": 292,
+          "raw_unload_ms": 342,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1664,
+          "csv_sha256": "3399c36ff665fd2ff7a8be3959d1a849bac7d975480a33ba6ac81a8ca6b9d15b",
+          "raw_ms": 292,
+          "filtered_ms": 292,
+          "raw_unload_ms": 342,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1664,
+          "csv_sha256": "bcdff9be13edda983088558a35a002de3fe09b0b64d718b557368fe5417afc58",
+          "raw_ms": 292,
+          "filtered_ms": 292,
+          "raw_unload_ms": 342,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap257_offset-121_v79_both",
+      "seed": "s2",
+      "group": "both",
+      "alarm_ms": 1392,
+      "foot": 1,
+      "arms": {
+        "relay": {
+          "touch_ms": 1472,
+          "csv_sha256": "91a722411bede8d005d49d8317ed4cc5454404e6b93a910058aae76019461515",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "tide": {
+          "touch_ms": 1472,
+          "csv_sha256": "621e3a7835f33290465c388a49869db04e926f50d59e94b1be64b54c3ac68760",
+          "raw_ms": 158,
+          "filtered_ms": 0,
+          "raw_unload_ms": 4,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "balance": {
+          "touch_ms": 1468,
+          "csv_sha256": "76726e410ab2b9bf3117be60a95fbd3d53a3cfa5dac279cb8a9d827e92e0345e",
+          "raw_ms": 186,
+          "filtered_ms": 186,
+          "raw_unload_ms": 102,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "landing": {
+          "touch_ms": 1470,
+          "csv_sha256": "d38a0bb8bdc4d5b7ba2e6406c69587cf087f5d36d32b0e896ba38893a42f8660",
+          "raw_ms": 184,
+          "filtered_ms": 184,
+          "raw_unload_ms": 100,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "guard": {
+          "touch_ms": 1470,
+          "csv_sha256": "d38a0bb8bdc4d5b7ba2e6406c69587cf087f5d36d32b0e896ba38893a42f8660",
+          "raw_ms": 184,
+          "filtered_ms": 184,
+          "raw_unload_ms": 100,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "smooth": {
+          "touch_ms": 1468,
+          "csv_sha256": "32125b854d873054c8b77d861db950724c554fc461e639edd24d352a5ec2dea7",
+          "raw_ms": 180,
+          "filtered_ms": 180,
+          "raw_unload_ms": 96,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "blend": {
+          "touch_ms": 1468,
+          "csv_sha256": "32125b854d873054c8b77d861db950724c554fc461e639edd24d352a5ec2dea7",
+          "raw_ms": 180,
+          "filtered_ms": 180,
+          "raw_unload_ms": 96,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "pace": {
+          "touch_ms": 1470,
+          "csv_sha256": "d38a0bb8bdc4d5b7ba2e6406c69587cf087f5d36d32b0e896ba38893a42f8660",
+          "raw_ms": 184,
+          "filtered_ms": 184,
+          "raw_unload_ms": 100,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "tempo": {
+          "touch_ms": 1468,
+          "csv_sha256": "32125b854d873054c8b77d861db950724c554fc461e639edd24d352a5ec2dea7",
+          "raw_ms": 180,
+          "filtered_ms": 180,
+          "raw_unload_ms": 96,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        }
+      }
+    },
+    {
+      "case": "gap257_offset-121_v79_stress",
+      "seed": "s1",
+      "group": "stress",
+      "alarm_ms": 1576,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1672,
+          "csv_sha256": "2e7f94df9a437190a442c8f845a0aff4bf1def602ee45c1eff1bb6dbe40f60c1",
+          "raw_ms": 296,
+          "filtered_ms": 296,
+          "raw_unload_ms": 350,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1674,
+          "csv_sha256": "2d29f061818a3d03c2e7ab4d46e1c142776c0a817c546cb7aa1c9c4ed018e0e2",
+          "raw_ms": 296,
+          "filtered_ms": 296,
+          "raw_unload_ms": 352,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1676,
+          "csv_sha256": "c62874820c4de2bd864bd240093955cf0d85864b78ab9d013f24b21a91292c38",
+          "raw_ms": 298,
+          "filtered_ms": 298,
+          "raw_unload_ms": 356,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1676,
+          "csv_sha256": "e80cbe964ac964d9ac0275cd2256fddda35d2389ac318290f62c0b45a385ad6e",
+          "raw_ms": 300,
+          "filtered_ms": 300,
+          "raw_unload_ms": 358,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1676,
+          "csv_sha256": "e80cbe964ac964d9ac0275cd2256fddda35d2389ac318290f62c0b45a385ad6e",
+          "raw_ms": 300,
+          "filtered_ms": 300,
+          "raw_unload_ms": 358,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1676,
+          "csv_sha256": "4e61fb110717db1977782187bfaefa226bf2a71566df48800922a52cf439c195",
+          "raw_ms": 300,
+          "filtered_ms": 300,
+          "raw_unload_ms": 358,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1676,
+          "csv_sha256": "4e61fb110717db1977782187bfaefa226bf2a71566df48800922a52cf439c195",
+          "raw_ms": 300,
+          "filtered_ms": 300,
+          "raw_unload_ms": 358,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1676,
+          "csv_sha256": "e80cbe964ac964d9ac0275cd2256fddda35d2389ac318290f62c0b45a385ad6e",
+          "raw_ms": 300,
+          "filtered_ms": 300,
+          "raw_unload_ms": 358,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1676,
+          "csv_sha256": "4e61fb110717db1977782187bfaefa226bf2a71566df48800922a52cf439c195",
+          "raw_ms": 300,
+          "filtered_ms": 300,
+          "raw_unload_ms": 358,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap257_offset-121_v79_stress",
+      "seed": "s2",
+      "group": "stress",
+      "alarm_ms": 1422,
+      "foot": 1,
+      "arms": {
+        "relay": {
+          "touch_ms": 1492,
+          "csv_sha256": "183c42180dc5131db863bc51cd898f3756660562563a2fcb3806c388600e7e72",
+          "raw_ms": 254,
+          "filtered_ms": 254,
+          "raw_unload_ms": 198,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1494,
+          "csv_sha256": "847963ecd36eb27a33045e1df2f150d8b3a3d3cfff96eb4e88ebdf89d5002c3c",
+          "raw_ms": 252,
+          "filtered_ms": 252,
+          "raw_unload_ms": 196,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1494,
+          "csv_sha256": "0b47531817ac05d9c23288b7236873ed3f1d10860ed948badeb81f33e0b7b848",
+          "raw_ms": 254,
+          "filtered_ms": 254,
+          "raw_unload_ms": 196,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1494,
+          "csv_sha256": "78a614726fc8d81333f1bafb5db583a34b74a24678536a11db37853d0457db2b",
+          "raw_ms": 254,
+          "filtered_ms": 254,
+          "raw_unload_ms": 200,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1494,
+          "csv_sha256": "78a614726fc8d81333f1bafb5db583a34b74a24678536a11db37853d0457db2b",
+          "raw_ms": 254,
+          "filtered_ms": 254,
+          "raw_unload_ms": 200,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1494,
+          "csv_sha256": "385785eb12e41366ec5be01c394c561c9240d57f141903ce79eb9e538d00cfaa",
+          "raw_ms": 254,
+          "filtered_ms": 254,
+          "raw_unload_ms": 200,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1494,
+          "csv_sha256": "385785eb12e41366ec5be01c394c561c9240d57f141903ce79eb9e538d00cfaa",
+          "raw_ms": 254,
+          "filtered_ms": 254,
+          "raw_unload_ms": 200,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1494,
+          "csv_sha256": "78a614726fc8d81333f1bafb5db583a34b74a24678536a11db37853d0457db2b",
+          "raw_ms": 254,
+          "filtered_ms": 254,
+          "raw_unload_ms": 200,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1494,
+          "csv_sha256": "385785eb12e41366ec5be01c394c561c9240d57f141903ce79eb9e538d00cfaa",
+          "raw_ms": 254,
+          "filtered_ms": 254,
+          "raw_unload_ms": 200,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap271_offset108_v80_primary",
+      "seed": "s1",
+      "group": "primary",
+      "alarm_ms": 1688,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1752,
+          "csv_sha256": "2ad5aaaa1ae8b01f80bfd6370100156e33710ba794bb9a0c6a7260087b638de9",
+          "raw_ms": 44,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "tide": {
+          "touch_ms": 1754,
+          "csv_sha256": "962c7340e393d1ce5ab3bb73dac618990fd988035565c4ccbd0de5b6ddce6ccc",
+          "raw_ms": 38,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "balance": {
+          "touch_ms": 1752,
+          "csv_sha256": "2ad5aaaa1ae8b01f80bfd6370100156e33710ba794bb9a0c6a7260087b638de9",
+          "raw_ms": 44,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "landing": {
+          "touch_ms": 1752,
+          "csv_sha256": "2ad5aaaa1ae8b01f80bfd6370100156e33710ba794bb9a0c6a7260087b638de9",
+          "raw_ms": 44,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "guard": {
+          "touch_ms": 1752,
+          "csv_sha256": "2ad5aaaa1ae8b01f80bfd6370100156e33710ba794bb9a0c6a7260087b638de9",
+          "raw_ms": 44,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "smooth": {
+          "touch_ms": 1752,
+          "csv_sha256": "2ad5aaaa1ae8b01f80bfd6370100156e33710ba794bb9a0c6a7260087b638de9",
+          "raw_ms": 44,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "blend": {
+          "touch_ms": 1752,
+          "csv_sha256": "2ad5aaaa1ae8b01f80bfd6370100156e33710ba794bb9a0c6a7260087b638de9",
+          "raw_ms": 44,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "pace": {
+          "touch_ms": 1752,
+          "csv_sha256": "2ad5aaaa1ae8b01f80bfd6370100156e33710ba794bb9a0c6a7260087b638de9",
+          "raw_ms": 44,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "tempo": {
+          "touch_ms": 1752,
+          "csv_sha256": "2ad5aaaa1ae8b01f80bfd6370100156e33710ba794bb9a0c6a7260087b638de9",
+          "raw_ms": 44,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        }
+      }
+    },
+    {
+      "case": "gap271_offset108_v80_primary",
+      "seed": "s2",
+      "group": "primary",
+      "alarm_ms": 1724,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1804,
+          "csv_sha256": "4c9f793eedf6596b455d1e01fcb512952d827251bdc1e0e173ced7509150ad60",
+          "raw_ms": 16,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1808,
+          "csv_sha256": "4ee551a5287c9c11f1b20cd35b1340278edba1ed570b20dff2e9c09da720458b",
+          "raw_ms": 12,
+          "filtered_ms": 206,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1808,
+          "csv_sha256": "98bdbddfeb7c6837793f2a2bd3bb355cb3661c284e7c95f3d29b6466cbe5852a",
+          "raw_ms": 14,
+          "filtered_ms": 210,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1808,
+          "csv_sha256": "a1fa9e55dd855e793a4af83e30be2660e72399388b0696eecef132319b6907a7",
+          "raw_ms": 14,
+          "filtered_ms": 204,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1808,
+          "csv_sha256": "a1fa9e55dd855e793a4af83e30be2660e72399388b0696eecef132319b6907a7",
+          "raw_ms": 14,
+          "filtered_ms": 204,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1808,
+          "csv_sha256": "656917392eb4df68d723a26746cfdd08cd004d22c9ee115be82f5c19973f16b9",
+          "raw_ms": 14,
+          "filtered_ms": 204,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1808,
+          "csv_sha256": "656917392eb4df68d723a26746cfdd08cd004d22c9ee115be82f5c19973f16b9",
+          "raw_ms": 14,
+          "filtered_ms": 204,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1808,
+          "csv_sha256": "a1fa9e55dd855e793a4af83e30be2660e72399388b0696eecef132319b6907a7",
+          "raw_ms": 14,
+          "filtered_ms": 204,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1808,
+          "csv_sha256": "656917392eb4df68d723a26746cfdd08cd004d22c9ee115be82f5c19973f16b9",
+          "raw_ms": 14,
+          "filtered_ms": 204,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap271_offset108_v80_jitter",
+      "seed": "s1",
+      "group": "jitter",
+      "alarm_ms": 1670,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1774,
+          "csv_sha256": "f7efb514e198c7414fa6e69fa608a050cfaafeee04c7e6d2590d161e12d42a6e",
+          "raw_ms": 30,
+          "filtered_ms": 252,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1776,
+          "csv_sha256": "10faaed8921411067a51d132e58a83005d9dc4e4b6208c9c27237c7ad6cefa0d",
+          "raw_ms": 22,
+          "filtered_ms": 240,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1776,
+          "csv_sha256": "1369b413741cd6ed9bbdc9b1b2ab5f1eb9501c00155b4620d006ff1e4f0beb57",
+          "raw_ms": 32,
+          "filtered_ms": 260,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1776,
+          "csv_sha256": "012221b038ee414faa0e386c6a1930477a07002b38aad6d848e60307fbe9bde8",
+          "raw_ms": 32,
+          "filtered_ms": 248,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1776,
+          "csv_sha256": "e7bbc23a50a5f35d4d5e01d5cd5025b4f20555089f71e590826848bccbca9292",
+          "raw_ms": 32,
+          "filtered_ms": 260,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1776,
+          "csv_sha256": "9a362a0b733d1afbc0468a886c85c5753ffaf7269a6647b0c513f033ef210b54",
+          "raw_ms": 28,
+          "filtered_ms": 246,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1776,
+          "csv_sha256": "741521694f6a2fb43bcd47c867465264daa3b75eb68c24ed5643376c065af522",
+          "raw_ms": 32,
+          "filtered_ms": 260,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1776,
+          "csv_sha256": "e7bbc23a50a5f35d4d5e01d5cd5025b4f20555089f71e590826848bccbca9292",
+          "raw_ms": 32,
+          "filtered_ms": 260,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1776,
+          "csv_sha256": "741521694f6a2fb43bcd47c867465264daa3b75eb68c24ed5643376c065af522",
+          "raw_ms": 32,
+          "filtered_ms": 260,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap271_offset108_v80_jitter",
+      "seed": "s2",
+      "group": "jitter",
+      "alarm_ms": 1768,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1866,
+          "csv_sha256": "d0991a984f3c653048c3aac2f702c33493a49cbd4b26101b40fc0043829a8bb5",
+          "raw_ms": 262,
+          "filtered_ms": 262,
+          "raw_unload_ms": 212,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "tide": {
+          "touch_ms": 1868,
+          "csv_sha256": "f603e692c1fcddacb113771a98727a2156dd1953bfed0ee81655c8179c9ca7f6",
+          "raw_ms": 32,
+          "filtered_ms": 254,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1868,
+          "csv_sha256": "c7375f8f890e688a7ff3ad6665fbd8f0163ff5e8211e0c0e0e4a635741d2672c",
+          "raw_ms": 38,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1868,
+          "csv_sha256": "8125d1f534db3dc7685d57e3c7eb8e676fa8ac049d6638c0ebe71b23ebadb522",
+          "raw_ms": 38,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1868,
+          "csv_sha256": "8125d1f534db3dc7685d57e3c7eb8e676fa8ac049d6638c0ebe71b23ebadb522",
+          "raw_ms": 38,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1868,
+          "csv_sha256": "fa0496cf7a951c568e96b011216c8982f5b035f0e4514b0694eee01c878c495c",
+          "raw_ms": 36,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1868,
+          "csv_sha256": "fa0496cf7a951c568e96b011216c8982f5b035f0e4514b0694eee01c878c495c",
+          "raw_ms": 36,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1868,
+          "csv_sha256": "8125d1f534db3dc7685d57e3c7eb8e676fa8ac049d6638c0ebe71b23ebadb522",
+          "raw_ms": 38,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1868,
+          "csv_sha256": "fa0496cf7a951c568e96b011216c8982f5b035f0e4514b0694eee01c878c495c",
+          "raw_ms": 36,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap271_offset108_v80_dynamic",
+      "seed": "s1",
+      "group": "dynamic",
+      "alarm_ms": 1670,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1744,
+          "csv_sha256": "14d2350d58b77407ea1d1cfad478098ac88e9f4e4d214436b45818adcf747875",
+          "raw_ms": 20,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1746,
+          "csv_sha256": "2fc8c2479c1733b139c3b178bf620092c816a4d78a60e5494045f10ba0dd4515",
+          "raw_ms": 16,
+          "filtered_ms": 562,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1744,
+          "csv_sha256": "14d2350d58b77407ea1d1cfad478098ac88e9f4e4d214436b45818adcf747875",
+          "raw_ms": 20,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1744,
+          "csv_sha256": "14d2350d58b77407ea1d1cfad478098ac88e9f4e4d214436b45818adcf747875",
+          "raw_ms": 20,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1744,
+          "csv_sha256": "14d2350d58b77407ea1d1cfad478098ac88e9f4e4d214436b45818adcf747875",
+          "raw_ms": 20,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1744,
+          "csv_sha256": "14d2350d58b77407ea1d1cfad478098ac88e9f4e4d214436b45818adcf747875",
+          "raw_ms": 20,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1744,
+          "csv_sha256": "14d2350d58b77407ea1d1cfad478098ac88e9f4e4d214436b45818adcf747875",
+          "raw_ms": 20,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1744,
+          "csv_sha256": "14d2350d58b77407ea1d1cfad478098ac88e9f4e4d214436b45818adcf747875",
+          "raw_ms": 20,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1744,
+          "csv_sha256": "14d2350d58b77407ea1d1cfad478098ac88e9f4e4d214436b45818adcf747875",
+          "raw_ms": 20,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap271_offset108_v80_dynamic",
+      "seed": "s2",
+      "group": "dynamic",
+      "alarm_ms": 1726,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1810,
+          "csv_sha256": "90c8edf030fff2dfee6c562fbe6eefe5b5e0f6125f6fb244a7e7b1f4a999f9f7",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "tide": {
+          "touch_ms": 1814,
+          "csv_sha256": "482589ca6f8dc39056a4a34afc35507479073d1fb500a4df0e5561937892f793",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "balance": {
+          "touch_ms": 1814,
+          "csv_sha256": "cce75d8c8c2808ce5b64112353a84bc5ee1548dcf822a92182b531af845284ea",
+          "raw_ms": 20,
+          "filtered_ms": 0,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1814,
+          "csv_sha256": "7706415ff673bedd22cdf52a3068375b34b5d79110dc324227bdc2ae5d173895",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "guard": {
+          "touch_ms": 1814,
+          "csv_sha256": "7706415ff673bedd22cdf52a3068375b34b5d79110dc324227bdc2ae5d173895",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "smooth": {
+          "touch_ms": 1814,
+          "csv_sha256": "9c314c0867a9bce1a276396f46fb15a2bd4a03f641f5b87d40cbcd79b1bc00bb",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "blend": {
+          "touch_ms": 1814,
+          "csv_sha256": "9c314c0867a9bce1a276396f46fb15a2bd4a03f641f5b87d40cbcd79b1bc00bb",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "pace": {
+          "touch_ms": 1814,
+          "csv_sha256": "7706415ff673bedd22cdf52a3068375b34b5d79110dc324227bdc2ae5d173895",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        },
+        "tempo": {
+          "touch_ms": 1814,
+          "csv_sha256": "9c314c0867a9bce1a276396f46fb15a2bd4a03f641f5b87d40cbcd79b1bc00bb",
+          "raw_ms": null,
+          "filtered_ms": null,
+          "raw_unload_ms": null,
+          "loaded_at_touch": true,
+          "first_still_loaded": null
+        }
+      }
+    },
+    {
+      "case": "gap271_offset108_v80_both",
+      "seed": "s1",
+      "group": "both",
+      "alarm_ms": 1698,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1800,
+          "csv_sha256": "19c3a781b6418bfb586d34463df2c258c7700a31cc165d80b09e802524ebcf38",
+          "raw_ms": 10,
+          "filtered_ms": 228,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1802,
+          "csv_sha256": "2b74853da2a3c84b2ab38f554143402a4cd5afc8ab8344b0ce47d8591c474631",
+          "raw_ms": 6,
+          "filtered_ms": 242,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1800,
+          "csv_sha256": "74941fd26e9b5850fd8ad98820092d71d308dc89eded73281435a179e2d31780",
+          "raw_ms": 16,
+          "filtered_ms": 268,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1800,
+          "csv_sha256": "5a390742efd1be3d05fabac955f2f91635b27c09ffe1a97587d03fef0e1ea7b1",
+          "raw_ms": 16,
+          "filtered_ms": 270,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1800,
+          "csv_sha256": "5a390742efd1be3d05fabac955f2f91635b27c09ffe1a97587d03fef0e1ea7b1",
+          "raw_ms": 16,
+          "filtered_ms": 270,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1800,
+          "csv_sha256": "6247c7e4248dd3b50c6720aa97798b7a317d19828415e75fa145c52590548eeb",
+          "raw_ms": 18,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1800,
+          "csv_sha256": "6247c7e4248dd3b50c6720aa97798b7a317d19828415e75fa145c52590548eeb",
+          "raw_ms": 18,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1800,
+          "csv_sha256": "5a390742efd1be3d05fabac955f2f91635b27c09ffe1a97587d03fef0e1ea7b1",
+          "raw_ms": 16,
+          "filtered_ms": 270,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1800,
+          "csv_sha256": "6247c7e4248dd3b50c6720aa97798b7a317d19828415e75fa145c52590548eeb",
+          "raw_ms": 18,
+          "filtered_ms": 256,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap271_offset108_v80_both",
+      "seed": "s2",
+      "group": "both",
+      "alarm_ms": 1808,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1902,
+          "csv_sha256": "a4d757d26bacdc1a886dc7e4713a3f4954e220f5447802a558eaee6b7deea601",
+          "raw_ms": 254,
+          "filtered_ms": 254,
+          "raw_unload_ms": 226,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1904,
+          "csv_sha256": "6cd5c0d3a08bbfb0a12801ae8ed50d73613945ebaf20818df9921c03c57b1c07",
+          "raw_ms": 240,
+          "filtered_ms": 240,
+          "raw_unload_ms": 224,
+          "loaded_at_touch": false,
+          "first_still_loaded": false
+        },
+        "balance": {
+          "touch_ms": 1906,
+          "csv_sha256": "e052e8c886ab15824d32aea502549b6cda7d9f08190fdf843df1736b0797bf73",
+          "raw_ms": 252,
+          "filtered_ms": 252,
+          "raw_unload_ms": 218,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "landing": {
+          "touch_ms": 1906,
+          "csv_sha256": "51f3dbb721b60953b1108b2d1cfb38a551f548271ef8af2ec7b639f0e206af83",
+          "raw_ms": 250,
+          "filtered_ms": 250,
+          "raw_unload_ms": 214,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1906,
+          "csv_sha256": "51f3dbb721b60953b1108b2d1cfb38a551f548271ef8af2ec7b639f0e206af83",
+          "raw_ms": 250,
+          "filtered_ms": 250,
+          "raw_unload_ms": 214,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1906,
+          "csv_sha256": "fabd3a5007b006ecee545b307c9060e7a68aacb4b61305d5f9b9613d7f0ad615",
+          "raw_ms": 246,
+          "filtered_ms": 246,
+          "raw_unload_ms": 222,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "blend": {
+          "touch_ms": 1906,
+          "csv_sha256": "fabd3a5007b006ecee545b307c9060e7a68aacb4b61305d5f9b9613d7f0ad615",
+          "raw_ms": 246,
+          "filtered_ms": 246,
+          "raw_unload_ms": 222,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        },
+        "pace": {
+          "touch_ms": 1906,
+          "csv_sha256": "51f3dbb721b60953b1108b2d1cfb38a551f548271ef8af2ec7b639f0e206af83",
+          "raw_ms": 250,
+          "filtered_ms": 250,
+          "raw_unload_ms": 214,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1906,
+          "csv_sha256": "fabd3a5007b006ecee545b307c9060e7a68aacb4b61305d5f9b9613d7f0ad615",
+          "raw_ms": 246,
+          "filtered_ms": 246,
+          "raw_unload_ms": 222,
+          "loaded_at_touch": true,
+          "first_still_loaded": false
+        }
+      }
+    },
+    {
+      "case": "gap271_offset108_v80_stress",
+      "seed": "s1",
+      "group": "stress",
+      "alarm_ms": 1724,
+      "foot": 0,
+      "arms": {
+        "relay": {
+          "touch_ms": 1828,
+          "csv_sha256": "a60c11839e2ad12d29053e387840faa779a2cc60e02e1ad91af0361185f52f60",
+          "raw_ms": 18,
+          "filtered_ms": 18,
+          "raw_unload_ms": 42,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 1832,
+          "csv_sha256": "a253350996094659c3bedf5fb0bb6fb54929fc4f348d3ccbde64014c936e9598",
+          "raw_ms": 20,
+          "filtered_ms": 20,
+          "raw_unload_ms": 48,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 1832,
+          "csv_sha256": "4a6c3fce78c1201109786e2a3d963f9ab31f1a6068e76439609f1b4aba4cefcf",
+          "raw_ms": 12,
+          "filtered_ms": 12,
+          "raw_unload_ms": 40,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 1832,
+          "csv_sha256": "9a55bdd695e5c4fcd3d2e5f3c4d8a604362b2256166c74dff5d323d5b8edb9d0",
+          "raw_ms": 10,
+          "filtered_ms": 10,
+          "raw_unload_ms": 38,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 1832,
+          "csv_sha256": "9a55bdd695e5c4fcd3d2e5f3c4d8a604362b2256166c74dff5d323d5b8edb9d0",
+          "raw_ms": 10,
+          "filtered_ms": 10,
+          "raw_unload_ms": 38,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 1832,
+          "csv_sha256": "a6f932cb0905ca2224e8965f43ed39d0d6e2b69d7d93a03983323cbcc6fc34dd",
+          "raw_ms": 10,
+          "filtered_ms": 10,
+          "raw_unload_ms": 38,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 1832,
+          "csv_sha256": "a6f932cb0905ca2224e8965f43ed39d0d6e2b69d7d93a03983323cbcc6fc34dd",
+          "raw_ms": 10,
+          "filtered_ms": 10,
+          "raw_unload_ms": 38,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 1832,
+          "csv_sha256": "9a55bdd695e5c4fcd3d2e5f3c4d8a604362b2256166c74dff5d323d5b8edb9d0",
+          "raw_ms": 10,
+          "filtered_ms": 10,
+          "raw_unload_ms": 38,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 1832,
+          "csv_sha256": "a6f932cb0905ca2224e8965f43ed39d0d6e2b69d7d93a03983323cbcc6fc34dd",
+          "raw_ms": 10,
+          "filtered_ms": 10,
+          "raw_unload_ms": 38,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        }
+      }
+    },
+    {
+      "case": "gap271_offset108_v80_stress",
+      "seed": "s2",
+      "group": "stress",
+      "alarm_ms": 3914,
+      "foot": 1,
+      "arms": {
+        "relay": {
+          "touch_ms": 3980,
+          "csv_sha256": "38f6712e9a9746034c92798a0c6c1244cba72ca26d102fff967240423e06d98c",
+          "raw_ms": 4,
+          "filtered_ms": 252,
+          "raw_unload_ms": 2,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tide": {
+          "touch_ms": 3982,
+          "csv_sha256": "e80b536a9095436a4065e3356c012ae2383ece85c11f70eea46e719d73ca968f",
+          "raw_ms": 4,
+          "filtered_ms": 248,
+          "raw_unload_ms": 6,
+          "loaded_at_touch": false,
+          "first_still_loaded": true
+        },
+        "balance": {
+          "touch_ms": 3982,
+          "csv_sha256": "5b2f7246ca5e3781c153e23d97b712fbc92318fd21a94aa048f31ed482113979",
+          "raw_ms": 272,
+          "filtered_ms": 0,
+          "raw_unload_ms": 10,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "landing": {
+          "touch_ms": 3982,
+          "csv_sha256": "911450fd6563264c0fd1ae45c28fa230876d0c68715857d5bbd51c4986be5bb4",
+          "raw_ms": 272,
+          "filtered_ms": 0,
+          "raw_unload_ms": 10,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "guard": {
+          "touch_ms": 3982,
+          "csv_sha256": "911450fd6563264c0fd1ae45c28fa230876d0c68715857d5bbd51c4986be5bb4",
+          "raw_ms": 272,
+          "filtered_ms": 0,
+          "raw_unload_ms": 10,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "smooth": {
+          "touch_ms": 3982,
+          "csv_sha256": "5c8a67a37d976dd8b27805959089b296f1418eb3f767d01f42e7be548967219f",
+          "raw_ms": 254,
+          "filtered_ms": 254,
+          "raw_unload_ms": 202,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "blend": {
+          "touch_ms": 3982,
+          "csv_sha256": "5c8a67a37d976dd8b27805959089b296f1418eb3f767d01f42e7be548967219f",
+          "raw_ms": 254,
+          "filtered_ms": 254,
+          "raw_unload_ms": 202,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "pace": {
+          "touch_ms": 3982,
+          "csv_sha256": "911450fd6563264c0fd1ae45c28fa230876d0c68715857d5bbd51c4986be5bb4",
+          "raw_ms": 272,
+          "filtered_ms": 0,
+          "raw_unload_ms": 10,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        },
+        "tempo": {
+          "touch_ms": 3982,
+          "csv_sha256": "5c8a67a37d976dd8b27805959089b296f1418eb3f767d01f42e7be548967219f",
+          "raw_ms": 254,
+          "filtered_ms": 254,
+          "raw_unload_ms": 202,
+          "loaded_at_touch": true,
+          "first_still_loaded": true
+        }
+      }
+    }
+  ],
+  "source_sha256": "6e28a36544adfe85936094e5254fce8f30f5f3cd8816f3adda5727db84d20c7a",
+  "summary_sha256": "2782ac36067afac25daf36afdd9de8ffcc5b96cab720c59db61b770eb706375a",
+  "matrix_sha256": "092fe6d1439d4325df703346af8a9eb3ddbcfc4cf527181b13aac16f4abd5bb0",
+  "tempo_sha256": "14fc45cdb4df1270b7b1640ccf323599b58d960e9018b38bdc77c80062238d91",
+  "dependencies": {
+    "tools/tempo_contact.py": "3796eb3540e50b190a5af9195af899a2987e6c61c9694827b75c9d332885bc24",
+    "tools/landing_contact.py": "aa51cb19afd79de28313febac14af6a19965c7b99ba277f4aff7bdccf58d91db",
+    "tools/eval_tempo.py": "ee3ab6d8b38c89106654ea14b73cd8ad8c73a7daa788ddd795dfbaae297ac16f"
+  },
+  "protocol": {
+    "tick_ms": 2,
+    "threshold_n": 40,
+    "consecutive_ticks": 5,
+    "prior_unloaded_ticks": 10,
+    "window_ms": 600,
+    "csv_count": 450,
+    "status": "Post-hoc sensitivity analysis, independent of promotion criteria. Only the five new courses with five regimes and two policy seeds. Same Relay alarm and first-foot onset throughout.",
+    "rule": "First strictly later opposite-foot upward crossing, with five loaded samples confirmed inside 600 ms. The filtered event also requires ten consecutive samples below 40 N immediately beforehand. That run can start before first-foot onset. If the first candidate fails, later candidates remain eligible.",
+    "denominators": "Null for absent alarm, absent first-foot onset or incomplete follow-up. Zero means no qualifying crossing in a complete window. Medians use positive times. Short-unload, already-loaded, first-still-loaded and under-20-ms counts use raw positives. Pair differences are first arm minus second on jointly positive windows.",
+    "limits": "Threshold crossings do not establish a step, foot clearance, ground-truth swing phase or transfer of body weight. Rows reuse routes and models. No classifier or screen was modified."
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "protocol": "G1R2",
+  "input_dim": 999,
+  "contract": "step-edge-v1",
+  "synthetic_seed": 2026,
+  "ort": "1.32.0",
+  "hashes": {
+    "verify_fusion_replay.py": "dd88c32ca08af1154ddf24f9240edd08f363553382cf3cdf7bdc78bf0e888cdf",
+    "fusion_policy.py": "710cfb7d76fc0386050a71af3708efb6ba0f1a5fad6a27cefd3dc2c0e3f393db",
+    "verify_replay.py": "ac803dbd20ff384dfe308b98ffcb0e017a73a352e0f9e916560ff463d3d7c257",
+    "edge_history.hpp": "401eb325d825cd36a75a7ad4f583b19e3499f7b82dc38fe44494fe33e22690e9",
+    "g1_replay": "6041607b5de9a7dfe07e6dac2909be8605fa3f8abe9d29a404b66e17b312cd46",
+    "libg1_controller.so": "5d514f5dd267a46246e392d893f882434f8f84337c9f2c8953a4e78bdecce114"
+  },
+  "bit_exact": [
+    "obs",
+    "raw_action",
+    "q_des"
+  ],
+  "actors": {
+    "fusion_s1": {
+      "model_sha256": "faba72204c91e658770483ebe48cab387c5e6df6d7afb5b0a89b8d39c90eda3f",
+      "input_sha256": "68ed22f609ffea2b41cf2bdea90d0b2d0a51f9b8ed8bd19b5602bc2bbd0b8201",
+      "cases": {
+        "delayed": {
+          "ticks": 180,
+          "packets": 18,
+          "valid_edges": 18,
+          "bypass": 0,
+          "stop_tick": null,
+          "output_sha256": "f05a21f0e66f2b0fe4e549bc70c4eb4039bd4fd17975cd80d087320691be7bdc"
+        },
+        "held": {
+          "ticks": 140,
+          "packets": 14,
+          "valid_edges": 14,
+          "bypass": 0,
+          "stop_tick": null,
+          "output_sha256": "886203e81a2caed96d4260bc7b332230ee7529a7e6d490604f41f848c1393de7"
+        },
+        "unclocked": {
+          "ticks": 30,
+          "packets": 3,
+          "valid_edges": 0,
+          "bypass": 3,
+          "stop_tick": null,
+          "output_sha256": "9fca0785827ab1113f55d40c950c47e39114c1c8dd3d00c4c17dc826bf2c5a74"
+        },
+        "geometry_and_velocity": {
+          "ticks": 100,
+          "packets": 10,
+          "valid_edges": 4,
+          "bypass": 6,
+          "stop_tick": null,
+          "output_sha256": "822c596bd1d003edcc71f7daafdf7036fa4ccab0bf5ef84a18942bc096d9ffd7"
+        },
+        "frozen": {
+          "ticks": 54,
+          "packets": 5,
+          "valid_edges": 4,
+          "bypass": 1,
+          "stop_tick": 41,
+          "output_sha256": "a4df9a957b7358cdf2746b48473ae0bd57fb468502c7265175d47be3a59ec288"
+        },
+        "future": {
+          "ticks": 24,
+          "packets": 1,
+          "valid_edges": 1,
+          "bypass": 0,
+          "stop_tick": 7,
+          "output_sha256": "810be329a317204fb1c20f10ef2951a2356968040fa89d99356d581718e33077"
+        },
+        "reordered": {
+          "ticks": 24,
+          "packets": 1,
+          "valid_edges": 1,
+          "bypass": 0,
+          "stop_tick": 7,
+          "output_sha256": "810be329a317204fb1c20f10ef2951a2356968040fa89d99356d581718e33077"
+        },
+        "nonfinite": {
+          "ticks": 24,
+          "packets": 1,
+          "valid_edges": 1,
+          "bypass": 0,
+          "stop_tick": 7,
+          "output_sha256": "810be329a317204fb1c20f10ef2951a2356968040fa89d99356d581718e33077"
+        },
+        "after_reset": {
+          "ticks": 180,
+          "packets": 18,
+          "valid_edges": 18,
+          "bypass": 0,
+          "stop_tick": null,
+          "output_sha256": "f05a21f0e66f2b0fe4e549bc70c4eb4039bd4fd17975cd80d087320691be7bdc"
+        }
+      },
+      "rejected_contracts": [
+        "missing",
+        "wrong"
+      ],
+      "reset_bit_exact": true,
+      "packets": 71
+    },
+    "fusion_s2": {
+      "model_sha256": "940e774cffacbbed2752650e822a605b67d1f75b6558d295ecb9412551fc04d2",
+      "input_sha256": "68ed22f609ffea2b41cf2bdea90d0b2d0a51f9b8ed8bd19b5602bc2bbd0b8201",
+      "cases": {
+        "delayed": {
+          "ticks": 180,
+          "packets": 18,
+          "valid_edges": 18,
+          "bypass": 0,
+          "stop_tick": null,
+          "output_sha256": "07497ff8d24dcc1c4afebaa77549e2e569b60463d4127ca601183876d1f842b1"
+        },
+        "held": {
+          "ticks": 140,
+          "packets": 14,
+          "valid_edges": 14,
+          "bypass": 0,
+          "stop_tick": null,
+          "output_sha256": "9880d00998c6212c5abc8d96b67b8804dd36a9c9d2eb585dbc2921d4dcdebbd3"
+        },
+        "unclocked": {
+          "ticks": 30,
+          "packets": 3,
+          "valid_edges": 0,
+          "bypass": 3,
+          "stop_tick": null,
+          "output_sha256": "b9b20889e7977e1fc550ce1b3668e2f49d5405d672c2eb3dc025e7e7e3ae1c32"
+        },
+        "geometry_and_velocity": {
+          "ticks": 100,
+          "packets": 10,
+          "valid_edges": 4,
+          "bypass": 6,
+          "stop_tick": null,
+          "output_sha256": "01f33a5f2323f43ba2372c6ec0d3ef6aee226443a08fc115bab0d3b858e15d81"
+        },
+        "frozen": {
+          "ticks": 54,
+          "packets": 5,
+          "valid_edges": 4,
+          "bypass": 1,
+          "stop_tick": 41,
+          "output_sha256": "d2d974a7f359ec49b67516f141cfc8aff60390dd3880412d9dbe2f0853437344"
+        },
+        "future": {
+          "ticks": 24,
+          "packets": 1,
+          "valid_edges": 1,
+          "bypass": 0,
+          "stop_tick": 7,
+          "output_sha256": "bb721cf6306221ccca42f90510d158722d7de523f1563b952557defc30ebee1a"
+        },
+        "reordered": {
+          "ticks": 24,
+          "packets": 1,
+          "valid_edges": 1,
+          "bypass": 0,
+          "stop_tick": 7,
+          "output_sha256": "bb721cf6306221ccca42f90510d158722d7de523f1563b952557defc30ebee1a"
+        },
+        "nonfinite": {
+          "ticks": 24,
+          "packets": 1,
+          "valid_edges": 1,
+          "bypass": 0,
+          "stop_tick": 7,
+          "output_sha256": "bb721cf6306221ccca42f90510d158722d7de523f1563b952557defc30ebee1a"
+        },
+        "after_reset": {
+          "ticks": 180,
+          "packets": 18,
+          "valid_edges": 18,
+          "bypass": 0,
+          "stop_tick": null,
+          "output_sha256": "07497ff8d24dcc1c4afebaa77549e2e569b60463d4127ca601183876d1f842b1"
+        }
+      },
+      "rejected_contracts": [
+        "missing",
+        "wrong"
+      ],
+      "reset_bit_exact": true,
+      "packets": 71
+    }
+  },
+  "passed": true
+}
