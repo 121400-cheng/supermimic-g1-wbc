@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>SuperMimic G1 · 双沟步态实验室</title>
+<meta name="description" content="比较原始步态、相位抬脚和显式落点修正，逐帧复盘 90 场新路线试验，下载六套控制策略。">
+<style>
+*{box-sizing:border-box}
+:root{--base:#08131d;--text:#eef6fa;--secondary:#abc0ce;--line:#294051;--teal:#6ee1cc;--amber:#fac176;--track:#2a414f}
+body{margin:0;background:var(--base);color:var(--text);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1192px;margin:auto;padding:0 clamp(16px,4vw,52px) 2.4rem}
+header,footer,.actions,.between,.caption,.options,.controls{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header,footer,.between,.caption{justify-content:space-between}
+header{padding:1.35rem 0;border-bottom:1px solid var(--line)}
+header b,.label,.mono{font:600 .81rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--teal)}
+header b{letter-spacing:.16em}a{color:var(--teal);text-underline-offset:.23em;text-decoration:none}a:hover{text-decoration:underline}
+a,button{touch-action:manipulation}a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+nav{display:flex;gap:1.35rem;align-items:center;flex-wrap:wrap}nav a{font-size:.9rem;color:var(--secondary)}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(2rem,4vw,3.55rem);line-height:1.22;letter-spacing:-.035em;font-weight:650}
+h2{font-size:clamp(1.28rem,3vw,1.95rem);line-height:1.35;font-weight:620}h3{font-size:1rem}
+p,small,footer,.caption{color:var(--secondary)}.intro{margin:2.2rem 0 1.6rem;gap:1.3rem;align-items:end}
+.intro p{margin-top:.65rem;max-width:42em}.label{display:block;margin-bottom:.58rem}
+.primary{display:inline-block;padding:.7rem 1.05rem;border-radius:6px;background:var(--teal);color:#0a2526;font-weight:650;white-space:nowrap}
+.primary:hover{background:#9ef0e0;text-decoration:none}
+video{display:block;width:100%;height:auto;background:#061018}
+#film{aspect-ratio:1314/602}figure{border:1px solid var(--line);background:#0c1d2b;border-radius:9px;overflow:hidden}
+figcaption{padding:1.1rem 1.3rem}.caption{font-size:.91rem;gap:.8rem}.caption p{margin-top:.7rem}
+button{font:inherit;font-size:.92rem;min-height:42px;border:1px solid var(--line);color:var(--secondary);background:transparent;padding:.48rem .9rem;cursor:pointer;border-radius:6px}
+button[aria-pressed=true]{color:var(--teal);background:#133a3c;border-color:#32645f}
+button:hover{color:var(--text);border-color:var(--secondary)}button time{font-family:monospace;margin-right:.6rem}
+.options,.controls{gap:.5rem}section{padding:2.25rem 0;border-bottom:1px solid var(--line)}
+.chart{padding-top:1rem}.axis,.trackrow{display:grid;grid-template-columns:10.5rem 1fr 4.5rem 5rem;align-items:center;gap:1.25rem;padding:.68rem 0}
+.axis{color:var(--secondary);font-size:.86rem}.axis span:nth-last-child(-n+2),.trackrow strong{text-align:right}
+.bar{display:flex;gap:2px;height:26px}.bar i{flex:1;background:var(--track)}.bar i.clean{background:var(--teal)}
+.bar i.touch{background:repeating-linear-gradient(120deg,#f6bf73 0 4px,#c68949 4px 6px)}
+.trackrow strong:last-child{color:var(--teal)}
+#finding{margin-top:.7rem;color:var(--text)}.note{font-size:.9rem;margin-top:.55rem}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,5vw,4rem)}.twocol p{margin-top:.7rem}
+.insight{font-size:clamp(1.8rem,3.05vw,2.55rem);letter-spacing:-.03em;margin-top:.7rem;line-height:1.4}
+.insight em{font-style:normal;color:var(--teal)}.insight span{font-size:1rem;color:var(--secondary)}
+#prior video{aspect-ratio:16/9;border-radius:6px}#prior .actions{margin-top:1rem}
+footer{padding-top:1.7rem;font-size:.9rem}footer span{max-width:36rem}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}.intro{margin:1.5rem 0 1rem}.actions,nav{gap:.85rem}header{gap:.5rem}section{padding:1.6rem 0}.axis,.trackrow{grid-template-columns:1fr 3rem 3.1rem;gap:.45rem;padding:.4rem 0}.bar{grid-column:1/-1;grid-row:2;height:18px;gap:1px}.axis span:nth-child(2){grid-column:1/-1;grid-row:2}figcaption{padding:.85rem}.options button,.controls button{padding:.45rem .58rem;font-size:.84rem}.options{gap:.35rem}.options time{margin-right:.25rem}#prior video{grid-row:2}}
+@media(max-width:400px){.options button{width:100%;text-align:left}.controls button{flex:1;padding:.4rem .12rem;white-space:nowrap}nav{gap:1rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <b>SUPERMIMIC　/　G1</b>
+  <nav aria-label="项目导航"><a href="index.html">全部阶段</a><a href="#scores">试验结果</a><a href="replay.html">逐帧复盘</a><a href="#prior">历史展示</a><a href="https://github.com/121400-cheng/supermimic-g1-wbc">GitHub ↗</a></nav>
+</header>
+<div class="between intro">
+  <div><span class="label">G1 STEP　/　MUJOCO + C++　/　软件在环</span>
+    <h1>跨过两道沟，脚落在哪里？</h1>
+    <p>同一个场景、同一条速度指令，比较原策略、相位抬脚和落点修正。<br>仿真以 500 Hz 运行，控制策略每 20 毫秒更新一次。</p>
+  </div>
+  <a class="primary" href="replay.html">逐帧比较 90 场轨迹　→</a>
+</div>
+<figure>
+  <video id="film" src="media/comparison.mp4" poster="media/step.jpg" controls playsinline preload="metadata" aria-label="16 秒三组双沟对照，含画面文字说明，无声"></video>
+  <figcaption>
+    <div class="caption"><div class="options" aria-label="选片">
+      <button data-at="0" aria-pressed="true"><time>00:00</time>消除擦壁</button>
+      <button data-at="8" aria-pressed="false"><time>00:08</time>落点组跌倒</button>
+    </div><div class="actions"><a href="media/comparison.mp4" download>保存 MP4</a><a href="media/comparison.gif">查看 GIF</a></div></div>
+    <p class="note" id="story" aria-live="polite">三组均通过 193 / 233 mm 双沟。相位抬脚组触壁 8 ms，原策略和落点组全程无碰。</p>
+  </figcaption>
+</figure>
+<section id="scores">
+  <div class="between"><div><span class="label">01　/　配对评估</span><h2>通过率和无碰率要分开看</h2></div>
+    <div class="controls" aria-label="选择试验组">
+      <button data-k="holdout" aria-pressed="true">新路线</button><button data-k="regression" aria-pressed="false">旧路线</button><button data-k="noise" aria-pressed="false">噪声与遮挡</button>
+    </div>
+  </div>
+  <div class="chart" aria-live="polite">
+    <div class="axis"><span id="sample">每组 20 场</span><span>青色为无碰通过，斜纹为碰撞后通过，灰色为未通过</span><span>通过</span><span>无碰</span></div>
+    <div id="series"></div><p id="finding"></p>
+  </div>
+  <p class="note">主评估共 330 场，另有 48 场感知退化试验。图中只统计双沟，按结果分类排列。视频选取两个案例，完整记录见 <a href="scores.csv" download>逐场 CSV</a> 和 <a href="https://github.com/121400-cheng/supermimic-g1-wbc/blob/main/review/g1-step/noise.json">压力试验摘要</a>。</p>
+</section>
+<section class="twocol">
+  <div><span class="label">02　/　步态预测</span><h2>提前 100 毫秒判断承重</h2>
+    <div class="insight">62.96% → <em>95.82%</em></div>
+    <p>在新双沟的 11,562 个有效时窗中，比较沿用当前承重状态与网络预测。预测踝关节前向位置的平均绝对误差为 5.73 mm。</p>
+  </div>
+  <div><span class="label">03　/　沟沿定位</span><h2>多帧扫描能缩小定位误差吗？</h2>
+    <div class="insight">48.17 → <em>27.26</em> <span>mm</span></div>
+    <p>在 672 个落点修正足次上，对齐最近至多五帧扫描后，越界目标由 81 个减至 31 个。这是离线重算，尚未接入闭环。</p>
+  </div>
+</section>
+<section id="prior" class="twocol">
+  <video src="media/g1.mp4" poster="media/poster.jpg" controls playsinline preload="none" aria-label="38 秒历史训练演示，包含平地、五级直梯、双沟和扫描缺测"></video>
+  <div><span class="label">历史展示　/　38 秒</span><h2>从平地行走到扫描缺测</h2>
+    <p>早期训练演示包含平地、五级直梯、连续跨沟、三策略同场对照和扫描遮挡。训练条件与本轮不同，结果分别统计。</p>
+    <div class="actions"><a href="stairs.html">五级直梯交互对照 →</a><a href="media/g1.mp4" download>保存视频</a></div>
+  </div>
+</section>
+<section class="between">
+  <div><span class="label">G1 STEP　/　V1</span><h2>下载离线实验包</h2>
+    <p class="note">六个 ONNX 模型、两个训练断点、评估数据、逐帧复盘和视频。</p></div>
+  <div class="actions"><a class="primary" href="https://github.com/121400-cheng/supermimic-g1-wbc/releases/download/g1-step-v1/G1-Step.zip">下载 ZIP · 144 MB</a><a href="G1-Step.zip.sha256">SHA-256</a></div>
+</section>
+<footer><span>结果来自仿真。保留原默认策略，尚未验证目标 G1 真机。</span>
+  <a href="https://github.com/121400-cheng/supermimic-g1-wbc/blob/main/cpp_deploy/STEP.md">实验报告与复现步骤 ↗</a>
+</footer>
+</main>
+<script>
+const film=document.querySelector('#film'), scenes=[...document.querySelectorAll('[data-at]')];
+const descriptions=[document.querySelector('#story').textContent,'在 257 / 297 mm 双沟上，原策略和相位抬脚组均触壁后通过。落点组累计触壁 262 ms，第二段开始后 4.434 秒因倾角过大而终止。'];
+function chapter(k){
+  scenes.forEach((b,i)=>b.setAttribute('aria-pressed',String(k===i)));
+  document.querySelector('#story').textContent=descriptions[k];
+}
+scenes.forEach((b,i)=>b.onclick=()=>{film.currentTime=Number(b.dataset.at);chapter(i);film.play().catch(()=>{})});
+film.ontimeupdate=()=>{const k=Number(film.currentTime>=8);if(scenes[k].getAttribute('aria-pressed')!=='true')chapter(k)};
+const results={
+  holdout:[20,[9,6],[15,0],[11,2]],
+  regression:[48,[18,6],[16,0],[19,2]],
+  noise:[10,[2,2],[4,0],[4,1]]
+};
+const conclusions={
+  holdout:'相位抬脚比原策略多通过 6 场，但 15 场通过均有触壁。加入落点修正后，有 2 场恢复无碰通过。',
+  regression:'落点组比原策略多通过 1 场，但无碰通过少 4 场。两个候选均未达到替换条件。',
+  noise:'在组合扰动上加入噪声、缺测和遮挡，两种候选各通过 4 场，原策略的无碰通过仍然最多。'
+};
+const controls=[...document.querySelectorAll('[data-k]')];
+function choose(k){
+  controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
+  const [n,...rows]=results[k];
+  document.querySelector('#sample').textContent='每组 '+n+' 场';
+  document.querySelector('#finding').textContent=conclusions[k];
+  const series=document.querySelector('#series');
+  series.replaceChildren();
+  rows.forEach(([pass,clean],i)=>{
+    const row=document.createElement('div');
+    row.className='trackrow';
+    const title=document.createElement('span'), bar=document.createElement('div');
+    title.textContent=['原策略','相位抬脚','抬脚＋落点修正'][i];
+    bar.className='bar';bar.setAttribute('aria-hidden','true');
+    for(let j=0;j<n;j++){
+      const tile=document.createElement('i');
+      tile.className=j<clean?'clean':j<pass?'touch':'';
+      bar.append(tile);
+    }
+    row.append(title,bar);
+    for(const value of [pass,clean]){
+      const label=document.createElement('strong');label.textContent=value+'/'+n;row.append(label);
+    }
+    series.append(row);
+  });
+}
+controls.forEach(b=>b.onclick=()=>choose(b.dataset.k));
+choose('holdout');
+</script>
+</body></html>

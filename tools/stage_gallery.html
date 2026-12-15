@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SuperMimic G1 · 仿真实验展厅</title>
+<meta name="description" content="查看 36 组 G1 全身控制实验的 MuJoCo 回放、执行器补偿和双沟评估结果。">
+<style>
+:root{color-scheme:dark;--mint:#80e9c6;--line:#284252;--muted:#adc0ca;--bg:#091721;--panel:#102533}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4fafb;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{width:min(1240px,94vw);margin:auto}header,.actions,.top,nav,.metrics,.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header,.top{justify-content:space-between}header{border-bottom:1px solid var(--line);padding:21px 0}a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}.brand{font-weight:750;letter-spacing:.06em}.brand b{color:var(--mint);margin-left:5px}nav,.kicker,small,.actions,.num{font-size:14px}.kicker{color:var(--mint);letter-spacing:.08em;font-weight:700}h1{font-size:clamp(29px,4.4vw,52px);letter-spacing:-.02em;line-height:1.18;margin:10px 0}h2{margin:0;font-size:20px}.top{padding:32px 0 24px}p,small,.num{color:var(--muted);margin:0}.tag{color:#ffd399;border:1px solid #64523d;font-size:14px;padding:6px 12px;border-radius:6px}.layout{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(295px,1fr);gap:22px}
+article,aside,.evidence{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}video{width:100%;aspect-ratio:2/1;display:block;background:#02080b;object-fit:contain}article .row{padding:17px 19px;justify-content:space-between}.actions{gap:9px}.actions a,.row button{padding:7px 11px;border:1px solid #396072;border-radius:7px}button,select{font:inherit;color:inherit;background:transparent;cursor:pointer}aside .top{padding:14px 16px}select{font-size:14px;max-width:100%;padding:5px;border-radius:6px;background:var(--panel)}#list{height:clamp(326px,36vw,474px);overflow:auto;scrollbar-color:#456175 transparent}#list button{display:flex;width:100%;align-items:center;gap:13px;padding:11px 17px;border:none;border-top:1px solid var(--line);text-align:left;font-size:15px;line-height:1.45}#list button:hover{background:#193344}#list button[aria-current=true]{color:var(--mint);background:#19453f;box-shadow:inset 4px 0 var(--mint)}#list button span:not(.num){overflow-wrap:anywhere}#list small{display:block}.meta{padding:0 19px 20px;font-size:14px;line-height:1.85}.evidence{margin-top:22px;padding:24px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0}.metrics div{padding-left:16px;border-left:2px solid #3b756e}.metrics b{display:block;color:var(--mint);font-size:clamp(25px,3vw,35px)}footer{margin:22px 0 38px;font-size:14px;color:var(--muted)}
+@media(max-width:840px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}aside{order:2}#list{height:260px}.evidence{padding:16px}.top{padding:21px 0}header{gap:8px}.tag{font-size:12px}.actions{flex-wrap:wrap}}@media(max-width:420px){body{font-size:14px}nav{gap:10px;font-size:13px}.actions a{padding:5px 8px}.metrics small{font-size:12px}}
+</style></head>
+<body><main>
+<header><div class="brand">SuperMimic <b>/ G1</b></div><nav>
+<a href="step.html">Step 实验室</a><a href="replay.html">90 场逐帧复盘</a><a href="https://github.com/121400-cheng/supermimic-g1-wbc">GitHub ↗</a></nav></header>
+<div class="top"><div><div class="kicker">MUJOCO　/　全身控制实验</div><h1>从全向行走到双沟落脚</h1><p>36 组实验，按阶段查看控制器、完整评分与动作回放。</p></div><span class="tag">仅限仿真　·　尚未验证目标真机</span></div>
+<div class="layout">
+<article><video id="player" controls playsinline preload="auto" muted aria-label="仿真实验视频"></video>
+<div class="row"><h2 id="title"></h2><div class="actions" id="assets"></div></div><p class="meta" id="desc"></p></article>
+<aside><div class="top"><h2>实验列表</h2><select id="group" aria-label="选择系列"><option>全部</option><option>控制与接触</option><option>策略与预测</option><option>训练与对齐</option><option>基础控制</option></select></div><div id="list"></div></aside></div>
+<div class="evidence"><div class="kicker">G1 PULSE　/　相同 6 ms 等待时间</div><h2>联合补偿改善了首次收包后的跟踪，仍会发生新的跌倒</h2>
+<div class="metrics"><div><small>通过场次 · 共 50 场</small><b>29 → 30</b></div><div><small>跌倒场次</small><b>19 → 19</b></div><div><small>前馈大跳变 · 关节拍</small><b>142 → 114</b></div><div><small>首段误差变化 · mrad</small><b>−4.08</b></div></div>
+<p>五条新地形、五种链路条件和两组策略种子。45 对有完整首段窗口，其中 35 对误差降低。联合方案避免一次跌倒，也新增一次跌倒。视频并列展示成功和回退案例，两者均取自同一条 246 mm 沟宽路线。</p><div id="pulse" class="actions" style="margin-top:16px"></div></div>
+<footer>本地克隆后，所有视频均可离线播放。后期控制器复用 Relay 与 Lead 权重。各阶段的评估环境与样本不同，不能直接用通过率排名。</footer></main>
+<script>
+const rows=__CLIPS__, $=k=>document.getElementById(k), root="https://github.com/121400-cheng/supermimic-g1-wbc/";
+function path(x){
+ if(x.startsWith('docs/'))return x.slice(5);
+ if(location.protocol==='file:')return '../'+x;
+ return root+(x.endsWith('/')?'tree':/\.(zip|onnx|gif|mp4)$/.test(x)?'raw':'blob')+'/main/'+x
+}
+function link(x,label){return '<a href="'+path(x)+'">'+label+'</a>'}
+function choose(i){
+ const x=rows[i],v=$('player');v.src=path(x.mp4);v.load();
+ $('title').textContent=x.name===x.title?x.title:x.name+' · '+x.title;
+ $('assets').innerHTML=link(x.mp4,'MP4')+link(x.gif,'GIF')+link(x.data,'数据')+link(x.model,x.kind)+(x.report?link(x.report,'报告'):'');
+ $('desc').textContent=i===0?'左侧只等待，右侧同时补偿规划时间和实际收包响应。前半段展示动态驱动，后半段展示链路抖动。两组都在 500 Hz 物理时钟上运行。':x.group+'　/　演示取自该阶段的记录。请结合对应数据查看其他种子和失效条件。';
+ for(let b of $('list').children)b.setAttribute('aria-current',Number(b.dataset.i)===i);
+}
+function group(){
+ const g=$('group').value,l=$('list');l.replaceChildren();
+ rows.forEach((x,i)=>{if(g!=='全部'&&x.group!==g)return;
+ let b=document.createElement('button');b.dataset.i=i;b.innerHTML='<span class="num">'+String(i+1).padStart(2,'0')+'</span><span>'+x.name+'<small>'+(x.name===x.title?x.group:x.title)+'</small></span>';
+ b.onclick=()=>{choose(i);$('player').play().catch(()=>{})};l.append(b)});
+ l.scrollTop=0;choose(Number(l.firstChild.dataset.i))
+}
+$('group').onchange=group;group();
+$('pulse').innerHTML=link('review/g1-pulse/scores.csv','1,037 场记录')+link('cpp_deploy/PULSE.md','工程报告')+link('STAGES.md','各阶段资产')+(location.protocol==='file:'?link('review/g1-pulse/index.html','交互复盘'):'');
+</script></body></html>

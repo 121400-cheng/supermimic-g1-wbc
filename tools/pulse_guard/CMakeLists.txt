@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(g1_screen LANGUAGES CXX)
+add_subdirectory(../pulse_rt pulse)
+set(here "${CMAKE_CURRENT_SOURCE_DIR}")
+set(out "${CMAKE_CURRENT_BINARY_DIR}/pulse/accord/pact/strata/tempo/landing/anchor/runner")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${here}/overlay.py" "${here}/../pulse_rt/dispatch.hpp")
+execute_process(COMMAND "${PY}" -B "${here}/overlay.py" "${out}" COMMAND_ERROR_IS_FATAL ANY)
+set_target_properties(g1_reach_sim PROPERTIES OUTPUT_NAME g1_screen_sim)

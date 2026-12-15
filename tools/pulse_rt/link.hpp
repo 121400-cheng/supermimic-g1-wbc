@@ -14,8 +14,8 @@ inline constexpr double cap[]{4.,4.,3.};
 // [12..14] sender relief; [15..19] hold, fall and deadband; [20..22] return.
 // [23..25] recovery when effort helps; [26] receiver rise threshold.
 inline constexpr double tuning[]{
-    .18,.25,.12, 12.,12.,10., .40,.45,.45, .70,.85,.08, .015,.08,.12,
-    .30,.6,.30,.010,.080, .025,.03,.04, .25,.25,.25,.75};
+    0.,.12,.75, 0.,0.,0., .75,1.,1., .50,.95,.35, 0.,.45,.20,
+    0.,.60,.80,.040,.040, 0.,0.,0., 1.,.45,1.,.95};
 inline bool valid(const Joint& bias,const Joint& raw,int side,int t,int rise) noexcept {
     if ((side!=0 && side!=1) || t<0 || rise<50 || rise>88 || t>=rise+172)return false;
     bool any=false;

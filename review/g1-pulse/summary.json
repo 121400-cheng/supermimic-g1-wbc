@@ -1,0 +1,6573 @@
+{
+  "stats": {
+    "routes": {
+      "scores": {
+        "mirror": {
+          "n": 50,
+          "ntrack": 45,
+          "rmse": 442.1553442347595,
+          "passed": 27,
+          "fall": 19,
+          "clean_pass": 2,
+          "stop": 0,
+          "plans": 74,
+          "posted": 113,
+          "rx_ticks": 8751,
+          "above950": 123,
+          "forced600": 259,
+          "unresolved": 0
+        },
+        "defer": {
+          "n": 50,
+          "ntrack": 45,
+          "rmse": 463.2661944314553,
+          "passed": 29,
+          "fall": 19,
+          "clean_pass": 2,
+          "stop": 0,
+          "plans": 76,
+          "posted": 125,
+          "rx_ticks": 8997,
+          "above950": 142,
+          "forced600": 262,
+          "unresolved": 0
+        },
+        "advance": {
+          "n": 50,
+          "ntrack": 45,
+          "rmse": 462.7159543066017,
+          "passed": 26,
+          "fall": 19,
+          "clean_pass": 2,
+          "stop": 0,
+          "plans": 75,
+          "posted": 116,
+          "rx_ticks": 8656,
+          "above950": 151,
+          "forced600": 278,
+          "unresolved": 0
+        },
+        "pulse": {
+          "n": 50,
+          "ntrack": 45,
+          "rmse": 459.1882490052432,
+          "passed": 30,
+          "fall": 19,
+          "clean_pass": 2,
+          "stop": 0,
+          "plans": 75,
+          "posted": 120,
+          "rx_ticks": 8643,
+          "above950": 114,
+          "forced600": 209,
+          "unresolved": 0
+        }
+      },
+      "pairs": {
+        "mirror/defer": {
+          "passed": [
+            2,
+            4
+          ],
+          "fall": [
+            2,
+            2
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 45,
+          "delta": -21.110850196695754,
+          "better": 43,
+          "same": 5,
+          "clear": false
+        },
+        "mirror/advance": {
+          "passed": [
+            4,
+            3
+          ],
+          "fall": [
+            3,
+            3
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 45,
+          "delta": -20.56061007184216,
+          "better": 44,
+          "same": 5,
+          "clear": false
+        },
+        "mirror/pulse": {
+          "passed": [
+            2,
+            5
+          ],
+          "fall": [
+            2,
+            2
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 45,
+          "delta": -17.032904770483704,
+          "better": 43,
+          "same": 5,
+          "clear": false
+        },
+        "defer/mirror": {
+          "passed": [
+            4,
+            2
+          ],
+          "fall": [
+            2,
+            2
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 45,
+          "delta": 21.110850196695754,
+          "better": 2,
+          "same": 5,
+          "clear": false
+        },
+        "defer/advance": {
+          "passed": [
+            6,
+            3
+          ],
+          "fall": [
+            3,
+            3
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 45,
+          "delta": 0.5502401248535957,
+          "better": 19,
+          "same": 5,
+          "clear": false
+        },
+        "defer/pulse": {
+          "passed": [
+            1,
+            2
+          ],
+          "fall": [
+            1,
+            1
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 45,
+          "delta": 4.077945426212052,
+          "better": 10,
+          "same": 5,
+          "clear": false
+        },
+        "advance/mirror": {
+          "passed": [
+            3,
+            4
+          ],
+          "fall": [
+            3,
+            3
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 45,
+          "delta": 20.56061007184216,
+          "better": 1,
+          "same": 5,
+          "clear": false
+        },
+        "advance/defer": {
+          "passed": [
+            3,
+            6
+          ],
+          "fall": [
+            3,
+            3
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 45,
+          "delta": -0.5502401248535957,
+          "better": 26,
+          "same": 5,
+          "clear": false
+        },
+        "advance/pulse": {
+          "passed": [
+            2,
+            6
+          ],
+          "fall": [
+            3,
+            3
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 45,
+          "delta": 3.527705301358456,
+          "better": 12,
+          "same": 5,
+          "clear": false
+        },
+        "pulse/mirror": {
+          "passed": [
+            5,
+            2
+          ],
+          "fall": [
+            2,
+            2
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 45,
+          "delta": 17.032904770483704,
+          "better": 2,
+          "same": 5,
+          "clear": false
+        },
+        "pulse/defer": {
+          "passed": [
+            2,
+            1
+          ],
+          "fall": [
+            1,
+            1
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 45,
+          "delta": -4.077945426212052,
+          "better": 35,
+          "same": 5,
+          "clear": false
+        },
+        "pulse/advance": {
+          "passed": [
+            6,
+            2
+          ],
+          "fall": [
+            3,
+            3
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 45,
+          "delta": -3.527705301358456,
+          "better": 33,
+          "same": 5,
+          "clear": false
+        }
+      }
+    },
+    "prior": {
+      "scores": {
+        "mirror": {
+          "n": 50,
+          "ntrack": 46,
+          "rmse": 442.3713458848679,
+          "passed": 26,
+          "fall": 19,
+          "clean_pass": 6,
+          "stop": 0,
+          "plans": 75,
+          "posted": 120,
+          "rx_ticks": 8862,
+          "above950": 164,
+          "forced600": 310,
+          "unresolved": 0
+        },
+        "driveonly": {
+          "n": 50,
+          "ntrack": 46,
+          "rmse": 440.8577908130389,
+          "passed": 23,
+          "fall": 19,
+          "clean_pass": 3,
+          "stop": 0,
+          "plans": 75,
+          "posted": 122,
+          "rx_ticks": 8856,
+          "above950": 102,
+          "forced600": 207,
+          "unresolved": 0
+        },
+        "defer": {
+          "n": 50,
+          "ntrack": 46,
+          "rmse": 457.1609960261111,
+          "passed": 23,
+          "fall": 23,
+          "clean_pass": 4,
+          "stop": 0,
+          "plans": 76,
+          "posted": 123,
+          "rx_ticks": 9000,
+          "above950": 154,
+          "forced600": 316,
+          "unresolved": 0
+        },
+        "advance": {
+          "n": 50,
+          "ntrack": 46,
+          "rmse": 456.6607084882866,
+          "passed": 24,
+          "fall": 21,
+          "clean_pass": 2,
+          "stop": 0,
+          "plans": 78,
+          "posted": 124,
+          "rx_ticks": 8940,
+          "above950": 191,
+          "forced600": 346,
+          "unresolved": 0
+        },
+        "pulse": {
+          "n": 50,
+          "ntrack": 46,
+          "rmse": 455.33329103736025,
+          "passed": 24,
+          "fall": 20,
+          "clean_pass": 4,
+          "stop": 0,
+          "plans": 74,
+          "posted": 125,
+          "rx_ticks": 8555,
+          "above950": 94,
+          "forced600": 223,
+          "unresolved": 0
+        },
+        "tail": {
+          "n": 50,
+          "ntrack": 46,
+          "rmse": 466.11447182396256,
+          "passed": 25,
+          "fall": 18,
+          "clean_pass": 5,
+          "stop": 0,
+          "plans": 74,
+          "posted": 121,
+          "rx_ticks": 8551,
+          "above950": 116,
+          "forced600": 235,
+          "unresolved": 0
+        },
+        "stall": {
+          "n": 50,
+          "ntrack": 0,
+          "rmse": null,
+          "passed": 21,
+          "fall": 22,
+          "clean_pass": 1,
+          "stop": 0,
+          "plans": 0,
+          "posted": 114,
+          "rx_ticks": 0,
+          "above950": 0,
+          "forced600": 0,
+          "unresolved": 0
+        }
+      },
+      "pairs": {
+        "mirror/driveonly": {
+          "passed": [
+            4,
+            1
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            4,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": 1.5135550718289992,
+          "better": 9,
+          "same": 4,
+          "clear": false
+        },
+        "mirror/defer": {
+          "passed": [
+            3,
+            0
+          ],
+          "fall": [
+            0,
+            4
+          ],
+          "clean_pass": [
+            3,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": -14.789650141243225,
+          "better": 41,
+          "same": 4,
+          "clear": false
+        },
+        "mirror/advance": {
+          "passed": [
+            3,
+            1
+          ],
+          "fall": [
+            1,
+            3
+          ],
+          "clean_pass": [
+            4,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": -14.289362603418748,
+          "better": 42,
+          "same": 4,
+          "clear": false
+        },
+        "mirror/pulse": {
+          "passed": [
+            2,
+            0
+          ],
+          "fall": [
+            0,
+            1
+          ],
+          "clean_pass": [
+            3,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": -12.961945152492374,
+          "better": 41,
+          "same": 4,
+          "clear": false
+        },
+        "mirror/tail": {
+          "passed": [
+            3,
+            2
+          ],
+          "fall": [
+            2,
+            1
+          ],
+          "clean_pass": [
+            3,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": -23.743125939094675,
+          "better": 44,
+          "same": 4,
+          "clear": false
+        },
+        "mirror/stall": {
+          "passed": [
+            7,
+            2
+          ],
+          "fall": [
+            2,
+            5
+          ],
+          "clean_pass": [
+            5,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "driveonly/mirror": {
+          "passed": [
+            1,
+            4
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            1,
+            4
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": -1.5135550718289992,
+          "better": 37,
+          "same": 4,
+          "clear": false
+        },
+        "driveonly/defer": {
+          "passed": [
+            2,
+            2
+          ],
+          "fall": [
+            0,
+            4
+          ],
+          "clean_pass": [
+            1,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": -16.303205213072225,
+          "better": 44,
+          "same": 4,
+          "clear": false
+        },
+        "driveonly/advance": {
+          "passed": [
+            2,
+            3
+          ],
+          "fall": [
+            1,
+            3
+          ],
+          "clean_pass": [
+            1,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": -15.802917675247746,
+          "better": 44,
+          "same": 4,
+          "clear": false
+        },
+        "driveonly/pulse": {
+          "passed": [
+            1,
+            2
+          ],
+          "fall": [
+            0,
+            1
+          ],
+          "clean_pass": [
+            1,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": -14.475500224321372,
+          "better": 42,
+          "same": 4,
+          "clear": false
+        },
+        "driveonly/tail": {
+          "passed": [
+            1,
+            3
+          ],
+          "fall": [
+            2,
+            1
+          ],
+          "clean_pass": [
+            0,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": -25.25668101092367,
+          "better": 45,
+          "same": 4,
+          "clear": false
+        },
+        "driveonly/stall": {
+          "passed": [
+            5,
+            3
+          ],
+          "fall": [
+            2,
+            5
+          ],
+          "clean_pass": [
+            2,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "defer/mirror": {
+          "passed": [
+            0,
+            3
+          ],
+          "fall": [
+            4,
+            0
+          ],
+          "clean_pass": [
+            1,
+            3
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": 14.789650141243225,
+          "better": 5,
+          "same": 4,
+          "clear": false
+        },
+        "defer/driveonly": {
+          "passed": [
+            2,
+            2
+          ],
+          "fall": [
+            4,
+            0
+          ],
+          "clean_pass": [
+            2,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": 16.303205213072225,
+          "better": 2,
+          "same": 4,
+          "clear": false
+        },
+        "defer/advance": {
+          "passed": [
+            1,
+            2
+          ],
+          "fall": [
+            3,
+            1
+          ],
+          "clean_pass": [
+            2,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": 0.5002875378244767,
+          "better": 23,
+          "same": 4,
+          "clear": false
+        },
+        "defer/pulse": {
+          "passed": [
+            0,
+            1
+          ],
+          "fall": [
+            3,
+            0
+          ],
+          "clean_pass": [
+            1,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": 1.8277049887508507,
+          "better": 7,
+          "same": 4,
+          "clear": false
+        },
+        "defer/tail": {
+          "passed": [
+            0,
+            2
+          ],
+          "fall": [
+            5,
+            0
+          ],
+          "clean_pass": [
+            1,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": -8.95347579785145,
+          "better": 41,
+          "same": 4,
+          "clear": false
+        },
+        "defer/stall": {
+          "passed": [
+            6,
+            4
+          ],
+          "fall": [
+            4,
+            3
+          ],
+          "clean_pass": [
+            3,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "advance/mirror": {
+          "passed": [
+            1,
+            3
+          ],
+          "fall": [
+            3,
+            1
+          ],
+          "clean_pass": [
+            0,
+            4
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": 14.289362603418748,
+          "better": 4,
+          "same": 4,
+          "clear": false
+        },
+        "advance/driveonly": {
+          "passed": [
+            3,
+            2
+          ],
+          "fall": [
+            3,
+            1
+          ],
+          "clean_pass": [
+            0,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": 15.802917675247746,
+          "better": 2,
+          "same": 4,
+          "clear": false
+        },
+        "advance/defer": {
+          "passed": [
+            2,
+            1
+          ],
+          "fall": [
+            1,
+            3
+          ],
+          "clean_pass": [
+            0,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": -0.5002875378244767,
+          "better": 23,
+          "same": 4,
+          "clear": false
+        },
+        "advance/pulse": {
+          "passed": [
+            1,
+            1
+          ],
+          "fall": [
+            2,
+            1
+          ],
+          "clean_pass": [
+            0,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": 1.327417450926374,
+          "better": 8,
+          "same": 4,
+          "clear": false
+        },
+        "advance/tail": {
+          "passed": [
+            1,
+            2
+          ],
+          "fall": [
+            3,
+            0
+          ],
+          "clean_pass": [
+            0,
+            3
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": -9.453763335675927,
+          "better": 42,
+          "same": 4,
+          "clear": false
+        },
+        "advance/stall": {
+          "passed": [
+            7,
+            4
+          ],
+          "fall": [
+            4,
+            5
+          ],
+          "clean_pass": [
+            1,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "pulse/mirror": {
+          "passed": [
+            0,
+            2
+          ],
+          "fall": [
+            1,
+            0
+          ],
+          "clean_pass": [
+            1,
+            3
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": 12.961945152492374,
+          "better": 5,
+          "same": 4,
+          "clear": false
+        },
+        "pulse/driveonly": {
+          "passed": [
+            2,
+            1
+          ],
+          "fall": [
+            1,
+            0
+          ],
+          "clean_pass": [
+            2,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": 14.475500224321372,
+          "better": 4,
+          "same": 4,
+          "clear": false
+        },
+        "pulse/defer": {
+          "passed": [
+            1,
+            0
+          ],
+          "fall": [
+            0,
+            3
+          ],
+          "clean_pass": [
+            1,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": -1.8277049887508507,
+          "better": 39,
+          "same": 4,
+          "clear": false
+        },
+        "pulse/advance": {
+          "passed": [
+            1,
+            1
+          ],
+          "fall": [
+            1,
+            2
+          ],
+          "clean_pass": [
+            2,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": -1.327417450926374,
+          "better": 38,
+          "same": 4,
+          "clear": false
+        },
+        "pulse/tail": {
+          "passed": [
+            1,
+            2
+          ],
+          "fall": [
+            2,
+            0
+          ],
+          "clean_pass": [
+            1,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": -10.7811807866023,
+          "better": 43,
+          "same": 4,
+          "clear": false
+        },
+        "pulse/stall": {
+          "passed": [
+            6,
+            3
+          ],
+          "fall": [
+            2,
+            4
+          ],
+          "clean_pass": [
+            3,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "tail/mirror": {
+          "passed": [
+            2,
+            3
+          ],
+          "fall": [
+            1,
+            2
+          ],
+          "clean_pass": [
+            2,
+            3
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": 23.743125939094675,
+          "better": 2,
+          "same": 4,
+          "clear": false
+        },
+        "tail/driveonly": {
+          "passed": [
+            3,
+            1
+          ],
+          "fall": [
+            1,
+            2
+          ],
+          "clean_pass": [
+            2,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": 25.25668101092367,
+          "better": 1,
+          "same": 4,
+          "clear": false
+        },
+        "tail/defer": {
+          "passed": [
+            2,
+            0
+          ],
+          "fall": [
+            0,
+            5
+          ],
+          "clean_pass": [
+            2,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": 8.95347579785145,
+          "better": 5,
+          "same": 4,
+          "clear": false
+        },
+        "tail/advance": {
+          "passed": [
+            2,
+            1
+          ],
+          "fall": [
+            0,
+            3
+          ],
+          "clean_pass": [
+            3,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": 9.453763335675927,
+          "better": 4,
+          "same": 4,
+          "clear": false
+        },
+        "tail/pulse": {
+          "passed": [
+            2,
+            1
+          ],
+          "fall": [
+            0,
+            2
+          ],
+          "clean_pass": [
+            2,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 46,
+          "delta": 10.7811807866023,
+          "better": 3,
+          "same": 4,
+          "clear": false
+        },
+        "tail/stall": {
+          "passed": [
+            7,
+            3
+          ],
+          "fall": [
+            1,
+            5
+          ],
+          "clean_pass": [
+            4,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "stall/mirror": {
+          "passed": [
+            2,
+            7
+          ],
+          "fall": [
+            5,
+            2
+          ],
+          "clean_pass": [
+            0,
+            5
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "stall/driveonly": {
+          "passed": [
+            3,
+            5
+          ],
+          "fall": [
+            5,
+            2
+          ],
+          "clean_pass": [
+            0,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "stall/defer": {
+          "passed": [
+            4,
+            6
+          ],
+          "fall": [
+            3,
+            4
+          ],
+          "clean_pass": [
+            0,
+            3
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "stall/advance": {
+          "passed": [
+            4,
+            7
+          ],
+          "fall": [
+            5,
+            4
+          ],
+          "clean_pass": [
+            0,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "stall/pulse": {
+          "passed": [
+            3,
+            6
+          ],
+          "fall": [
+            4,
+            2
+          ],
+          "clean_pass": [
+            0,
+            3
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "stall/tail": {
+          "passed": [
+            3,
+            7
+          ],
+          "fall": [
+            5,
+            1
+          ],
+          "clean_pass": [
+            0,
+            4
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        }
+      }
+    },
+    "regression": {
+      "scores": {
+        "mirror": {
+          "n": 26,
+          "ntrack": 24,
+          "rmse": 491.1813765521166,
+          "passed": 12,
+          "fall": 11,
+          "clean_pass": 0,
+          "stop": 0,
+          "plans": 35,
+          "posted": 61,
+          "rx_ticks": 4082,
+          "above950": 69,
+          "forced600": 130,
+          "unresolved": 0
+        },
+        "driveonly": {
+          "n": 26,
+          "ntrack": 24,
+          "rmse": 489.150890779212,
+          "passed": 14,
+          "fall": 10,
+          "clean_pass": 2,
+          "stop": 0,
+          "plans": 36,
+          "posted": 62,
+          "rx_ticks": 4222,
+          "above950": 38,
+          "forced600": 113,
+          "unresolved": 0
+        },
+        "defer": {
+          "n": 26,
+          "ntrack": 24,
+          "rmse": 515.2953265171037,
+          "passed": 9,
+          "fall": 15,
+          "clean_pass": 2,
+          "stop": 0,
+          "plans": 36,
+          "posted": 68,
+          "rx_ticks": 4148,
+          "above950": 59,
+          "forced600": 130,
+          "unresolved": 0
+        },
+        "advance": {
+          "n": 26,
+          "ntrack": 24,
+          "rmse": 513.8408444348693,
+          "passed": 8,
+          "fall": 14,
+          "clean_pass": 1,
+          "stop": 0,
+          "plans": 36,
+          "posted": 65,
+          "rx_ticks": 4086,
+          "above950": 88,
+          "forced600": 166,
+          "unresolved": 0
+        },
+        "pulse": {
+          "n": 26,
+          "ntrack": 24,
+          "rmse": 511.4951850963761,
+          "passed": 11,
+          "fall": 11,
+          "clean_pass": 3,
+          "stop": 0,
+          "plans": 37,
+          "posted": 65,
+          "rx_ticks": 4230,
+          "above950": 62,
+          "forced600": 130,
+          "unresolved": 0
+        },
+        "tail": {
+          "n": 26,
+          "ntrack": 24,
+          "rmse": 527.4472993768028,
+          "passed": 11,
+          "fall": 12,
+          "clean_pass": 0,
+          "stop": 0,
+          "plans": 36,
+          "posted": 64,
+          "rx_ticks": 4078,
+          "above950": 57,
+          "forced600": 121,
+          "unresolved": 0
+        },
+        "stall": {
+          "n": 26,
+          "ntrack": 0,
+          "rmse": null,
+          "passed": 11,
+          "fall": 10,
+          "clean_pass": 0,
+          "stop": 0,
+          "plans": 0,
+          "posted": 61,
+          "rx_ticks": 0,
+          "above950": 0,
+          "forced600": 0,
+          "unresolved": 0
+        }
+      },
+      "pairs": {
+        "mirror/driveonly": {
+          "passed": [
+            1,
+            3
+          ],
+          "fall": [
+            2,
+            1
+          ],
+          "clean_pass": [
+            0,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": 2.030485772904605,
+          "better": 4,
+          "same": 2,
+          "clear": false
+        },
+        "mirror/defer": {
+          "passed": [
+            3,
+            0
+          ],
+          "fall": [
+            0,
+            4
+          ],
+          "clean_pass": [
+            0,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": -24.113949964987075,
+          "better": 24,
+          "same": 2,
+          "clear": false
+        },
+        "mirror/advance": {
+          "passed": [
+            6,
+            2
+          ],
+          "fall": [
+            2,
+            5
+          ],
+          "clean_pass": [
+            0,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": -22.65946788275265,
+          "better": 22,
+          "same": 2,
+          "clear": false
+        },
+        "mirror/pulse": {
+          "passed": [
+            4,
+            3
+          ],
+          "fall": [
+            3,
+            3
+          ],
+          "clean_pass": [
+            0,
+            3
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": -20.313808544259448,
+          "better": 20,
+          "same": 2,
+          "clear": false
+        },
+        "mirror/tail": {
+          "passed": [
+            5,
+            4
+          ],
+          "fall": [
+            4,
+            5
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": -36.26592282468621,
+          "better": 21,
+          "same": 2,
+          "clear": false
+        },
+        "mirror/stall": {
+          "passed": [
+            4,
+            3
+          ],
+          "fall": [
+            4,
+            3
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 2,
+          "clear": false
+        },
+        "driveonly/mirror": {
+          "passed": [
+            3,
+            1
+          ],
+          "fall": [
+            1,
+            2
+          ],
+          "clean_pass": [
+            2,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": -2.030485772904605,
+          "better": 20,
+          "same": 2,
+          "clear": false
+        },
+        "driveonly/defer": {
+          "passed": [
+            5,
+            0
+          ],
+          "fall": [
+            0,
+            5
+          ],
+          "clean_pass": [
+            1,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": -26.14443573789168,
+          "better": 24,
+          "same": 2,
+          "clear": false
+        },
+        "driveonly/advance": {
+          "passed": [
+            7,
+            1
+          ],
+          "fall": [
+            1,
+            5
+          ],
+          "clean_pass": [
+            2,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": -24.689953655657256,
+          "better": 24,
+          "same": 2,
+          "clear": false
+        },
+        "driveonly/pulse": {
+          "passed": [
+            4,
+            1
+          ],
+          "fall": [
+            2,
+            3
+          ],
+          "clean_pass": [
+            1,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": -22.344294317164053,
+          "better": 22,
+          "same": 2,
+          "clear": false
+        },
+        "driveonly/tail": {
+          "passed": [
+            4,
+            1
+          ],
+          "fall": [
+            2,
+            4
+          ],
+          "clean_pass": [
+            2,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": -38.29640859759081,
+          "better": 22,
+          "same": 2,
+          "clear": false
+        },
+        "driveonly/stall": {
+          "passed": [
+            5,
+            2
+          ],
+          "fall": [
+            3,
+            3
+          ],
+          "clean_pass": [
+            2,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 2,
+          "clear": false
+        },
+        "defer/mirror": {
+          "passed": [
+            0,
+            3
+          ],
+          "fall": [
+            4,
+            0
+          ],
+          "clean_pass": [
+            2,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": 24.113949964987075,
+          "better": 0,
+          "same": 2,
+          "clear": false
+        },
+        "defer/driveonly": {
+          "passed": [
+            0,
+            5
+          ],
+          "fall": [
+            5,
+            0
+          ],
+          "clean_pass": [
+            1,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": 26.14443573789168,
+          "better": 0,
+          "same": 2,
+          "clear": false
+        },
+        "defer/advance": {
+          "passed": [
+            3,
+            2
+          ],
+          "fall": [
+            4,
+            3
+          ],
+          "clean_pass": [
+            1,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": 1.4544820822344253,
+          "better": 12,
+          "same": 2,
+          "clear": false
+        },
+        "defer/pulse": {
+          "passed": [
+            3,
+            5
+          ],
+          "fall": [
+            6,
+            2
+          ],
+          "clean_pass": [
+            0,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": 3.800141420727629,
+          "better": 4,
+          "same": 2,
+          "clear": false
+        },
+        "defer/tail": {
+          "passed": [
+            2,
+            4
+          ],
+          "fall": [
+            5,
+            2
+          ],
+          "clean_pass": [
+            2,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": -12.151972859699134,
+          "better": 19,
+          "same": 2,
+          "clear": false
+        },
+        "defer/stall": {
+          "passed": [
+            3,
+            5
+          ],
+          "fall": [
+            6,
+            1
+          ],
+          "clean_pass": [
+            2,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 2,
+          "clear": false
+        },
+        "advance/mirror": {
+          "passed": [
+            2,
+            6
+          ],
+          "fall": [
+            5,
+            2
+          ],
+          "clean_pass": [
+            1,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": 22.65946788275265,
+          "better": 2,
+          "same": 2,
+          "clear": false
+        },
+        "advance/driveonly": {
+          "passed": [
+            1,
+            7
+          ],
+          "fall": [
+            5,
+            1
+          ],
+          "clean_pass": [
+            1,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": 24.689953655657256,
+          "better": 0,
+          "same": 2,
+          "clear": false
+        },
+        "advance/defer": {
+          "passed": [
+            2,
+            3
+          ],
+          "fall": [
+            3,
+            4
+          ],
+          "clean_pass": [
+            0,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": -1.4544820822344253,
+          "better": 12,
+          "same": 2,
+          "clear": false
+        },
+        "advance/pulse": {
+          "passed": [
+            2,
+            5
+          ],
+          "fall": [
+            4,
+            1
+          ],
+          "clean_pass": [
+            0,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": 2.345659338493204,
+          "better": 3,
+          "same": 2,
+          "clear": false
+        },
+        "advance/tail": {
+          "passed": [
+            2,
+            5
+          ],
+          "fall": [
+            4,
+            2
+          ],
+          "clean_pass": [
+            1,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": -13.606454941933558,
+          "better": 19,
+          "same": 2,
+          "clear": false
+        },
+        "advance/stall": {
+          "passed": [
+            3,
+            6
+          ],
+          "fall": [
+            5,
+            1
+          ],
+          "clean_pass": [
+            1,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 2,
+          "clear": false
+        },
+        "pulse/mirror": {
+          "passed": [
+            3,
+            4
+          ],
+          "fall": [
+            3,
+            3
+          ],
+          "clean_pass": [
+            3,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": 20.313808544259448,
+          "better": 4,
+          "same": 2,
+          "clear": false
+        },
+        "pulse/driveonly": {
+          "passed": [
+            1,
+            4
+          ],
+          "fall": [
+            3,
+            2
+          ],
+          "clean_pass": [
+            2,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": 22.344294317164053,
+          "better": 2,
+          "same": 2,
+          "clear": false
+        },
+        "pulse/defer": {
+          "passed": [
+            5,
+            3
+          ],
+          "fall": [
+            2,
+            6
+          ],
+          "clean_pass": [
+            1,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": -3.800141420727629,
+          "better": 20,
+          "same": 2,
+          "clear": false
+        },
+        "pulse/advance": {
+          "passed": [
+            5,
+            2
+          ],
+          "fall": [
+            1,
+            4
+          ],
+          "clean_pass": [
+            2,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": -2.345659338493204,
+          "better": 21,
+          "same": 2,
+          "clear": false
+        },
+        "pulse/tail": {
+          "passed": [
+            2,
+            2
+          ],
+          "fall": [
+            1,
+            2
+          ],
+          "clean_pass": [
+            3,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": -15.952114280426763,
+          "better": 22,
+          "same": 2,
+          "clear": false
+        },
+        "pulse/stall": {
+          "passed": [
+            5,
+            5
+          ],
+          "fall": [
+            5,
+            4
+          ],
+          "clean_pass": [
+            3,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 2,
+          "clear": false
+        },
+        "tail/mirror": {
+          "passed": [
+            4,
+            5
+          ],
+          "fall": [
+            5,
+            4
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": 36.26592282468621,
+          "better": 3,
+          "same": 2,
+          "clear": false
+        },
+        "tail/driveonly": {
+          "passed": [
+            1,
+            4
+          ],
+          "fall": [
+            4,
+            2
+          ],
+          "clean_pass": [
+            0,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": 38.29640859759081,
+          "better": 2,
+          "same": 2,
+          "clear": false
+        },
+        "tail/defer": {
+          "passed": [
+            4,
+            2
+          ],
+          "fall": [
+            2,
+            5
+          ],
+          "clean_pass": [
+            0,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": 12.151972859699134,
+          "better": 5,
+          "same": 2,
+          "clear": false
+        },
+        "tail/advance": {
+          "passed": [
+            5,
+            2
+          ],
+          "fall": [
+            2,
+            4
+          ],
+          "clean_pass": [
+            0,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": 13.606454941933558,
+          "better": 5,
+          "same": 2,
+          "clear": false
+        },
+        "tail/pulse": {
+          "passed": [
+            2,
+            2
+          ],
+          "fall": [
+            2,
+            1
+          ],
+          "clean_pass": [
+            0,
+            3
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 24,
+          "delta": 15.952114280426763,
+          "better": 2,
+          "same": 2,
+          "clear": false
+        },
+        "tail/stall": {
+          "passed": [
+            5,
+            5
+          ],
+          "fall": [
+            5,
+            3
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 2,
+          "clear": false
+        },
+        "stall/mirror": {
+          "passed": [
+            3,
+            4
+          ],
+          "fall": [
+            3,
+            4
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 2,
+          "clear": false
+        },
+        "stall/driveonly": {
+          "passed": [
+            2,
+            5
+          ],
+          "fall": [
+            3,
+            3
+          ],
+          "clean_pass": [
+            0,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 2,
+          "clear": false
+        },
+        "stall/defer": {
+          "passed": [
+            5,
+            3
+          ],
+          "fall": [
+            1,
+            6
+          ],
+          "clean_pass": [
+            0,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 2,
+          "clear": false
+        },
+        "stall/advance": {
+          "passed": [
+            6,
+            3
+          ],
+          "fall": [
+            1,
+            5
+          ],
+          "clean_pass": [
+            0,
+            1
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 2,
+          "clear": false
+        },
+        "stall/pulse": {
+          "passed": [
+            5,
+            5
+          ],
+          "fall": [
+            4,
+            5
+          ],
+          "clean_pass": [
+            0,
+            3
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 2,
+          "clear": false
+        },
+        "stall/tail": {
+          "passed": [
+            5,
+            5
+          ],
+          "fall": [
+            3,
+            5
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 2,
+          "clear": false
+        }
+      }
+    },
+    "nongap": {
+      "scores": {
+        "mirror": {
+          "n": 4,
+          "ntrack": 0,
+          "rmse": null,
+          "passed": 4,
+          "fall": 0,
+          "clean_pass": 4,
+          "stop": 0,
+          "plans": 0,
+          "posted": 0,
+          "rx_ticks": 0,
+          "above950": 0,
+          "forced600": 0,
+          "unresolved": 0
+        },
+        "driveonly": {
+          "n": 4,
+          "ntrack": 0,
+          "rmse": null,
+          "passed": 4,
+          "fall": 0,
+          "clean_pass": 4,
+          "stop": 0,
+          "plans": 0,
+          "posted": 0,
+          "rx_ticks": 0,
+          "above950": 0,
+          "forced600": 0,
+          "unresolved": 0
+        },
+        "defer": {
+          "n": 4,
+          "ntrack": 0,
+          "rmse": null,
+          "passed": 4,
+          "fall": 0,
+          "clean_pass": 4,
+          "stop": 0,
+          "plans": 0,
+          "posted": 0,
+          "rx_ticks": 0,
+          "above950": 0,
+          "forced600": 0,
+          "unresolved": 0
+        },
+        "advance": {
+          "n": 4,
+          "ntrack": 0,
+          "rmse": null,
+          "passed": 4,
+          "fall": 0,
+          "clean_pass": 4,
+          "stop": 0,
+          "plans": 0,
+          "posted": 0,
+          "rx_ticks": 0,
+          "above950": 0,
+          "forced600": 0,
+          "unresolved": 0
+        },
+        "pulse": {
+          "n": 4,
+          "ntrack": 0,
+          "rmse": null,
+          "passed": 4,
+          "fall": 0,
+          "clean_pass": 4,
+          "stop": 0,
+          "plans": 0,
+          "posted": 0,
+          "rx_ticks": 0,
+          "above950": 0,
+          "forced600": 0,
+          "unresolved": 0
+        },
+        "tail": {
+          "n": 4,
+          "ntrack": 0,
+          "rmse": null,
+          "passed": 4,
+          "fall": 0,
+          "clean_pass": 4,
+          "stop": 0,
+          "plans": 0,
+          "posted": 0,
+          "rx_ticks": 0,
+          "above950": 0,
+          "forced600": 0,
+          "unresolved": 0
+        },
+        "stall": {
+          "n": 4,
+          "ntrack": 0,
+          "rmse": null,
+          "passed": 4,
+          "fall": 0,
+          "clean_pass": 4,
+          "stop": 0,
+          "plans": 0,
+          "posted": 0,
+          "rx_ticks": 0,
+          "above950": 0,
+          "forced600": 0,
+          "unresolved": 0
+        }
+      },
+      "pairs": {
+        "mirror/driveonly": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "mirror/defer": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "mirror/advance": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "mirror/pulse": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "mirror/tail": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "mirror/stall": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "driveonly/mirror": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "driveonly/defer": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "driveonly/advance": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "driveonly/pulse": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "driveonly/tail": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "driveonly/stall": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "defer/mirror": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "defer/driveonly": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "defer/advance": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "defer/pulse": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "defer/tail": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "defer/stall": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "advance/mirror": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "advance/driveonly": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "advance/defer": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "advance/pulse": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "advance/tail": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "advance/stall": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "pulse/mirror": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "pulse/driveonly": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "pulse/defer": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "pulse/advance": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "pulse/tail": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "pulse/stall": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "tail/mirror": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "tail/driveonly": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "tail/defer": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "tail/advance": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "tail/pulse": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "tail/stall": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "stall/mirror": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "stall/driveonly": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "stall/defer": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "stall/advance": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "stall/pulse": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        },
+        "stall/tail": {
+          "passed": [
+            0,
+            0
+          ],
+          "fall": [
+            0,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 0,
+          "delta": null,
+          "better": 0,
+          "same": 4,
+          "clear": false
+        }
+      }
+    },
+    "screen": {
+      "scores": {
+        "pulse": {
+          "n": 80,
+          "ntrack": 70,
+          "rmse": 474.5887975718799,
+          "passed": 39,
+          "fall": 31,
+          "clean_pass": 11,
+          "stop": 0,
+          "plans": 111,
+          "posted": 190,
+          "rx_ticks": 12785,
+          "above950": 156,
+          "forced600": 353,
+          "unresolved": 0
+        },
+        "tail": {
+          "n": 80,
+          "ntrack": 70,
+          "rmse": 487.1428698420792,
+          "passed": 40,
+          "fall": 30,
+          "clean_pass": 9,
+          "stop": 0,
+          "plans": 110,
+          "posted": 185,
+          "rx_ticks": 12629,
+          "above950": 173,
+          "forced600": 356,
+          "unresolved": 0
+        }
+      },
+      "pairs": {
+        "pulse/tail": {
+          "passed": [
+            3,
+            4
+          ],
+          "fall": [
+            3,
+            2
+          ],
+          "clean_pass": [
+            4,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 70,
+          "delta": -12.554072270199258,
+          "better": 65,
+          "same": 10,
+          "clear": false
+        },
+        "tail/pulse": {
+          "passed": [
+            4,
+            3
+          ],
+          "fall": [
+            2,
+            3
+          ],
+          "clean_pass": [
+            2,
+            4
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 70,
+          "delta": 12.554072270199258,
+          "better": 5,
+          "same": 10,
+          "clear": false
+        }
+      }
+    },
+    "adjacent": {
+      "scores": {
+        "defer": {
+          "n": 48,
+          "ntrack": 47,
+          "rmse": 428.17638525571385,
+          "passed": 39,
+          "fall": 9,
+          "clean_pass": 3,
+          "stop": 0,
+          "plans": 81,
+          "posted": 122,
+          "rx_ticks": 9615,
+          "above950": 95,
+          "forced600": 207,
+          "unresolved": 0
+        },
+        "pulse": {
+          "n": 48,
+          "ntrack": 47,
+          "rmse": 426.74576344932,
+          "passed": 44,
+          "fall": 3,
+          "clean_pass": 1,
+          "stop": 0,
+          "plans": 84,
+          "posted": 127,
+          "rx_ticks": 9774,
+          "above950": 80,
+          "forced600": 137,
+          "unresolved": 0
+        }
+      },
+      "pairs": {
+        "defer/pulse": {
+          "passed": [
+            1,
+            6
+          ],
+          "fall": [
+            6,
+            0
+          ],
+          "clean_pass": [
+            2,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 47,
+          "delta": 1.4306218063938088,
+          "better": 12,
+          "same": 1,
+          "clear": false
+        },
+        "pulse/defer": {
+          "passed": [
+            6,
+            1
+          ],
+          "fall": [
+            0,
+            6
+          ],
+          "clean_pass": [
+            0,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 47,
+          "delta": -1.4306218063938088,
+          "better": 35,
+          "same": 1,
+          "clear": false
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "primary": {
+      "scores": {
+        "defer": {
+          "n": 16,
+          "ntrack": 16,
+          "rmse": 429.83845359502675,
+          "passed": 15,
+          "fall": 1,
+          "clean_pass": 0,
+          "stop": 0,
+          "plans": 30,
+          "posted": 43,
+          "rx_ticks": 3582,
+          "above950": 5,
+          "forced600": 13,
+          "unresolved": 0
+        },
+        "pulse": {
+          "n": 16,
+          "ntrack": 16,
+          "rmse": 428.95053718984786,
+          "passed": 16,
+          "fall": 0,
+          "clean_pass": 0,
+          "stop": 0,
+          "plans": 30,
+          "posted": 44,
+          "rx_ticks": 3507,
+          "above950": 1,
+          "forced600": 4,
+          "unresolved": 0
+        }
+      },
+      "pairs": {
+        "defer/pulse": {
+          "passed": [
+            0,
+            1
+          ],
+          "fall": [
+            1,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 16,
+          "delta": 0.8879164051788884,
+          "better": 4,
+          "same": 0,
+          "clear": false
+        },
+        "pulse/defer": {
+          "passed": [
+            1,
+            0
+          ],
+          "fall": [
+            0,
+            1
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 16,
+          "delta": -0.8879164051788884,
+          "better": 12,
+          "same": 0,
+          "clear": true
+        }
+      }
+    },
+    "jitter": {
+      "scores": {
+        "defer": {
+          "n": 16,
+          "ntrack": 15,
+          "rmse": 410.6394103243502,
+          "passed": 11,
+          "fall": 5,
+          "clean_pass": 0,
+          "stop": 0,
+          "plans": 24,
+          "posted": 40,
+          "rx_ticks": 2826,
+          "above950": 86,
+          "forced600": 189,
+          "unresolved": 0
+        },
+        "pulse": {
+          "n": 16,
+          "ntrack": 15,
+          "rmse": 409.02214902820765,
+          "passed": 13,
+          "fall": 2,
+          "clean_pass": 0,
+          "stop": 0,
+          "plans": 24,
+          "posted": 40,
+          "rx_ticks": 2786,
+          "above950": 75,
+          "forced600": 129,
+          "unresolved": 0
+        }
+      },
+      "pairs": {
+        "defer/pulse": {
+          "passed": [
+            1,
+            3
+          ],
+          "fall": [
+            3,
+            0
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 15,
+          "delta": 1.6172612961425463,
+          "better": 4,
+          "same": 1,
+          "clear": false
+        },
+        "pulse/defer": {
+          "passed": [
+            3,
+            1
+          ],
+          "fall": [
+            0,
+            3
+          ],
+          "clean_pass": [
+            0,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 15,
+          "delta": -1.6172612961425463,
+          "better": 11,
+          "same": 1,
+          "clear": false
+        }
+      }
+    },
+    "dynamic": {
+      "scores": {
+        "defer": {
+          "n": 16,
+          "ntrack": 16,
+          "rmse": 442.95523091455425,
+          "passed": 13,
+          "fall": 3,
+          "clean_pass": 3,
+          "stop": 0,
+          "plans": 27,
+          "posted": 39,
+          "rx_ticks": 3207,
+          "above950": 4,
+          "forced600": 5,
+          "unresolved": 0
+        },
+        "pulse": {
+          "n": 16,
+          "ntrack": 16,
+          "rmse": 441.156878228585,
+          "passed": 15,
+          "fall": 1,
+          "clean_pass": 1,
+          "stop": 0,
+          "plans": 30,
+          "posted": 43,
+          "rx_ticks": 3481,
+          "above950": 4,
+          "forced600": 4,
+          "unresolved": 0
+        }
+      },
+      "pairs": {
+        "defer/pulse": {
+          "passed": [
+            0,
+            2
+          ],
+          "fall": [
+            2,
+            0
+          ],
+          "clean_pass": [
+            2,
+            0
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 16,
+          "delta": 1.798352685969288,
+          "better": 4,
+          "same": 0,
+          "clear": false
+        },
+        "pulse/defer": {
+          "passed": [
+            2,
+            0
+          ],
+          "fall": [
+            0,
+            2
+          ],
+          "clean_pass": [
+            0,
+            2
+          ],
+          "stop": [
+            0,
+            0
+          ],
+          "n": 16,
+          "delta": -1.798352685969288,
+          "better": 12,
+          "same": 0,
+          "clear": false
+        }
+      }
+    }
+  },
+  "live": {
+    "mirror": {
+      "fast": {
+        "n": 6628,
+        "p50": 84.3765,
+        "p99": 221.54773999999964,
+        "peak": 6411.334,
+        "over": 5
+      },
+      "control": {
+        "n": 6628,
+        "p50": 89.3665,
+        "p99": 232.8891699999999,
+        "peak": 6414.98,
+        "over": 5
+      },
+      "loop": {
+        "n": 6628,
+        "p50": 138.95850000000002,
+        "p99": 326.48014999999987,
+        "peak": 6472.769,
+        "over": 6
+      },
+      "deadline": {
+        "n": 6628,
+        "p50": 219.476,
+        "p99": 460.0017999999997,
+        "peak": 6572.148,
+        "over": 12
+      },
+      "plans": 5,
+      "posted": 11,
+      "age": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "workerbase": {
+      "fast": {
+        "n": 8111,
+        "p50": 68.647,
+        "p99": 197.3652999999999,
+        "peak": 863.44,
+        "over": 0
+      },
+      "control": {
+        "n": 8111,
+        "p50": 77.239,
+        "p99": 203.9877,
+        "peak": 865.56,
+        "over": 0
+      },
+      "loop": {
+        "n": 8111,
+        "p50": 128.064,
+        "p99": 287.16629999999964,
+        "peak": 909.354,
+        "over": 0
+      },
+      "deadline": {
+        "n": 8111,
+        "p50": 207.109,
+        "p99": 403.16409999999917,
+        "peak": 984.336,
+        "over": 0
+      },
+      "plans": 5,
+      "posted": 11,
+      "age": [
+        6.014727,
+        6.013579,
+        3.952869,
+        6.03178,
+        6.002895
+      ]
+    },
+    "worker": {
+      "fast": {
+        "n": 6501,
+        "p50": 73.174,
+        "p99": 217.584,
+        "peak": 1064.021,
+        "over": 0
+      },
+      "control": {
+        "n": 6501,
+        "p50": 84.942,
+        "p99": 234.108,
+        "peak": 1066.352,
+        "over": 0
+      },
+      "loop": {
+        "n": 6501,
+        "p50": 131.787,
+        "p99": 331.833,
+        "peak": 1125.582,
+        "over": 0
+      },
+      "deadline": {
+        "n": 6501,
+        "p50": 209.155,
+        "p99": 455.948,
+        "peak": 1202.607,
+        "over": 0
+      },
+      "plans": 5,
+      "posted": 8,
+      "age": [
+        3.935976,
+        5.961449,
+        4.036659,
+        3.951921,
+        3.973594
+      ]
+    }
+  },
+  "feedback": {
+    "accord": {
+      "servo_rmse_mrad": 21.493705685864402,
+      "servo_first_160_ms_mrad": 20.486937535376626,
+      "servo_first_knee_mrad": 23.482383204872203,
+      "servo_knee_rmse_mrad": 24.972990890447353,
+      "installed_rmse_mrad": 3.0292108660744272,
+      "installed_axis_rmse_mrad": [
+        1.9299294736929087,
+        4.40168312839787,
+        1.8584499294203993
+      ],
+      "installed_return_rmse_mrad": 1.991816219681216,
+      "installed_abs_phase_ms": 5.7512208081585285,
+      "installed_knee_abs_lag_ms": 9.630555555555556,
+      "tracking_rmse_mrad": 4.701998366158063,
+      "window_rmse_mrad": 6.094287043539773,
+      "after_rmse_mrad": 1.0474158822064497,
+      "delivered_max_step_nm": 1.230014977792679,
+      "above_950_joint_ticks": 484,
+      "above_600_joint_ticks": 2231,
+      "delivered_cap_joint_ticks": 6384,
+      "max_step_nm": 0.6000000245869159,
+      "feedforward_peak_nm": [
+        2.3103497780031628,
+        3.960865173074934,
+        1.4549450589550865
+      ],
+      "delivered_peak_nm": [
+        2.2626523858971064,
+        3.9515024781227113,
+        1.4315933172901472
+      ],
+      "pd_clipped": 0,
+      "motor_clipped": 0,
+      "sender_veto_joint_ticks": 0,
+      "veto_joint_ticks": 0,
+      "sender_reduced_joint_ticks": 4076,
+      "reduced_joint_ticks": 47607,
+      "held_reduced_joint_ticks": 13480,
+      "raw_delivery_step_nm": 1.4428221589808041,
+      "transit_step_nm": 1.442333456641063,
+      "worst_delivered_max_step_nm": 4.0,
+      "worst_max_step_nm": 0.6000000536441803,
+      "worst_feedforward_peak_nm": [
+        4.0,
+        4.0,
+        2.6499998569488525
+      ],
+      "worst_delivered_peak_nm": [
+        4.0,
+        4.0,
+        2.5795671939849854
+      ],
+      "worst_raw_delivery_step_nm": 4.476289868354797,
+      "worst_transit_step_nm": 4.476289868354797,
+      "worst_servo_rmse_mrad": 40.79949998010153,
+      "worst_servo_first_160_ms_mrad": 44.72334003505514,
+      "worst_servo_first_knee_mrad": 53.24964112638591
+    },
+    "pulse": {
+      "servo_rmse_mrad": 21.522793161668254,
+      "servo_first_160_ms_mrad": 20.533967597875996,
+      "servo_first_knee_mrad": 23.555427196563592,
+      "servo_knee_rmse_mrad": 24.981102588380153,
+      "installed_rmse_mrad": 3.0697933650367153,
+      "installed_axis_rmse_mrad": [
+        1.9205951397344245,
+        4.414823510885098,
+        2.010302749414256
+      ],
+      "installed_return_rmse_mrad": 2.073066969867327,
+      "installed_abs_phase_ms": 5.747419063631777,
+      "installed_knee_abs_lag_ms": 9.719444444444445,
+      "tracking_rmse_mrad": 4.6565831664245465,
+      "window_rmse_mrad": 6.074111883742237,
+      "after_rmse_mrad": 1.050369612715834,
+      "delivered_max_step_nm": 1.1554400161862657,
+      "above_950_joint_ticks": 379,
+      "above_600_joint_ticks": 1804,
+      "delivered_cap_joint_ticks": 12326,
+      "max_step_nm": 0.6000000247778694,
+      "feedforward_peak_nm": [
+        2.310679376290904,
+        3.960886060529285,
+        1.4501112888256709
+      ],
+      "delivered_peak_nm": [
+        2.2620593938562603,
+        3.9532007144557104,
+        1.4184924422038927
+      ],
+      "pd_clipped": 0,
+      "motor_clipped": 0,
+      "sender_veto_joint_ticks": 0,
+      "veto_joint_ticks": 0,
+      "sender_reduced_joint_ticks": 3948,
+      "reduced_joint_ticks": 30678,
+      "held_reduced_joint_ticks": 17468,
+      "raw_delivery_step_nm": 1.4441137534213744,
+      "transit_step_nm": 1.4436080645132785,
+      "worst_delivered_max_step_nm": 4.0,
+      "worst_max_step_nm": 0.6000000536441803,
+      "worst_feedforward_peak_nm": [
+        4.0,
+        4.0,
+        2.6499998569488525
+      ],
+      "worst_delivered_peak_nm": [
+        4.0,
+        4.0,
+        2.6499998569488525
+      ],
+      "worst_raw_delivery_step_nm": 4.473723769187927,
+      "worst_transit_step_nm": 4.473723769187927,
+      "worst_servo_rmse_mrad": 40.49926187651216,
+      "worst_servo_first_160_ms_mrad": 44.846817315801985,
+      "worst_servo_first_knee_mrad": 53.222277829835434
+    },
+    "unobserved": {
+      "servo_rmse_mrad": 21.569828541711736,
+      "servo_first_160_ms_mrad": 20.554961114901268,
+      "servo_first_knee_mrad": 23.5697960293987,
+      "servo_knee_rmse_mrad": 25.071897697521802,
+      "installed_rmse_mrad": 3.0652250895381594,
+      "installed_axis_rmse_mrad": [
+        1.9219272283240834,
+        4.411326432611292,
+        1.9982291541385706
+      ],
+      "installed_return_rmse_mrad": 2.0625140244769686,
+      "installed_abs_phase_ms": 5.640223431232045,
+      "installed_knee_abs_lag_ms": 9.647222222222222,
+      "tracking_rmse_mrad": 4.631088285143688,
+      "window_rmse_mrad": 6.070251728519936,
+      "after_rmse_mrad": 1.0134795541465151,
+      "delivered_max_step_nm": 1.1566781944634081,
+      "above_950_joint_ticks": 388,
+      "above_600_joint_ticks": 1813,
+      "delivered_cap_joint_ticks": 13031,
+      "max_step_nm": 0.600000024612301,
+      "feedforward_peak_nm": [
+        2.310644760893451,
+        3.9608859916528067,
+        1.4502034583853352
+      ],
+      "delivered_peak_nm": [
+        2.262025324172444,
+        3.953200716442532,
+        1.4295662697818545
+      ],
+      "pd_clipped": 0,
+      "motor_clipped": 0,
+      "sender_veto_joint_ticks": 0,
+      "veto_joint_ticks": 0,
+      "sender_reduced_joint_ticks": 3948,
+      "reduced_joint_ticks": 25906,
+      "held_reduced_joint_ticks": 16952,
+      "raw_delivery_step_nm": 1.4443147099551021,
+      "transit_step_nm": 1.443809021047006,
+      "worst_delivered_max_step_nm": 4.0,
+      "worst_max_step_nm": 0.6000000536441803,
+      "worst_feedforward_peak_nm": [
+        4.0,
+        4.0,
+        2.6499998569488525
+      ],
+      "worst_delivered_peak_nm": [
+        4.0,
+        4.0,
+        2.6499998569488525
+      ],
+      "worst_raw_delivery_step_nm": 4.473723769187927,
+      "worst_transit_step_nm": 4.473723769187927,
+      "worst_servo_rmse_mrad": 40.8518928665615,
+      "worst_servo_first_160_ms_mrad": 44.90462570462458,
+      "worst_servo_first_knee_mrad": 53.27258195973758
+    }
+  },
+  "mismatch": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "contact": {
+    "new": {
+      "n": 517,
+      "scores": {
+        "mixture": {
+          "mode_brier": 0.2278623339382806,
+          "double_brier": 0.028199063185709673,
+          "double_duty_mae": 0.024586071111664984,
+          "other_duty_mae_200": 0.06888276715960975,
+          "force_mae_N": 41.857272776458046,
+          "foot_impulse_mae_Ns": 4.926865948863019,
+          "own_impulse_mae_Ns": 8.0428361516618,
+          "other_impulse_mae_Ns": 1.810895746064235,
+          "total_impulse_mae_Ns": 7.775192851479873,
+          "own_fraction_mae": 0.08259830392365909,
+          "touch_brier": 0.040846825864543225,
+          "release_brier": 0.044487427466204765,
+          "transfer_brier": 0.06859669143763786,
+          "eligible_integrated_brier": [
+            0.04484333003202905,
+            0.07363868869186166,
+            0.06757674773802763
+          ],
+          "impact20_mae_Ns": 2.0223553009986723,
+          "impact20_rmse_Ns": 2.6526553421797914,
+          "conditional_predictions": 471,
+          "conditional20_mae_Ns": 1.8261304583653306,
+          "max20_mae_Ns": 2.3091939407935382,
+          "double_mode_impulse_mae_Ns": 1.4806318084613517,
+          "double_observed_ticks": 2354,
+          "double_covered_ticks": 2207,
+          "double_true_positive": 1039,
+          "double_false_positive": 410,
+          "double_false_negative": 1315,
+          "equal_split_same_ticks_mae": 0.320007629829935,
+          "double_split_mae": 0.05864874532979278,
+          "paired_overlap_brier": 0.10854794956202543,
+          "release_minus_touch_n": 460,
+          "release_minus_touch_mae_ms": 15.596848973947777,
+          "eta_other_brier": 0.10681771067270183
+        },
+        "prior": {
+          "mode_brier": 0.366133164567596,
+          "double_brier": 0.0418608378689313,
+          "double_duty_mae": 0.0587384807915417,
+          "other_duty_mae_200": 0.13144460854420048,
+          "force_mae_N": 68.32655466142795,
+          "foot_impulse_mae_Ns": 9.058645544182157,
+          "own_impulse_mae_Ns": 14.71642921488495,
+          "other_impulse_mae_Ns": 3.4008618734793674,
+          "total_impulse_mae_Ns": 13.332643865451372,
+          "own_fraction_mae": 0.1325466999652121,
+          "touch_brier": 0.08105950467299076,
+          "release_brier": 0.042756537255824706,
+          "transfer_brier": 0.10554121173392896,
+          "eligible_integrated_brier": [
+            0.0807343360279617,
+            0.11835713872241342,
+            0.1077547517876833
+          ],
+          "impact20_mae_Ns": 4.010175569998194,
+          "impact20_rmse_Ns": 5.147996168684501,
+          "conditional_predictions": 471,
+          "conditional20_mae_Ns": 3.146505155427719,
+          "max20_mae_Ns": 4.228119308444475,
+          "double_mode_impulse_mae_Ns": 3.272522381159262,
+          "double_observed_ticks": 2354,
+          "double_covered_ticks": 2207,
+          "double_true_positive": 0,
+          "double_false_positive": 0,
+          "double_false_negative": 2354,
+          "equal_split_same_ticks_mae": 0.320007629829935,
+          "double_split_mae": 0.06442829022578851,
+          "paired_overlap_brier": 0.23408573338292174,
+          "release_minus_touch_n": 460,
+          "release_minus_touch_mae_ms": 38.69407938049145,
+          "eta_other_brier": 0.18706419597542953
+        },
+        "single": {
+          "mode_brier": 1.2899806576402322,
+          "double_brier": 0.04553191489361702,
+          "double_duty_mae": 0.04553191489361702,
+          "other_duty_mae_200": 0.6035976789168278,
+          "force_mae_N": 253.00924588672152,
+          "foot_impulse_mae_Ns": 50.601849177344306,
+          "own_impulse_mae_Ns": 47.996578977104676,
+          "other_impulse_mae_Ns": 53.207119377583936,
+          "total_impulse_mae_Ns": 11.579371151879348,
+          "own_fraction_mae": 0.7365547903643288,
+          "touch_brier": 0.9110251450676983,
+          "release_brier": 0.9555125725338491,
+          "transfer_brier": 0.8800773694390716,
+          "eligible_integrated_brier": [
+            0.5048543689320388,
+            0.539651837524178,
+            0.3718446601941748
+          ],
+          "impact20_mae_Ns": 10.85472898746174,
+          "impact20_rmse_Ns": 12.011370486129744,
+          "conditional_predictions": 0,
+          "conditional20_mae_Ns": null,
+          "max20_mae_Ns": 12.82446931576828,
+          "double_mode_impulse_mae_Ns": 2.5316044079602125,
+          "double_observed_ticks": 2354,
+          "double_covered_ticks": 0,
+          "double_true_positive": 0,
+          "double_false_positive": 0,
+          "double_false_negative": 2354,
+          "equal_split_same_ticks_mae": null,
+          "double_split_mae": null,
+          "paired_overlap_brier": 0.3597678916827853,
+          "release_minus_touch_n": 0,
+          "release_minus_touch_mae_ms": null,
+          "eta_other_brier": 0.6943907156673114
+        },
+        "equal": {
+          "mode_brier": 1.9089361702127658,
+          "double_brier": 0.9544680851063829,
+          "double_duty_mae": 0.954468085106383,
+          "other_duty_mae_200": 0.6035976789168278,
+          "force_mae_N": 173.16727399326487,
+          "foot_impulse_mae_Ns": 21.734382660240666,
+          "own_impulse_mae_Ns": 22.969306244897407,
+          "other_impulse_mae_Ns": 20.49945907558393,
+          "total_impulse_mae_Ns": 11.579371151879348,
+          "own_fraction_mae": 0.3237292650298146,
+          "touch_brier": 0.9110251450676983,
+          "release_brier": 0.9555125725338491,
+          "transfer_brier": 0.8800773694390716,
+          "eligible_integrated_brier": [
+            0.5048543689320388,
+            0.539651837524178,
+            0.3718446601941748
+          ],
+          "impact20_mae_Ns": 10.85472898746174,
+          "impact20_rmse_Ns": 12.011370486129744,
+          "conditional_predictions": 0,
+          "conditional20_mae_Ns": null,
+          "max20_mae_Ns": 10.051406681041392,
+          "double_mode_impulse_mae_Ns": 30.1760558940398,
+          "double_observed_ticks": 2354,
+          "double_covered_ticks": 2354,
+          "double_true_positive": 2354,
+          "double_false_positive": 49346,
+          "double_false_negative": 0,
+          "equal_split_same_ticks_mae": 0.320328350176517,
+          "double_split_mae": 0.320328350176517,
+          "paired_overlap_brier": 0.3597678916827853,
+          "release_minus_touch_n": 0,
+          "release_minus_touch_mae_ms": null,
+          "eta_other_brier": 0.6943907156673114
+        },
+        "handover": {
+          "mode_brier": 0.7912572533849129,
+          "double_brier": 0.1069825918762089,
+          "double_duty_mae": 0.0814119922630561,
+          "other_duty_mae_200": 0.3002707930367505,
+          "force_mae_N": 149.667772680613,
+          "foot_impulse_mae_Ns": 28.430885693866546,
+          "own_impulse_mae_Ns": 28.897405470462978,
+          "other_impulse_mae_Ns": 27.964365917270115,
+          "total_impulse_mae_Ns": 11.579371151879348,
+          "own_fraction_mae": 0.4239494574918395,
+          "touch_brier": 0.08897485493230174,
+          "release_brier": 0.04448742746615087,
+          "transfer_brier": 0.11992263056092843,
+          "eligible_integrated_brier": [
+            0.12970873786407766,
+            0.28336557059961315,
+            0.1833009708737864
+          ],
+          "impact20_mae_Ns": 9.030890153938973,
+          "impact20_rmse_Ns": 10.051334189482539,
+          "conditional_predictions": 471,
+          "conditional20_mae_Ns": 9.698538506203306,
+          "max20_mae_Ns": 7.399277692524951,
+          "double_mode_impulse_mae_Ns": 3.5383402125028085,
+          "double_observed_ticks": 2354,
+          "double_covered_ticks": 906,
+          "double_true_positive": 906,
+          "double_false_positive": 4083,
+          "double_false_negative": 1448,
+          "equal_split_same_ticks_mae": 0.31617321235532275,
+          "double_split_mae": 0.2595193069222251,
+          "paired_overlap_brier": 0.6402321083172147,
+          "release_minus_touch_n": 460,
+          "release_minus_touch_mae_ms": 46.46086956521739,
+          "eta_other_brier": 0.6943907156673114
+        },
+        "accord_release": {
+          "other_duty_mae_200": 0.07454545454545454
+        },
+        "anchor_support": {
+          "eta_other_brier": 0.12640664171513957
+        }
+      }
+    },
+    "regression": {
+      "n": 249,
+      "scores": {
+        "mixture": {
+          "mode_brier": 0.2604812433495384,
+          "double_brier": 0.03545804129502187,
+          "double_duty_mae": 0.029474745490715017,
+          "other_duty_mae_200": 0.07846006181406719,
+          "force_mae_N": 39.03332222260633,
+          "foot_impulse_mae_Ns": 5.069049339278112,
+          "own_impulse_mae_Ns": 7.980591789799319,
+          "other_impulse_mae_Ns": 2.157506888756906,
+          "total_impulse_mae_Ns": 7.540909027804295,
+          "own_fraction_mae": 0.06730167634813367,
+          "touch_brier": 0.04071398114944492,
+          "release_brier": 0.0358614144920784,
+          "transfer_brier": 0.036560913565384254,
+          "eligible_integrated_brier": [
+            0.03686879350908921,
+            0.057831642340228924,
+            0.05301082141435178
+          ],
+          "impact20_mae_Ns": 2.3409997452144604,
+          "impact20_rmse_Ns": 3.1653154621947275,
+          "conditional_predictions": 231,
+          "conditional20_mae_Ns": 2.061327244322537,
+          "max20_mae_Ns": 2.521535891002016,
+          "double_mode_impulse_mae_Ns": 1.904459575982746,
+          "double_observed_ticks": 2013,
+          "double_covered_ticks": 2006,
+          "double_true_positive": 1329,
+          "double_false_positive": 510,
+          "double_false_negative": 684,
+          "equal_split_same_ticks_mae": 0.3197601598005257,
+          "double_split_mae": 0.04070436984611369,
+          "paired_overlap_brier": 0.06200142210324889,
+          "release_minus_touch_n": 226,
+          "release_minus_touch_mae_ms": 11.576478617687089,
+          "eta_other_brier": 0.07036119802613573
+        },
+        "prior": {
+          "mode_brier": 0.42546378664166123,
+          "double_brier": 0.06189171176040104,
+          "double_duty_mae": 0.07485629371260896,
+          "other_duty_mae_200": 0.15569577251210756,
+          "force_mae_N": 63.32565667034619,
+          "foot_impulse_mae_Ns": 8.614338508888915,
+          "own_impulse_mae_Ns": 13.271321040753522,
+          "other_impulse_mae_Ns": 3.9573559770243074,
+          "total_impulse_mae_Ns": 13.125844595471877,
+          "own_fraction_mae": 0.08989183535750613,
+          "touch_brier": 0.06737918835803546,
+          "release_brier": 0.06139010697834061,
+          "transfer_brier": 0.09681099806439329,
+          "eligible_integrated_brier": [
+            0.0713752072850527,
+            0.12782295864454543,
+            0.10059839175232033
+          ],
+          "impact20_mae_Ns": 3.7274697844910447,
+          "impact20_rmse_Ns": 4.825981358636599,
+          "conditional_predictions": 231,
+          "conditional20_mae_Ns": 3.282718329326513,
+          "max20_mae_Ns": 3.725596056277373,
+          "double_mode_impulse_mae_Ns": 4.331623936504128,
+          "double_observed_ticks": 2013,
+          "double_covered_ticks": 2006,
+          "double_true_positive": 0,
+          "double_false_positive": 0,
+          "double_false_negative": 2013,
+          "equal_split_same_ticks_mae": 0.3197601598005257,
+          "double_split_mae": 0.0435818234799629,
+          "paired_overlap_brier": 0.23815747716990174,
+          "release_minus_touch_n": 226,
+          "release_minus_touch_mae_ms": 44.5474357155514,
+          "eta_other_brier": 0.19679187427751477
+        },
+        "single": {
+          "mode_brier": 1.4131726907630522,
+          "double_brier": 0.0808433734939759,
+          "double_duty_mae": 0.0808433734939759,
+          "other_duty_mae_200": 0.6323694779116467,
+          "force_mae_N": 255.55581238361484,
+          "foot_impulse_mae_Ns": 51.11116247672297,
+          "own_impulse_mae_Ns": 47.7139032101951,
+          "other_impulse_mae_Ns": 54.50842174325084,
+          "total_impulse_mae_Ns": 13.253579538838203,
+          "own_fraction_mae": 0.7818827950229572,
+          "touch_brier": 0.927710843373494,
+          "release_brier": 0.9357429718875502,
+          "transfer_brier": 0.891566265060241,
+          "eligible_integrated_brier": [
+            0.5216867469879518,
+            0.5642553191489361,
+            0.3625531914893617
+          ],
+          "impact20_mae_Ns": 10.685873338998395,
+          "impact20_rmse_Ns": 11.724928740824378,
+          "conditional_predictions": 0,
+          "conditional20_mae_Ns": null,
+          "max20_mae_Ns": 12.68830183304257,
+          "double_mode_impulse_mae_Ns": 4.625218859309277,
+          "double_observed_ticks": 2013,
+          "double_covered_ticks": 0,
+          "double_true_positive": 0,
+          "double_false_positive": 0,
+          "double_false_negative": 2013,
+          "equal_split_same_ticks_mae": null,
+          "double_split_mae": null,
+          "paired_overlap_brier": 0.3855421686746988,
+          "release_minus_touch_n": 0,
+          "release_minus_touch_mae_ms": null,
+          "eta_other_brier": 0.7028112449799196
+        },
+        "equal": {
+          "mode_brier": 1.8383132530120483,
+          "double_brier": 0.9191566265060241,
+          "double_duty_mae": 0.9191566265060241,
+          "other_duty_mae_200": 0.6323694779116467,
+          "force_mae_N": 170.7849294562534,
+          "foot_impulse_mae_Ns": 21.460482872669957,
+          "own_impulse_mae_Ns": 21.120204304089075,
+          "other_impulse_mae_Ns": 21.800761441250838,
+          "total_impulse_mae_Ns": 13.253579538838203,
+          "own_fraction_mae": 0.31533719153056394,
+          "touch_brier": 0.927710843373494,
+          "release_brier": 0.9357429718875502,
+          "transfer_brier": 0.891566265060241,
+          "eligible_integrated_brier": [
+            0.5216867469879518,
+            0.5642553191489361,
+            0.3625531914893617
+          ],
+          "impact20_mae_Ns": 10.685873338998395,
+          "impact20_rmse_Ns": 11.724928740824378,
+          "conditional_predictions": 0,
+          "conditional20_mae_Ns": null,
+          "max20_mae_Ns": 9.903338226143774,
+          "double_mode_impulse_mae_Ns": 28.082441442690733,
+          "double_observed_ticks": 2013,
+          "double_covered_ticks": 2013,
+          "double_true_positive": 2013,
+          "double_false_positive": 22887,
+          "double_false_negative": 0,
+          "equal_split_same_ticks_mae": 0.31982704635001824,
+          "double_split_mae": 0.31982704635001824,
+          "paired_overlap_brier": 0.3855421686746988,
+          "release_minus_touch_n": 0,
+          "release_minus_touch_mae_ms": null,
+          "eta_other_brier": 0.7028112449799196
+        },
+        "handover": {
+          "mode_brier": 0.8410441767068273,
+          "double_brier": 0.10502008032128514,
+          "double_duty_mae": 0.07987951807228916,
+          "other_duty_mae_200": 0.3110843373493976,
+          "force_mae_N": 147.82724972525753,
+          "foot_impulse_mae_Ns": 28.10949262751628,
+          "own_impulse_mae_Ns": 27.186060628151054,
+          "other_impulse_mae_Ns": 29.032924626881513,
+          "total_impulse_mae_Ns": 13.2535795388382,
+          "own_fraction_mae": 0.422574447342057,
+          "touch_brier": 0.07228915662650602,
+          "release_brier": 0.0642570281124498,
+          "transfer_brier": 0.10843373493975904,
+          "eligible_integrated_brier": [
+            0.11285140562248996,
+            0.27574468085106385,
+            0.14042553191489363
+          ],
+          "impact20_mae_Ns": 8.822671253566893,
+          "impact20_rmse_Ns": 9.775765234179534,
+          "conditional_predictions": 231,
+          "conditional20_mae_Ns": 9.33895531141319,
+          "max20_mae_Ns": 7.137009430528514,
+          "double_mode_impulse_mae_Ns": 4.560597537477594,
+          "double_observed_ticks": 2013,
+          "double_covered_ticks": 898,
+          "double_true_positive": 898,
+          "double_false_positive": 1500,
+          "double_false_negative": 1115,
+          "equal_split_same_ticks_mae": 0.3301982346664269,
+          "double_split_mae": 0.25556998773507894,
+          "paired_overlap_brier": 0.6144578313253012,
+          "release_minus_touch_n": 226,
+          "release_minus_touch_mae_ms": 50.203539823008846,
+          "eta_other_brier": 0.7028112449799196
+        },
+        "accord_release": {
+          "other_duty_mae_200": 0.06546184738955824
+        },
+        "anchor_support": {
+          "eta_other_brier": 0.059491025652644566
+        }
+      }
+    }
+  },
+  "hold": {
+    "quiet": {
+      "pact": {
+        "n": 8,
+        "survived": 8,
+        "stable": 8,
+        "sustained": 8,
+        "recovered": 0,
+        "settle_ms": null,
+        "peak_mm": null,
+        "complete_shift": 0,
+        "x_bias_nm": {
+          "n": 8,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "y_bias_nm": {
+          "n": 8,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "support": {
+          "ticks": 16000,
+          "both": 16000,
+          "qualified": 0,
+          "qualified_both": 0,
+          "qualified_not_both": 0,
+          "motion_ticks": 0,
+          "motion_not_both": 0
+        },
+        "shift_mm": {
+          "n": 8,
+          "median": 1.35595,
+          "min": 0.0292,
+          "max": 6.9677
+        },
+        "end_mm": {
+          "n": 8,
+          "median": 2.5417,
+          "min": 0.1925,
+          "max": 10.2083
+        },
+        "work_j": {
+          "n": 8,
+          "median": 0.769302,
+          "min": 0.620814,
+          "max": 0.862884
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "median": 602.75049,
+          "min": 481.13444,
+          "max": 810.85553
+        },
+        "steady_nm2": {
+          "n": 8,
+          "median": 156.38575,
+          "min": 126.49762,
+          "max": 208.66983
+        },
+        "steady_w": {
+          "n": 8,
+          "median": 0.178808,
+          "min": 0.124439,
+          "max": 0.252956
+        },
+        "ticks": 16000,
+        "peak_ratio": 0.1976409158774445,
+        "peak_nm": 9.882045793872225,
+        "over_ticks": 0,
+        "post_over_trials": 8,
+        "lost_by_1s": 8,
+        "censored": 0,
+        "loss_ms": {
+          "n": 8,
+          "median": 795.0,
+          "min": 746,
+          "max": 898
+        },
+        "height50_ms": {
+          "n": 8,
+          "median": 297.0,
+          "min": 286,
+          "max": 318
+        },
+        "tilt20_ms": {
+          "n": 8,
+          "median": 549.0,
+          "min": 506,
+          "max": 638
+        },
+        "first_height": 8
+      },
+      "accord": {
+        "n": 8,
+        "survived": 8,
+        "stable": 8,
+        "sustained": 8,
+        "recovered": 0,
+        "settle_ms": null,
+        "peak_mm": null,
+        "complete_shift": 8,
+        "x_bias_nm": {
+          "n": 8,
+          "median": 0.85,
+          "min": 0.73998,
+          "max": 0.85
+        },
+        "y_bias_nm": {
+          "n": 8,
+          "median": 0.015864,
+          "min": -0.0749963,
+          "max": 0.25
+        },
+        "support": {
+          "ticks": 16000,
+          "both": 16000,
+          "qualified": 15336,
+          "qualified_both": 15336,
+          "qualified_not_both": 0,
+          "motion_ticks": 4000,
+          "motion_not_both": 0
+        },
+        "shift_mm": {
+          "n": 8,
+          "median": 6.22965,
+          "min": 2.8824,
+          "max": 17.9101
+        },
+        "end_mm": {
+          "n": 8,
+          "median": 5.0878,
+          "min": 0.9342,
+          "max": 11.8526
+        },
+        "work_j": {
+          "n": 8,
+          "median": 0.818944,
+          "min": 0.685489,
+          "max": 1.240458
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "median": 558.059365,
+          "min": 448.90548,
+          "max": 798.37078
+        },
+        "steady_nm2": {
+          "n": 8,
+          "median": 139.314065,
+          "min": 112.13049,
+          "max": 204.23543
+        },
+        "steady_w": {
+          "n": 8,
+          "median": 0.178315,
+          "min": 0.130948,
+          "max": 0.270225
+        },
+        "ticks": 16000,
+        "peak_ratio": 0.19021981330344,
+        "peak_nm": 9.510990665171997,
+        "over_ticks": 0,
+        "post_over_trials": 8,
+        "lost_by_1s": 8,
+        "censored": 0,
+        "loss_ms": {
+          "n": 8,
+          "median": 769.0,
+          "min": 740,
+          "max": 864
+        },
+        "height50_ms": {
+          "n": 8,
+          "median": 292.0,
+          "min": 284,
+          "max": 316
+        },
+        "tilt20_ms": {
+          "n": 8,
+          "median": 516.0,
+          "min": 484,
+          "max": 594
+        },
+        "first_height": 8
+      },
+      "pulse": {
+        "n": 8,
+        "survived": 8,
+        "stable": 8,
+        "sustained": 8,
+        "recovered": 0,
+        "settle_ms": null,
+        "peak_mm": null,
+        "complete_shift": 8,
+        "x_bias_nm": {
+          "n": 8,
+          "median": 0.237135,
+          "min": 0.12,
+          "max": 0.306515
+        },
+        "y_bias_nm": {
+          "n": 8,
+          "median": 0.016806,
+          "min": -0.0778558,
+          "max": 0.1
+        },
+        "support": {
+          "ticks": 16000,
+          "both": 16000,
+          "qualified": 16000,
+          "qualified_both": 16000,
+          "qualified_not_both": 0,
+          "motion_ticks": 6000,
+          "motion_not_both": 0
+        },
+        "shift_mm": {
+          "n": 8,
+          "median": 2.81035,
+          "min": 0.9845,
+          "max": 13.1803
+        },
+        "end_mm": {
+          "n": 8,
+          "median": 1.76345,
+          "min": 0.8307,
+          "max": 9.5297
+        },
+        "work_j": {
+          "n": 8,
+          "median": 0.735138,
+          "min": 0.599958,
+          "max": 0.898882
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "median": 590.800875,
+          "min": 477.97549,
+          "max": 793.67116
+        },
+        "steady_nm2": {
+          "n": 8,
+          "median": 150.940755,
+          "min": 126.01335,
+          "max": 209.56125
+        },
+        "steady_w": {
+          "n": 8,
+          "median": 0.177922,
+          "min": 0.11695,
+          "max": 0.257919
+        },
+        "ticks": 16000,
+        "peak_ratio": 0.1963637396005271,
+        "peak_nm": 9.818186980026354,
+        "over_ticks": 0,
+        "post_over_trials": 8,
+        "lost_by_1s": 8,
+        "censored": 0,
+        "loss_ms": {
+          "n": 8,
+          "median": 783.0,
+          "min": 744,
+          "max": 888
+        },
+        "height50_ms": {
+          "n": 8,
+          "median": 296.0,
+          "min": 288,
+          "max": 318
+        },
+        "tilt20_ms": {
+          "n": 8,
+          "median": 552.0,
+          "min": 530,
+          "max": 626
+        },
+        "first_height": 8,
+        "budget": {
+          "n": 8,
+          "passed": 3,
+          "ever": 8,
+          "complete_extension": 0,
+          "passes_stable_500ms": 0,
+          "all_stable_500ms": 0,
+          "knee_minimum_rad": {
+            "n": 8,
+            "median": 0.341577,
+            "min": 0.309202,
+            "max": 0.355682
+          },
+          "extension_rad": {
+            "n": 8,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "entry_nm2": {
+            "n": 8,
+            "median": 150.0375,
+            "min": 107.001,
+            "max": 227.035
+          },
+          "entry_w": {
+            "n": 8,
+            "median": 0.956638,
+            "min": 0.0684949,
+            "max": 1.73594
+          },
+          "last_nm2": {
+            "n": 8,
+            "median": 155.628,
+            "min": 128.493,
+            "max": 238.819
+          },
+          "last_w": {
+            "n": 8,
+            "median": 0.941508,
+            "min": 0.0511346,
+            "max": 1.83959
+          },
+          "height_loss_at_500ms_mm": {
+            "n": 8,
+            "median": 171.739,
+            "min": 146.431,
+            "max": 183.042
+          },
+          "height_first": 8,
+          "tilt_first": 0
+        }
+      },
+      "prepare": {
+        "n": 8,
+        "survived": 8,
+        "stable": 8,
+        "sustained": 8,
+        "recovered": 0,
+        "settle_ms": null,
+        "peak_mm": null,
+        "complete_shift": 8,
+        "x_bias_nm": {
+          "n": 8,
+          "median": 0.237135,
+          "min": 0.12,
+          "max": 0.306515
+        },
+        "y_bias_nm": {
+          "n": 8,
+          "median": 0.016806,
+          "min": -0.0778558,
+          "max": 0.1
+        },
+        "support": {
+          "ticks": 16000,
+          "both": 16000,
+          "qualified": 16000,
+          "qualified_both": 16000,
+          "qualified_not_both": 0,
+          "motion_ticks": 6000,
+          "motion_not_both": 0
+        },
+        "shift_mm": {
+          "n": 8,
+          "median": 3.1368,
+          "min": 0.8225,
+          "max": 13.2874
+        },
+        "end_mm": {
+          "n": 8,
+          "median": 2.95275,
+          "min": 1.0636,
+          "max": 10.3586
+        },
+        "work_j": {
+          "n": 8,
+          "median": 2.384492,
+          "min": 2.217433,
+          "max": 2.81795
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "median": 543.8757,
+          "min": 440.9551,
+          "max": 719.43567
+        },
+        "steady_nm2": {
+          "n": 8,
+          "median": 129.73504,
+          "min": 100.11467,
+          "max": 158.33895
+        },
+        "steady_w": {
+          "n": 8,
+          "median": 0.197269,
+          "min": 0.161914,
+          "max": 0.227925
+        },
+        "ticks": 16000,
+        "peak_ratio": 0.1886139908295606,
+        "peak_nm": 9.430699541478031,
+        "over_ticks": 0,
+        "post_over_trials": 8,
+        "lost_by_1s": 3,
+        "censored": 0,
+        "loss_ms": {
+          "n": 8,
+          "median": 1151.0,
+          "min": 918,
+          "max": 1320
+        },
+        "height50_ms": {
+          "n": 8,
+          "median": 438.0,
+          "min": 422,
+          "max": 506
+        },
+        "tilt20_ms": {
+          "n": 8,
+          "median": 914.0,
+          "min": 762,
+          "max": 1074
+        },
+        "first_height": 8,
+        "budget": {
+          "n": 8,
+          "passed": 5,
+          "ever": 5,
+          "complete_extension": 8,
+          "passes_stable_500ms": 1,
+          "all_stable_500ms": 1,
+          "knee_minimum_rad": {
+            "n": 8,
+            "median": 0.187105,
+            "min": 0.155976,
+            "max": 0.20348
+          },
+          "extension_rad": {
+            "n": 8,
+            "median": 0.14,
+            "min": 0.14,
+            "max": 0.14
+          },
+          "entry_nm2": {
+            "n": 8,
+            "median": 150.0375,
+            "min": 107.001,
+            "max": 227.035
+          },
+          "entry_w": {
+            "n": 8,
+            "median": 0.956638,
+            "min": 0.0684949,
+            "max": 1.73594
+          },
+          "last_nm2": {
+            "n": 8,
+            "median": 142.7135,
+            "min": 119.511,
+            "max": 166.419
+          },
+          "last_w": {
+            "n": 8,
+            "median": 0.830108,
+            "min": 0.0818985,
+            "max": 1.72019
+          },
+          "height_loss_at_500ms_mm": {
+            "n": 8,
+            "median": 74.2005,
+            "min": 48.291,
+            "max": 81.404
+          },
+          "height_first": 8,
+          "tilt_first": 0
+        }
+      },
+      "vs_accord": {
+        "both_lower": 1,
+        "work_j": {
+          "n": 8,
+          "lower": 8,
+          "higher": 0,
+          "delta": {
+            "n": 8,
+            "median": -0.092086,
+            "min": -0.537781,
+            "max": -0.001646
+          },
+          "percent": {
+            "n": 8,
+            "median": -11.67427,
+            "min": -43.35342,
+            "max": -0.21398
+          }
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "lower": 1,
+          "higher": 7,
+          "delta": {
+            "n": 8,
+            "median": 32.375875,
+            "min": -4.69962,
+            "max": 42.23736
+          },
+          "percent": {
+            "n": 8,
+            "median": 5.86701,
+            "min": -0.58865,
+            "max": 7.00948
+          }
+        },
+        "steady_nm2": {
+          "n": 8,
+          "lower": 0,
+          "higher": 8,
+          "delta": {
+            "n": 8,
+            "median": 11.581185,
+            "min": 4.89245,
+            "max": 31.87024
+          },
+          "percent": {
+            "n": 8,
+            "median": 8.339005,
+            "min": 2.60769,
+            "max": 22.39601
+          }
+        },
+        "steady_w": {
+          "n": 8,
+          "lower": 6,
+          "higher": 2,
+          "delta": {
+            "n": 8,
+            "median": -0.010662,
+            "min": -0.038084,
+            "max": 0.016012
+          },
+          "percent": {
+            "n": 8,
+            "median": -4.75836,
+            "min": -18.79105,
+            "max": 9.15406
+          }
+        },
+        "settle_ms": {
+          "n": 0,
+          "lower": 0,
+          "higher": 0,
+          "delta": null,
+          "percent": null
+        },
+        "peak_mm": {
+          "n": 0,
+          "lower": 0,
+          "higher": 0,
+          "delta": null,
+          "percent": null
+        },
+        "shift_mm": {
+          "n": 8,
+          "lower": 7,
+          "higher": 1,
+          "delta": {
+            "n": 8,
+            "median": -3.70235,
+            "min": -4.7298,
+            "max": 1.5758
+          },
+          "percent": {
+            "n": 8,
+            "median": -56.775035,
+            "min": -79.13605,
+            "max": 54.66972
+          }
+        },
+        "end_mm": {
+          "n": 8,
+          "lower": 6,
+          "higher": 2,
+          "delta": {
+            "n": 8,
+            "median": -3.4516,
+            "min": -11.0133,
+            "max": 7.9155
+          },
+          "percent": {
+            "n": 8,
+            "median": -68.046855,
+            "min": -92.91885,
+            "max": 811.75337
+          }
+        },
+        "loss_ms": {
+          "n": 8,
+          "lower": 0,
+          "higher": 8,
+          "delta": {
+            "n": 8,
+            "median": 11.0,
+            "min": 4,
+            "max": 64
+          },
+          "percent": {
+            "n": 8,
+            "median": 1.425885,
+            "min": 0.53908,
+            "max": 8.33333
+          }
+        }
+      },
+      "vs_pact": {
+        "both_lower": 4,
+        "work_j": {
+          "n": 8,
+          "lower": 4,
+          "higher": 4,
+          "delta": {
+            "n": 8,
+            "median": 0.006101,
+            "min": -0.115722,
+            "max": 0.073389
+          },
+          "percent": {
+            "n": 8,
+            "median": 0.94962,
+            "min": -14.14005,
+            "max": 9.11812
+          }
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "lower": 8,
+          "higher": 0,
+          "delta": {
+            "n": 8,
+            "median": -11.50354,
+            "min": -19.41421,
+            "max": -3.15895
+          },
+          "percent": {
+            "n": 8,
+            "median": -1.946035,
+            "min": -3.04379,
+            "max": -0.65656
+          }
+        },
+        "steady_nm2": {
+          "n": 8,
+          "lower": 7,
+          "higher": 1,
+          "delta": {
+            "n": 8,
+            "median": -3.121325,
+            "min": -7.29564,
+            "max": 0.89142
+          },
+          "percent": {
+            "n": 8,
+            "median": -2.120475,
+            "min": -4.02032,
+            "max": 0.42719
+          }
+        },
+        "steady_w": {
+          "n": 8,
+          "lower": 4,
+          "higher": 4,
+          "delta": {
+            "n": 8,
+            "median": -0.002991,
+            "min": -0.020261,
+            "max": 0.00611
+          },
+          "percent": {
+            "n": 8,
+            "median": -2.593995,
+            "min": -9.95054,
+            "max": 3.9775
+          }
+        },
+        "settle_ms": {
+          "n": 0,
+          "lower": 0,
+          "higher": 0,
+          "delta": null,
+          "percent": null
+        },
+        "peak_mm": {
+          "n": 0,
+          "lower": 0,
+          "higher": 0,
+          "delta": null,
+          "percent": null
+        },
+        "shift_mm": {
+          "n": 8,
+          "lower": 2,
+          "higher": 6,
+          "delta": {
+            "n": 8,
+            "median": 1.8613,
+            "min": -1.803,
+            "max": 6.2126
+          },
+          "percent": {
+            "n": 8,
+            "median": 119.83046,
+            "min": -64.68161,
+            "max": 5270.54795
+          }
+        },
+        "end_mm": {
+          "n": 8,
+          "lower": 4,
+          "higher": 4,
+          "delta": {
+            "n": 8,
+            "median": -0.10765,
+            "min": -6.9059,
+            "max": 1.5749
+          },
+          "percent": {
+            "n": 8,
+            "median": 59.727405,
+            "min": -89.16361,
+            "max": 746.33766
+          }
+        },
+        "loss_ms": {
+          "n": 8,
+          "lower": 7,
+          "higher": 1,
+          "delta": {
+            "n": 8,
+            "median": -8.0,
+            "min": -18,
+            "max": 8
+          },
+          "percent": {
+            "n": 8,
+            "median": -0.93368,
+            "min": -2.25,
+            "max": 1.03359
+          }
+        }
+      },
+      "prepare_vs_pulse": {
+        "both_lower": 0,
+        "work_j": {
+          "n": 8,
+          "lower": 0,
+          "higher": 8,
+          "delta": {
+            "n": 8,
+            "median": 1.652437,
+            "min": 1.503195,
+            "max": 2.115273
+          },
+          "percent": {
+            "n": 8,
+            "median": 224.523475,
+            "min": 176.06868,
+            "max": 301.03063
+          }
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "lower": 8,
+          "higher": 0,
+          "delta": {
+            "n": 8,
+            "median": -40.34743,
+            "min": -74.23549,
+            "max": -25.79339
+          },
+          "percent": {
+            "n": 8,
+            "median": -7.409885,
+            "min": -10.80497,
+            "max": -4.97953
+          }
+        },
+        "steady_nm2": {
+          "n": 8,
+          "lower": 8,
+          "higher": 0,
+          "delta": {
+            "n": 8,
+            "median": -18.90923,
+            "min": -51.2223,
+            "max": -8.69129
+          },
+          "percent": {
+            "n": 8,
+            "median": -13.146875,
+            "min": -24.44264,
+            "max": -6.74484
+          }
+        },
+        "steady_w": {
+          "n": 8,
+          "lower": 3,
+          "higher": 5,
+          "delta": {
+            "n": 8,
+            "median": 0.032303,
+            "min": -0.096005,
+            "max": 0.091269
+          },
+          "percent": {
+            "n": 8,
+            "median": 18.24847,
+            "min": -37.22293,
+            "max": 78.04104
+          }
+        },
+        "settle_ms": {
+          "n": 0,
+          "lower": 0,
+          "higher": 0,
+          "delta": null,
+          "percent": null
+        },
+        "peak_mm": {
+          "n": 0,
+          "lower": 0,
+          "higher": 0,
+          "delta": null,
+          "percent": null
+        },
+        "shift_mm": {
+          "n": 8,
+          "lower": 1,
+          "higher": 7,
+          "delta": {
+            "n": 8,
+            "median": 0.27565,
+            "min": -0.162,
+            "max": 0.3586
+          },
+          "percent": {
+            "n": 8,
+            "median": 8.023725,
+            "min": -16.45505,
+            "max": 26.96855
+          }
+        },
+        "end_mm": {
+          "n": 8,
+          "lower": 2,
+          "higher": 6,
+          "delta": {
+            "n": 8,
+            "median": 0.5309,
+            "min": -1.9894,
+            "max": 9.3061
+          },
+          "percent": {
+            "n": 8,
+            "median": 18.367335,
+            "min": -39.12104,
+            "max": 1108.79304
+          }
+        },
+        "loss_ms": {
+          "n": 8,
+          "lower": 0,
+          "higher": 8,
+          "delta": {
+            "n": 8,
+            "median": 340.0,
+            "min": 174,
+            "max": 536
+          },
+          "percent": {
+            "n": 8,
+            "median": 40.717035,
+            "min": 22.50639,
+            "max": 68.36735
+          }
+        }
+      }
+    },
+    "pulse": {
+      "pact": {
+        "n": 8,
+        "survived": 8,
+        "stable": 8,
+        "sustained": 8,
+        "recovered": 8,
+        "settle_ms": {
+          "n": 8,
+          "median": 667.0,
+          "min": 360,
+          "max": 1104
+        },
+        "peak_mm": {
+          "n": 8,
+          "median": 20.18365,
+          "min": 17.1945,
+          "max": 29.3778
+        },
+        "complete_shift": 0,
+        "x_bias_nm": {
+          "n": 8,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "y_bias_nm": {
+          "n": 8,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "support": {
+          "ticks": 16000,
+          "both": 16000,
+          "qualified": 0,
+          "qualified_both": 0,
+          "qualified_not_both": 0,
+          "motion_ticks": 0,
+          "motion_not_both": 0
+        },
+        "shift_mm": {
+          "n": 8,
+          "median": 1.35595,
+          "min": 0.0292,
+          "max": 6.9677
+        },
+        "end_mm": {
+          "n": 8,
+          "median": 5.87245,
+          "min": 2.8111,
+          "max": 11.5007
+        },
+        "work_j": {
+          "n": 8,
+          "median": 4.050049,
+          "min": 3.611085,
+          "max": 5.007223
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "median": 760.5909,
+          "min": 619.71342,
+          "max": 948.95135
+        },
+        "steady_nm2": {
+          "n": 8,
+          "median": 148.176765,
+          "min": 125.6211,
+          "max": 190.03605
+        },
+        "steady_w": {
+          "n": 8,
+          "median": 0.498281,
+          "min": 0.481394,
+          "max": 0.713659
+        },
+        "ticks": 16000,
+        "peak_ratio": 0.2856952681600252,
+        "peak_nm": 14.28476340800126,
+        "over_ticks": 0,
+        "post_over_trials": 8,
+        "lost_by_1s": 7,
+        "censored": 0,
+        "loss_ms": {
+          "n": 8,
+          "median": 854.0,
+          "min": 746,
+          "max": 1006
+        },
+        "height50_ms": {
+          "n": 8,
+          "median": 299.0,
+          "min": 286,
+          "max": 324
+        },
+        "tilt20_ms": {
+          "n": 8,
+          "median": 602.0,
+          "min": 530,
+          "max": 866
+        },
+        "first_height": 8
+      },
+      "accord": {
+        "n": 8,
+        "survived": 8,
+        "stable": 8,
+        "sustained": 8,
+        "recovered": 8,
+        "settle_ms": {
+          "n": 8,
+          "median": 679.0,
+          "min": 522,
+          "max": 1028
+        },
+        "peak_mm": {
+          "n": 8,
+          "median": 21.23775,
+          "min": 17.8739,
+          "max": 28.029
+        },
+        "complete_shift": 8,
+        "x_bias_nm": {
+          "n": 8,
+          "median": 0.85,
+          "min": 0.73998,
+          "max": 0.85
+        },
+        "y_bias_nm": {
+          "n": 8,
+          "median": 0.015864,
+          "min": -0.0749963,
+          "max": 0.25
+        },
+        "support": {
+          "ticks": 16000,
+          "both": 16000,
+          "qualified": 8547,
+          "qualified_both": 8547,
+          "qualified_not_both": 0,
+          "motion_ticks": 4000,
+          "motion_not_both": 0
+        },
+        "shift_mm": {
+          "n": 8,
+          "median": 6.22965,
+          "min": 2.8824,
+          "max": 17.9101
+        },
+        "end_mm": {
+          "n": 8,
+          "median": 2.21295,
+          "min": 0.1048,
+          "max": 15.6961
+        },
+        "work_j": {
+          "n": 8,
+          "median": 3.888804,
+          "min": 3.684666,
+          "max": 4.582459
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "median": 713.63399,
+          "min": 589.92653,
+          "max": 920.67262
+        },
+        "steady_nm2": {
+          "n": 8,
+          "median": 142.164705,
+          "min": 119.07873,
+          "max": 173.43108
+        },
+        "steady_w": {
+          "n": 8,
+          "median": 0.463512,
+          "min": 0.399638,
+          "max": 0.6109
+        },
+        "ticks": 16000,
+        "peak_ratio": 0.2717594081114345,
+        "peak_nm": 13.58797040557173,
+        "over_ticks": 0,
+        "post_over_trials": 8,
+        "lost_by_1s": 8,
+        "censored": 0,
+        "loss_ms": {
+          "n": 8,
+          "median": 805.0,
+          "min": 742,
+          "max": 944
+        },
+        "height50_ms": {
+          "n": 8,
+          "median": 297.0,
+          "min": 284,
+          "max": 322
+        },
+        "tilt20_ms": {
+          "n": 8,
+          "median": 569.0,
+          "min": 494,
+          "max": 708
+        },
+        "first_height": 8
+      },
+      "pulse": {
+        "n": 8,
+        "survived": 8,
+        "stable": 8,
+        "sustained": 8,
+        "recovered": 8,
+        "settle_ms": {
+          "n": 8,
+          "median": 616.0,
+          "min": 376,
+          "max": 1074
+        },
+        "peak_mm": {
+          "n": 8,
+          "median": 19.92435,
+          "min": 17.4232,
+          "max": 28.4453
+        },
+        "complete_shift": 8,
+        "x_bias_nm": {
+          "n": 8,
+          "median": 0.237135,
+          "min": 0.12,
+          "max": 0.306515
+        },
+        "y_bias_nm": {
+          "n": 8,
+          "median": 0.016806,
+          "min": -0.0778558,
+          "max": 0.1
+        },
+        "support": {
+          "ticks": 16000,
+          "both": 16000,
+          "qualified": 8995,
+          "qualified_both": 8995,
+          "qualified_not_both": 0,
+          "motion_ticks": 6000,
+          "motion_not_both": 0
+        },
+        "shift_mm": {
+          "n": 8,
+          "median": 2.81035,
+          "min": 0.9845,
+          "max": 13.1803
+        },
+        "end_mm": {
+          "n": 8,
+          "median": 4.55405,
+          "min": 1.2453,
+          "max": 12.0299
+        },
+        "work_j": {
+          "n": 8,
+          "median": 3.924716,
+          "min": 3.64135,
+          "max": 4.812394
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "median": 744.006665,
+          "min": 610.57264,
+          "max": 915.43842
+        },
+        "steady_nm2": {
+          "n": 8,
+          "median": 146.26619,
+          "min": 123.69489,
+          "max": 182.54681
+        },
+        "steady_w": {
+          "n": 8,
+          "median": 0.471917,
+          "min": 0.411115,
+          "max": 0.673678
+        },
+        "ticks": 16000,
+        "peak_ratio": 0.2810662848598649,
+        "peak_nm": 14.05331424299325,
+        "over_ticks": 0,
+        "post_over_trials": 8,
+        "lost_by_1s": 8,
+        "censored": 0,
+        "loss_ms": {
+          "n": 8,
+          "median": 838.0,
+          "min": 744,
+          "max": 990
+        },
+        "height50_ms": {
+          "n": 8,
+          "median": 299.0,
+          "min": 284,
+          "max": 324
+        },
+        "tilt20_ms": {
+          "n": 8,
+          "median": 588.0,
+          "min": 504,
+          "max": 832
+        },
+        "first_height": 8,
+        "budget": {
+          "n": 8,
+          "passed": 0,
+          "ever": 6,
+          "complete_extension": 0,
+          "passes_stable_500ms": 0,
+          "all_stable_500ms": 0,
+          "knee_minimum_rad": {
+            "n": 8,
+            "median": 0.333098,
+            "min": 0.299464,
+            "max": 0.355682
+          },
+          "extension_rad": {
+            "n": 8,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "entry_nm2": {
+            "n": 8,
+            "median": 150.0375,
+            "min": 107.001,
+            "max": 227.035
+          },
+          "entry_w": {
+            "n": 8,
+            "median": 0.956638,
+            "min": 0.0684949,
+            "max": 1.73594
+          },
+          "last_nm2": {
+            "n": 8,
+            "median": 180.8855,
+            "min": 166.614,
+            "max": 218.765
+          },
+          "last_w": {
+            "n": 8,
+            "median": 1.158855,
+            "min": 0.186831,
+            "max": 1.99744
+          },
+          "height_loss_at_500ms_mm": {
+            "n": 8,
+            "median": 173.078,
+            "min": 138.976,
+            "max": 181.63
+          },
+          "height_first": 8,
+          "tilt_first": 0
+        }
+      },
+      "prepare": {
+        "n": 8,
+        "survived": 8,
+        "stable": 8,
+        "sustained": 8,
+        "recovered": 8,
+        "settle_ms": {
+          "n": 8,
+          "median": 616.0,
+          "min": 390,
+          "max": 1038
+        },
+        "peak_mm": {
+          "n": 8,
+          "median": 20.228,
+          "min": 17.7303,
+          "max": 27.539
+        },
+        "complete_shift": 8,
+        "x_bias_nm": {
+          "n": 8,
+          "median": 0.237135,
+          "min": 0.12,
+          "max": 0.306515
+        },
+        "y_bias_nm": {
+          "n": 8,
+          "median": 0.016806,
+          "min": -0.0778558,
+          "max": 0.1
+        },
+        "support": {
+          "ticks": 16000,
+          "both": 16000,
+          "qualified": 9020,
+          "qualified_both": 9020,
+          "qualified_not_both": 0,
+          "motion_ticks": 6000,
+          "motion_not_both": 0
+        },
+        "shift_mm": {
+          "n": 8,
+          "median": 3.1368,
+          "min": 0.8225,
+          "max": 13.2874
+        },
+        "end_mm": {
+          "n": 8,
+          "median": 3.5821,
+          "min": 0.2083,
+          "max": 12.2595
+        },
+        "work_j": {
+          "n": 8,
+          "median": 4.218426,
+          "min": 3.964161,
+          "max": 4.87993
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "median": 723.0518,
+          "min": 602.76615,
+          "max": 893.11765
+        },
+        "steady_nm2": {
+          "n": 8,
+          "median": 137.427645,
+          "min": 116.68964,
+          "max": 170.88787
+        },
+        "steady_w": {
+          "n": 8,
+          "median": 0.650104,
+          "min": 0.475838,
+          "max": 1.25619
+        },
+        "ticks": 16000,
+        "peak_ratio": 0.2753048180464628,
+        "peak_nm": 13.76524090232314,
+        "over_ticks": 0,
+        "post_over_trials": 8,
+        "lost_by_1s": 7,
+        "censored": 0,
+        "loss_ms": {
+          "n": 8,
+          "median": 905.0,
+          "min": 808,
+          "max": 1038
+        },
+        "height50_ms": {
+          "n": 8,
+          "median": 343.0,
+          "min": 316,
+          "max": 358
+        },
+        "tilt20_ms": {
+          "n": 8,
+          "median": 664.0,
+          "min": 614,
+          "max": 954
+        },
+        "first_height": 8,
+        "budget": {
+          "n": 8,
+          "passed": 0,
+          "ever": 0,
+          "complete_extension": 0,
+          "passes_stable_500ms": 0,
+          "all_stable_500ms": 0,
+          "knee_minimum_rad": {
+            "n": 8,
+            "median": 0.293721,
+            "min": 0.264864,
+            "max": 0.317279
+          },
+          "extension_rad": {
+            "n": 8,
+            "median": 0.043638,
+            "min": 0.0216122,
+            "max": 0.0939368
+          },
+          "entry_nm2": {
+            "n": 8,
+            "median": 150.0375,
+            "min": 107.001,
+            "max": 227.035
+          },
+          "entry_w": {
+            "n": 8,
+            "median": 0.956638,
+            "min": 0.0684949,
+            "max": 1.73594
+          },
+          "last_nm2": {
+            "n": 8,
+            "median": 172.847,
+            "min": 150.112,
+            "max": 216.225
+          },
+          "last_w": {
+            "n": 8,
+            "median": 2.15197,
+            "min": 0.789411,
+            "max": 2.77412
+          },
+          "height_loss_at_500ms_mm": {
+            "n": 8,
+            "median": 130.029,
+            "min": 120.703,
+            "max": 156.123
+          },
+          "height_first": 8,
+          "tilt_first": 0
+        }
+      },
+      "vs_accord": {
+        "both_lower": 1,
+        "work_j": {
+          "n": 8,
+          "lower": 4,
+          "higher": 4,
+          "delta": {
+            "n": 8,
+            "median": 0.006391,
+            "min": -0.244888,
+            "max": 0.229935
+          },
+          "percent": {
+            "n": 8,
+            "median": 0.17159,
+            "min": -5.94866,
+            "max": 5.01772
+          }
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "lower": 1,
+          "higher": 7,
+          "delta": {
+            "n": 8,
+            "median": 25.035765,
+            "min": -5.2342,
+            "max": 47.13948
+          },
+          "percent": {
+            "n": 8,
+            "median": 3.890605,
+            "min": -0.56852,
+            "max": 6.03647
+          }
+        },
+        "steady_nm2": {
+          "n": 8,
+          "lower": 0,
+          "higher": 8,
+          "delta": {
+            "n": 8,
+            "median": 4.5472,
+            "min": 0.14732,
+            "max": 9.3579
+          },
+          "percent": {
+            "n": 8,
+            "median": 3.63385,
+            "min": 0.08494,
+            "max": 5.40329
+          }
+        },
+        "steady_w": {
+          "n": 8,
+          "lower": 2,
+          "higher": 6,
+          "delta": {
+            "n": 8,
+            "median": 0.0341,
+            "min": -0.053025,
+            "max": 0.062778
+          },
+          "percent": {
+            "n": 8,
+            "median": 7.64875,
+            "min": -11.42435,
+            "max": 10.97593
+          }
+        },
+        "settle_ms": {
+          "n": 8,
+          "lower": 3,
+          "higher": 5,
+          "delta": {
+            "n": 8,
+            "median": 28.0,
+            "min": -254,
+            "max": 108
+          },
+          "percent": {
+            "n": 8,
+            "median": 3.036075,
+            "min": -38.15789,
+            "max": 14.7541
+          }
+        },
+        "peak_mm": {
+          "n": 8,
+          "lower": 6,
+          "higher": 2,
+          "delta": {
+            "n": 8,
+            "median": -0.1712,
+            "min": -2.7108,
+            "max": 0.4163
+          },
+          "percent": {
+            "n": 8,
+            "median": -0.912855,
+            "min": -12.55919,
+            "max": 1.48525
+          }
+        },
+        "shift_mm": {
+          "n": 8,
+          "lower": 7,
+          "higher": 1,
+          "delta": {
+            "n": 8,
+            "median": -3.70235,
+            "min": -4.7298,
+            "max": 1.5758
+          },
+          "percent": {
+            "n": 8,
+            "median": -56.775035,
+            "min": -79.13605,
+            "max": 54.66972
+          }
+        },
+        "end_mm": {
+          "n": 8,
+          "lower": 2,
+          "higher": 6,
+          "delta": {
+            "n": 8,
+            "median": 1.8992,
+            "min": -3.6662,
+            "max": 3.7106
+          },
+          "percent": {
+            "n": 8,
+            "median": 87.026335,
+            "min": -40.10101,
+            "max": 2810.87786
+          }
+        },
+        "loss_ms": {
+          "n": 8,
+          "lower": 0,
+          "higher": 8,
+          "delta": {
+            "n": 8,
+            "median": 25.0,
+            "min": 2,
+            "max": 46
+          },
+          "percent": {
+            "n": 8,
+            "median": 3.04587,
+            "min": 0.26178,
+            "max": 4.87288
+          }
+        }
+      },
+      "vs_pact": {
+        "both_lower": 6,
+        "work_j": {
+          "n": 8,
+          "lower": 6,
+          "higher": 2,
+          "delta": {
+            "n": 8,
+            "median": -0.121197,
+            "min": -0.28505,
+            "max": 0.030265
+          },
+          "percent": {
+            "n": 8,
+            "median": -3.05281,
+            "min": -6.56527,
+            "max": 0.83811
+          }
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "lower": 8,
+          "higher": 0,
+          "delta": {
+            "n": 8,
+            "median": -18.55825,
+            "min": -33.51293,
+            "max": -9.14078
+          },
+          "percent": {
+            "n": 8,
+            "median": -2.650765,
+            "min": -3.53158,
+            "max": -1.3808
+          }
+        },
+        "steady_nm2": {
+          "n": 8,
+          "lower": 7,
+          "higher": 1,
+          "delta": {
+            "n": 8,
+            "median": -2.81857,
+            "min": -14.37719,
+            "max": 1.1304
+          },
+          "percent": {
+            "n": 8,
+            "median": -2.07083,
+            "min": -7.64925,
+            "max": 0.7739
+          }
+        },
+        "steady_w": {
+          "n": 8,
+          "lower": 8,
+          "higher": 0,
+          "delta": {
+            "n": 8,
+            "median": -0.029214,
+            "min": -0.097964,
+            "max": -0.002405
+          },
+          "percent": {
+            "n": 8,
+            "median": -4.920835,
+            "min": -19.24338,
+            "max": -0.4937
+          }
+        },
+        "settle_ms": {
+          "n": 8,
+          "lower": 6,
+          "higher": 2,
+          "delta": {
+            "n": 8,
+            "median": -32.0,
+            "min": -114,
+            "max": 24
+          },
+          "percent": {
+            "n": 8,
+            "median": -4.127425,
+            "min": -11.94969,
+            "max": 4.87805
+          }
+        },
+        "peak_mm": {
+          "n": 8,
+          "lower": 6,
+          "higher": 2,
+          "delta": {
+            "n": 8,
+            "median": -0.21155,
+            "min": -1.0152,
+            "max": 0.3927
+          },
+          "percent": {
+            "n": 8,
+            "median": -1.07487,
+            "min": -4.14357,
+            "max": 1.71545
+          }
+        },
+        "shift_mm": {
+          "n": 8,
+          "lower": 2,
+          "higher": 6,
+          "delta": {
+            "n": 8,
+            "median": 1.8613,
+            "min": -1.803,
+            "max": 6.2126
+          },
+          "percent": {
+            "n": 8,
+            "median": 119.83046,
+            "min": -64.68161,
+            "max": 5270.54795
+          }
+        },
+        "end_mm": {
+          "n": 8,
+          "lower": 7,
+          "higher": 1,
+          "delta": {
+            "n": 8,
+            "median": -0.9396,
+            "min": -1.7599,
+            "max": 3.8874
+          },
+          "percent": {
+            "n": 8,
+            "median": -18.75045,
+            "min": -58.49968,
+            "max": 47.74209
+          }
+        },
+        "loss_ms": {
+          "n": 8,
+          "lower": 8,
+          "higher": 0,
+          "delta": {
+            "n": 8,
+            "median": -8.0,
+            "min": -16,
+            "max": -2
+          },
+          "percent": {
+            "n": 8,
+            "median": -0.973415,
+            "min": -1.89125,
+            "max": -0.22727
+          }
+        }
+      },
+      "prepare_vs_pulse": {
+        "both_lower": 1,
+        "work_j": {
+          "n": 8,
+          "lower": 1,
+          "higher": 7,
+          "delta": {
+            "n": 8,
+            "median": 0.266643,
+            "min": -0.06247,
+            "max": 1.008129
+          },
+          "percent": {
+            "n": 8,
+            "median": 7.05211,
+            "min": -1.29811,
+            "max": 26.03773
+          }
+        },
+        "effort_nm2_s": {
+          "n": 8,
+          "lower": 8,
+          "higher": 0,
+          "delta": {
+            "n": 8,
+            "median": -21.583515,
+            "min": -28.51171,
+            "max": -7.80649
+          },
+          "percent": {
+            "n": 8,
+            "median": -2.723805,
+            "min": -3.44323,
+            "max": -1.27855
+          }
+        },
+        "steady_nm2": {
+          "n": 8,
+          "lower": 8,
+          "higher": 0,
+          "delta": {
+            "n": 8,
+            "median": -9.68368,
+            "min": -13.76434,
+            "max": -7.00525
+          },
+          "percent": {
+            "n": 8,
+            "median": -6.260765,
+            "min": -10.08115,
+            "max": -5.06618
+          }
+        },
+        "steady_w": {
+          "n": 8,
+          "lower": 1,
+          "higher": 7,
+          "delta": {
+            "n": 8,
+            "median": 0.163014,
+            "min": -0.033081,
+            "max": 0.771459
+          },
+          "percent": {
+            "n": 8,
+            "median": 34.49276,
+            "min": -4.91051,
+            "max": 185.45857
+          }
+        },
+        "settle_ms": {
+          "n": 8,
+          "lower": 4,
+          "higher": 4,
+          "delta": {
+            "n": 8,
+            "median": 1.0,
+            "min": -38,
+            "max": 16
+          },
+          "percent": {
+            "n": 8,
+            "median": 0.14205,
+            "min": -4.52381,
+            "max": 3.7234
+          }
+        },
+        "peak_mm": {
+          "n": 8,
+          "lower": 3,
+          "higher": 5,
+          "delta": {
+            "n": 8,
+            "median": 0.0703,
+            "min": -0.9063,
+            "max": 0.7459
+          },
+          "percent": {
+            "n": 8,
+            "median": 0.36657,
+            "min": -3.18612,
+            "max": 3.95212
+          }
+        },
+        "shift_mm": {
+          "n": 8,
+          "lower": 1,
+          "higher": 7,
+          "delta": {
+            "n": 8,
+            "median": 0.27565,
+            "min": -0.162,
+            "max": 0.3586
+          },
+          "percent": {
+            "n": 8,
+            "median": 8.023725,
+            "min": -16.45505,
+            "max": 26.96855
+          }
+        },
+        "end_mm": {
+          "n": 8,
+          "lower": 6,
+          "higher": 2,
+          "delta": {
+            "n": 8,
+            "median": -0.32965,
+            "min": -1.8651,
+            "max": 0.2296
+          },
+          "percent": {
+            "n": 8,
+            "median": -9.081945,
+            "min": -83.27311,
+            "max": 2.16935
+          }
+        },
+        "loss_ms": {
+          "n": 8,
+          "lower": 0,
+          "higher": 8,
+          "delta": {
+            "n": 8,
+            "median": 68.0,
+            "min": 48,
+            "max": 108
+          },
+          "percent": {
+            "n": 8,
+            "median": 8.8275,
+            "min": 4.84848,
+            "max": 12.76596
+          }
+        }
+      }
+    }
+  },
+  "promote": false,
+  "files": {
+    "async.json": "efdf512f97d13a2a31dce00bebadbf1e2e11b4705465c292c047d941ad3b44f1",
+    "routes.json": "6426b65c123b92566ffaa2e3e9da5387bad1624dad4771d5088c6db0b817ead7",
+    "screen.json": "dde551d5cbf780a1d07e3748592d294ea575e4ece45379a7ba5f709eb2c9a37b",
+    "live.json": "6467fcfb25f7825924605e23959e3e41a728ded1992fbb1cda336a3d0602a640",
+    "local.json": "9dfbb4849fc4a7abae366ac185c2a6a79c29cdb48926642884b353886971087a",
+    "drive.json": "43d0fc38750de63266c97b3e819562a53abccc51b34349a5c8476fea0e927eb0",
+    "contact.json": "3c97968afdbe78f875776f9e13b65a1fd2774b94c9dc6d20dd8e500ed5fc8f22",
+    "hold.json": "534e6dabcd29a71b46ae0a4235027c3aa22571ec74a3d61a6233079d286e4617",
+    "scores.csv": "cb1f8c3b7779d046d4b8d0ea56cb9c27eae4ddcb89468459b848c596d49225ca"
+  }
+}
