@@ -1,5 +1,9 @@
 """Offline only. Cases include actual failures, unchanged motion and shortened runs."""
 
+import csv
+import math
+from hashlib import sha256
+
 import numpy as np
 import pytest
 
@@ -92,13 +96,48 @@ def test_midpoint_requires_both_intersections():
     assert dyn.midpoints(data)["extra_depth_mm"] == 0.5
 
 
+def _check_backend_steps(rows):
+    archive = (backend.OUT / "steps.csv").read_bytes()
+    assert sha256(archive).hexdigest() == (
+        "b92ec8380bec9ad83ab995ef0186fac94cb7a5d819d7b00c7041523db552a473"
+    )
+    expected = csv.DictReader(archive.decode("utf-8").splitlines())
+    assert len(rows) == 40
+    checked = []
+    for line, (row, saved) in enumerate(zip(rows, expected, strict=True), start=2):
+        # Only the 3D norm can round differently across NumPy/BLAS builds.
+        ref = float(saved["root_mm"])
+        value = row["root_mm"]
+        assert math.isfinite(value) and abs(value - ref) <= 4 * math.ulp(ref), (
+            f"steps.csv line {line}: root_mm {value!r} vs {ref!r}"
+        )
+        checked.append({**row, "root_mm": saved["root_mm"]})
+    assert csv_bytes(checked) == archive
+
+
 def test_current_harbor_backend_contrast():
     rows = backend.verify()
-    assert csv_bytes(rows) == (backend.OUT / "steps.csv").read_bytes()
-    assert len(rows) == 40
+    _check_backend_steps(rows)
     assert max(rows, key=lambda r: r["max_dq_rad_s"])["arm"] == "half"
     assert max(r["max_dq_rad_s"] for r in rows if r["arm"] == "base") < 0.001
     assert max(r["max_dq_rad_s"] for r in rows) > 0.15
+
+
+def test_backend_steps_allow_only_norm_roundoff():
+    rows = backend.verify()
+    row = next(
+        r for r in rows if (r["gap_mm"], r["arm"], r["dt_ms"]) == ("262", "half", 14)
+    )
+    # GitHub Linux runner rounded one ULP above the archived value.
+    row["root_mm"] = 4.11551765068423e-05
+    _check_backend_steps(rows)
+    row["c_contacts"] += 1
+    with pytest.raises(AssertionError):
+        _check_backend_steps(rows)
+    row["c_contacts"] -= 1
+    row["root_mm"] += 4 * math.ulp(row["root_mm"])
+    with pytest.raises(AssertionError, match="root_mm"):
+        _check_backend_steps(rows)
 
 
 @pytest.mark.parametrize("location", [(1, 0, 5), (0, 9, 71)])
