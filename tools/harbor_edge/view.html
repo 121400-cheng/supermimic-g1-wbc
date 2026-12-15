@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>G1 Harbor · 右脚接触复盘</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f7;color:#162f40;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:30px 22px}
+header,.bar,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+small,p{font-size:14px;color:#516778;margin:6px 0}
+small{letter-spacing:.08em;font-weight:600}
+h1,h2{margin:0;line-height:1.4}
+h1{font-size:28px}h2{font-size:18px}
+section{padding:20px 24px;background:white;border:1px solid #d7e0e5;border-radius:12px;margin:16px 0}
+button{font:inherit;cursor:pointer;background:white;color:#284459;padding:6px 12px;border:1px solid #bbcbd5;border-radius:6px}
+button[aria-pressed=true]{background:#163f55;color:white;border-color:#163f55}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 10px}
+.warn{color:#973f16;background:#fff1e4;border-radius:6px;padding:5px 11px;font-weight:650}
+.legend{font-size:14px;margin-top:10px}
+.blue{color:#2455b0}.green{color:#00786c}.gold{color:#a44f0d}
+svg{display:block;width:100%;cursor:crosshair}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;white-space:nowrap;padding:8px;border-bottom:1px solid #e1e8ed}
+th{color:#506678;font-weight:550}td:first-child,th:first-child{text-align:left}
+tr.hot{background:#fff5e9}
+input{width:100%;accent-color:#163f55;margin:0}
+output{font-weight:700}
+#status{font-size:15px;margin:12px 0;color:#183d50}
+#joint{overflow-wrap:anywhere}
+@media(max-width:620px){main{padding:16px 10px}section{padding:14px 10px}h1{font-size:23px}button{font-size:13px;padding:5px 8px}#plot{min-width:605px}th,td{padding:7px 5px}}
+</style>
+<main>
+<header><div><small>G1 HARBOR　/　离线仿真复盘</small><h1>右脚接触与跨后端速度差</h1></div><span class="warn" id="verdict"></span></header>
+<p id="total"></p>
+<nav aria-label="选择仿真窗口" id="tabs"></nav>
+<section>
+<div class="bar"><h2>关节速度最大绝对差</h2><output id="counts"></output></div>
+<div class="legend"><b class="blue">━ 匹配单步</b><b class="green">┄ 连续闭环</b><b class="gold">◆ 净空预警</b><span>rad/s · 对数轴</span></div>
+<div class="scroll"><svg viewBox="0 0 920 242" id="plot" role="img" aria-label="两种速度差随积分前时刻的变化"></svg></div>
+<input type="range" min="0" max="39" step="1" value="19" aria-label="选择积分拍" id="step">
+<div class="bar"><output id="clock"></output><button id="peak">定位单步峰值</button><button id="alert">定位预警</button></div>
+<p>横轴为积分前时刻，速度差取随后 2 ms 的积分结果。蓝线逐拍从同一状态和载荷重启，绿线让两个闭环各自演进。虚线阈值仅供软件诊断。</p>
+</section>
+<section>
+<div class="bar"><h2>这一拍的右脚接触</h2><b id="flag"></b></div>
+<div id="status"></div>
+<div class="scroll"><table><thead><tr><th>几何对</th><th>原生净空 μm</th><th>原生法向力 N</th><th>Warp 法向力 N</th></tr></thead><tbody id="loads"></tbody></table></div>
+<p>净空为积分前在原生几何上独立计算的带符号间距。任一绝对值 ≤ 1 μm 即标记，按匹配单步是否超限判定误报。法向力取自该步求解，几何靠近不代表已经受力。</p>
+<p id="joint"></p>
+</section>
+<section>
+<h2>固定反事实 · 267 mm 减半组，4442 → 4444 ms</h2>
+<p>锁定混合闭环起点与载荷，比较右踝俯仰速度。此表固定显示异常拍，不随上方窗口切换。ULP 表示该根高度附近的单精度最小间隔。</p>
+<div class="scroll"><table><thead><tr><th>诊断改动</th><th>原生净空 nm</th><th>Warp 净空 nm</th><th>Warp 法向力 N</th><th>右踝差 rad/s</th></tr></thead><tbody id="probes"></tbody></table></div>
+<p>净空与法向力仅列 34/2，速度差为 Warp 减原生。屏蔽接触只用于隔离该拍的分歧。纳米级差异反映数值敏感性，不能解释为实物加工精度。</p>
+</section>
+<p>四段历史短窗各 80 ms。数据来自原生 MuJoCo 与 MuJoCo-Warp 混合仿真。没有验证全程路线、独立物理引擎或真机安全性。</p>
+</main>
+<script id="archive" type="application/json">__EDGE_DATA__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el('archive').textContent), windows=data.windows, limit=data.limit_rad_s;
+const sum=k=>windows.reduce((a,w)=>a+w[k],0);
+const fmt=n=>n.toFixed(6);
+el('verdict').textContent=data.window_parity?'短窗一致性通过':'短窗一致性未通过';
+el('total').textContent='160 拍合计 · 匹配单步超限 '+sum('matched_over')+' 拍，连续闭环超限 '+sum('closed_over')+' 拍。离线预警命中 '+sum('flagged_over')+' 拍，误报 '+sum('extra')+' 拍，漏报 '+sum('missed')+' 拍。';
+const names={original:'原始',sham:'等效改写',omit34:'屏蔽 34/2',down1:'高度 −1 ULP',down2:'高度 −2 ULP',up1:'高度 +1 ULP',up2:'高度 +2 ULP'};
+function row(values,hot=false){
+  return '<tr'+(hot?' class="hot"':'')+'>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+}
+el('probes').innerHTML=data.probes.map(r=>row([names[r.variant],r.native_gap34_nm.toFixed(2),r.warp_gap34_nm.toFixed(2),r.warp_34_n.toFixed(3),fmt(r.ankle_delta_rad_s)],Math.abs(r.ankle_delta_rad_s)>limit)).join('');
+let current;
+const x=i=>68+821*i/39, y=n=>22-29*Math.log10(Math.max(n,1e-6));
+function draw(i){
+  const a=current.rows,r=a[i],plot=el('plot');
+  const parts=['<g font-size="13" fill="#526779">'];
+  for(let j=0;j<=6;j++){
+    const v=10**-j,t=y(v);
+    parts.push('<path stroke="'+(v===limit?'#b45314':'#e1e8ed')+'" stroke-dasharray="'+(v===limit?'6 4':'none')+'" d="M68 '+t+' H889"/><text x="58" y="'+(t+4)+'" text-anchor="end">'+(j<4?v:'1e−'+j)+'</text>');
+  }
+  for(const k of [0,5,10,15,20,25,30,35,39])parts.push('<text text-anchor="middle" x="'+x(k)+'" y="220">'+a[k].pre_ms+'</text>');
+  parts.push('<path stroke="#81939f" d="M'+x(i)+' 16 V201"/>');
+  for(const [key,color,dash] of [['matched_rad_s','#2455b0','none'],['closed_rad_s','#00786c','6 4']]){
+    const points=a.map((p,k)=>x(k)+','+y(p[key])).join(' ');
+    parts.push('<polyline fill="none" stroke="'+color+'" stroke-width="2.4" stroke-dasharray="'+dash+'" points="'+points+'"/><circle cx="'+x(i)+'" cy="'+y(r[key])+'" r="4" fill="'+color+'"/>');
+  }
+  a.forEach((p,k)=>{if(p.shadow)parts.push('<path fill="#b45314" d="M'+x(k)+' 2 l6 6 -6 6 -6 -6z"/>')});
+  plot.innerHTML=parts.join('')+'</g>';
+  el('step').value=i;
+  el('clock').textContent='第 '+(i+1)+' / 40 拍　'+r.pre_ms+' → '+(r.pre_ms+2)+' ms';
+  el('flag').textContent=r.shadow?(r.matched_rad_s>limit?'预警命中':'预警误报'):(r.matched_rad_s>limit?'漏报':'无预警');
+  el('flag').className=r.shadow||r.matched_rad_s>limit?'gold':'';
+  el('status').textContent='匹配单步 '+fmt(r.matched_rad_s)+' rad/s　·　连续闭环 '+fmt(r.closed_rad_s)+' rad/s';
+  el('loads').innerHTML=[34,35].map(k=>row([k+'/2',r['pre_gap'+k+'_um'].toFixed(5),r['native'+k+'_n'].toFixed(4),r['warp'+k+'_n'].toFixed(4)],Math.abs(r['pre_gap'+k+'_um'])<=1)).join('');
+  el('joint').textContent='单步差值最大关节　'+r.worst_joint+'　·　右脚激活接触'+(r.active_diff?'不同':'一致');
+}
+function select(w){
+  current=w;
+  windows.forEach((entry,i)=>el('tabs').children[i].setAttribute('aria-pressed',String(entry===w)));
+  el('counts').textContent='超过 '+limit+' rad/s　单步 '+w.matched_over+' 拍 · 闭环 '+w.closed_over+' 拍';
+  el('alert').disabled=!w.rows.some(r=>r.shadow);
+  const idx=w.rows.findIndex(r=>r.shadow);
+  draw(idx<0?w.rows.findIndex(r=>r.matched_rad_s===w.matched_peak):idx);
+}
+for(const w of windows){
+  const b=document.createElement('button');
+  b.textContent=w.pair.slice(0,3)+' mm · '+(w.side==='child'?'减半':'原恢复');
+  b.onclick=()=>select(w);
+  el('tabs').appendChild(b);
+}
+el('step').oninput=e=>draw(Number(e.target.value));
+el('peak').onclick=()=>draw(current.rows.findIndex(r=>r.matched_rad_s===current.matched_peak));
+el('alert').onclick=()=>draw(current.rows.findIndex(r=>r.shadow));
+el('plot').onclick=e=>{
+  const box=el('plot').getBoundingClientRect();
+  draw(Math.max(0,Math.min(39,Math.round(((e.clientX-box.left)*920/box.width-68)*39/821))));
+};
+select(windows.find(w=>w.pair==='267-half'&&w.side==='child'));
+</script>
+</html>

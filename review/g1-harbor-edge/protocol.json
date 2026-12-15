@@ -1,0 +1,72 @@
+{
+  "baseline": "9d8340ae30960ef5122a023a2c168ac34e6cba7f",
+  "parents": {
+    "review/g1-harbor-response/04-loop/restart.json": "15660969ca8e3937b07b1e7f697169e43d2a6a9c34c8d5bb7f28ff9fcb949b4e",
+    "tools/harbor_response/worker.py": "fa01a9559d9cb12ebd68f331aaa3eaec10039e5e1e91eb8835880ba0ed4160f1",
+    "tools/harbor_response/isolate.py": "4535b138cc788703fc662f8193f5689100872905ab2b4e3f5e953711b48d1716",
+    "tools/harbor_response/records.py": "bb00a8bafaa4e070cdc33cdaca7acbb0cb6dad431f90ff6da18cb78649fc0607",
+    "review/g1-harbor-handoff/wall/protocol.json": "4212b7664f77c2286b74aaf7b3aa460834bdb0dae4d88d5cdb81265b38b603cc",
+    "review/g1-harbor-handoff/wall/267.json": "eac1e77884624535bc5c4736aaf6de629bac6a9702355e2d31d25aa438c79b1f",
+    "review/g1-harbor-handoff/wall/262.json": "69e1cae544d3706be5af9353f1c271498e2eb12c50a93db3a8120f78d154a38b",
+    "review/g1-harbor-response/04-loop/267-half.npz": "85fa8450b5be676f8f3ac13454c3f4b5a2d7779402edf9e7bcc943fbc52a88cb",
+    "review/g1-harbor-response/04-loop/267-half.json": "41ceced9653373a80c4460be0ee7b8a35d9eb809f733be3c4e1f2440be509fff",
+    "review/g1-harbor-response/04-loop/262-half.npz": "5b352ca9b7697b9854f6bde7a7c7c717d4104e2defe2bbbb11f06c4d4d5d72af",
+    "review/g1-harbor-response/04-loop/262-half.json": "989a8d157076058e69f568963dfd751fa0fbd63b8239286f65b0f3b3dce671db",
+    "review/g1-harbor-response/02-drive/267-half.npz": "d181f859a89eb6f0ec61a09cbfe2d9eebc91d62a8c4179adc04f590a9e22c816",
+    "review/g1-harbor-response/02-drive/267-half.json": "a32d2420a2919fd64665682fb609ecc24061b1881c52952b50a7cb80dc1816bb",
+    "review/g1-harbor-response/02-drive/262-half.npz": "09da4192b9220a8613925ddb18f31d906076ea0389d0e6a4fa5e269378117a71",
+    "review/g1-harbor-response/02-drive/262-half.json": "7ac5748fe59a496843275d4a9e36b7643053f76ac9e67778fa4216988d8f2950"
+  },
+  "dt_s": 0.002,
+  "step": 20,
+  "pre_ms": 4442,
+  "post_ms": 4444,
+  "joint": "right_ankle_pitch_joint",
+  "starts": [
+    "open",
+    "closed",
+    "native"
+  ],
+  "inputs": [
+    "open",
+    "closed"
+  ],
+  "variants_root_z_ulps": {
+    "original": 0,
+    "sham": 0,
+    "omit34": 0,
+    "down2": -2,
+    "down1": -1,
+    "up1": 1,
+    "up2": 2
+  },
+  "contacts": [
+    [
+      34,
+      2
+    ],
+    [
+      35,
+      2
+    ]
+  ],
+  "selection": "Known discrepancy in 267-half. Other two starts and the 262 mm windows are historical controls, not new routes.",
+  "counterfactual": "First reproduce six original restarts. In private model copies change only collision bits. Sham preserves every eligible pair. Omission changes only 34/2. Other candidate positions, normals and distances must match. No change to inertia, q, v, warm starts or external inputs.",
+  "criterion": "For both load records require a loaded extra 34/2 on Warp only, original ankle discrepancy >0.69 rad/s, identical sham, and matched step <0.01 rad/s after omission. Open must be unchanged. Native-start omission must affect both backends. Never deploy omission.",
+  "windows": {
+    "pairs": [
+      "267-half",
+      "262-half"
+    ],
+    "sides": [
+      "normal",
+      "child"
+    ],
+    "steps": 40,
+    "contract": "Reproduce each mixed Warp continuation exactly. At each step compare independent native restart with that same Warp pre-state, warm start and rounded input. No feedback from the restart."
+  },
+  "shadow_band_m": 1e-06,
+  "shadow": "Flag if either right capsule is within 1 micrometre of zero analytical gap against deck 2 at the native pre-pose. Fixed before scan. Count misses and extra flags against any joint step disagreement above the diagnostic limit. Offline only.",
+  "max_joint_step_rad_s": 0.01,
+  "eligibility": "All four archived closed-loop windows and all matched steps must stay within the limit, with matching active right contacts. Fail closed on missing or altered data. A pass would only cover this local diagnostic."
+}

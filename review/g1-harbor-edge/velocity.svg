@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="448" viewBox="0 0 960 448" role="img" aria-labelledby="title desc">
+  <title id="title">267 mm 路线 · 右脚承重时的跨后端关节速度差</title>
+  <desc id="desc">蓝色实线为每拍重置到相同状态的单步对照，绿色虚线为连续闭环。4442 毫秒起始的一拍同时超过诊断线，连续闭环直至窗口结束仍超限。</desc>
+  <!-- scan.csv: 267-half, child. x = 92 + 21.6 * step (zero based), y = 132 - 41 * log10(rad/s). -->
+  <rect width="960" height="448" rx="14" fill="#f6f9fc"/>
+  <g font-family="system-ui, 'Microsoft YaHei', 'PingFang SC', sans-serif" fill="#18344a" font-size="17">
+    <text x="28" y="40" font-size="24" font-weight="700">29 个关节的最大速度差</text>
+    <text x="932" y="39" text-anchor="end" fill="#476176">267 mm 路线　·　辅助减幅减半　·　80 ms</text>
+    <g font-weight="600">
+      <path stroke="#265ac4" stroke-width="4" d="M30 76h38"/>
+      <text x="80" y="82" fill="#204ba4">同状态单步　1 拍超限</text>
+      <path stroke="#00806d" stroke-width="4" stroke-dasharray="9 5" d="M320 76h38"/>
+      <text x="370" y="82" fill="#006859">连续闭环　21 拍超限</text>
+      <path stroke="#ba571b" stroke-width="2" stroke-dasharray="5 4" d="M648 76h38"/>
+      <text x="698" y="82" fill="#9b4310">诊断线　0.01 rad/s</text>
+    </g>
+    <rect x="92" y="118" width="842.4" height="260" fill="#fff"/>
+    <rect x="92" y="118" width="842.4" height="96" fill="#fff5eb"/>
+    <g fill="#42596c" font-size="16" text-anchor="end">
+      <text x="75" y="113" font-size="15">rad/s</text>
+      <text x="75" y="138">1</text>
+      <path stroke="#d9e4eb" d="M92 132h842.4"/>
+      <text x="75" y="179">0.1</text>
+      <path stroke="#d9e4eb" d="M92 173h842.4"/>
+      <text x="75" y="220">0.01</text>
+      <path stroke="#ba571b" stroke-width="1.8" stroke-dasharray="6 5" d="M92 214h842.4"/>
+      <text x="75" y="261">0.001</text>
+      <path stroke="#d9e4eb" d="M92 255h842.4"/>
+      <text x="75" y="302">10⁻⁴</text>
+      <path stroke="#d9e4eb" d="M92 296h842.4"/>
+      <text x="75" y="343">10⁻⁵</text>
+      <path stroke="#d9e4eb" d="M92 337h842.4"/>
+      <text x="75" y="384">10⁻⁶</text>
+      <path stroke="#d9e4eb" d="M92 378h842.4"/>
+    </g>
+    <path d="M502.4 138V378" stroke="#95a6bb" stroke-dasharray="3 4" stroke-width="1.5"/>
+    <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <polyline stroke="#265ac4" stroke-width="3.2" points="92.0,346.54 113.6,330.23 135.2,332.26 156.8,330.10 178.4,323.24 200.0,322.73 221.6,303.21 243.2,316.68 264.8,302.85 286.4,307.60 308.0,305.42 329.6,358.26 351.2,344.97 372.8,342.74 394.4,361.98 416.0,365.63 437.6,372.11 459.2,356.66 480.8,362.96 502.4,138.40 524.0,358.66 545.6,365.05 567.2,353.47 588.8,354.80 610.4,319.47 632.0,322.88 653.6,354.23 675.2,355.74 696.8,366.84 718.4,360.96 740.0,353.05 761.6,371.44 783.2,367.77 804.8,360.61 826.4,361.50 848.0,352.82 869.6,364.80 891.2,365.63 912.8,370.46 934.4,357.53"/>
+      <polyline stroke="#00806d" stroke-width="3.5" stroke-dasharray="8 6" points="92.0,346.36 113.6,333.43 135.2,349.49 156.8,330.88 178.4,315.76 200.0,317.65 221.6,298.42 243.2,296.37 264.8,289.70 286.4,303.82 308.0,295.96 329.6,300.99 351.2,305.49 372.8,312.70 394.4,324.10 416.0,337.15 437.6,334.51 459.2,331.22 480.8,328.13 502.4,138.40 524.0,165.31 545.6,163.49 567.2,167.06 588.8,171.02 610.4,175.02 632.0,179.35 653.6,181.88 675.2,183.77 696.8,186.05 718.4,188.62 740.0,191.39 761.6,194.24 783.2,197.08 804.8,199.61 826.4,144.82 848.0,150.09 869.6,156.53 891.2,157.05 912.8,140.43 934.4,144.42"/>
+    </g>
+    <path d="M397 153L436 153L502.4 138.4" stroke="#923d0b" stroke-width="1.6" fill="none"/>
+    <circle cx="502.4" cy="138.40" r="6.5" fill="#c65514" stroke="white" stroke-width="2.5"/>
+    <text x="384" y="159" text-anchor="end" fill="#913b0b" font-weight="700" font-size="19">右踝速度差达到 0.698 rad/s</text>
+    <g fill="#42596c" text-anchor="middle">
+      <text x="92.0" y="404">4404</text>
+      <text x="200.0" y="404">4414</text>
+      <text x="308.0" y="404">4424</text>
+      <text x="416.0" y="404">4434</text>
+      <text x="502.4" y="404" fill="#983c0c" font-weight="700">4442</text>
+      <text x="610.4" y="404">4452</text>
+      <text x="718.4" y="404">4462</text>
+      <text x="826.4" y="404">4472</text>
+      <text x="934.4" y="404">4482</text>
+    </g>
+    <text x="514" y="434" text-anchor="middle" fill="#42596c">每拍开始时刻（ms）　·　纵轴为对数刻度</text>
+  </g>
+</svg>
