@@ -1,0 +1,344 @@
+{
+  "stop_sha256": "55205992bac46ab918498ad2a8ed3ee35f5ff0d732acf4e9df07e3a294a2a72f",
+  "scope": "Historical SIL first failure and fixture dependence only",
+  "promote": false,
+  "groups": {
+    "cradle": {
+      "n": 16,
+      "unique_pose": 16,
+      "overrides": 0,
+      "truncated": 0,
+      "preloaded": 16,
+      "powered": 13,
+      "powered_then_failure": 0,
+      "survival_loss": 0,
+      "failure_after_stop_median_ms": null,
+      "torso_above_20": 16,
+      "joint": 0
+    },
+    "passive": {
+      "n": 16,
+      "unique_pose": 16,
+      "overrides": 0,
+      "truncated": 0,
+      "preloaded": 0,
+      "powered": 16,
+      "powered_then_failure": 0,
+      "survival_loss": 0,
+      "failure_after_stop_median_ms": null,
+      "torso_above_20": 16,
+      "joint": 0
+    },
+    "seat": {
+      "n": 16,
+      "unique_pose": 16,
+      "overrides": 0,
+      "truncated": 0,
+      "preloaded": 16,
+      "powered": 14,
+      "powered_then_failure": 0,
+      "survival_loss": 0,
+      "failure_after_stop_median_ms": null,
+      "torso_above_20": 16,
+      "joint": 0
+    },
+    "missing": {
+      "n": 16,
+      "unique_pose": 16,
+      "overrides": 0,
+      "truncated": 0,
+      "preloaded": 0,
+      "powered": 16,
+      "powered_then_failure": 16,
+      "survival_loss": 16,
+      "failure_after_stop_median_ms": 597.0,
+      "torso_above_20": 16,
+      "joint": 0
+    },
+    "dual": {
+      "n": 16,
+      "unique_pose": 16,
+      "overrides": 0,
+      "truncated": 0,
+      "preloaded": 16,
+      "powered": 16,
+      "powered_then_failure": 0,
+      "survival_loss": 0,
+      "failure_after_stop_median_ms": null,
+      "torso_above_20": 0,
+      "joint": 16
+    },
+    "offset": {
+      "n": 8,
+      "unique_pose": 8,
+      "overrides": 0,
+      "truncated": 0,
+      "preloaded": 0,
+      "powered": 8,
+      "powered_then_failure": 0,
+      "survival_loss": 0,
+      "failure_after_stop_median_ms": null,
+      "torso_above_20": 8,
+      "joint": 0
+    },
+    "deep": {
+      "n": 8,
+      "unique_pose": 8,
+      "overrides": 0,
+      "truncated": 0,
+      "preloaded": 0,
+      "powered": 8,
+      "powered_then_failure": 0,
+      "survival_loss": 0,
+      "failure_after_stop_median_ms": null,
+      "torso_above_20": 8,
+      "joint": 0
+    },
+    "loss": {
+      "n": 8,
+      "unique_pose": 8,
+      "overrides": 0,
+      "truncated": 0,
+      "preloaded": 8,
+      "powered": 5,
+      "powered_then_failure": 5,
+      "survival_loss": 8,
+      "failure_after_stop_median_ms": 1246.0,
+      "torso_above_20": 8,
+      "joint": 0
+    },
+    "fault_cradle_23050": {
+      "n": 6,
+      "unique_pose": 1,
+      "overrides": 6,
+      "truncated": 6,
+      "preloaded": 0,
+      "powered": 0,
+      "powered_then_failure": 0,
+      "survival_loss": 0,
+      "failure_after_stop_median_ms": null,
+      "torso_above_20": 6,
+      "joint": 0
+    },
+    "fault_cradle_24600": {
+      "n": 6,
+      "unique_pose": 1,
+      "overrides": 6,
+      "truncated": 6,
+      "preloaded": 6,
+      "powered": 0,
+      "powered_then_failure": 0,
+      "survival_loss": 0,
+      "failure_after_stop_median_ms": null,
+      "torso_above_20": 6,
+      "joint": 0
+    },
+    "fault_dual_24600": {
+      "n": 6,
+      "unique_pose": 1,
+      "overrides": 6,
+      "truncated": 6,
+      "preloaded": 6,
+      "powered": 0,
+      "powered_then_failure": 0,
+      "survival_loss": 0,
+      "failure_after_stop_median_ms": null,
+      "torso_above_20": 0,
+      "joint": 0
+    }
+  },
+  "unique_injected_poses": 3,
+  "stair_block_endpoints": {
+    "cradle": {
+      "first_torso_end_over_20_ms": 25800,
+      "first_pelvis_end_over_18_ms": null,
+      "first_nonfoot_block_over_1n_ms": null,
+      "failure_ms": null
+    },
+    "passive": {
+      "first_torso_end_over_20_ms": 25660,
+      "first_pelvis_end_over_18_ms": null,
+      "first_nonfoot_block_over_1n_ms": null,
+      "failure_ms": null
+    },
+    "seat": {
+      "first_torso_end_over_20_ms": 25620,
+      "first_pelvis_end_over_18_ms": null,
+      "first_nonfoot_block_over_1n_ms": null,
+      "failure_ms": null
+    },
+    "missing": {
+      "first_torso_end_over_20_ms": 25620,
+      "first_pelvis_end_over_18_ms": 25400,
+      "first_nonfoot_block_over_1n_ms": 25540,
+      "failure_ms": 25608
+    },
+    "dual": {
+      "first_torso_end_over_20_ms": null,
+      "first_pelvis_end_over_18_ms": null,
+      "first_nonfoot_block_over_1n_ms": null,
+      "failure_ms": null
+    },
+    "offset": {
+      "first_torso_end_over_20_ms": 26820,
+      "first_pelvis_end_over_18_ms": 25360,
+      "first_nonfoot_block_over_1n_ms": null,
+      "failure_ms": null
+    },
+    "deep": {
+      "first_torso_end_over_20_ms": 25820,
+      "first_pelvis_end_over_18_ms": null,
+      "first_nonfoot_block_over_1n_ms": null,
+      "failure_ms": null
+    },
+    "loss": {
+      "first_torso_end_over_20_ms": 25680,
+      "first_pelvis_end_over_18_ms": 26100,
+      "first_nonfoot_block_over_1n_ms": 26160,
+      "failure_ms": 26246
+    }
+  },
+  "loss_pairs": 8,
+  "failure_after_removal_median_ms": 646.0,
+  "loss_after_recovery": 5,
+  "first_failure": {
+    "kept": [
+      {
+        "horizon_ms": 500,
+        "failed": 0,
+        "event_free": 8,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 600,
+        "failed": 0,
+        "event_free": 8,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 700,
+        "failed": 0,
+        "event_free": 8,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 1000,
+        "failed": 0,
+        "event_free": 8,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 1400,
+        "failed": 0,
+        "event_free": 8,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 2000,
+        "failed": 0,
+        "event_free": 0,
+        "unknown": 8
+      },
+      {
+        "horizon_ms": 3000,
+        "failed": 0,
+        "event_free": 0,
+        "unknown": 8
+      }
+    ],
+    "removed": [
+      {
+        "horizon_ms": 500,
+        "failed": 0,
+        "event_free": 8,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 600,
+        "failed": 1,
+        "event_free": 7,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 700,
+        "failed": 7,
+        "event_free": 1,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 1000,
+        "failed": 8,
+        "event_free": 0,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 1400,
+        "failed": 8,
+        "event_free": 0,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 2000,
+        "failed": 8,
+        "event_free": 0,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 3000,
+        "failed": 8,
+        "event_free": 0,
+        "unknown": 0
+      }
+    ],
+    "missing_since_stop": [
+      {
+        "horizon_ms": 500,
+        "failed": 0,
+        "event_free": 16,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 600,
+        "failed": 12,
+        "event_free": 4,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 700,
+        "failed": 16,
+        "event_free": 0,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 1000,
+        "failed": 16,
+        "event_free": 0,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 1400,
+        "failed": 16,
+        "event_free": 0,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 2000,
+        "failed": 16,
+        "event_free": 0,
+        "unknown": 0
+      },
+      {
+        "horizon_ms": 3000,
+        "failed": 16,
+        "event_free": 0,
+        "unknown": 0
+      }
+    ]
+  },
+  "untested_dual_conditions": [
+    "offset",
+    "deep",
+    "loss"
+  ],
+  "hardware_observations": 0
+}

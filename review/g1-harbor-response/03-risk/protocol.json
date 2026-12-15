@@ -1,0 +1,23 @@
+{
+  "scope": "Retrospective SIL trajectories. Historical outcomes are known. This is a frozen diagnostic, not independent validation, a closed-loop intervention or a hardware safety limit.",
+  "audit": "899f0fbcb4f2a40f3326ab8bbe25873942d2ca63f69a82644398b199ab668b38",
+  "tick_ms": 2,
+  "geometry": ["267", "262", "271"],
+  "arms": ["noop", "half", "fast"],
+  "feature": "Approximate projected gravity from recorded pelvis quaternion. Only delayed estimates of tilt, no world position or velocity, contact forces, labels, route, phase or second trajectory enter scoring.",
+  "primary": "rms200",
+  "methods": {
+    "tilt": "Current angular tilt in degrees",
+    "rms200": "RMS of the past 100 tilt samples, including the current delayed sample",
+    "trend": "Current tilt plus 100 ms of outward tilt slope estimated over 50 ms"
+  },
+  "threshold": "Per held geometry, maximum score of non-falling completed reference trajectories on the other two geometries over the scored span. No positive trajectory in calibration. Deduplicate identical poses.",
+  "scales": [0.9, 1.0, 1.1],
+  "delays_ms": [8, 10],
+  "debounce_samples": 5,
+  "origin": "Start after first taper permission plus observation delay. The newest observation is the archived pre-step state. Do not issue an alert from the final, already integrated state.",
+  "endpoint": "First confirmed alarm. Report strictly pre-wall warnings separately. Conservative command availability subtracts 16 ms (upper bound of selected packet age in previous logs, hypothetical only). Fall flag available at episode end, not the onset of irreversible instability.",
+  "horizons_ms": [200, 500, 1000],
+  "diagnosis": "Fixed 200/500/1000/2000 ms from first changed applied command and last shared pre-wall sample. First support change, angular momentum and COM across common states and matched support transitions are offline labels only.",
+  "decision": "Do not promote. Primary screening target is alarm before first wall, at least 500 ms before a fall-labelled end after allowance and no nonfall alarms across all cases. All controls and sensitivity failures retained."
+}

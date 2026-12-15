@@ -1,0 +1,1923 @@
+{
+  "protocol": "7b77d44e8af25a00dd99b4bd27a0c303244c4298d414fd06eb05891e815485c4",
+  "build": "ac183c8df1323e9de552d0698ef026b181251f442a6c73bebe884a9f1e166a98",
+  "receipts": {
+    "failure1": "b5501510df8f833e16dd3ede49299e191c03813f54ee74f3139a62c974fd4962",
+    "failure2": "9d61b639524b051a1b3024c0d86c0e36eff3cf6855ab91365c15b28dc7c2bc37",
+    "boundary": "b1071078d0068e8804cb82b3d5c3d96c2102e920d806baa0f47a829aade5b68c",
+    "hold1": "d8c28a49bdbd66195a863be1cd0b15d8b405781c0909af5a8a51895931e7163e",
+    "hold2": "3de4b0a6faa78e286f563c73fb5a904568850725079c5829dde7ecf5e5f93820",
+    "hold3": "f022743f4b2fbfbe86635788b92b2a7e9091db6fb2bb967999f2708902620cb6",
+    "hold4": "42ad7b0ba894f78ea575c86b0119b0c96bb3d25edc19b9fadde7abe55edd354b",
+    "hold5": "3e255062c0ffee10ee19537de44c82dc8d7c91e0efc4c979d1c4a2cb58b0e16b",
+    "hold6": "4c86b66dddb803af1634d26918d509e9ebcbf6d147e76c94e46772d4e5a1e612"
+  },
+  "pairs": 20,
+  "runs": 65,
+  "analysis_sha256": "b8967226d759d7636b47d6d46da673546009ab8631deec5c0a1fb9f215544e20",
+  "cohorts": {
+    "failure": {
+      "hwatch": {
+        "passed": 4,
+        "clean_pass": 1,
+        "fall": 0,
+        "wall": 4,
+        "stop": 0,
+        "above950": 21,
+        "vs_watch": {
+          "n": 5,
+          "changed": 0,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": 0.0,
+          "improved": 0,
+          "jump_delta": 0,
+          "screen": true
+        },
+        "triggered_windows": 0,
+        "acted_ticks": 0,
+        "grant_target_counts": {},
+        "applied_after_horizon": 0,
+        "applied_low_forecast": 0,
+        "peak_delta_n": 0.0,
+        "peak_pairs": 5,
+        "solve": {
+          "n": 18,
+          "over": 0,
+          "median_us": 2167.1549999999997,
+          "p99_us": 9393.087,
+          "maximum_us": 9393.087
+        },
+        "predictor": {
+          "n": 1165,
+          "over": 0,
+          "median_us": 3.379,
+          "p99_us": 38.782,
+          "maximum_us": 153.195
+        },
+        "screen": false
+      },
+      "hblend": {
+        "passed": 1,
+        "clean_pass": 0,
+        "fall": 2,
+        "wall": 5,
+        "stop": 0,
+        "above950": 15,
+        "vs_watch": {
+          "n": 5,
+          "changed": 5,
+          "gained": [],
+          "lost": [
+            "gap220_offset104_v81_fixed/s1",
+            "gap250_offset99_v82_jitter_r953643/s1",
+            "gap266_offset112_v80_fixed/s1"
+          ],
+          "clean_lost": [
+            "gap267_offset110_v80_jitter/s2"
+          ],
+          "clean_gained": [],
+          "new_fall": [
+            "gap245_offset113_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953643/s1"
+          ],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": 0.012270927781469255,
+          "improved": 1,
+          "jump_delta": -6,
+          "screen": false
+        },
+        "triggered_windows": 6,
+        "acted_ticks": 358,
+        "grant_target_counts": {
+          "False": 3,
+          "True": 3
+        },
+        "applied_after_horizon": 105,
+        "applied_low_forecast": 203,
+        "peak_delta_n": -1.2645002999999861,
+        "peak_pairs": 5,
+        "solve": {
+          "n": 14,
+          "over": 0,
+          "median_us": 3860.56,
+          "p99_us": 7935.219,
+          "maximum_us": 7935.219
+        },
+        "predictor": {
+          "n": 1056,
+          "over": 0,
+          "median_us": 3.419,
+          "p99_us": 64.723,
+          "maximum_us": 196.73
+        },
+        "screen": false
+      },
+      "hpersist": {
+        "passed": 4,
+        "clean_pass": 0,
+        "fall": 0,
+        "wall": 5,
+        "stop": 0,
+        "above950": 23,
+        "vs_watch": {
+          "n": 5,
+          "changed": 1,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [
+            "gap267_offset110_v80_jitter/s2"
+          ],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": 3.3807754778081287e-05,
+          "improved": 0,
+          "jump_delta": 2,
+          "screen": false
+        },
+        "triggered_windows": 1,
+        "acted_ticks": 62,
+        "grant_target_counts": {
+          "True": 1
+        },
+        "applied_after_horizon": 19,
+        "applied_low_forecast": 36,
+        "peak_delta_n": 0.01700796000000082,
+        "peak_pairs": 5,
+        "solve": {
+          "n": 18,
+          "over": 0,
+          "median_us": 2394.0015000000003,
+          "p99_us": 6553.474,
+          "maximum_us": 6553.474
+        },
+        "predictor": {
+          "n": 1173,
+          "over": 0,
+          "median_us": 3.178,
+          "p99_us": 23.392,
+          "maximum_us": 534.82
+        },
+        "screen": false
+      },
+      "hwait": {
+        "passed": 2,
+        "clean_pass": 0,
+        "fall": 2,
+        "wall": 5,
+        "stop": 0,
+        "above950": 15,
+        "vs_watch": {
+          "n": 5,
+          "changed": 5,
+          "gained": [],
+          "lost": [
+            "gap220_offset104_v81_fixed/s1",
+            "gap250_offset99_v82_jitter_r953643/s1"
+          ],
+          "clean_lost": [
+            "gap267_offset110_v80_jitter/s2"
+          ],
+          "clean_gained": [],
+          "new_fall": [
+            "gap245_offset113_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953643/s1"
+          ],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": 0.001384499232165126,
+          "improved": 0,
+          "jump_delta": -6,
+          "screen": false
+        },
+        "triggered_windows": 6,
+        "acted_ticks": 298,
+        "grant_target_counts": {
+          "False": 5,
+          "True": 1
+        },
+        "applied_after_horizon": 107,
+        "applied_low_forecast": 184,
+        "peak_delta_n": -1.4459618399999727,
+        "peak_pairs": 5,
+        "solve": {
+          "n": 15,
+          "over": 0,
+          "median_us": 3248.432,
+          "p99_us": 6209.937,
+          "maximum_us": 6209.937
+        },
+        "predictor": {
+          "n": 1175,
+          "over": 0,
+          "median_us": 3.2,
+          "p99_us": 45.766,
+          "maximum_us": 101.548
+        },
+        "screen": false
+      }
+    },
+    "boundary": {
+      "hwatch": {
+        "passed": 2,
+        "clean_pass": 0,
+        "fall": 1,
+        "wall": 3,
+        "stop": 0,
+        "above950": 12,
+        "vs_watch": {
+          "n": 3,
+          "changed": 0,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 3,
+          "rmse_delta_mrad": 0.0,
+          "improved": 0,
+          "jump_delta": 0,
+          "screen": true
+        },
+        "triggered_windows": 0,
+        "acted_ticks": 0,
+        "grant_target_counts": {},
+        "applied_after_horizon": 0,
+        "applied_low_forecast": 0,
+        "peak_delta_n": 0.0,
+        "peak_pairs": 3,
+        "solve": {
+          "n": 7,
+          "over": 0,
+          "median_us": 2448.215,
+          "p99_us": 4614.052,
+          "maximum_us": 4614.052
+        },
+        "predictor": {
+          "n": 464,
+          "over": 0,
+          "median_us": 3.0975,
+          "p99_us": 37.248,
+          "maximum_us": 91.458
+        },
+        "screen": false
+      },
+      "hblend": {
+        "passed": 2,
+        "clean_pass": 0,
+        "fall": 1,
+        "wall": 3,
+        "stop": 0,
+        "above950": 12,
+        "vs_watch": {
+          "n": 3,
+          "changed": 3,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 3,
+          "rmse_delta_mrad": 0.09954546592884601,
+          "improved": 0,
+          "jump_delta": 0,
+          "screen": false
+        },
+        "triggered_windows": 3,
+        "acted_ticks": 186,
+        "grant_target_counts": {
+          "True": 3
+        },
+        "applied_after_horizon": 52,
+        "applied_low_forecast": 94,
+        "peak_delta_n": 0.5392816666667007,
+        "peak_pairs": 3,
+        "solve": {
+          "n": 8,
+          "over": 0,
+          "median_us": 2460.2405,
+          "p99_us": 4923.911,
+          "maximum_us": 4923.911
+        },
+        "predictor": {
+          "n": 584,
+          "over": 0,
+          "median_us": 3.081,
+          "p99_us": 50.685,
+          "maximum_us": 137.254
+        },
+        "screen": false
+      },
+      "hpersist": {
+        "passed": 2,
+        "clean_pass": 0,
+        "fall": 1,
+        "wall": 3,
+        "stop": 0,
+        "above950": 11,
+        "vs_watch": {
+          "n": 3,
+          "changed": 3,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 3,
+          "rmse_delta_mrad": 0.010252406734196029,
+          "improved": 0,
+          "jump_delta": -1,
+          "screen": false
+        },
+        "triggered_windows": 3,
+        "acted_ticks": 156,
+        "grant_target_counts": {
+          "True": 1,
+          "False": 2
+        },
+        "applied_after_horizon": 52,
+        "applied_low_forecast": 94,
+        "peak_delta_n": 0.00210466666665828,
+        "peak_pairs": 3,
+        "solve": {
+          "n": 8,
+          "over": 0,
+          "median_us": 2161.175,
+          "p99_us": 4467.292,
+          "maximum_us": 4467.292
+        },
+        "predictor": {
+          "n": 575,
+          "over": 0,
+          "median_us": 3.028,
+          "p99_us": 49.657,
+          "maximum_us": 156.212
+        },
+        "screen": false
+      }
+    },
+    "reseed": {
+      "hwatch": {
+        "passed": 4,
+        "clean_pass": 0,
+        "fall": 2,
+        "wall": 6,
+        "stop": 0,
+        "above950": 31,
+        "vs_watch": {
+          "n": 6,
+          "changed": 0,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 6,
+          "rmse_delta_mrad": 0.0,
+          "improved": 0,
+          "jump_delta": 0,
+          "screen": true
+        },
+        "triggered_windows": 0,
+        "acted_ticks": 0,
+        "grant_target_counts": {},
+        "applied_after_horizon": 0,
+        "applied_low_forecast": 0,
+        "peak_delta_n": 0.0,
+        "peak_pairs": 6,
+        "solve": {
+          "n": 14,
+          "over": 0,
+          "median_us": 2941.6595,
+          "p99_us": 7359.519,
+          "maximum_us": 7359.519
+        },
+        "predictor": {
+          "n": 1148,
+          "over": 0,
+          "median_us": 3.2095000000000002,
+          "p99_us": 18.757,
+          "maximum_us": 124.169
+        },
+        "screen": false
+      },
+      "hblend": {
+        "passed": 3,
+        "clean_pass": 0,
+        "fall": 2,
+        "wall": 6,
+        "stop": 0,
+        "above950": 38,
+        "vs_watch": {
+          "n": 6,
+          "changed": 5,
+          "gained": [],
+          "lost": [
+            "gap267_offset110_v80_jitter_r983203/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 6,
+          "rmse_delta_mrad": -0.013445885755421235,
+          "improved": 2,
+          "jump_delta": 7,
+          "screen": false
+        },
+        "triggered_windows": 5,
+        "acted_ticks": 337,
+        "grant_target_counts": {
+          "True": 3,
+          "False": 2
+        },
+        "applied_after_horizon": 83,
+        "applied_low_forecast": 200,
+        "peak_delta_n": 0.08840241666664876,
+        "peak_pairs": 6,
+        "solve": {
+          "n": 15,
+          "over": 0,
+          "median_us": 2805.571,
+          "p99_us": 4872.392,
+          "maximum_us": 4872.392
+        },
+        "predictor": {
+          "n": 1270,
+          "over": 0,
+          "median_us": 3.096,
+          "p99_us": 21.463,
+          "maximum_us": 100.438
+        },
+        "screen": false
+      },
+      "hpersist": {
+        "passed": 4,
+        "clean_pass": 0,
+        "fall": 2,
+        "wall": 6,
+        "stop": 0,
+        "above950": 31,
+        "vs_watch": {
+          "n": 6,
+          "changed": 3,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 6,
+          "rmse_delta_mrad": 0.0015108645516477281,
+          "improved": 1,
+          "jump_delta": 0,
+          "screen": false
+        },
+        "triggered_windows": 3,
+        "acted_ticks": 178,
+        "grant_target_counts": {
+          "False": 1,
+          "True": 2
+        },
+        "applied_after_horizon": 50,
+        "applied_low_forecast": 115,
+        "peak_delta_n": 0.0,
+        "peak_pairs": 6,
+        "solve": {
+          "n": 15,
+          "over": 0,
+          "median_us": 2943.674,
+          "p99_us": 7837.689,
+          "maximum_us": 7837.689
+        },
+        "predictor": {
+          "n": 1273,
+          "over": 0,
+          "median_us": 3.117,
+          "p99_us": 37.001,
+          "maximum_us": 107.475
+        },
+        "screen": false
+      }
+    },
+    "new": {
+      "hwatch": {
+        "passed": 4,
+        "clean_pass": 0,
+        "fall": 1,
+        "wall": 6,
+        "stop": 0,
+        "above950": 8,
+        "vs_watch": {
+          "n": 6,
+          "changed": 0,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 6,
+          "rmse_delta_mrad": 0.0,
+          "improved": 0,
+          "jump_delta": 0,
+          "screen": true
+        },
+        "triggered_windows": 0,
+        "acted_ticks": 0,
+        "grant_target_counts": {},
+        "applied_after_horizon": 0,
+        "applied_low_forecast": 0,
+        "peak_delta_n": 0.0,
+        "peak_pairs": 6,
+        "solve": {
+          "n": 12,
+          "over": 0,
+          "median_us": 2710.365,
+          "p99_us": 5335.395,
+          "maximum_us": 5335.395
+        },
+        "predictor": {
+          "n": 1166,
+          "over": 0,
+          "median_us": 3.054,
+          "p99_us": 19.934,
+          "maximum_us": 164.032
+        },
+        "screen": false
+      },
+      "hblend": {
+        "passed": 5,
+        "clean_pass": 0,
+        "fall": 1,
+        "wall": 6,
+        "stop": 0,
+        "above950": 10,
+        "vs_watch": {
+          "n": 6,
+          "changed": 3,
+          "gained": [
+            "gap223_offset105_v81_fixed_r983204/s1"
+          ],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 6,
+          "rmse_delta_mrad": 0.010387681527267508,
+          "improved": 0,
+          "jump_delta": 2,
+          "screen": false
+        },
+        "triggered_windows": 3,
+        "acted_ticks": 171,
+        "grant_target_counts": {
+          "False": 1,
+          "True": 2
+        },
+        "applied_after_horizon": 49,
+        "applied_low_forecast": 98,
+        "peak_delta_n": 0.0,
+        "peak_pairs": 6,
+        "solve": {
+          "n": 13,
+          "over": 0,
+          "median_us": 2507.143,
+          "p99_us": 4770.99,
+          "maximum_us": 4770.99
+        },
+        "predictor": {
+          "n": 1172,
+          "over": 0,
+          "median_us": 3.063,
+          "p99_us": 16.618,
+          "maximum_us": 112.422
+        },
+        "screen": false
+      },
+      "hpersist": {
+        "passed": 4,
+        "clean_pass": 0,
+        "fall": 1,
+        "wall": 6,
+        "stop": 0,
+        "above950": 8,
+        "vs_watch": {
+          "n": 6,
+          "changed": 0,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 6,
+          "rmse_delta_mrad": 0.0,
+          "improved": 0,
+          "jump_delta": 0,
+          "screen": true
+        },
+        "triggered_windows": 0,
+        "acted_ticks": 0,
+        "grant_target_counts": {},
+        "applied_after_horizon": 0,
+        "applied_low_forecast": 0,
+        "peak_delta_n": 0.0,
+        "peak_pairs": 6,
+        "solve": {
+          "n": 12,
+          "over": 0,
+          "median_us": 2720.743,
+          "p99_us": 4496.337,
+          "maximum_us": 4496.337
+        },
+        "predictor": {
+          "n": 1166,
+          "over": 0,
+          "median_us": 3.01,
+          "p99_us": 31.317,
+          "maximum_us": 104.929
+        },
+        "screen": false
+      }
+    }
+  },
+  "contrasts": {
+    "failure": {
+      "hblend": {
+        "n": 5,
+        "changed": 5,
+        "gained": [
+          "gap220_offset104_v81_fixed/s1",
+          "gap250_offset99_v82_jitter_r953643/s1",
+          "gap266_offset112_v80_fixed/s1"
+        ],
+        "lost": [],
+        "clean_lost": [],
+        "clean_gained": [],
+        "new_fall": [],
+        "avoided_fall": [
+          "gap245_offset113_v82_jitter/s1",
+          "gap250_offset99_v82_jitter_r953643/s1"
+        ],
+        "new_stop": [],
+        "paired": 5,
+        "rmse_delta_mrad": -0.012237120026691172,
+        "improved": 4,
+        "jump_delta": 8,
+        "screen": false,
+        "no_action_vs_watch": [
+          "gap245_offset113_v82_jitter/s1",
+          "gap250_offset99_v82_jitter_r953643/s1",
+          "gap220_offset104_v81_fixed/s1",
+          "gap266_offset112_v80_fixed/s1"
+        ],
+        "same_motion_as_comparator": [],
+        "restored_by_abstention": [
+          "gap245_offset113_v82_jitter/s1",
+          "gap250_offset99_v82_jitter_r953643/s1",
+          "gap220_offset104_v81_fixed/s1",
+          "gap266_offset112_v80_fixed/s1"
+        ]
+      },
+      "hwait": {
+        "n": 5,
+        "changed": 4,
+        "gained": [
+          "gap220_offset104_v81_fixed/s1",
+          "gap250_offset99_v82_jitter_r953643/s1"
+        ],
+        "lost": [],
+        "clean_lost": [],
+        "clean_gained": [],
+        "new_fall": [],
+        "avoided_fall": [
+          "gap245_offset113_v82_jitter/s1",
+          "gap250_offset99_v82_jitter_r953643/s1"
+        ],
+        "new_stop": [],
+        "paired": 5,
+        "rmse_delta_mrad": -0.0013506914773870448,
+        "improved": 4,
+        "jump_delta": 8,
+        "screen": false,
+        "no_action_vs_watch": [
+          "gap245_offset113_v82_jitter/s1",
+          "gap250_offset99_v82_jitter_r953643/s1",
+          "gap220_offset104_v81_fixed/s1",
+          "gap266_offset112_v80_fixed/s1"
+        ],
+        "same_motion_as_comparator": [
+          "gap267_offset110_v80_jitter/s2"
+        ],
+        "restored_by_abstention": [
+          "gap245_offset113_v82_jitter/s1",
+          "gap250_offset99_v82_jitter_r953643/s1",
+          "gap220_offset104_v81_fixed/s1"
+        ]
+      }
+    },
+    "boundary": {
+      "hblend": {
+        "n": 3,
+        "changed": 3,
+        "gained": [],
+        "lost": [],
+        "clean_lost": [],
+        "clean_gained": [],
+        "new_fall": [],
+        "avoided_fall": [],
+        "new_stop": [],
+        "paired": 3,
+        "rmse_delta_mrad": -0.08929305919464998,
+        "improved": 2,
+        "jump_delta": -1,
+        "screen": true,
+        "no_action_vs_watch": [],
+        "same_motion_as_comparator": [],
+        "restored_by_abstention": []
+      }
+    },
+    "reseed": {
+      "hblend": {
+        "n": 6,
+        "changed": 5,
+        "gained": [
+          "gap267_offset110_v80_jitter_r983203/s1"
+        ],
+        "lost": [],
+        "clean_lost": [],
+        "clean_gained": [],
+        "new_fall": [],
+        "avoided_fall": [],
+        "new_stop": [],
+        "paired": 6,
+        "rmse_delta_mrad": 0.014956750307068964,
+        "improved": 2,
+        "jump_delta": -7,
+        "screen": false,
+        "no_action_vs_watch": [
+          "gap245_offset113_v82_jitter_r983201/s1",
+          "gap250_offset99_v82_jitter_r983202/s1",
+          "gap250_offset99_v82_jitter_r983202/s2"
+        ],
+        "same_motion_as_comparator": [
+          "gap250_offset99_v82_jitter_r983202/s2"
+        ],
+        "restored_by_abstention": []
+      }
+    },
+    "new": {
+      "hblend": {
+        "n": 6,
+        "changed": 3,
+        "gained": [],
+        "lost": [
+          "gap223_offset105_v81_fixed_r983204/s1"
+        ],
+        "clean_lost": [],
+        "clean_gained": [],
+        "new_fall": [],
+        "avoided_fall": [],
+        "new_stop": [],
+        "paired": 6,
+        "rmse_delta_mrad": -0.010387681527267508,
+        "improved": 3,
+        "jump_delta": -2,
+        "screen": false,
+        "no_action_vs_watch": [
+          "gap223_offset105_v81_fixed_r983204/s1",
+          "gap223_offset105_v81_fixed_r983204/s2",
+          "gap240_offset-98_v82_early_r983205/s1",
+          "gap240_offset-98_v82_early_r983205/s2",
+          "gap263_offset111_v80_stress_r983206/s1",
+          "gap263_offset111_v80_stress_r983206/s2"
+        ],
+        "same_motion_as_comparator": [
+          "gap223_offset105_v81_fixed_r983204/s2",
+          "gap240_offset-98_v82_early_r983205/s2",
+          "gap263_offset111_v80_stress_r983206/s2"
+        ],
+        "restored_by_abstention": []
+      }
+    }
+  },
+  "decisions": {
+    "gap245_offset113_v82_jitter/s1": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": false,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": 897,
+        "watch_reference": {
+          "tick": 897,
+          "local": 54,
+          "warning": 54,
+          "p": 0.6306764363,
+          "last_post_step": false,
+          "target": false
+        },
+        "same_as_watch": false,
+        "passed": false,
+        "clean": false,
+        "fall": true,
+        "stop": false,
+        "acted_ticks": 59,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": false,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hwait": {
+        "first": 907,
+        "watch_reference": {
+          "tick": 907,
+          "local": 64,
+          "warning": 54,
+          "p": 0.3139667295,
+          "last_post_step": false,
+          "target": false
+        },
+        "same_as_watch": false,
+        "passed": false,
+        "clean": false,
+        "fall": true,
+        "stop": false,
+        "acted_ticks": 49,
+        "solver_over": 0
+      }
+    },
+    "gap250_offset99_v82_jitter_r953643/s1": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": 893,
+        "watch_reference": {
+          "tick": 893,
+          "local": 57,
+          "warning": 57,
+          "p": 0.7178380946,
+          "last_post_step": false,
+          "target": false
+        },
+        "same_as_watch": false,
+        "passed": false,
+        "clean": false,
+        "fall": true,
+        "stop": false,
+        "acted_ticks": 57,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hwait": {
+        "first": 903,
+        "watch_reference": {
+          "tick": 903,
+          "local": 67,
+          "warning": 57,
+          "p": 0.1006989479,
+          "last_post_step": false,
+          "target": false
+        },
+        "same_as_watch": false,
+        "passed": false,
+        "clean": false,
+        "fall": true,
+        "stop": false,
+        "acted_ticks": 47,
+        "solver_over": 0
+      }
+    },
+    "gap267_offset110_v80_jitter/s2": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": true,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": 928,
+        "watch_reference": {
+          "tick": 928,
+          "local": 43,
+          "warning": 43,
+          "p": 0.8498106308,
+          "last_post_step": false,
+          "target": true
+        },
+        "same_as_watch": false,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 72,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": 938,
+        "watch_reference": {
+          "tick": 938,
+          "local": 53,
+          "warning": 43,
+          "p": 0.9820923168,
+          "last_post_step": true,
+          "target": true
+        },
+        "same_as_watch": false,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 62,
+        "solver_over": 0
+      },
+      "hwait": {
+        "first": 938,
+        "watch_reference": {
+          "tick": 938,
+          "local": 53,
+          "warning": 43,
+          "p": 0.9820923168,
+          "last_post_step": true,
+          "target": true
+        },
+        "same_as_watch": false,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 62,
+        "solver_over": 0
+      }
+    },
+    "gap220_offset104_v81_fixed/s1": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": 904,
+        "watch_reference": {
+          "tick": 904,
+          "local": 53,
+          "warning": 53,
+          "p": 0.5954701007,
+          "last_post_step": false,
+          "target": false
+        },
+        "same_as_watch": false,
+        "passed": false,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 60,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hwait": {
+        "first": 914,
+        "watch_reference": {
+          "tick": 914,
+          "local": 63,
+          "warning": 53,
+          "p": 0.0553316403,
+          "last_post_step": false,
+          "target": false
+        },
+        "same_as_watch": false,
+        "passed": false,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 50,
+        "solver_over": 0
+      }
+    },
+    "gap266_offset112_v80_fixed/s1": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": 904,
+        "watch_reference": {
+          "tick": 904,
+          "local": 57,
+          "warning": 57,
+          "p": 0.7339629509,
+          "last_post_step": false,
+          "target": true
+        },
+        "same_as_watch": false,
+        "passed": false,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 110,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hwait": {
+        "first": 914,
+        "watch_reference": {
+          "tick": 914,
+          "local": 67,
+          "warning": 57,
+          "p": 0.2128767425,
+          "last_post_step": true,
+          "target": false
+        },
+        "same_as_watch": false,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 90,
+        "solver_over": 0
+      }
+    },
+    "gap271_offset108_v80_jitter/s2": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": 934,
+        "watch_reference": {
+          "tick": 934,
+          "local": 47,
+          "warning": 47,
+          "p": 0.8570895478,
+          "last_post_step": false,
+          "target": true
+        },
+        "same_as_watch": false,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 69,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": 944,
+        "watch_reference": {
+          "tick": 944,
+          "local": 57,
+          "warning": 47,
+          "p": 0.973207033,
+          "last_post_step": true,
+          "target": true
+        },
+        "same_as_watch": false,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 59,
+        "solver_over": 0
+      }
+    },
+    "gap220_offset104_v81_early/s1": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": false,
+        "clean": false,
+        "fall": true,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": 865,
+        "watch_reference": {
+          "tick": 865,
+          "local": 53,
+          "warning": 53,
+          "p": 0.7493775677,
+          "last_post_step": false,
+          "target": true
+        },
+        "same_as_watch": false,
+        "passed": false,
+        "clean": false,
+        "fall": true,
+        "stop": false,
+        "acted_ticks": 59,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": 875,
+        "watch_reference": {
+          "tick": 875,
+          "local": 63,
+          "warning": 53,
+          "p": 0.6957180997,
+          "last_post_step": true,
+          "target": false
+        },
+        "same_as_watch": false,
+        "passed": false,
+        "clean": false,
+        "fall": true,
+        "stop": false,
+        "acted_ticks": 49,
+        "solver_over": 0
+      }
+    },
+    "gap241_offset98_v82_early/s1": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": 867,
+        "watch_reference": {
+          "tick": 867,
+          "local": 54,
+          "warning": 54,
+          "p": 0.7448570286,
+          "last_post_step": false,
+          "target": true
+        },
+        "same_as_watch": false,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 58,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": 877,
+        "watch_reference": {
+          "tick": 877,
+          "local": 64,
+          "warning": 54,
+          "p": 0.670541828,
+          "last_post_step": true,
+          "target": false
+        },
+        "same_as_watch": false,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 48,
+        "solver_over": 0
+      }
+    },
+    "gap245_offset113_v82_jitter_r983201/s1": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": 895,
+        "watch_reference": {
+          "tick": 895,
+          "local": 56,
+          "warning": 56,
+          "p": 0.7503530408,
+          "last_post_step": false,
+          "target": true
+        },
+        "same_as_watch": false,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 57,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      }
+    },
+    "gap245_offset113_v82_jitter_r983201/s2": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": 937,
+        "watch_reference": {
+          "tick": 937,
+          "local": 41,
+          "warning": 41,
+          "p": 0.705292874,
+          "last_post_step": false,
+          "target": false
+        },
+        "same_as_watch": false,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 70,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": 947,
+        "watch_reference": {
+          "tick": 947,
+          "local": 51,
+          "warning": 41,
+          "p": 0.6448686354,
+          "last_post_step": false,
+          "target": false
+        },
+        "same_as_watch": false,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 60,
+        "solver_over": 0
+      }
+    },
+    "gap250_offset99_v82_jitter_r983202/s1": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": false,
+        "clean": false,
+        "fall": true,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": 1937,
+        "watch_reference": {
+          "tick": 1937,
+          "local": 40,
+          "warning": 40,
+          "p": 0.5480499575,
+          "last_post_step": false,
+          "target": false
+        },
+        "same_as_watch": false,
+        "passed": false,
+        "clean": false,
+        "fall": true,
+        "stop": false,
+        "acted_ticks": 72,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": false,
+        "clean": false,
+        "fall": true,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      }
+    },
+    "gap250_offset99_v82_jitter_r983202/s2": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      }
+    },
+    "gap267_offset110_v80_jitter_r983203/s1": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": 901,
+        "watch_reference": {
+          "tick": 901,
+          "local": 43,
+          "warning": 43,
+          "p": 0.7422667344,
+          "last_post_step": true,
+          "target": true
+        },
+        "same_as_watch": false,
+        "passed": false,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 68,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": 911,
+        "watch_reference": {
+          "tick": 911,
+          "local": 53,
+          "warning": 43,
+          "p": 0.735267285,
+          "last_post_step": true,
+          "target": true
+        },
+        "same_as_watch": false,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 58,
+        "solver_over": 0
+      }
+    },
+    "gap267_offset110_v80_jitter_r983203/s2": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": false,
+        "clean": false,
+        "fall": true,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": 936,
+        "watch_reference": {
+          "tick": 936,
+          "local": 46,
+          "warning": 46,
+          "p": 0.8786023365,
+          "last_post_step": false,
+          "target": true
+        },
+        "same_as_watch": false,
+        "passed": false,
+        "clean": false,
+        "fall": true,
+        "stop": false,
+        "acted_ticks": 70,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": 946,
+        "watch_reference": {
+          "tick": 946,
+          "local": 56,
+          "warning": 46,
+          "p": 0.9768392989,
+          "last_post_step": true,
+          "target": true
+        },
+        "same_as_watch": false,
+        "passed": false,
+        "clean": false,
+        "fall": true,
+        "stop": false,
+        "acted_ticks": 60,
+        "solver_over": 0
+      }
+    },
+    "gap223_offset105_v81_fixed_r983204/s1": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": false,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": 903,
+        "watch_reference": {
+          "tick": 903,
+          "local": 54,
+          "warning": 54,
+          "p": 0.6269930946,
+          "last_post_step": false,
+          "target": false
+        },
+        "same_as_watch": false,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 59,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": false,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      }
+    },
+    "gap223_offset105_v81_fixed_r983204/s2": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      }
+    },
+    "gap240_offset-98_v82_early_r983205/s1": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": 782,
+        "watch_reference": {
+          "tick": 782,
+          "local": 54,
+          "warning": 54,
+          "p": 0.7178953706,
+          "last_post_step": false,
+          "target": true
+        },
+        "same_as_watch": false,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 58,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      }
+    },
+    "gap240_offset-98_v82_early_r983205/s2": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      }
+    },
+    "gap263_offset111_v80_stress_r983206/s1": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": false,
+        "clean": false,
+        "fall": true,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": 916,
+        "watch_reference": {
+          "tick": 916,
+          "local": 58,
+          "warning": 58,
+          "p": 0.7676221391,
+          "last_post_step": false,
+          "target": true
+        },
+        "same_as_watch": false,
+        "passed": false,
+        "clean": false,
+        "fall": true,
+        "stop": false,
+        "acted_ticks": 54,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": false,
+        "clean": false,
+        "fall": true,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      }
+    },
+    "gap263_offset111_v80_stress_r983206/s2": {
+      "hwatch": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hblend": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      },
+      "hpersist": {
+        "first": null,
+        "watch_reference": null,
+        "same_as_watch": true,
+        "passed": true,
+        "clean": false,
+        "fall": false,
+        "stop": false,
+        "acted_ticks": 0,
+        "solver_over": 0
+      }
+    }
+  },
+  "timing": {
+    "all": {
+      "runs": 65,
+      "no_post": 0,
+      "unresolved": 0,
+      "solver": {
+        "n": 169,
+        "over": 0,
+        "median_us": 2787.161,
+        "p99_us": 7935.219,
+        "maximum_us": 9393.087
+      },
+      "adopted": {
+        "n": 115,
+        "over": 0,
+        "median_us": 4011.722,
+        "p99_us": 7935.219,
+        "maximum_us": 9393.087
+      },
+      "predictor": {
+        "n": 13387,
+        "over": 0,
+        "median_us": 3.125,
+        "p99_us": 37.001,
+        "maximum_us": 534.82
+      },
+      "missed": []
+    },
+    "hwatch": {
+      "runs": 20,
+      "no_post": 0,
+      "unresolved": 0,
+      "solver": {
+        "n": 51,
+        "over": 0,
+        "median_us": 2648.628,
+        "p99_us": 9393.087,
+        "maximum_us": 9393.087
+      },
+      "adopted": {
+        "n": 34,
+        "over": 0,
+        "median_us": 3941.4165000000003,
+        "p99_us": 9393.087,
+        "maximum_us": 9393.087
+      },
+      "predictor": {
+        "n": 3943,
+        "over": 0,
+        "median_us": 3.173,
+        "p99_us": 22.802,
+        "maximum_us": 164.032
+      },
+      "missed": []
+    },
+    "hblend": {
+      "runs": 20,
+      "no_post": 0,
+      "unresolved": 0,
+      "solver": {
+        "n": 50,
+        "over": 0,
+        "median_us": 2796.366,
+        "p99_us": 7935.219,
+        "maximum_us": 7935.219
+      },
+      "adopted": {
+        "n": 35,
+        "over": 0,
+        "median_us": 3972.154,
+        "p99_us": 7935.219,
+        "maximum_us": 7935.219
+      },
+      "predictor": {
+        "n": 4082,
+        "over": 0,
+        "median_us": 3.121,
+        "p99_us": 43.231,
+        "maximum_us": 196.73
+      },
+      "missed": []
+    },
+    "hpersist": {
+      "runs": 20,
+      "no_post": 0,
+      "unresolved": 0,
+      "solver": {
+        "n": 53,
+        "over": 0,
+        "median_us": 2796.652,
+        "p99_us": 7837.689,
+        "maximum_us": 7837.689
+      },
+      "adopted": {
+        "n": 36,
+        "over": 0,
+        "median_us": 4007.855,
+        "p99_us": 7837.689,
+        "maximum_us": 7837.689
+      },
+      "predictor": {
+        "n": 4187,
+        "over": 0,
+        "median_us": 3.08,
+        "p99_us": 37.001,
+        "maximum_us": 534.82
+      },
+      "missed": []
+    },
+    "hwait": {
+      "runs": 5,
+      "no_post": 0,
+      "unresolved": 0,
+      "solver": {
+        "n": 15,
+        "over": 0,
+        "median_us": 3248.432,
+        "p99_us": 6209.937,
+        "maximum_us": 6209.937
+      },
+      "adopted": {
+        "n": 10,
+        "over": 0,
+        "median_us": 4449.856,
+        "p99_us": 6209.937,
+        "maximum_us": 6209.937
+      },
+      "predictor": {
+        "n": 1175,
+        "over": 0,
+        "median_us": 3.2,
+        "p99_us": 45.766,
+        "maximum_us": 101.548
+      },
+      "missed": []
+    }
+  },
+  "default_changed": false,
+  "hardware_validated": false
+}

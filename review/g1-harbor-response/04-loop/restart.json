@@ -1,0 +1,182 @@
+{
+  "pair": "267-half",
+  "pre_ms": 4442,
+  "post_ms": 4444,
+  "local_step": 20,
+  "resources": {
+    "other_simulators": [],
+    "idle_fraction": 0.9852941176470589,
+    "shm_bytes": 8340357120,
+    "available_kib": 15231632,
+    "cpu_count": 16,
+    "load1": 0.3544921875
+  },
+  "source": "4535b138cc788703fc662f8193f5689100872905ab2b4e3f5e953711b48d1716",
+  "parent": "41ceced9653373a80c4460be0ee7b8a35d9eb809f733be3c4e1f2440be509fff",
+  "joint": "right_ankle_pitch_joint",
+  "scope": "Post-hoc 2 ms paired restart. Native and Warp share rounded q, v, warm start and forces. Candidate contacts use two geometry IDs and signed distance in mm, not load.",
+  "probes": [
+    {
+      "start": "open",
+      "inputs": "open",
+      "native_rad_s": -0.5914321627657781,
+      "warp_rad_s": -0.5914311408996582,
+      "delta_rad_s": 1.021866119943482e-06,
+      "warp_vs_continuation": 0.0,
+      "native_right": [
+        [
+          35,
+          2,
+          -0.00904593038674427
+        ]
+      ],
+      "warp_right": [
+        [
+          35,
+          2,
+          -0.00906921923160553
+        ]
+      ]
+    },
+    {
+      "start": "open",
+      "inputs": "closed",
+      "native_rad_s": -0.591429653063532,
+      "warp_rad_s": -0.5914286971092224,
+      "delta_rad_s": 9.55954309600493e-07,
+      "warp_vs_continuation": 0.697966992855072,
+      "native_right": [
+        [
+          35,
+          2,
+          -0.00904593038674427
+        ]
+      ],
+      "warp_right": [
+        [
+          35,
+          2,
+          -0.00906921923160553
+        ]
+      ]
+    },
+    {
+      "start": "closed",
+      "inputs": "open",
+      "native_rad_s": -0.5914381893947674,
+      "warp_rad_s": -1.2893962860107422,
+      "delta_rad_s": -0.6979580966159747,
+      "warp_vs_continuation": -0.697965145111084,
+      "native_right": [
+        [
+          35,
+          2,
+          -0.009013698538220746
+        ]
+      ],
+      "warp_right": [
+        [
+          34,
+          2,
+          -9.313225746154785e-06
+        ],
+        [
+          35,
+          2,
+          -0.00912882387638092
+        ]
+      ]
+    },
+    {
+      "start": "closed",
+      "inputs": "closed",
+      "native_rad_s": -0.5914356796921069,
+      "warp_rad_s": -1.2893956899642944,
+      "delta_rad_s": -0.6979600102721876,
+      "warp_vs_continuation": 0.0,
+      "native_right": [
+        [
+          35,
+          2,
+          -0.009013698538220746
+        ]
+      ],
+      "warp_right": [
+        [
+          34,
+          2,
+          -9.313225746154785e-06
+        ],
+        [
+          35,
+          2,
+          -0.00912882387638092
+        ]
+      ]
+    },
+    {
+      "start": "native",
+      "inputs": "open",
+      "native_rad_s": -1.2893944414959075,
+      "warp_rad_s": -1.2893924713134766,
+      "delta_rad_s": 1.970182430977019e-06,
+      "warp_vs_continuation": -0.6979613304138184,
+      "native_right": [
+        [
+          34,
+          2,
+          -8.276613751995177e-07
+        ],
+        [
+          35,
+          2,
+          -0.009117912133529624
+        ]
+      ],
+      "warp_right": [
+        [
+          34,
+          2,
+          -6.891787052154541e-05
+        ],
+        [
+          35,
+          2,
+          -0.00912882387638092
+        ]
+      ]
+    },
+    {
+      "start": "native",
+      "inputs": "closed",
+      "native_rad_s": -1.2893938849587738,
+      "warp_rad_s": -1.2893919944763184,
+      "delta_rad_s": 1.890482455468856e-06,
+      "warp_vs_continuation": 3.6954879760742188e-06,
+      "native_right": [
+        [
+          34,
+          2,
+          -8.276613751995177e-07
+        ],
+        [
+          35,
+          2,
+          -0.009117912133529624
+        ]
+      ],
+      "warp_right": [
+        [
+          34,
+          2,
+          -6.891787052154541e-05
+        ],
+        [
+          35,
+          2,
+          -0.00912882387638092
+        ]
+      ]
+    }
+  ]
+}

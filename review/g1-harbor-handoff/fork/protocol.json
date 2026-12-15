@@ -1,0 +1,22 @@
+{
+  "scope": "Single offline deterministic Linux SIL. Parent and one sequential child. No hardware or async threads. No persistent checkpoint.",
+  "case": "gap267_offset110_v80_jitter",
+  "actor": "hexpire_s2",
+  "ticks": 3500,
+  "source": {
+    "wall/267.json": "eac1e77884624535bc5c4736aaf6de629bac6a9702355e2d31d25aa438c79b1f",
+    "wall/protocol.json": "4212b7664f77c2286b74aaf7b3aa460834bdb0dae4d88d5cdb81265b38b603cc",
+    "wall/build.json": "25469a0137ddaf06f3a9d39cd4dc258acb3d90faf26cb59df6f36d571c6d2167",
+    "timing/phase/receipt.json": "867a4ee1b8e76f226570a9a5146af6f7ed7c11b58cc4fd1cd86b9d9d79b48ebb"
+  },
+  "split_tick": 2044,
+  "post_tick": 2041,
+  "age_ms": 6,
+  "tick_us": 2000,
+  "budget_us": 10000,
+  "max_bytes": 52428800,
+  "method": "Before ctrl.begin_tick(2044), require one thread and private output streams. Isolate suffix logs. Original parent waits for child. Replay through final tick. Require original history including first and second admissions and positive wall at tick 2206.",
+  "noop": "No differences in parent vs archived physical hashes and scores, no differences child vs parent at any step in MuJoCo integration state, observed inputs, demand, output, delivered and applied commands, packet identities and fixed times, scores and CSV. Compare full diagnostic rows except solveUs and hCost. Stop on any mismatch.",
+  "shadow": "Only after verified no-op with same build. Single suppression at originally eligible job 2041 read at 2044. No changes to prediction, input cadence, queue, gates, later requests or scoring. Keep natural state feedback. Require paired pre-read prefix, input at fork and exogenous times, and exact replay of both normal parents. Retain later re-requests and failures. No generalization.",
+  "metrics": "Compare grant, transition, first positive wall, stable phase, score and earliest difference, with sender and receiver clocks. 10 ms single-call timing only."
+}

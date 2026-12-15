@@ -1,0 +1,75 @@
+{
+  "inputs": {
+    "review/g1-harbor-next/01-intervention/262-noop.json": "b0ab2cda9d8ab4f4328656f137fb8bc856142c33b7514412a038ccba4cc869e0",
+    "review/g1-harbor-next/01-intervention/262-fast.json": "ae9b39978284be50f7d9663f052f9039f780c682c627aab9a1513ac08648781b",
+    "review/g1-harbor-next/01-intervention/262-half.json": "885f9043d596fb83d5ba35f453ae9a67c7bf2223ec301da0b15f8e8605ff32e9",
+    "review/g1-harbor-next/01-intervention/267-noop.json": "bfac2c1401c1d894fabb1b48a6d29e0efb400e443ca4dcc21928e8ba9abc9db5",
+    "review/g1-harbor-next/01-intervention/267-half.json": "0d1c598b5fd9eb6c9277f595087b236317ccc695e9586bf3994c34945179e3b2",
+    "review/g1-harbor-next/01-intervention/audit.json": "899f0fbcb4f2a40f3326ab8bbe25873942d2ca63f69a82644398b199ab668b38",
+    "review/g1-harbor-next/01-intervention/protocol.json": "b7cacbff62bfae1d3147bd65f1c339fcd057b8c5d02c9ff97a24a43a999a7f99",
+    "review/g1-harbor-handoff/wall/protocol.json": "4212b7664f77c2286b74aaf7b3aa460834bdb0dae4d88d5cdb81265b38b603cc",
+    "review/g1-harbor-handoff/wall/build.json": "25469a0137ddaf06f3a9d39cd4dc258acb3d90faf26cb59df6f36d571c6d2167",
+    "review/g1-harbor-handoff/wall/262.json": "69e1cae544d3706be5af9353f1c271498e2eb12c50a93db3a8120f78d154a38b",
+    "review/g1-harbor-handoff/wall/267.json": "eac1e77884624535bc5c4736aaf6de629bac6a9702355e2d31d25aa438c79b1f",
+    "cpp_deploy/src/mujoco_backend.cpp": "6891b13c3f23e30ffd76f683b7e6626e507e417bf30c9ac850a5614187f45c4a",
+    "cpp_deploy/include/servo_stress.hpp": "80599b5cef73e154cfc2397113c79fe8cc5a0e3c16eb25ad37865245830dde56",
+    "tools/cadence_rt/dynamic.hpp": "cd4f6fdfd22b1d55cdbdda4b5a3a807bb416090b8531e793c215db6e2b5f067d",
+    "tools/harbor_next/experiment.py": "95150fff794915798c5a236e9413413b16ed3fcb9f8ace3004c32e23b174785d",
+    "tools/harbor_next/overlay.py": "4bf478a74aa135b2d99faf8b6700b22c6a7d08eb7c5859ef9c6c99bf611cc235"
+  },
+  "pairs": [
+    "262-noop",
+    "262-fast",
+    "262-half",
+    "267-noop",
+    "267-half"
+  ],
+  "actor": "hexpire_s2",
+  "drive": "nominal",
+  "source_ticks": [
+    920,
+    1000
+  ],
+  "fork": 900,
+  "transfer_starts": {
+    "262": 2112,
+    "267": 2202
+  },
+  "steps": 40,
+  "dt": 0.002,
+  "play_half_width": 0.002,
+  "motor_tau": 0.004,
+  "joint_fields": [
+    "target",
+    "velocity_target",
+    "kp",
+    "kd",
+    "ff",
+    "reported_tau",
+    "position",
+    "velocity",
+    "reference",
+    "passive",
+    "demand",
+    "limit",
+    "clipped",
+    "previous",
+    "filter",
+    "write",
+    "dof",
+    "motor"
+  ],
+  "metadata": [
+    "tick",
+    "packet",
+    "sent_us",
+    "source_us",
+    "applied_seq",
+    "estop",
+    "child",
+    "pre_time_s"
+  ],
+  "gate": "No-op first for each geometry. Require historical scores, fixed clock, diagnostics without cost and physical hashes. Identify first loss of differential at each receiver stage; distinguish changed commands from changed motion.",
+  "transfer": "Use exact native qpos, qvel and warm start at anchor. Replay ctrl and generalized passive load. Then allow feedback through the native C++ controller and nominal actuator with CPU Warp stepping. End at 80 ms; no episode score. Preserve model limits and report initial casting.",
+  "criteria": "Use historical 0.01 rad/s as a diagnostic flag, not a hardware limit. Keep windows separate. Require paired input before feedback. Compare support, contacts, shutdown and peak angular velocity. No controller change."
+}

@@ -1,0 +1,23 @@
+{
+  "protocol": "b7cacbff62bfae1d3147bd65f1c339fcd057b8c5d02c9ff97a24a43a999a7f99",
+  "receipts": {
+    "267-noop.json": "bfac2c1401c1d894fabb1b48a6d29e0efb400e443ca4dcc21928e8ba9abc9db5",
+    "267-half.json": "0d1c598b5fd9eb6c9277f595087b236317ccc695e9586bf3994c34945179e3b2",
+    "267-fast.json": "4cbd5ce849b4c15c29fd218efb15ef5ca1ba62126bab8dc703ddd702f8247dae",
+    "262-noop.json": "b0ab2cda9d8ab4f4328656f137fb8bc856142c33b7514412a038ccba4cc869e0",
+    "262-half.json": "885f9043d596fb83d5ba35f453ae9a67c7bf2223ec301da0b15f8e8605ff32e9",
+    "262-fast.json": "ae9b39978284be50f7d9663f052f9039f780c682c627aab9a1513ac08648781b",
+    "271-noop.json": "efd60c5dd080c07870144935700ff3b62a1a219969c650e29f757b10bcfc2c15",
+    "271-half.json": "8a6975b1b34e1e87351fe29561de60a23bd1d6fc402706b4e851bfc1453c71fc",
+    "271-fast.json": "eaca0a17d2873c2f4db170b89314bd6c3552b603230eb95ee6a57824f0bef83c"
+  },
+  "solves": 33,
+  "peak_us": 3811.072,
+  "over_budget": 0,
+  "regressions": {
+    "267-fast": "window_rmse",
+    "262-half": "fall|lost_passed|above950|shared_jumps"
+  },
+  "deployment_change": false,
+  "scope": "Historical SIL pairs only, no independent validation"
+}

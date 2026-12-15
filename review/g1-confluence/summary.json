@@ -1,0 +1,2622 @@
+{
+  "logical_trials": 1290,
+  "guard": {
+    "counter": {
+      "totals": {
+        "cfbase": {
+          "n": 56,
+          "passed": 30,
+          "clean_pass": 0,
+          "fall": 22,
+          "stop": 0,
+          "wall": 56,
+          "above950": 286,
+          "plans": 95,
+          "leads": {
+            "6": 54,
+            "none": 2
+          }
+        },
+        "cfguard": {
+          "n": 56,
+          "passed": 32,
+          "clean_pass": 0,
+          "fall": 20,
+          "stop": 0,
+          "wall": 56,
+          "above950": 269,
+          "plans": 95,
+          "leads": {
+            "6": 42,
+            "0": 12,
+            "none": 2
+          }
+        }
+      },
+      "vs": {
+        "cfguard": {
+          "n": 56,
+          "changed": 12,
+          "gained": [
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "new_stop": [],
+          "paired": 54,
+          "rmse_delta_mrad": 0.0037201890357112933,
+          "improved": 7,
+          "jump_delta": -17,
+          "screen": false
+        }
+      }
+    },
+    "routes": {
+      "totals": {
+        "cfbase": {
+          "n": 48,
+          "passed": 26,
+          "clean_pass": 2,
+          "fall": 15,
+          "stop": 0,
+          "wall": 44,
+          "above950": 171,
+          "plans": 76,
+          "leads": {
+            "6": 46,
+            "none": 2
+          }
+        },
+        "cfguard": {
+          "n": 48,
+          "passed": 27,
+          "clean_pass": 3,
+          "fall": 15,
+          "stop": 0,
+          "wall": 43,
+          "above950": 165,
+          "plans": 76,
+          "leads": {
+            "6": 37,
+            "0": 9,
+            "none": 2
+          }
+        }
+      },
+      "vs": {
+        "cfguard": {
+          "n": 48,
+          "changed": 9,
+          "gained": [
+            "gap249_offset101_v82_jitter/s1"
+          ],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [
+            "gap243_offset97_v82_jitter/s2"
+          ],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 45,
+          "rmse_delta_mrad": 0.08485953081161471,
+          "improved": 5,
+          "jump_delta": -6,
+          "screen": false
+        }
+      }
+    },
+    "rest": {
+      "totals": {
+        "cfbase": {
+          "n": 97,
+          "passed": 54,
+          "clean_pass": 6,
+          "fall": 31,
+          "stop": 0,
+          "wall": 91,
+          "above950": 423,
+          "plans": 153,
+          "leads": {
+            "6": 97
+          }
+        },
+        "cfguard": {
+          "n": 97,
+          "passed": 55,
+          "clean_pass": 7,
+          "fall": 31,
+          "stop": 0,
+          "wall": 90,
+          "above950": 410,
+          "plans": 154,
+          "leads": {
+            "6": 78,
+            "0": 19
+          }
+        }
+      },
+      "vs": {
+        "cfguard": {
+          "n": 97,
+          "changed": 19,
+          "gained": [
+            "gap246_offset99_v82_stress/s1",
+            "gap268_offset-105_v80_jitter/s1"
+          ],
+          "lost": [
+            "gap242_offset91_v82_jitter/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [
+            "gap219_offset-103_v81_jitter/s1"
+          ],
+          "new_fall": [
+            "gap219_offset-103_v81_stress/s1",
+            "gap242_offset91_v82_jitter/s1"
+          ],
+          "avoided_fall": [
+            "gap234_offset109_v80_early/s1",
+            "gap268_offset-105_v80_jitter/s1"
+          ],
+          "new_stop": [],
+          "paired": 95,
+          "rmse_delta_mrad": 0.16849140321625758,
+          "improved": 7,
+          "jump_delta": -13,
+          "screen": false
+        }
+      }
+    }
+  },
+  "calibration": {
+    "margins": {
+      "gap215_offset-102": 1.5,
+      "gap216_offset-97": 1.5,
+      "gap217_offset101": 1.5,
+      "gap231_offset106": 1.5,
+      "gap234_offset109": 1.5,
+      "gap235_offset-99": 1.5,
+      "gap242_offset107": 1.5,
+      "gap242_offset91": 1.5,
+      "gap242_offset99": 1.5,
+      "gap244_offset-98": 1.5,
+      "gap245_offset113": 1.5,
+      "gap246_offset91": 1.5,
+      "gap246_offset99": 1.5,
+      "gap247_offset-96": 1.5,
+      "gap250_offset107": 1.5,
+      "gap250_offset91": 1.5,
+      "gap250_offset99": 0.0,
+      "gap253_offset111": 1.5,
+      "gap255_offset89": 1.5,
+      "gap258_offset103": 1.5,
+      "gap259_offset-115": 1.5,
+      "gap264_offset105": 1.5,
+      "gap266_offset-111": 1.5,
+      "gap267_offset116": 1.5,
+      "gap271_offset108": 1.5
+    },
+    "held_out": {
+      "n": 56,
+      "changed": 17,
+      "gained": [
+        "gap246_offset99_v82_jitter/s1",
+        "gap250_offset99_v82_jitter_r953646/s1"
+      ],
+      "lost": [
+        "gap250_offset99_v82_jitter/s1",
+        "gap250_offset99_v82_jitter_r953643/s1"
+      ],
+      "clean_lost": [],
+      "clean_gained": [],
+      "new_fall": [
+        "gap250_offset99_v82_jitter/s1"
+      ],
+      "avoided_fall": [
+        "gap246_offset99_v82_jitter/s1",
+        "gap250_offset99_v82_jitter_r953646/s1"
+      ],
+      "new_stop": [],
+      "paired": 54,
+      "rmse_delta_mrad": 0.01499437335598941,
+      "improved": 9,
+      "jump_delta": -16,
+      "screen": false
+    }
+  },
+  "wall": {
+    "worker": {
+      "deadline": {
+        "n": 17935,
+        "p50": 290.466,
+        "p99": 660.6760999999998,
+        "peak": 9185.443,
+        "over": 11
+      },
+      "requests": 18,
+      "raced": 0,
+      "first_admitted": 6,
+      "paired": 0,
+      "adopted": 10,
+      "unread": 0
+    },
+    "cfworker": {
+      "deadline": {
+        "n": 17437,
+        "p50": 319.741,
+        "p99": 1552.9774399999917,
+        "peak": 10469.204,
+        "over": 132
+      },
+      "requests": 12,
+      "raced": 6,
+      "first_admitted": 0,
+      "paired": 6,
+      "adopted": 3,
+      "unread": 0
+    }
+  },
+  "race": {
+    "worker": {
+      "deadline": {
+        "n": 16203,
+        "p50": 241.054,
+        "p99": 694.4154599999991,
+        "peak": 12458.044,
+        "over": 80
+      },
+      "requests": 16,
+      "raced": 0,
+      "first_admitted": 6,
+      "paired": 0,
+      "adopted": 9,
+      "unread": 0
+    },
+    "cfworker": {
+      "deadline": {
+        "n": 14172,
+        "p50": 257.1485,
+        "p99": 1452.1764199999996,
+        "peak": 35861.578,
+        "over": 114
+      },
+      "requests": 9,
+      "raced": 4,
+      "first_admitted": 4,
+      "paired": 4,
+      "adopted": 6,
+      "unread": 0
+    }
+  },
+  "default_enabled": false,
+  "panels": {
+    "counter": {
+      "totals": {
+        "cfbase": {
+          "n": 56,
+          "passed": 30,
+          "clean_pass": 0,
+          "fall": 22,
+          "stop": 0,
+          "wall": 56,
+          "above950": 286,
+          "plans": 95,
+          "leads": {
+            "6": 54,
+            "none": 2
+          }
+        },
+        "cfzero": {
+          "n": 56,
+          "passed": 29,
+          "clean_pass": 0,
+          "fall": 23,
+          "stop": 0,
+          "wall": 56,
+          "above950": 245,
+          "plans": 94,
+          "leads": {
+            "0": 53,
+            "6": 1,
+            "none": 2
+          }
+        },
+        "cfhalf": {
+          "n": 56,
+          "passed": 27,
+          "clean_pass": 0,
+          "fall": 24,
+          "stop": 0,
+          "wall": 56,
+          "above950": 261,
+          "plans": 92,
+          "leads": {
+            "3": 53,
+            "6": 1,
+            "none": 2
+          }
+        },
+        "cfnom": {
+          "n": 56,
+          "passed": 27,
+          "clean_pass": 0,
+          "fall": 25,
+          "stop": 0,
+          "wall": 56,
+          "above950": 263,
+          "plans": 92,
+          "leads": {
+            "3": 41,
+            "6": 13,
+            "none": 2
+          }
+        },
+        "cfjoint": {
+          "n": 56,
+          "passed": 27,
+          "clean_pass": 0,
+          "fall": 25,
+          "stop": 0,
+          "wall": 56,
+          "above950": 270,
+          "plans": 93,
+          "leads": {
+            "3": 33,
+            "6": 21,
+            "none": 2
+          }
+        },
+        "cfdrive": {
+          "n": 56,
+          "passed": 30,
+          "clean_pass": 0,
+          "fall": 22,
+          "stop": 0,
+          "wall": 56,
+          "above950": 268,
+          "plans": 93,
+          "leads": {
+            "6": 54,
+            "none": 2
+          }
+        },
+        "cfboth": {
+          "n": 56,
+          "passed": 30,
+          "clean_pass": 2,
+          "fall": 23,
+          "stop": 0,
+          "wall": 54,
+          "above950": 243,
+          "plans": 94,
+          "leads": {
+            "3": 33,
+            "6": 21,
+            "none": 2
+          }
+        }
+      },
+      "vs": {
+        "cfzero": {
+          "n": 56,
+          "changed": 52,
+          "gained": [
+            "gap246_offset91_v82_jitter/s1",
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [
+            "gap242_offset107_v82_jitter/s1",
+            "gap250_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953643/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap242_offset107_v82_jitter/s1",
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "avoided_fall": [
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "new_stop": [],
+          "paired": 54,
+          "rmse_delta_mrad": -0.6010355435431914,
+          "improved": 31,
+          "jump_delta": -41,
+          "screen": false
+        },
+        "cfhalf": {
+          "n": 56,
+          "changed": 52,
+          "gained": [
+            "gap246_offset91_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [
+            "gap242_offset107_v82_jitter/s1",
+            "gap250_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953643/s1",
+            "gap264_offset105_v80_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap242_offset107_v82_jitter/s1",
+            "gap245_offset113_v82_jitter/s1",
+            "gap250_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953643/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "avoided_fall": [
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1",
+            "gap267_offset116_v80_jitter/s1"
+          ],
+          "new_stop": [],
+          "paired": 54,
+          "rmse_delta_mrad": 0.20165680684913537,
+          "improved": 26,
+          "jump_delta": -25,
+          "screen": false
+        },
+        "cfnom": {
+          "n": 56,
+          "changed": 41,
+          "gained": [
+            "gap246_offset91_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [
+            "gap242_offset107_v82_jitter/s1",
+            "gap250_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953643/s1",
+            "gap264_offset105_v80_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap242_offset107_v82_jitter/s1",
+            "gap245_offset113_v82_jitter/s1",
+            "gap250_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953643/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "avoided_fall": [
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "new_stop": [],
+          "paired": 54,
+          "rmse_delta_mrad": 0.052324477320278596,
+          "improved": 20,
+          "jump_delta": -23,
+          "screen": false
+        },
+        "cfjoint": {
+          "n": 56,
+          "changed": 33,
+          "gained": [
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [
+            "gap242_offset107_v82_jitter/s1",
+            "gap250_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953643/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap242_offset107_v82_jitter/s1",
+            "gap245_offset113_v82_jitter/s1",
+            "gap250_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953643/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "avoided_fall": [
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "new_stop": [],
+          "paired": 54,
+          "rmse_delta_mrad": 0.04804565984169021,
+          "improved": 16,
+          "jump_delta": -16,
+          "screen": false
+        },
+        "cfdrive": {
+          "n": 56,
+          "changed": 54,
+          "gained": [
+            "gap246_offset91_v82_jitter/s1",
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1",
+            "gap264_offset105_v80_stress/s1"
+          ],
+          "lost": [
+            "gap217_offset101_v81_jitter/s1",
+            "gap235_offset-99_v80_stress/s1",
+            "gap250_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953643/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap245_offset113_v82_jitter/s1",
+            "gap250_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953643/s1"
+          ],
+          "avoided_fall": [
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1",
+            "gap264_offset105_v80_stress/s1"
+          ],
+          "new_stop": [],
+          "paired": 54,
+          "rmse_delta_mrad": -0.2432011229058162,
+          "improved": 48,
+          "jump_delta": -18,
+          "screen": false
+        },
+        "cfboth": {
+          "n": 56,
+          "changed": 54,
+          "gained": [
+            "gap246_offset91_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [
+            "gap217_offset101_v81_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "clean_lost": [],
+          "clean_gained": [
+            "gap250_offset99_v82_jitter_r953642/s2",
+            "gap258_offset103_v79_jitter/s2"
+          ],
+          "new_fall": [
+            "gap245_offset113_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "avoided_fall": [
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "new_stop": [],
+          "paired": 54,
+          "rmse_delta_mrad": -0.18304610912161512,
+          "improved": 40,
+          "jump_delta": -43,
+          "screen": false
+        },
+        "cfboth_vs_joint": {
+          "n": 56,
+          "changed": 54,
+          "gained": [
+            "gap242_offset107_v82_jitter/s1",
+            "gap246_offset91_v82_jitter/s1",
+            "gap250_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953643/s1"
+          ],
+          "lost": [
+            "gap217_offset101_v81_jitter/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [
+            "gap250_offset99_v82_jitter_r953642/s2",
+            "gap258_offset103_v79_jitter/s2"
+          ],
+          "new_fall": [
+            "gap246_offset99_v82_jitter/s1"
+          ],
+          "avoided_fall": [
+            "gap242_offset107_v82_jitter/s1",
+            "gap250_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953643/s1"
+          ],
+          "new_stop": [],
+          "paired": 54,
+          "rmse_delta_mrad": -0.23109176896330533,
+          "improved": 46,
+          "jump_delta": -27,
+          "screen": false
+        }
+      }
+    },
+    "routes": {
+      "totals": {
+        "cfbase": {
+          "n": 48,
+          "passed": 26,
+          "clean_pass": 2,
+          "fall": 15,
+          "stop": 0,
+          "wall": 44,
+          "above950": 171,
+          "plans": 76,
+          "leads": {
+            "6": 46,
+            "none": 2
+          }
+        },
+        "cfzero": {
+          "n": 48,
+          "passed": 26,
+          "clean_pass": 2,
+          "fall": 15,
+          "stop": 0,
+          "wall": 44,
+          "above950": 141,
+          "plans": 76,
+          "leads": {
+            "6": 13,
+            "0": 33,
+            "none": 2
+          }
+        },
+        "cfhalf": {
+          "n": 48,
+          "passed": 25,
+          "clean_pass": 2,
+          "fall": 15,
+          "stop": 0,
+          "wall": 44,
+          "above950": 144,
+          "plans": 75,
+          "leads": {
+            "6": 13,
+            "3": 33,
+            "none": 2
+          }
+        },
+        "cfnom": {
+          "n": 48,
+          "passed": 26,
+          "clean_pass": 2,
+          "fall": 15,
+          "stop": 0,
+          "wall": 44,
+          "above950": 156,
+          "plans": 76,
+          "leads": {
+            "6": 26,
+            "3": 20,
+            "none": 2
+          }
+        },
+        "cfjoint": {
+          "n": 48,
+          "passed": 26,
+          "clean_pass": 2,
+          "fall": 15,
+          "stop": 0,
+          "wall": 44,
+          "above950": 161,
+          "plans": 76,
+          "leads": {
+            "6": 28,
+            "3": 18,
+            "none": 2
+          }
+        },
+        "cfdrive": {
+          "n": 48,
+          "passed": 25,
+          "clean_pass": 1,
+          "fall": 15,
+          "stop": 0,
+          "wall": 45,
+          "above950": 176,
+          "plans": 77,
+          "leads": {
+            "6": 46,
+            "none": 2
+          }
+        },
+        "cfboth": {
+          "n": 48,
+          "passed": 27,
+          "clean_pass": 1,
+          "fall": 13,
+          "stop": 0,
+          "wall": 45,
+          "above950": 158,
+          "plans": 76,
+          "leads": {
+            "6": 28,
+            "3": 18,
+            "none": 2
+          }
+        }
+      },
+      "vs": {
+        "cfzero": {
+          "n": 48,
+          "changed": 31,
+          "gained": [
+            "gap232_offset-106_v80_early/s1",
+            "gap249_offset101_v82_jitter/s1"
+          ],
+          "lost": [
+            "gap217_offset102_v81_stress/s1",
+            "gap249_offset101_v82_stress/s1"
+          ],
+          "clean_lost": [
+            "gap267_offset110_v80_jitter/s2"
+          ],
+          "clean_gained": [
+            "gap243_offset97_v82_jitter/s2"
+          ],
+          "new_fall": [
+            "gap267_offset110_v80_jitter/s1"
+          ],
+          "avoided_fall": [
+            "gap232_offset-106_v80_early/s1"
+          ],
+          "new_stop": [],
+          "paired": 45,
+          "rmse_delta_mrad": 0.3540073974854181,
+          "improved": 15,
+          "jump_delta": -30,
+          "screen": false
+        },
+        "cfhalf": {
+          "n": 48,
+          "changed": 31,
+          "gained": [
+            "gap249_offset101_v82_jitter/s1"
+          ],
+          "lost": [
+            "gap217_offset102_v81_stress/s1",
+            "gap249_offset101_v82_stress/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 45,
+          "rmse_delta_mrad": 0.20568711101239565,
+          "improved": 14,
+          "jump_delta": -27,
+          "screen": false
+        },
+        "cfnom": {
+          "n": 48,
+          "changed": 20,
+          "gained": [
+            "gap249_offset101_v82_jitter/s1"
+          ],
+          "lost": [
+            "gap217_offset102_v81_stress/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 45,
+          "rmse_delta_mrad": 0.009795848801435468,
+          "improved": 11,
+          "jump_delta": -15,
+          "screen": false
+        },
+        "cfjoint": {
+          "n": 48,
+          "changed": 18,
+          "gained": [
+            "gap249_offset101_v82_jitter/s1"
+          ],
+          "lost": [
+            "gap217_offset102_v81_stress/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 45,
+          "rmse_delta_mrad": 0.09195783917603093,
+          "improved": 9,
+          "jump_delta": -10,
+          "screen": false
+        },
+        "cfdrive": {
+          "n": 48,
+          "changed": 33,
+          "gained": [],
+          "lost": [
+            "gap249_offset101_v82_stress/s1"
+          ],
+          "clean_lost": [
+            "gap267_offset110_v80_jitter/s2"
+          ],
+          "clean_gained": [],
+          "new_fall": [
+            "gap249_offset101_v82_jitter/s1"
+          ],
+          "avoided_fall": [
+            "gap249_offset101_v82_early/s1"
+          ],
+          "new_stop": [],
+          "paired": 45,
+          "rmse_delta_mrad": -0.16664348896402745,
+          "improved": 28,
+          "jump_delta": 5,
+          "screen": false
+        },
+        "cfboth": {
+          "n": 48,
+          "changed": 33,
+          "gained": [
+            "gap243_offset97_v82_early/s1",
+            "gap249_offset101_v82_jitter/s1"
+          ],
+          "lost": [
+            "gap249_offset101_v82_stress/s1"
+          ],
+          "clean_lost": [
+            "gap267_offset110_v80_jitter/s2"
+          ],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [
+            "gap243_offset97_v82_early/s1",
+            "gap249_offset101_v82_early/s1"
+          ],
+          "new_stop": [],
+          "paired": 45,
+          "rmse_delta_mrad": -0.08398893509792692,
+          "improved": 23,
+          "jump_delta": -13,
+          "screen": false
+        },
+        "cfboth_vs_joint": {
+          "n": 48,
+          "changed": 33,
+          "gained": [
+            "gap217_offset102_v81_stress/s1",
+            "gap243_offset97_v82_early/s1"
+          ],
+          "lost": [
+            "gap249_offset101_v82_stress/s1"
+          ],
+          "clean_lost": [
+            "gap267_offset110_v80_jitter/s2"
+          ],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [
+            "gap243_offset97_v82_early/s1",
+            "gap249_offset101_v82_early/s1"
+          ],
+          "new_stop": [],
+          "paired": 45,
+          "rmse_delta_mrad": -0.17594677427395786,
+          "improved": 27,
+          "jump_delta": -3,
+          "screen": false
+        }
+      }
+    },
+    "rest": {
+      "totals": {
+        "cfjoint": {
+          "n": 97,
+          "passed": 52,
+          "clean_pass": 6,
+          "fall": 37,
+          "stop": 0,
+          "wall": 90,
+          "above950": 416,
+          "plans": 152,
+          "leads": {
+            "6": 39,
+            "3": 58
+          }
+        },
+        "cfdrive": {
+          "n": 97,
+          "passed": 50,
+          "clean_pass": 8,
+          "fall": 36,
+          "stop": 0,
+          "wall": 89,
+          "above950": 389,
+          "plans": 154,
+          "leads": {
+            "6": 97
+          }
+        },
+        "cfboth": {
+          "n": 97,
+          "passed": 46,
+          "clean_pass": 7,
+          "fall": 36,
+          "stop": 0,
+          "wall": 89,
+          "above950": 369,
+          "plans": 153,
+          "leads": {
+            "6": 39,
+            "3": 58
+          }
+        },
+        "cfbase": {
+          "n": 97,
+          "passed": 54,
+          "clean_pass": 6,
+          "fall": 31,
+          "stop": 0,
+          "wall": 91,
+          "above950": 423,
+          "plans": 153,
+          "leads": {
+            "6": 97
+          }
+        }
+      },
+      "vs": {
+        "cfjoint": {
+          "n": 97,
+          "changed": 58,
+          "gained": [
+            "gap235_offset-99_v80_jitter/s1",
+            "gap258_offset103_v79_light/s1"
+          ],
+          "lost": [
+            "gap219_offset-103_v81_early/s1",
+            "gap242_offset91_v82_jitter/s1",
+            "gap253_offset111_v79_jitter/s2",
+            "gap257_offset-110_v79_jitter/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap219_offset-103_v81_early/s1",
+            "gap219_offset-103_v81_stress/s1",
+            "gap242_offset91_v82_jitter/s1",
+            "gap245_offset113_v82_early/s1",
+            "gap253_offset111_v79_jitter/s2",
+            "gap265_offset-115_v80_stress/s1"
+          ],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 95,
+          "rmse_delta_mrad": 0.17104400235996128,
+          "improved": 21,
+          "jump_delta": -7,
+          "screen": false
+        },
+        "cfdrive": {
+          "n": 97,
+          "changed": 95,
+          "gained": [
+            "gap235_offset-99_v80_jitter/s1",
+            "gap247_offset-96_v82_stress/s1",
+            "gap258_offset103_v79_light/s1"
+          ],
+          "lost": [
+            "gap219_offset-103_v81_early/s1",
+            "gap221_offset107_v81_early/s1",
+            "gap242_offset91_v82_jitter/s1",
+            "gap247_offset-96_v82_jitter/s1",
+            "gap255_offset89_v79_stress/s1",
+            "gap258_offset103_v79_jitter/s1",
+            "gap259_offset-115_v79_early/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [
+            "gap245_offset113_v82_early/s2",
+            "gap245_offset113_v82_jitter/s2"
+          ],
+          "new_fall": [
+            "gap219_offset-103_v81_early/s1",
+            "gap219_offset-103_v81_stress/s1",
+            "gap242_offset91_v82_jitter/s1",
+            "gap245_offset113_v82_early/s1",
+            "gap255_offset89_v79_stress/s1",
+            "gap259_offset-115_v79_early/s1",
+            "gap265_offset-115_v80_stress/s1"
+          ],
+          "avoided_fall": [
+            "gap264_offset105_v80_early/s1",
+            "gap266_offset-111_v80_light/s1"
+          ],
+          "new_stop": [],
+          "paired": 95,
+          "rmse_delta_mrad": -0.030206840663326698,
+          "improved": 71,
+          "jump_delta": -34,
+          "screen": false
+        },
+        "cfboth": {
+          "n": 97,
+          "changed": 95,
+          "gained": [
+            "gap258_offset103_v79_light/s1"
+          ],
+          "lost": [
+            "gap219_offset-103_v81_early/s1",
+            "gap221_offset107_v81_early/s1",
+            "gap242_offset91_v82_jitter/s1",
+            "gap247_offset-96_v82_jitter/s1",
+            "gap253_offset111_v79_jitter/s2",
+            "gap255_offset89_v79_stress/s1",
+            "gap257_offset-110_v79_jitter/s1",
+            "gap258_offset103_v79_jitter/s1",
+            "gap259_offset-115_v79_early/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [
+            "gap245_offset113_v82_jitter/s2"
+          ],
+          "new_fall": [
+            "gap219_offset-103_v81_early/s1",
+            "gap219_offset-103_v81_stress/s1",
+            "gap242_offset91_v82_jitter/s1",
+            "gap253_offset111_v79_jitter/s2",
+            "gap255_offset89_v79_stress/s1",
+            "gap259_offset-115_v79_early/s1"
+          ],
+          "avoided_fall": [
+            "gap257_offset-110_v79_stress/s2"
+          ],
+          "new_stop": [],
+          "paired": 95,
+          "rmse_delta_mrad": 0.11146467046324017,
+          "improved": 53,
+          "jump_delta": -54,
+          "screen": false
+        },
+        "cfboth_vs_joint": {
+          "n": 97,
+          "changed": 95,
+          "gained": [],
+          "lost": [
+            "gap221_offset107_v81_early/s1",
+            "gap235_offset-99_v80_jitter/s1",
+            "gap247_offset-96_v82_jitter/s1",
+            "gap255_offset89_v79_stress/s1",
+            "gap258_offset103_v79_jitter/s1",
+            "gap259_offset-115_v79_early/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [
+            "gap245_offset113_v82_jitter/s2"
+          ],
+          "new_fall": [
+            "gap255_offset89_v79_stress/s1",
+            "gap259_offset-115_v79_early/s1"
+          ],
+          "avoided_fall": [
+            "gap245_offset113_v82_early/s1",
+            "gap257_offset-110_v79_stress/s2",
+            "gap265_offset-115_v80_stress/s1"
+          ],
+          "new_stop": [],
+          "paired": 95,
+          "rmse_delta_mrad": -0.05957933189672112,
+          "improved": 68,
+          "jump_delta": -47,
+          "screen": false
+        }
+      }
+    },
+    "sweep": {
+      "totals": {
+        "cfL0": {
+          "n": 5,
+          "passed": 3,
+          "clean_pass": 0,
+          "fall": 2,
+          "stop": 0,
+          "wall": 5,
+          "above950": 29,
+          "plans": 10,
+          "leads": {
+            "0": 5
+          }
+        },
+        "cfL1": {
+          "n": 5,
+          "passed": 2,
+          "clean_pass": 0,
+          "fall": 2,
+          "stop": 0,
+          "wall": 5,
+          "above950": 22,
+          "plans": 10,
+          "leads": {
+            "1": 5
+          }
+        },
+        "cfL2": {
+          "n": 5,
+          "passed": 3,
+          "clean_pass": 0,
+          "fall": 2,
+          "stop": 0,
+          "wall": 5,
+          "above950": 26,
+          "plans": 10,
+          "leads": {
+            "2": 5
+          }
+        },
+        "cfL3": {
+          "n": 5,
+          "passed": 2,
+          "clean_pass": 0,
+          "fall": 2,
+          "stop": 0,
+          "wall": 5,
+          "above950": 21,
+          "plans": 9,
+          "leads": {
+            "3": 5
+          }
+        },
+        "cfL4": {
+          "n": 5,
+          "passed": 1,
+          "clean_pass": 0,
+          "fall": 4,
+          "stop": 0,
+          "wall": 5,
+          "above950": 27,
+          "plans": 9,
+          "leads": {
+            "4": 5
+          }
+        },
+        "cfL5": {
+          "n": 5,
+          "passed": 3,
+          "clean_pass": 0,
+          "fall": 2,
+          "stop": 0,
+          "wall": 5,
+          "above950": 27,
+          "plans": 10,
+          "leads": {
+            "5": 5
+          }
+        },
+        "cfL6": {
+          "n": 5,
+          "passed": 2,
+          "clean_pass": 0,
+          "fall": 2,
+          "stop": 0,
+          "wall": 5,
+          "above950": 26,
+          "plans": 9,
+          "leads": {
+            "6": 5
+          }
+        },
+        "cfR0": {
+          "n": 5,
+          "passed": 2,
+          "clean_pass": 0,
+          "fall": 3,
+          "stop": 0,
+          "wall": 5,
+          "above950": 23,
+          "plans": 10,
+          "leads": {
+            "0": 5
+          }
+        },
+        "cfR1": {
+          "n": 5,
+          "passed": 2,
+          "clean_pass": 0,
+          "fall": 2,
+          "stop": 0,
+          "wall": 5,
+          "above950": 22,
+          "plans": 9,
+          "leads": {
+            "1": 5
+          }
+        },
+        "cfR2": {
+          "n": 5,
+          "passed": 2,
+          "clean_pass": 0,
+          "fall": 3,
+          "stop": 0,
+          "wall": 5,
+          "above950": 22,
+          "plans": 10,
+          "leads": {
+            "2": 5
+          }
+        },
+        "cfR3": {
+          "n": 5,
+          "passed": 3,
+          "clean_pass": 0,
+          "fall": 2,
+          "stop": 0,
+          "wall": 5,
+          "above950": 22,
+          "plans": 9,
+          "leads": {
+            "3": 5
+          }
+        },
+        "cfR4": {
+          "n": 5,
+          "passed": 0,
+          "clean_pass": 0,
+          "fall": 4,
+          "stop": 0,
+          "wall": 5,
+          "above950": 27,
+          "plans": 10,
+          "leads": {
+            "4": 5
+          }
+        },
+        "cfR5": {
+          "n": 5,
+          "passed": 3,
+          "clean_pass": 0,
+          "fall": 1,
+          "stop": 0,
+          "wall": 5,
+          "above950": 28,
+          "plans": 10,
+          "leads": {
+            "5": 5
+          }
+        },
+        "cfR6": {
+          "n": 5,
+          "passed": 4,
+          "clean_pass": 0,
+          "fall": 1,
+          "stop": 0,
+          "wall": 5,
+          "above950": 28,
+          "plans": 10,
+          "leads": {
+            "6": 5
+          }
+        },
+        "cfbase": {
+          "n": 5,
+          "passed": 2,
+          "clean_pass": 0,
+          "fall": 2,
+          "stop": 0,
+          "wall": 5,
+          "above950": 26,
+          "plans": 9,
+          "leads": {
+            "6": 5
+          }
+        }
+      },
+      "vs": {
+        "cfL0": {
+          "n": 5,
+          "changed": 5,
+          "gained": [
+            "gap246_offset91_v82_jitter/s1",
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "avoided_fall": [
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": 0.6978282040579984,
+          "improved": 2,
+          "jump_delta": 3,
+          "screen": false
+        },
+        "cfL1": {
+          "n": 5,
+          "changed": 5,
+          "gained": [
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "avoided_fall": [
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": 0.5540791964818823,
+          "improved": 2,
+          "jump_delta": -4,
+          "screen": false
+        },
+        "cfL2": {
+          "n": 5,
+          "changed": 5,
+          "gained": [
+            "gap246_offset91_v82_jitter/s1",
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "avoided_fall": [
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": 0.5713776698053039,
+          "improved": 3,
+          "jump_delta": 0,
+          "screen": false
+        },
+        "cfL3": {
+          "n": 5,
+          "changed": 5,
+          "gained": [
+            "gap246_offset91_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "avoided_fall": [
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": 0.15154189458086192,
+          "improved": 3,
+          "jump_delta": -5,
+          "screen": false
+        },
+        "cfL4": {
+          "n": 5,
+          "changed": 5,
+          "gained": [
+            "gap246_offset91_v82_jitter/s1"
+          ],
+          "lost": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": 0.2560558760591107,
+          "improved": 3,
+          "jump_delta": 1,
+          "screen": false
+        },
+        "cfL5": {
+          "n": 5,
+          "changed": 5,
+          "gained": [
+            "gap246_offset91_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [
+            "gap250_offset99_v82_jitter/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap250_offset99_v82_jitter/s1"
+          ],
+          "avoided_fall": [
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": 0.22045019542036925,
+          "improved": 1,
+          "jump_delta": 1,
+          "screen": false
+        },
+        "cfL6": {
+          "n": 5,
+          "changed": 0,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": 0.0,
+          "improved": 0,
+          "jump_delta": 0,
+          "screen": true
+        },
+        "cfR0": {
+          "n": 5,
+          "changed": 5,
+          "gained": [
+            "gap246_offset91_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "avoided_fall": [
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": 0.6043789173001073,
+          "improved": 1,
+          "jump_delta": -3,
+          "screen": false
+        },
+        "cfR1": {
+          "n": 5,
+          "changed": 5,
+          "gained": [
+            "gap246_offset91_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "avoided_fall": [
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": 0.6834709574581211,
+          "improved": 1,
+          "jump_delta": -4,
+          "screen": false
+        },
+        "cfR2": {
+          "n": 5,
+          "changed": 5,
+          "gained": [
+            "gap246_offset91_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "avoided_fall": [
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": 0.4322856327908312,
+          "improved": 2,
+          "jump_delta": -4,
+          "screen": false
+        },
+        "cfR3": {
+          "n": 5,
+          "changed": 5,
+          "gained": [
+            "gap246_offset91_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "avoided_fall": [
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": -0.060873845265780345,
+          "improved": 4,
+          "jump_delta": -4,
+          "screen": false
+        },
+        "cfR4": {
+          "n": 5,
+          "changed": 5,
+          "gained": [],
+          "lost": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap250_offset99_v82_jitter/s1",
+            "gap271_offset108_v80_jitter/s2"
+          ],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": -0.09212335866765216,
+          "improved": 4,
+          "jump_delta": 1,
+          "screen": false
+        },
+        "cfR5": {
+          "n": 5,
+          "changed": 5,
+          "gained": [
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [
+            "gap250_offset99_v82_jitter/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap250_offset99_v82_jitter/s1"
+          ],
+          "avoided_fall": [
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": -0.018613936183055558,
+          "improved": 4,
+          "jump_delta": 2,
+          "screen": false
+        },
+        "cfR6": {
+          "n": 5,
+          "changed": 5,
+          "gained": [
+            "gap246_offset91_v82_jitter/s1",
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "lost": [
+            "gap250_offset99_v82_jitter/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [
+            "gap250_offset99_v82_jitter/s1"
+          ],
+          "avoided_fall": [
+            "gap246_offset99_v82_jitter/s1",
+            "gap250_offset99_v82_jitter_r953646/s1"
+          ],
+          "new_stop": [],
+          "paired": 5,
+          "rmse_delta_mrad": -0.25439272514262257,
+          "improved": 4,
+          "jump_delta": 2,
+          "screen": false
+        }
+      }
+    }
+  },
+  "links": {
+    "early": {
+      "totals": {
+        "cfbase": {
+          "n": 12,
+          "passed": 6,
+          "clean_pass": 0,
+          "fall": 6,
+          "stop": 0,
+          "wall": 12,
+          "above950": 55,
+          "plans": 20,
+          "leads": {
+            "6": 11,
+            "none": 1
+          }
+        },
+        "cfzero": {
+          "n": 12,
+          "passed": 7,
+          "clean_pass": 0,
+          "fall": 5,
+          "stop": 0,
+          "wall": 12,
+          "above950": 46,
+          "plans": 20,
+          "leads": {
+            "0": 10,
+            "6": 1,
+            "none": 1
+          }
+        },
+        "cfhalf": {
+          "n": 12,
+          "passed": 6,
+          "clean_pass": 0,
+          "fall": 6,
+          "stop": 0,
+          "wall": 12,
+          "above950": 50,
+          "plans": 20,
+          "leads": {
+            "3": 10,
+            "6": 1,
+            "none": 1
+          }
+        },
+        "cfnom": {
+          "n": 12,
+          "passed": 6,
+          "clean_pass": 0,
+          "fall": 6,
+          "stop": 0,
+          "wall": 12,
+          "above950": 51,
+          "plans": 20,
+          "leads": {
+            "6": 5,
+            "3": 6,
+            "none": 1
+          }
+        },
+        "cfjoint": {
+          "n": 12,
+          "passed": 6,
+          "clean_pass": 0,
+          "fall": 6,
+          "stop": 0,
+          "wall": 12,
+          "above950": 51,
+          "plans": 20,
+          "leads": {
+            "6": 5,
+            "3": 6,
+            "none": 1
+          }
+        },
+        "cfdrive": {
+          "n": 12,
+          "passed": 6,
+          "clean_pass": 0,
+          "fall": 5,
+          "stop": 0,
+          "wall": 12,
+          "above950": 55,
+          "plans": 20,
+          "leads": {
+            "6": 11,
+            "none": 1
+          }
+        },
+        "cfboth": {
+          "n": 12,
+          "passed": 7,
+          "clean_pass": 0,
+          "fall": 4,
+          "stop": 0,
+          "wall": 12,
+          "above950": 47,
+          "plans": 20,
+          "leads": {
+            "6": 5,
+            "3": 6,
+            "none": 1
+          }
+        }
+      },
+      "vs": {
+        "cfzero": {
+          "n": 12,
+          "changed": 10,
+          "gained": [
+            "gap232_offset-106_v80_early/s1"
+          ],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [
+            "gap232_offset-106_v80_early/s1"
+          ],
+          "new_stop": [],
+          "paired": 11,
+          "rmse_delta_mrad": -0.1779487247286976,
+          "improved": 5,
+          "jump_delta": -9,
+          "screen": true
+        },
+        "cfhalf": {
+          "n": 12,
+          "changed": 10,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 11,
+          "rmse_delta_mrad": 0.24695611620521937,
+          "improved": 4,
+          "jump_delta": -5,
+          "screen": false
+        },
+        "cfnom": {
+          "n": 12,
+          "changed": 6,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 11,
+          "rmse_delta_mrad": -0.055088750743751996,
+          "improved": 4,
+          "jump_delta": -4,
+          "screen": true
+        },
+        "cfjoint": {
+          "n": 12,
+          "changed": 6,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 11,
+          "rmse_delta_mrad": -0.055088750743751996,
+          "improved": 4,
+          "jump_delta": -4,
+          "screen": true
+        },
+        "cfdrive": {
+          "n": 12,
+          "changed": 11,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [
+            "gap249_offset101_v82_early/s1"
+          ],
+          "new_stop": [],
+          "paired": 11,
+          "rmse_delta_mrad": -0.435515886570303,
+          "improved": 10,
+          "jump_delta": 0,
+          "screen": true
+        },
+        "cfboth": {
+          "n": 12,
+          "changed": 11,
+          "gained": [
+            "gap243_offset97_v82_early/s1"
+          ],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [
+            "gap243_offset97_v82_early/s1",
+            "gap249_offset101_v82_early/s1"
+          ],
+          "new_stop": [],
+          "paired": 11,
+          "rmse_delta_mrad": -0.38720469572688837,
+          "improved": 9,
+          "jump_delta": -8,
+          "screen": true
+        },
+        "cfboth_vs_joint": {
+          "n": 12,
+          "changed": 11,
+          "gained": [
+            "gap243_offset97_v82_early/s1"
+          ],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [
+            "gap243_offset97_v82_early/s1",
+            "gap249_offset101_v82_early/s1"
+          ],
+          "new_stop": [],
+          "paired": 11,
+          "rmse_delta_mrad": -0.33211594498313635,
+          "improved": 9,
+          "jump_delta": -4,
+          "screen": true
+        }
+      }
+    },
+    "jitter": {
+      "totals": {
+        "cfbase": {
+          "n": 12,
+          "passed": 7,
+          "clean_pass": 1,
+          "fall": 3,
+          "stop": 0,
+          "wall": 11,
+          "above950": 60,
+          "plans": 19,
+          "leads": {
+            "6": 11,
+            "none": 1
+          }
+        },
+        "cfzero": {
+          "n": 12,
+          "passed": 8,
+          "clean_pass": 1,
+          "fall": 4,
+          "stop": 0,
+          "wall": 11,
+          "above950": 48,
+          "plans": 19,
+          "leads": {
+            "0": 11,
+            "none": 1
+          }
+        },
+        "cfhalf": {
+          "n": 12,
+          "passed": 8,
+          "clean_pass": 1,
+          "fall": 3,
+          "stop": 0,
+          "wall": 11,
+          "above950": 50,
+          "plans": 18,
+          "leads": {
+            "3": 11,
+            "none": 1
+          }
+        },
+        "cfnom": {
+          "n": 12,
+          "passed": 8,
+          "clean_pass": 1,
+          "fall": 3,
+          "stop": 0,
+          "wall": 11,
+          "above950": 54,
+          "plans": 19,
+          "leads": {
+            "3": 8,
+            "none": 1,
+            "6": 3
+          }
+        },
+        "cfjoint": {
+          "n": 12,
+          "passed": 8,
+          "clean_pass": 1,
+          "fall": 3,
+          "stop": 0,
+          "wall": 11,
+          "above950": 57,
+          "plans": 19,
+          "leads": {
+            "3": 7,
+            "none": 1,
+            "6": 4
+          }
+        },
+        "cfdrive": {
+          "n": 12,
+          "passed": 7,
+          "clean_pass": 0,
+          "fall": 4,
+          "stop": 0,
+          "wall": 12,
+          "above950": 64,
+          "plans": 19,
+          "leads": {
+            "6": 11,
+            "none": 1
+          }
+        },
+        "cfboth": {
+          "n": 12,
+          "passed": 8,
+          "clean_pass": 0,
+          "fall": 3,
+          "stop": 0,
+          "wall": 12,
+          "above950": 58,
+          "plans": 19,
+          "leads": {
+            "3": 7,
+            "none": 1,
+            "6": 4
+          }
+        }
+      },
+      "vs": {
+        "cfzero": {
+          "n": 12,
+          "changed": 10,
+          "gained": [
+            "gap249_offset101_v82_jitter/s1"
+          ],
+          "lost": [],
+          "clean_lost": [
+            "gap267_offset110_v80_jitter/s2"
+          ],
+          "clean_gained": [
+            "gap243_offset97_v82_jitter/s2"
+          ],
+          "new_fall": [
+            "gap267_offset110_v80_jitter/s1"
+          ],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 10,
+          "rmse_delta_mrad": 0.2227103626110704,
+          "improved": 4,
+          "jump_delta": -12,
+          "screen": false
+        },
+        "cfhalf": {
+          "n": 12,
+          "changed": 10,
+          "gained": [
+            "gap249_offset101_v82_jitter/s1"
+          ],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 10,
+          "rmse_delta_mrad": 0.32669699592357804,
+          "improved": 5,
+          "jump_delta": -10,
+          "screen": false
+        },
+        "cfnom": {
+          "n": 12,
+          "changed": 8,
+          "gained": [
+            "gap249_offset101_v82_jitter/s1"
+          ],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 10,
+          "rmse_delta_mrad": 0.4319365335144994,
+          "improved": 4,
+          "jump_delta": -6,
+          "screen": false
+        },
+        "cfjoint": {
+          "n": 12,
+          "changed": 7,
+          "gained": [
+            "gap249_offset101_v82_jitter/s1"
+          ],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 10,
+          "rmse_delta_mrad": 0.44372071329195817,
+          "improved": 3,
+          "jump_delta": -3,
+          "screen": false
+        },
+        "cfdrive": {
+          "n": 12,
+          "changed": 10,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [
+            "gap267_offset110_v80_jitter/s2"
+          ],
+          "clean_gained": [],
+          "new_fall": [
+            "gap249_offset101_v82_jitter/s1"
+          ],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 10,
+          "rmse_delta_mrad": -0.09000754460180929,
+          "improved": 9,
+          "jump_delta": 4,
+          "screen": false
+        },
+        "cfboth": {
+          "n": 12,
+          "changed": 10,
+          "gained": [
+            "gap249_offset101_v82_jitter/s1"
+          ],
+          "lost": [],
+          "clean_lost": [
+            "gap267_offset110_v80_jitter/s2"
+          ],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 10,
+          "rmse_delta_mrad": 0.2063860064477751,
+          "improved": 6,
+          "jump_delta": -2,
+          "screen": false
+        },
+        "cfboth_vs_joint": {
+          "n": 12,
+          "changed": 10,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [
+            "gap267_offset110_v80_jitter/s2"
+          ],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 10,
+          "rmse_delta_mrad": -0.23733470684418306,
+          "improved": 9,
+          "jump_delta": 1,
+          "screen": false
+        }
+      }
+    },
+    "fixed": {
+      "totals": {
+        "cfbase": {
+          "n": 12,
+          "passed": 5,
+          "clean_pass": 0,
+          "fall": 3,
+          "stop": 0,
+          "wall": 10,
+          "above950": 0,
+          "plans": 19,
+          "leads": {
+            "6": 12
+          }
+        },
+        "cfzero": {
+          "n": 12,
+          "passed": 5,
+          "clean_pass": 0,
+          "fall": 3,
+          "stop": 0,
+          "wall": 10,
+          "above950": 0,
+          "plans": 19,
+          "leads": {
+            "6": 12
+          }
+        },
+        "cfhalf": {
+          "n": 12,
+          "passed": 5,
+          "clean_pass": 0,
+          "fall": 3,
+          "stop": 0,
+          "wall": 10,
+          "above950": 0,
+          "plans": 19,
+          "leads": {
+            "6": 12
+          }
+        },
+        "cfnom": {
+          "n": 12,
+          "passed": 5,
+          "clean_pass": 0,
+          "fall": 3,
+          "stop": 0,
+          "wall": 10,
+          "above950": 0,
+          "plans": 19,
+          "leads": {
+            "6": 12
+          }
+        },
+        "cfjoint": {
+          "n": 12,
+          "passed": 5,
+          "clean_pass": 0,
+          "fall": 3,
+          "stop": 0,
+          "wall": 10,
+          "above950": 0,
+          "plans": 19,
+          "leads": {
+            "6": 12
+          }
+        },
+        "cfdrive": {
+          "n": 12,
+          "passed": 5,
+          "clean_pass": 0,
+          "fall": 3,
+          "stop": 0,
+          "wall": 10,
+          "above950": 0,
+          "plans": 19,
+          "leads": {
+            "6": 12
+          }
+        },
+        "cfboth": {
+          "n": 12,
+          "passed": 5,
+          "clean_pass": 0,
+          "fall": 3,
+          "stop": 0,
+          "wall": 10,
+          "above950": 0,
+          "plans": 19,
+          "leads": {
+            "6": 12
+          }
+        }
+      },
+      "vs": {
+        "cfzero": {
+          "n": 12,
+          "changed": 0,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 12,
+          "rmse_delta_mrad": 0.0,
+          "improved": 0,
+          "jump_delta": 0,
+          "screen": true
+        },
+        "cfhalf": {
+          "n": 12,
+          "changed": 0,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 12,
+          "rmse_delta_mrad": 0.0,
+          "improved": 0,
+          "jump_delta": 0,
+          "screen": true
+        },
+        "cfnom": {
+          "n": 12,
+          "changed": 0,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 12,
+          "rmse_delta_mrad": 0.0,
+          "improved": 0,
+          "jump_delta": 0,
+          "screen": true
+        },
+        "cfjoint": {
+          "n": 12,
+          "changed": 0,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 12,
+          "rmse_delta_mrad": 0.0,
+          "improved": 0,
+          "jump_delta": 0,
+          "screen": true
+        },
+        "cfdrive": {
+          "n": 12,
+          "changed": 0,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 12,
+          "rmse_delta_mrad": 0.0,
+          "improved": 0,
+          "jump_delta": 0,
+          "screen": true
+        },
+        "cfboth": {
+          "n": 12,
+          "changed": 0,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 12,
+          "rmse_delta_mrad": 0.0,
+          "improved": 0,
+          "jump_delta": 0,
+          "screen": true
+        },
+        "cfboth_vs_joint": {
+          "n": 12,
+          "changed": 0,
+          "gained": [],
+          "lost": [],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 12,
+          "rmse_delta_mrad": 0.0,
+          "improved": 0,
+          "jump_delta": 0,
+          "screen": true
+        }
+      }
+    },
+    "stress": {
+      "totals": {
+        "cfbase": {
+          "n": 12,
+          "passed": 8,
+          "clean_pass": 1,
+          "fall": 3,
+          "stop": 0,
+          "wall": 11,
+          "above950": 56,
+          "plans": 18,
+          "leads": {
+            "6": 12
+          }
+        },
+        "cfzero": {
+          "n": 12,
+          "passed": 6,
+          "clean_pass": 1,
+          "fall": 3,
+          "stop": 0,
+          "wall": 11,
+          "above950": 47,
+          "plans": 18,
+          "leads": {
+            "0": 12
+          }
+        },
+        "cfhalf": {
+          "n": 12,
+          "passed": 6,
+          "clean_pass": 1,
+          "fall": 3,
+          "stop": 0,
+          "wall": 11,
+          "above950": 44,
+          "plans": 18,
+          "leads": {
+            "3": 12
+          }
+        },
+        "cfnom": {
+          "n": 12,
+          "passed": 7,
+          "clean_pass": 1,
+          "fall": 3,
+          "stop": 0,
+          "wall": 11,
+          "above950": 51,
+          "plans": 18,
+          "leads": {
+            "3": 6,
+            "6": 6
+          }
+        },
+        "cfjoint": {
+          "n": 12,
+          "passed": 7,
+          "clean_pass": 1,
+          "fall": 3,
+          "stop": 0,
+          "wall": 11,
+          "above950": 53,
+          "plans": 18,
+          "leads": {
+            "3": 5,
+            "6": 7
+          }
+        },
+        "cfdrive": {
+          "n": 12,
+          "passed": 7,
+          "clean_pass": 1,
+          "fall": 3,
+          "stop": 0,
+          "wall": 11,
+          "above950": 57,
+          "plans": 19,
+          "leads": {
+            "6": 12
+          }
+        },
+        "cfboth": {
+          "n": 12,
+          "passed": 7,
+          "clean_pass": 1,
+          "fall": 3,
+          "stop": 0,
+          "wall": 11,
+          "above950": 53,
+          "plans": 18,
+          "leads": {
+            "3": 5,
+            "6": 7
+          }
+        }
+      },
+      "vs": {
+        "cfzero": {
+          "n": 12,
+          "changed": 11,
+          "gained": [],
+          "lost": [
+            "gap217_offset102_v81_stress/s1",
+            "gap249_offset101_v82_stress/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 12,
+          "rmse_delta_mrad": 1.3050554360623987,
+          "improved": 6,
+          "jump_delta": -9,
+          "screen": false
+        },
+        "cfhalf": {
+          "n": 12,
+          "changed": 11,
+          "gained": [],
+          "lost": [
+            "gap217_offset102_v81_stress/s1",
+            "gap249_offset101_v82_stress/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 12,
+          "rmse_delta_mrad": 0.2727027298387175,
+          "improved": 5,
+          "jump_delta": -12,
+          "screen": false
+        },
+        "cfnom": {
+          "n": 12,
+          "changed": 6,
+          "gained": [],
+          "lost": [
+            "gap217_offset102_v81_stress/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 12,
+          "rmse_delta_mrad": -0.27271465674159384,
+          "improved": 3,
+          "jump_delta": -5,
+          "screen": false
+        },
+        "cfjoint": {
+          "n": 12,
+          "changed": 5,
+          "gained": [],
+          "lost": [
+            "gap217_offset102_v81_stress/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 12,
+          "rmse_delta_mrad": 0.025572657348590155,
+          "improved": 2,
+          "jump_delta": -3,
+          "screen": false
+        },
+        "cfdrive": {
+          "n": 12,
+          "changed": 12,
+          "gained": [],
+          "lost": [
+            "gap249_offset101_v82_stress/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 12,
+          "rmse_delta_mrad": -0.15068390042415084,
+          "improved": 9,
+          "jump_delta": 1,
+          "screen": false
+        },
+        "cfboth": {
+          "n": 12,
+          "changed": 12,
+          "gained": [],
+          "lost": [
+            "gap249_offset101_v82_stress/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 12,
+          "rmse_delta_mrad": -0.13200920757405754,
+          "improved": 8,
+          "jump_delta": -3,
+          "screen": false
+        },
+        "cfboth_vs_joint": {
+          "n": 12,
+          "changed": 12,
+          "gained": [
+            "gap217_offset102_v81_stress/s1"
+          ],
+          "lost": [
+            "gap249_offset101_v82_stress/s1"
+          ],
+          "clean_lost": [],
+          "clean_gained": [],
+          "new_fall": [],
+          "avoided_fall": [],
+          "new_stop": [],
+          "paired": 12,
+          "rmse_delta_mrad": -0.1575818649226477,
+          "improved": 9,
+          "jump_delta": 0,
+          "screen": false
+        }
+      }
+    }
+  },
+  "evidence": {
+    "counter": "28946ce6ec3d98b42353a486ca94380f4cb49c42e2b6f83064e4a69687f4e39d",
+    "routes": "00ec8beec1dc00374e46fbbedbf97d8503a3f766ddf5caa6f8c141f7db203f50",
+    "rest": "55d52efd1cf9dfce88eb8b168262625ef0f2d3a56e213836cf4c3f1868731cb6",
+    "sweep": "d8261db9b66f237c4ddf96d80f08e5cc3ea4f4330094f9a37f38864db69b610a",
+    "guard": "4fd803329b44a439d0194d85562062ff18f61064583717fbf668443d54168608",
+    "wall": "040a63526e3b9dec406a1240b45e99bae0191ac58ba4106d74c8d3309a88d5b1",
+    "race": "31743e2c45e7261590fd4a268a81f4d6125edb19510f9a79891266884bcd110e",
+    "joint-model": "7fe36409ae1d76a6a8c07bdcd6aebae54221327f7320c39f87da76b58e4f15ab",
+    "joint-predictions": "7b2f9f7971a52c5729e93d602b63646538943739ed88df5d52bd2c1bf429fb83",
+    "contact-model": "35811533317f7e9a3aae4e3ab07c84e72cba8d93c148af53fd8c5c00e4929237",
+    "contact": "330dba1b1c751f01607b5710850815780849ad81c83967eb4618c2ca73ab0710",
+    "contact-stream": "d93de4d6178903f9bd88d2c06a7e9707e548c2c6ed745ed141776a10903de490",
+    "contact-native": "8ea90d3b956f8e2e4664954575f72ffd5cd278bb7b9d4c462f620829bf0b5556",
+    "contact-windows": "737e65f7fb4d39a9a2df6648d7737cc829c8a84c48ecd3b53c9580b7508e6c3f",
+    "drive": "36f4fa5ee65d7312d53df631728759545c8f40c47b49caced584bf58ad8d93a4",
+    "drive-shadow": "1213de069b7a058d23e7c7561b235638541e6546cbc87dfc67e1ed223a272572",
+    "hold": "b6808d3d82e599de3fa39b084805daaa74aa3f1e5ed48afafb2f30e37d03cc57"
+  }
+}

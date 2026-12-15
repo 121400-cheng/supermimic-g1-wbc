@@ -1,0 +1,168 @@
+{
+  "mode": "noop",
+  "protocol": "cf672fcbec0a60d69a2a9d70c9d877a31e9e7f644ca8caaa5df29afbb9fd057b",
+  "sources": {
+    "tools/harbor_fork/overlay.py": "95ca79d76a2a689b7383df1b1ea5af66ce3354e7a37839fcecef446742830d57",
+    "tools/harbor_fork/CMakeLists.txt": "703ae21fc1e4557281e2a7ea3b586ab04ec2372ccc4de81b8cd7718dd514eb62",
+    "tools/harbor_fork/build.sh": "edbe2a7abc96b3577d93e194600b9de8fb8740be9e3cc7497689aae72123204f",
+    "tools/harbor_fork/branch.hpp": "566d95cf98fb89cf1622709ab380507fee1dc24976992493e10e1ec9fcd1edb0",
+    "tools/harbor_fork/prefix_runner.hpp": "e93a0d6d9d1c8abce73ebb816cf124548ce1a2c91f8cb7e4be4984c7111ef6de",
+    "tools/harbor_fork/threads.cpp": "1de76d437ac1fd7edf7dcc815113699e0ae8190207f667cb2d0c18538668cf30",
+    "tools/harbor_fork/neighbor.py": "163ed53f4c7787a83979ded02fbd1b2ac17107b5046263d98f994ecd4c097893",
+    "tools/harbor_fork/run.py": "6bf2d64ab7788f1673a1b3458f6b957435190c903e873be3d2c70a45f62651b7",
+    "tools/harbor_fork/review.py": "3521b3b661f84ac3ab21a5ba6934f5d3b180a9db02476652b4a3cf03f3502701",
+    "tools/harbor_wall/run.py": "a480914bfccaa28f8483fb605d1abcac82197df6d18727f2e597f971868795ec",
+    "tools/harbor_wall/measure.py": "396ebd101e634c88d27e11d2ca5b6c6fc6b42f6266235c472b97d08eff846f40",
+    "tools/harbor_handoff/run.py": "37d134194b5c7dee1f39ce73214643fc3ed84e79b07908f8c5b6d7cf582fe979",
+    "cpp_deploy/include/command_transport.hpp": "10bcc87adb907f278504c93de26779101bf231345ba4eb6ce5e718eb13482e43",
+    "cpp_deploy/src/mujoco_backend.cpp": "6891b13c3f23e30ffd76f683b7e6626e507e417bf30c9ac850a5614187f45c4a",
+    "tools/eval_span.py": "13fe38f99df4e45ed223cffdc5a19f95f5f1853be4edcb1025805d7e0e05e09b",
+    "tools/eval_pulse.py": "441e3bd1b71fb2668918bc06f7d7ad745bf482c61522ffce0a4a1e0f63b4e827"
+  },
+  "native": "67cf59cf13ba558a09780d64882c6e7722f24406e96755063a326f854c9b3928",
+  "assets": {
+    "relay_s2.onnx": "37b32172d048f513fefee387cda9b7c9f75e519b60cc883f131109b3dd1aadef",
+    "meta.txt": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef"
+  },
+  "resources": {
+    "other_simulators": [],
+    "idle_fraction": 0.9811912225705329,
+    "shm_bytes": 8340357120,
+    "available_kib": 15345868,
+    "cpu_count": 16,
+    "load1": 0.39404296875
+  },
+  "scratch_logs_bytes": 10774727,
+  "normal": {
+    "prefix": {
+      "csv": "66be096da940b99e0334dac2750880fd12ea4ee5f082bf48b2e5cbc1522fdd54",
+      "diag": "a9296498639e10ee1945b760d36278e8329a69650a6c2de836438ccd4ce8f42a",
+      "pose": "65cd5cb5a24b74aa7b26fbb712f6307b90ec7c70f7b701dc10aa4ee17d97f4a9"
+    },
+    "pending": [
+      2067,
+      2070,
+      6
+    ],
+    "trace": "4ec524a017fbc123c3bff51649abfcfb15f920b5e63d1dcd845cd648bfb58e6b",
+    "diagnostic_columns": 209,
+    "ignored_timing": [
+      "solveUs",
+      "hCost"
+    ],
+    "sensor_rows": 1430,
+    "jump_ticks": [
+      936,
+      949,
+      996,
+      998
+    ],
+    "score": {
+      "ticks": 3500,
+      "passed": true,
+      "clean_pass": false,
+      "fall": false,
+      "stop": false,
+      "wall": true,
+      "pit": false,
+      "end_x_m": 4.559909585,
+      "window_rmse": 425.1154816552688,
+      "above950": 4,
+      "csv_sha256": "90776d37fb6fb31ad0e834a3d5f39a1b163ea07506a35c2b46ec82cf9ecc7e83",
+      "servo_sha256": "63641c4445cf516926c8c7496a8a885523b63390b5b6a7f7e6fc3edf38b057f2",
+      "drive_sha256": "785d4ac18f41a9fa43c0f4ea9d9e814179b644404277c64e5873975244794f21",
+      "pose_sha256": "61ea6e2b71b1e126ba0259ef03545268660110bbaa0724ad7cc2a3d13c8f53b9"
+    },
+    "read_events": [
+      {
+        "tick": 889,
+        "age": 6,
+        "reason": 0,
+        "solver_us": 2616.417
+      },
+      {
+        "tick": 2070,
+        "age": 6,
+        "reason": 0,
+        "solver_us": 2993.247
+      }
+    ],
+    "predict_max_us": 86.954
+  },
+  "child": {
+    "prefix": {
+      "csv": "66be096da940b99e0334dac2750880fd12ea4ee5f082bf48b2e5cbc1522fdd54",
+      "diag": "a9296498639e10ee1945b760d36278e8329a69650a6c2de836438ccd4ce8f42a",
+      "pose": "65cd5cb5a24b74aa7b26fbb712f6307b90ec7c70f7b701dc10aa4ee17d97f4a9"
+    },
+    "pending": [
+      2067,
+      2070,
+      6
+    ],
+    "trace": "4ec524a017fbc123c3bff51649abfcfb15f920b5e63d1dcd845cd648bfb58e6b",
+    "diagnostic_columns": 209,
+    "ignored_timing": [
+      "solveUs",
+      "hCost"
+    ],
+    "sensor_rows": 1430,
+    "jump_ticks": [
+      936,
+      949,
+      996,
+      998
+    ],
+    "score": {
+      "ticks": 3500,
+      "passed": true,
+      "clean_pass": false,
+      "fall": false,
+      "stop": false,
+      "wall": true,
+      "pit": false,
+      "end_x_m": 4.559909585,
+      "window_rmse": 425.1154816552688,
+      "above950": 4,
+      "csv_sha256": "90776d37fb6fb31ad0e834a3d5f39a1b163ea07506a35c2b46ec82cf9ecc7e83",
+      "servo_sha256": "63641c4445cf516926c8c7496a8a885523b63390b5b6a7f7e6fc3edf38b057f2",
+      "drive_sha256": "785d4ac18f41a9fa43c0f4ea9d9e814179b644404277c64e5873975244794f21",
+      "pose_sha256": "61ea6e2b71b1e126ba0259ef03545268660110bbaa0724ad7cc2a3d13c8f53b9"
+    },
+    "read_events": [
+      {
+        "tick": 889,
+        "age": 6,
+        "reason": 0,
+        "solver_us": 2616.417
+      },
+      {
+        "tick": 2070,
+        "age": 6,
+        "reason": 0,
+        "solver_us": 2993.247
+      }
+    ],
+    "predict_max_us": 86.954
+  },
+  "gate": null,
+  "normal_deterministic": {
+    "trace": "4ec524a017fbc123c3bff51649abfcfb15f920b5e63d1dcd845cd648bfb58e6b",
+    "score": {
+      "ticks": 3500,
+      "passed": true,
+      "clean_pass": false,
+      "fall": false,
+      "stop": false,
+      "wall": true,
+      "pit": false,
+      "end_x_m": 4.559909585,
+      "window_rmse": 425.1154816552688,
+      "above950": 4,
+      "csv_sha256": "90776d37fb6fb31ad0e834a3d5f39a1b163ea07506a35c2b46ec82cf9ecc7e83",
+      "servo_sha256": "63641c4445cf516926c8c7496a8a885523b63390b5b6a7f7e6fc3edf38b057f2",
+      "drive_sha256": "785d4ac18f41a9fa43c0f4ea9d9e814179b644404277c64e5873975244794f21",
+      "pose_sha256": "61ea6e2b71b1e126ba0259ef03545268660110bbaa0724ad7cc2a3d13c8f53b9"
+    }
+  }
+}

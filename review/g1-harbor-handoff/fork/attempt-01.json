@@ -1,0 +1,32 @@
+{
+  "attempt": "initial no-op, direct ORT in simulator",
+  "time_local": "2026-12-15T13:34:27+08:00",
+  "entry": 2044,
+  "preflight": {
+    "other_simulators": [],
+    "idle_fraction": 0.9957716701902748
+  },
+  "result": "Branch requires exactly one task",
+  "split": false,
+  "shadow": false,
+  "native": "9a5b68157d22e5d7d6a0a121de1a7d55d3a053d43fc8024f057ab533b4406780",
+  "initial_sources": {
+    "branch.hpp": "f714404a9033b2f50de3a6ec8d7ff5135b2e59180859e1de960803c3f49555f5",
+    "build.sh": "08aa2a0f7e820bbc286dc26baa3ab84f40f665b3f574cef5e1b3f50d66481a1d",
+    "CMakeLists.txt": "703ae21fc1e4557281e2a7ea3b586ab04ec2372ccc4de81b8cd7718dd514eb62",
+    "overlay.py": "6342c50fb5d0f1257a1615df781fb77b6784ead0326a19c57f24d86b46cf1e3a",
+    "review.py": "c7bbeb25e8dd32050cd688760ad4f08f268d327e58668151921c4851d5207dfb",
+    "run.py": "d3019ffd49c502b17e303fb2241f69c326a4f867b05165a23c779c9d4e544639"
+  },
+  "probe": "tools/harbor_fork/threads.cpp",
+  "model_sha256": "37b32172d048f513fefee387cda9b7c9f75e519b60cc883f131109b3dd1aadef",
+  "tasks": {
+    "entry": 1,
+    "ready": 2,
+    "inferred": 2,
+    "destroyed": 2,
+    "after_200ms": 2
+  },
+  "wait": "futex_wait_queue",
+  "recovery": "Run the stateless prefix ONNX inference synchronously in a separate helper, join before checkpoint, re-open the same ONNX model per continuation. Keep single-task guard and historical trace checks."
+}

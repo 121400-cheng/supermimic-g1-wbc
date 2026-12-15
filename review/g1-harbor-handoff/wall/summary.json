@@ -1,0 +1,62 @@
+{
+  "analysis": "04ec61f0cd677ef1a57aadd4c48c201b60fffaf4f28b5421146870ef6604a121",
+  "receipts": {
+    "267": "eac1e77884624535bc5c4736aaf6de629bac6a9702355e2d31d25aa438c79b1f",
+    "262": "69e1cae544d3706be5af9353f1c271498e2eb12c50a93db3a8120f78d154a38b",
+    "271": "eed50c7dab00f81ec4e8a30ae4fc8e480eab2045e462c1196569f0911e4b8f34"
+  },
+  "solver": {
+    "n": 29,
+    "over": 0,
+    "median_us": 2501.151,
+    "p99_us": 3594.467,
+    "maximum_us": 3594.467
+  },
+  "decision": {
+    "hlegoff": {
+      "eligible": false,
+      "blocked": [
+        "267:no_unique_clean_rescue",
+        "262:earlier_wall",
+        "262:sole",
+        "262:outcome",
+        "271:sole",
+        "above950",
+        "peak_n"
+      ],
+      "post_rx_controls": [
+        "262",
+        "271"
+      ],
+      "mean_delta": {
+        "above950": 0.666666666666667,
+        "peak_n": 0.009650366666619448,
+        "window_rmse": -0.02179979840843771
+      }
+    },
+    "hwaistoff": {
+      "eligible": false,
+      "blocked": [
+        "267:no_unique_clean_rescue",
+        "267:earlier_wall",
+        "267:sole",
+        "262:earlier_wall",
+        "262:sole",
+        "262:outcome",
+        "271:sole",
+        "above950",
+        "window_rmse"
+      ],
+      "post_rx_controls": [
+        "262",
+        "271"
+      ],
+      "mean_delta": {
+        "above950": 0.3333333333333339,
+        "peak_n": -0.036142866666750706,
+        "window_rmse": 0.009488985155257978
+      }
+    }
+  },
+  "deployment": false
+}

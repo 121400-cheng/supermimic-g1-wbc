@@ -1,0 +1,37 @@
+{
+  "inputs": {
+    "267_noop": {
+      "anchor": 2202,
+      "sha256": "d04e7f53b042eadec8ad05cc1e053dd69c9bae3fb8ce15f6a6f27d92ac92ee83",
+      "source": "267-base.npz"
+    },
+    "267_half": {
+      "anchor": 2202,
+      "sha256": "68f911b6f121e2a58edbfa4a49dcbe949ad99ef1ec1e76a4c71f50740d41f902",
+      "source": "267-half.npz"
+    },
+    "262_noop": {
+      "anchor": 2112,
+      "sha256": "664aeca31eee597e683f3dd8d40885758fa3172e1bb7a391416cef483e8cbeb0",
+      "source": "262-base.npz"
+    },
+    "262_half": {
+      "anchor": 2112,
+      "sha256": "024d9a638ba6e121605cb0f994edf41d62dc1981469b93f4e1ead5b59cff9ce5",
+      "source": "262-half.npz"
+    }
+  },
+  "archive": "25867c305a7c79fce0a866eff0876aec338333718b47e743821966c591ec5efe",
+  "preflight": {
+    "other_simulators": [],
+    "idle_fraction": 0.9822175732217573,
+    "shm_bytes": 8340357120,
+    "available_kib": 15225496,
+    "cpu_count": 16,
+    "load1": 0.59521484375
+  },
+  "source": "45bd7b1ddbf8d91eab082079e7b83ddc7881b07e9e0554619405935299f6b33a",
+  "mujoco": "4.0.1",
+  "warp_mujoco": "4.0.1",
+  "scope": "Ten 2 ms zero-control steps. Finite-difference velocities, fresh warm start. CPU native vs Warp on the same model; not a policy replay."
+}

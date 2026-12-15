@@ -1,0 +1,10 @@
+gap_mm,arm,status,grant,release,taper_ticks,peak_reduction_pct,first_changed_tx_ms,first_changed_apply_ms,shared_end_ms,base_shared_walls,shared_walls,first_wall_ms,side,wall_ticks,base_shared_jumps,shared_jumps,jumps,rmse_mrad,peak_n,passed,clean,fall,stop,end_ms,regressions,vs_watch
+267,base,baseline,938,945,13,12.47685,,,7000,3,3,4414,left,3,9,9,9,478.69751727909335,677.4466626,True,False,False,False,7000,,lost_clean_pass|above950|peak_n
+267,half,motion_changed,938,945,13,6.23843,1876,1886,7000,3,0,,,0,9,8,8,478.6973827234378,677.4069485,True,True,False,False,7000,,above950|peak_n
+267,fast,motion_changed,938,945,10,12.47685,1890,1900,7000,3,59,4184,right,59,9,9,9,478.70930196876446,677.4432349,True,False,False,False,7000,window_rmse,lost_clean_pass|above950|window_rmse|peak_n
+262,base,baseline,944,952,15,14.81481,,,7000,2,2,5058,left,2,4,4,4,425.1154816552688,501.5072326,True,False,False,False,7000,,window_rmse
+262,half,motion_changed,944,952,15,7.40741,1888,1900,5344,2,79,4234,left,79,4,5,5,425.104045161005,501.5072326,False,False,True,False,5344,fall|lost_passed|above950|shared_jumps,window_rmse
+262,fast,command_only,944,952,11,14.81481,1904,1916,7000,2,2,5058,left,2,4,4,4,425.1154816552688,501.5072326,True,False,False,False,7000,,window_rmse
+271,base,baseline,944,950,11,10.0,,,7000,23,23,4336,left,23,3,3,3,410.1209812134922,502.6694861,True,False,False,False,7000,,window_rmse
+271,half,motion_changed,944,950,11,5.0,1888,1900,7000,23,32,4340,left,32,3,3,3,410.10860841077425,502.6694861,True,False,False,False,7000,,window_rmse
+271,fast,motion_changed,944,950,8,10.0,1900,1914,7000,23,23,4340,left,23,3,3,3,410.12063574701097,502.6694861,True,False,False,False,7000,,window_rmse

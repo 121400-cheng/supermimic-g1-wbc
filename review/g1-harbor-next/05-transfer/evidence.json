@@ -1,0 +1,33 @@
+{
+  "manifest": "3683de42e7ee6389d11dac8ca4807a659c1d4018d2f24441b609c92d8de0e138",
+  "source_ticks": [
+    20,
+    40,
+    60,
+    80,
+    100,
+    120,
+    140,
+    160,
+    180,
+    200,
+    220,
+    240
+  ],
+  "windows_per_mode": 24,
+  "distinct_warp_payloads": 2,
+  "warp_origin_m": [
+    -7.5,
+    -5.6,
+    0
+  ],
+  "reference": "Ascent flat approach, 20 ms",
+  "same_target_evidence": "archived nominal target checks, no per-step applied input trace",
+  "contact_event_alignment": "blocked: Warp contact samples absent",
+  "independent_engine": "not tested",
+  "harbor_closed_loop": "not tested",
+  "velocity_limits_rad_s": {
+    "contact": 0.01,
+    "air": 0.0001
+  }
+}

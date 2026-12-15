@@ -1,0 +1,1088 @@
+{
+  "study": "spot",
+  "native": "18d16458a389a45b875ef17f46642e80867a0f289706604e75c3f9de3e08fd56",
+  "reference": "00ec8beec1dc00374e46fbbedbf97d8503a3f766ddf5caa6f8c141f7db203f50",
+  "kernel": "6.6.87.2-microsoft-standard-WSL2",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "sources": {
+    "tools/harbor_time.py": "5edac48ded071a9e6a333068e8fd8898c7c279c198942ca847b11a127442fd3d",
+    "tools/harbor_rt/CMakeLists.txt": "d14b6669fdbd948fd248f5b2d188a56601b583315519ab9613d624d8bb061c18",
+    "tools/harbor_rt/build.sh": "17d321adc69646aa06974c5a58964d7ae34fb66476ee0a835d9365035546a63a",
+    "tools/harbor_rt/overlay.py": "395b6c44cd10bbd6235d5b0e58de21321f8ecb36babe43b75ae24b0fe1302b65",
+    "tools/harbor_rt/timing.hpp": "fab51d338c5e25c8dfe24633331dac7c17d3ce8c3803cde69ede61a21a4a97f5",
+    "tools/confluence_parallel/CMakeLists.txt": "0e68bcfd11fe66b5e7e1b919c3da4806ff77a2a38afeb38fe192fbaf997ce7be",
+    "tools/confluence_parallel/build.sh": "26f6df15489c67fb44f66100666b038a170229c9f74c178dea4b63f5f12eecac",
+    "tools/confluence_parallel/overlay.py": "87310ed21ac993c943a934cec45fb27c3e960de49543bd17d4be21d315d10a4a"
+  },
+  "spot_source": "bb213c18e57b9f64a74732763f58f44765467d716732d8749da81cf5f7d28e37",
+  "rows": [
+    {
+      "load1_start": 10.1123046875,
+      "load1_end": 9.01171875,
+      "key": "gap217_offset102_v81_stress/s1",
+      "mode": "base",
+      "ticks": 3500,
+      "hashes": {
+        "csv_sha256": "87b46fc74e445bd81f54d2e1380fc25f182c575388671b3034ff7c726bb36d92",
+        "servo_sha256": "df6fa94e581ce8c3759850c13cfcdaa12c794bfd5c67b546b863c990e763d4b7",
+        "diag_sha256": "10735f8604c009be0e2c481c99e0f125621f26229ea1a86394dbdc41b90a2385",
+        "pose_sha256": "c47cb9f08eee2b4e83a884a39b199c9f8f99f84bf83f9e4e07d4ebbe0520d355",
+        "drive_sha256": "f5925d5571bdee97e65631214349f7cda561b2fe599a9fb94b00eac3ccb1409b"
+      },
+      "requests": [
+        {
+          "tick": 859,
+          "history": [
+            8,
+            16,
+            9,
+            3,
+            10
+          ],
+          "age_ms": 6,
+          "wall_ms": 5.984949,
+          "drop": 0,
+          "preferred": false,
+          "signature": 4019909517,
+          "ready": true,
+          "raced": true,
+          "primary_bad": false,
+          "refused": false,
+          "queue_us": 51.108,
+          "cpu_us": 5575.087,
+          "solve_us": 5576.164,
+          "read_us": 356.167,
+          "alt_cpu_us": 5146.215,
+          "alt_solve_us": 5147.796
+        },
+        {
+          "tick": 1898,
+          "history": [
+            8,
+            12,
+            6,
+            2,
+            10
+          ],
+          "age_ms": 8,
+          "wall_ms": 7.901792,
+          "drop": 0,
+          "preferred": false,
+          "signature": 3591784244,
+          "ready": false,
+          "raced": false,
+          "primary_bad": false,
+          "refused": false,
+          "queue_us": 53.816,
+          "cpu_us": 6096.588,
+          "solve_us": 6099.227,
+          "read_us": 1748.038,
+          "alt_cpu_us": 0.0,
+          "alt_solve_us": 0.0
+        }
+      ],
+      "repeat_packet": 1752,
+      "timeout": 0,
+      "fallback": 0,
+      "holding_backup": 0,
+      "held": 0,
+      "planBlocked": 0,
+      "orphanReleased": 0,
+      "passed": true,
+      "clean_pass": false,
+      "fall": false,
+      "stop": false,
+      "no_play_excitation": false,
+      "late": {
+        "already_late": 7,
+        "cpu": 0,
+        "elapsed": 0,
+        "combined": 0,
+        "max_burst": 7
+      },
+      "timing_us": {
+        "start": {
+          "n": 3500,
+          "p50": 85.46799999999999,
+          "p95": 124.36534999999998,
+          "p99": 172.45634999999987,
+          "peak": 7173.374,
+          "over": 7
+        },
+        "elapsed": {
+          "n": 3500,
+          "p50": 165.6605,
+          "p95": 316.58465,
+          "p99": 498.09915999999987,
+          "peak": 2690.775,
+          "over": 1
+        },
+        "cpu": {
+          "n": 3500,
+          "p50": 164.80349999999999,
+          "p95": 316.2784999999998,
+          "p99": 497.3528399999999,
+          "peak": 2691.088,
+          "over": 1
+        },
+        "offcpu": {
+          "n": 3500,
+          "p50": 1.0314999999999999,
+          "p95": 1.9180499999999996,
+          "p99": 2.582159999999996,
+          "peak": 85.836,
+          "over": 0
+        },
+        "reflex": {
+          "n": 3500,
+          "p50": 89.30250000000001,
+          "p95": 191.35754999999997,
+          "p99": 327.4242499999997,
+          "peak": 2523.444,
+          "over": 1
+        },
+        "telemetry_rx_write": {
+          "n": 3500,
+          "p50": 52.1605,
+          "p95": 91.38964999999999,
+          "p99": 159.66941999999995,
+          "peak": 760.875,
+          "over": 0
+        },
+        "deadline": {
+          "n": 3500,
+          "p50": 250.28199999999998,
+          "p95": 422.18814999999995,
+          "p99": 671.3205899999999,
+          "peak": 8035.41,
+          "over": 7
+        }
+      }
+    },
+    {
+      "load1_start": 9.01171875,
+      "load1_end": 8.4501953125,
+      "key": "gap217_offset102_v81_stress/s1",
+      "mode": "fast",
+      "ticks": 3500,
+      "hashes": {
+        "csv_sha256": "d4749c77b48699a136d019f33c255a7c43f381f342b3527fde615f3a9d4a1317",
+        "servo_sha256": "a06ac0b57a9f4021694751660380bdc2a0f493fa7ced8dc1f503ec376e461200",
+        "diag_sha256": "8668a7f5147198ade499054925bf9673a5ed3b908fc43ec752d5278d4202fca7",
+        "pose_sha256": "f3018fb3510086284db52296b8b4ea07e47ed80bea0fbb964c18202533dbe9f4",
+        "drive_sha256": "8aab23c7ab1f4464ac83b2dcb0dc2c7ff77636cf42a7309744091ae9e8c7174c"
+      },
+      "requests": [
+        {
+          "tick": 860,
+          "history": [
+            8,
+            16,
+            10,
+            3,
+            12
+          ],
+          "age_ms": 6,
+          "wall_ms": 5.536191,
+          "drop": 0,
+          "preferred": false,
+          "signature": 3635877120,
+          "ready": false,
+          "raced": true,
+          "primary_bad": false,
+          "refused": false,
+          "queue_us": 80.068,
+          "cpu_us": 5280.535,
+          "solve_us": 5283.63,
+          "read_us": 172.134,
+          "alt_cpu_us": 0.0,
+          "alt_solve_us": 0.0
+        },
+        {
+          "tick": 1900,
+          "history": [
+            8,
+            12,
+            6,
+            1,
+            8
+          ],
+          "age_ms": 6,
+          "wall_ms": 5.725558,
+          "drop": 0,
+          "preferred": false,
+          "signature": 3916188797,
+          "ready": false,
+          "raced": false,
+          "primary_bad": false,
+          "refused": false,
+          "queue_us": 51.191,
+          "cpu_us": 4076.536,
+          "solve_us": 4078.739,
+          "read_us": 1594.957,
+          "alt_cpu_us": 0.0,
+          "alt_solve_us": 0.0
+        }
+      ],
+      "repeat_packet": 1752,
+      "timeout": 0,
+      "fallback": 0,
+      "holding_backup": 0,
+      "held": 0,
+      "planBlocked": 0,
+      "orphanReleased": 1,
+      "passed": true,
+      "clean_pass": false,
+      "fall": false,
+      "stop": false,
+      "no_play_excitation": false,
+      "late": {
+        "already_late": 4,
+        "cpu": 0,
+        "elapsed": 0,
+        "combined": 0,
+        "max_burst": 4
+      },
+      "timing_us": {
+        "start": {
+          "n": 3500,
+          "p50": 91.243,
+          "p95": 136.74679999999998,
+          "p99": 189.12812999999846,
+          "peak": 8741.417,
+          "over": 4
+        },
+        "elapsed": {
+          "n": 3500,
+          "p50": 120.80850000000001,
+          "p95": 290.33689999999996,
+          "p99": 440.7085199999989,
+          "peak": 1041.349,
+          "over": 0
+        },
+        "cpu": {
+          "n": 3500,
+          "p50": 119.79050000000001,
+          "p95": 287.9642499999996,
+          "p99": 433.82808,
+          "peak": 1040.523,
+          "over": 0
+        },
+        "offcpu": {
+          "n": 3500,
+          "p50": 1.105,
+          "p95": 2.05205,
+          "p99": 2.8823999999999907,
+          "peak": 764.878,
+          "over": 0
+        },
+        "reflex": {
+          "n": 3500,
+          "p50": 85.303,
+          "p95": 239.40779999999995,
+          "p99": 339.5318099999999,
+          "peak": 1008.329,
+          "over": 0
+        },
+        "telemetry_rx_write": {
+          "n": 3500,
+          "p50": 10.183,
+          "p95": 16.575149999999997,
+          "p99": 29.786879999999957,
+          "peak": 325.631,
+          "over": 0
+        },
+        "deadline": {
+          "n": 3500,
+          "p50": 212.709,
+          "p95": 411.1902499999999,
+          "p99": 580.2304099999993,
+          "peak": 8824.792,
+          "over": 4
+        }
+      }
+    },
+    {
+      "load1_start": 8.4501953125,
+      "load1_end": 7.853515625,
+      "key": "gap232_offset-106_v80_stress/s2",
+      "mode": "fast",
+      "ticks": 1038,
+      "hashes": {
+        "csv_sha256": "4e77035f6c3eb9a79826890c5c287976a7febe7871303bdea128ef10e8ea07eb",
+        "servo_sha256": "cfe49c6fb0d14b65b13b28511704c8034a83ed1f8e9dea3e00ee4e3d05a0810c",
+        "diag_sha256": "384855940b22baf78ccb0f267ce73496c195f9bc5cfcb3ab30e20c1bb5c50ed7",
+        "pose_sha256": "16451156b1ac28eef88e6fb0f73fb6a125c0d88fbbe67adba993678215aeb272",
+        "drive_sha256": "9806658bf0d5ed4c7a89ce7fe09b9995ec76db838d0fd4ccd59d5a5735b59cac"
+      },
+      "requests": [
+        {
+          "tick": 697,
+          "history": [
+            8,
+            12,
+            8,
+            2,
+            10
+          ],
+          "age_ms": 8,
+          "wall_ms": 7.953611,
+          "drop": 0,
+          "preferred": true,
+          "signature": 2182471754,
+          "ready": true,
+          "raced": true,
+          "primary_bad": false,
+          "refused": false,
+          "queue_us": 64.694,
+          "cpu_us": 6092.756,
+          "solve_us": 6109.99,
+          "read_us": 1777.253,
+          "alt_cpu_us": 4441.536,
+          "alt_solve_us": 4443.414
+        },
+        {
+          "tick": 783,
+          "history": [
+            8,
+            14,
+            8,
+            2,
+            12
+          ],
+          "age_ms": 2,
+          "wall_ms": 2.609704,
+          "drop": 3,
+          "preferred": false,
+          "signature": 225765390,
+          "ready": false,
+          "raced": false,
+          "primary_bad": false,
+          "refused": false,
+          "queue_us": 53.636,
+          "cpu_us": 2.152,
+          "solve_us": 3.612,
+          "read_us": 2552.107,
+          "alt_cpu_us": 0.0,
+          "alt_solve_us": 0.0
+        },
+        {
+          "tick": 836,
+          "history": [
+            8,
+            14,
+            9,
+            2,
+            12
+          ],
+          "age_ms": 2,
+          "wall_ms": 2.241546,
+          "drop": 3,
+          "preferred": false,
+          "signature": 3274150453,
+          "ready": false,
+          "raced": false,
+          "primary_bad": false,
+          "refused": false,
+          "queue_us": 69.758,
+          "cpu_us": 2.495,
+          "solve_us": 4.903,
+          "read_us": 2166.516,
+          "alt_cpu_us": 0.0,
+          "alt_solve_us": 0.0
+        },
+        {
+          "tick": 903,
+          "history": [
+            8,
+            14,
+            9,
+            2,
+            10
+          ],
+          "age_ms": 2,
+          "wall_ms": 1.852276,
+          "drop": 3,
+          "preferred": false,
+          "signature": 2374753404,
+          "ready": false,
+          "raced": false,
+          "primary_bad": false,
+          "refused": false,
+          "queue_us": 36.76,
+          "cpu_us": 1.29,
+          "solve_us": 2.267,
+          "read_us": 1813.177,
+          "alt_cpu_us": 0.0,
+          "alt_solve_us": 0.0
+        }
+      ],
+      "repeat_packet": 528,
+      "timeout": 0,
+      "fallback": 0,
+      "holding_backup": 0,
+      "held": 0,
+      "planBlocked": 0,
+      "orphanReleased": 0,
+      "passed": false,
+      "clean_pass": false,
+      "fall": true,
+      "stop": false,
+      "no_play_excitation": false,
+      "late": {
+        "already_late": 0,
+        "cpu": 0,
+        "elapsed": 0,
+        "combined": 0,
+        "max_burst": 0
+      },
+      "timing_us": {
+        "start": {
+          "n": 1038,
+          "p50": 92.741,
+          "p95": 132.61795,
+          "p99": 180.99862,
+          "peak": 485.802,
+          "over": 0
+        },
+        "elapsed": {
+          "n": 1038,
+          "p50": 134.66649999999998,
+          "p95": 290.1681499999999,
+          "p99": 426.7802099999978,
+          "peak": 1087.149,
+          "over": 0
+        },
+        "cpu": {
+          "n": 1038,
+          "p50": 133.686,
+          "p95": 289.0005999999999,
+          "p99": 425.0724499999978,
+          "peak": 1086.825,
+          "over": 0
+        },
+        "offcpu": {
+          "n": 1038,
+          "p50": 1.084,
+          "p95": 2.123549999999999,
+          "p99": 2.9560399999999993,
+          "peak": 49.132,
+          "over": 0
+        },
+        "reflex": {
+          "n": 1038,
+          "p50": 114.7095,
+          "p95": 254.7293,
+          "p99": 356.7565199999991,
+          "peak": 1064.932,
+          "over": 0
+        },
+        "telemetry_rx_write": {
+          "n": 1038,
+          "p50": 9.9115,
+          "p95": 16.54625,
+          "p99": 39.83345999999982,
+          "peak": 72.728,
+          "over": 0
+        },
+        "deadline": {
+          "n": 1038,
+          "p50": 224.73899999999998,
+          "p95": 416.26219999999995,
+          "p99": 562.2410699999999,
+          "peak": 1177.426,
+          "over": 0
+        }
+      }
+    },
+    {
+      "load1_start": 7.853515625,
+      "load1_end": 7.853515625,
+      "key": "gap232_offset-106_v80_stress/s2",
+      "mode": "base",
+      "ticks": 1670,
+      "hashes": {
+        "csv_sha256": "730cf09d8f5de00a59a306b68670b1a572393bd4bf2776923f36b2d4bc924976",
+        "servo_sha256": "aa91e714ba987a917e411bbe3afaf4f2e3e3aca46502ec5914720b41b9e11bd9",
+        "diag_sha256": "b62c569497359ffdad652a1c84e4981f2669f7a77b911e68396cac7b674e1f56",
+        "pose_sha256": "0ff01e54c053a5b83f17790d584832f89297715b8744e5aa39eaf42d8844ca2e",
+        "drive_sha256": "c0f7cdc284cb395d57a0b1d078b011e1c396d396f5267663ef17667cc205fcf3"
+      },
+      "requests": [
+        {
+          "tick": 709,
+          "history": [
+            8,
+            14,
+            8,
+            1,
+            10
+          ],
+          "age_ms": 6,
+          "wall_ms": 6.031729,
+          "drop": 0,
+          "preferred": false,
+          "signature": 3313102481,
+          "ready": true,
+          "raced": true,
+          "primary_bad": false,
+          "refused": false,
+          "queue_us": 59.715,
+          "cpu_us": 4381.348,
+          "solve_us": 4382.489,
+          "read_us": 1588.207,
+          "alt_cpu_us": 4562.916,
+          "alt_solve_us": 4564.187
+        },
+        {
+          "tick": 828,
+          "history": [
+            8,
+            14,
+            10,
+            3,
+            14
+          ],
+          "age_ms": 2,
+          "wall_ms": 1.95252,
+          "drop": 3,
+          "preferred": false,
+          "signature": 3865152583,
+          "ready": false,
+          "raced": false,
+          "primary_bad": false,
+          "refused": false,
+          "queue_us": 86.614,
+          "cpu_us": 2.846,
+          "solve_us": 4.909,
+          "read_us": 1860.775,
+          "alt_cpu_us": 0.0,
+          "alt_solve_us": 0.0
+        },
+        {
+          "tick": 993,
+          "history": [
+            8,
+            14,
+            9,
+            2,
+            12
+          ],
+          "age_ms": 2,
+          "wall_ms": 2.016695,
+          "drop": 3,
+          "preferred": false,
+          "signature": 2002481409,
+          "ready": false,
+          "raced": false,
+          "primary_bad": false,
+          "refused": false,
+          "queue_us": 54.61,
+          "cpu_us": 1.236,
+          "solve_us": 2.229,
+          "read_us": 1959.785,
+          "alt_cpu_us": 0.0,
+          "alt_solve_us": 0.0
+        }
+      ],
+      "repeat_packet": 843,
+      "timeout": 0,
+      "fallback": 0,
+      "holding_backup": 0,
+      "held": 0,
+      "planBlocked": 0,
+      "orphanReleased": 0,
+      "passed": false,
+      "clean_pass": false,
+      "fall": true,
+      "stop": false,
+      "no_play_excitation": false,
+      "late": {
+        "already_late": 0,
+        "cpu": 0,
+        "elapsed": 0,
+        "combined": 0,
+        "max_burst": 0
+      },
+      "timing_us": {
+        "start": {
+          "n": 1670,
+          "p50": 85.369,
+          "p95": 127.37384999999999,
+          "p99": 168.7356,
+          "peak": 340.854,
+          "over": 0
+        },
+        "elapsed": {
+          "n": 1670,
+          "p50": 180.3025,
+          "p95": 340.93704999999994,
+          "p99": 508.70431999999914,
+          "peak": 860.558,
+          "over": 0
+        },
+        "cpu": {
+          "n": 1670,
+          "p50": 179.207,
+          "p95": 339.73355,
+          "p99": 504.65770999999984,
+          "peak": 860.064,
+          "over": 0
+        },
+        "offcpu": {
+          "n": 1670,
+          "p50": 0.85,
+          "p95": 1.8811999999999998,
+          "p99": 2.56586,
+          "peak": 80.822,
+          "over": 0
+        },
+        "reflex": {
+          "n": 1670,
+          "p50": 115.5435,
+          "p95": 231.3053499999998,
+          "p99": 356.15781999999984,
+          "peak": 763.221,
+          "over": 0
+        },
+        "telemetry_rx_write": {
+          "n": 1670,
+          "p50": 52.436,
+          "p95": 91.2783,
+          "p99": 153.3027899999997,
+          "peak": 484.298,
+          "over": 0
+        },
+        "deadline": {
+          "n": 1670,
+          "p50": 264.91600000000005,
+          "p95": 454.2108,
+          "p99": 627.7339099999997,
+          "peak": 970.533,
+          "over": 0
+        }
+      }
+    },
+    {
+      "load1_start": 7.853515625,
+      "load1_end": 6.8798828125,
+      "key": "gap243_offset97_v82_stress/s1",
+      "mode": "base",
+      "ticks": 3500,
+      "hashes": {
+        "csv_sha256": "04fa9d6ef74eb90feedbca0c3f8f4f9136e27b509f3a3a5c9e5e8435c478ac2f",
+        "servo_sha256": "9973963adc6a257d219996aa145bec1635e9502ff3db8a9114fe751a42b75af8",
+        "diag_sha256": "604b11aa154d285ae8745abc86e5201193661934fcf4b88c3146045280170309",
+        "pose_sha256": "6a2966d83cb54b7c5b34ac9dd48b056147390684029994a20026d014d0715fef",
+        "drive_sha256": "5fd9172b2fe7cb221534fcdcadde2a45a3f8ab5c393d34dff5fec8f0907e91cf"
+      },
+      "requests": [
+        {
+          "tick": 850,
+          "history": [
+            10,
+            16,
+            10,
+            2,
+            16
+          ],
+          "age_ms": 6,
+          "wall_ms": 5.951317,
+          "drop": 0,
+          "preferred": false,
+          "signature": 1181300926,
+          "ready": false,
+          "raced": true,
+          "primary_bad": false,
+          "refused": false,
+          "queue_us": 59.086,
+          "cpu_us": 5704.587,
+          "solve_us": 5706.169,
+          "read_us": 185.789,
+          "alt_cpu_us": 0.0,
+          "alt_solve_us": 0.0
+        },
+        {
+          "tick": 1896,
+          "history": [
+            8,
+            14,
+            8,
+            1,
+            8
+          ],
+          "age_ms": 6,
+          "wall_ms": 5.985512,
+          "drop": 0,
+          "preferred": false,
+          "signature": 727230718,
+          "ready": false,
+          "raced": false,
+          "primary_bad": false,
+          "refused": false,
+          "queue_us": 34.454,
+          "cpu_us": 4200.87,
+          "solve_us": 4203.017,
+          "read_us": 1747.674,
+          "alt_cpu_us": 0.0,
+          "alt_solve_us": 0.0
+        }
+      ],
+      "repeat_packet": 1749,
+      "timeout": 0,
+      "fallback": 0,
+      "holding_backup": 0,
+      "held": 0,
+      "planBlocked": 0,
+      "orphanReleased": 1,
+      "passed": true,
+      "clean_pass": true,
+      "fall": false,
+      "stop": false,
+      "no_play_excitation": false,
+      "late": {
+        "already_late": 0,
+        "cpu": 0,
+        "elapsed": 0,
+        "combined": 0,
+        "max_burst": 0
+      },
+      "timing_us": {
+        "start": {
+          "n": 3500,
+          "p50": 84.869,
+          "p95": 119.92569999999996,
+          "p99": 172.64549999999954,
+          "peak": 373.443,
+          "over": 0
+        },
+        "elapsed": {
+          "n": 3500,
+          "p50": 158.015,
+          "p95": 297.65624999999994,
+          "p99": 434.3818999999974,
+          "peak": 1849.409,
+          "over": 0
+        },
+        "cpu": {
+          "n": 3500,
+          "p50": 156.793,
+          "p95": 296.5300999999999,
+          "p99": 435.28644999999784,
+          "peak": 1848.987,
+          "over": 0
+        },
+        "offcpu": {
+          "n": 3500,
+          "p50": 1.085,
+          "p95": 2.085,
+          "p99": 2.796119999999997,
+          "peak": 39.267,
+          "over": 0
+        },
+        "reflex": {
+          "n": 3500,
+          "p50": 74.285,
+          "p95": 185.57455,
+          "p99": 301.4753299999981,
+          "peak": 1787.356,
+          "over": 0
+        },
+        "telemetry_rx_write": {
+          "n": 3500,
+          "p50": 52.4915,
+          "p95": 86.42234999999998,
+          "p99": 125.91472999999995,
+          "peak": 650.241,
+          "over": 0
+        },
+        "deadline": {
+          "n": 3500,
+          "p50": 242.78300000000002,
+          "p95": 412.39729999999986,
+          "p99": 579.2972199999996,
+          "peak": 1940.602,
+          "over": 0
+        }
+      }
+    },
+    {
+      "load1_start": 6.8798828125,
+      "load1_end": 6.48876953125,
+      "key": "gap243_offset97_v82_stress/s1",
+      "mode": "fast",
+      "ticks": 3500,
+      "hashes": {
+        "csv_sha256": "2a6cbb45606a4aedf6c164097e5f0070284a072bd6af0c6664d4294104795729",
+        "servo_sha256": "e680ce352519e6becb647fca65f2fb485719872cb8cfc9a32d8766efe16758cd",
+        "diag_sha256": "11a5003fe75b2e8cabd4a4430b370be71200c4150455fb7c556aa4675c37a223",
+        "pose_sha256": "2e4f72c40e85bad88aa8edf5e25bac4b1f8d9c6f7c388127b0f490e889fa6496",
+        "drive_sha256": "1bd1fde4da346b0ae4a7934d96d364cf32dd8aa329faf168cb9713572f0a130a"
+      },
+      "requests": [
+        {
+          "tick": 855,
+          "history": [
+            10,
+            16,
+            7,
+            1,
+            8
+          ],
+          "age_ms": 8,
+          "wall_ms": 8.014108,
+          "drop": 0,
+          "preferred": false,
+          "signature": 1305825329,
+          "ready": true,
+          "raced": true,
+          "primary_bad": false,
+          "refused": false,
+          "queue_us": 105.802,
+          "cpu_us": 6817.162,
+          "solve_us": 6819.387,
+          "read_us": 1086.708,
+          "alt_cpu_us": 6442.251,
+          "alt_solve_us": 6444.924
+        },
+        {
+          "tick": 1895,
+          "history": [
+            8,
+            14,
+            8,
+            2,
+            10
+          ],
+          "age_ms": 4,
+          "wall_ms": 3.932379,
+          "drop": 0,
+          "preferred": false,
+          "signature": 2114628393,
+          "ready": false,
+          "raced": false,
+          "primary_bad": false,
+          "refused": false,
+          "queue_us": 48.309,
+          "cpu_us": 3237.428,
+          "solve_us": 3252.566,
+          "read_us": 631.286,
+          "alt_cpu_us": 0.0,
+          "alt_solve_us": 0.0
+        }
+      ],
+      "repeat_packet": 1749,
+      "timeout": 0,
+      "fallback": 0,
+      "holding_backup": 0,
+      "held": 0,
+      "planBlocked": 0,
+      "orphanReleased": 0,
+      "passed": false,
+      "clean_pass": false,
+      "fall": false,
+      "stop": false,
+      "no_play_excitation": false,
+      "late": {
+        "already_late": 0,
+        "cpu": 0,
+        "elapsed": 0,
+        "combined": 0,
+        "max_burst": 0
+      },
+      "timing_us": {
+        "start": {
+          "n": 3500,
+          "p50": 85.501,
+          "p95": 125.54104999999998,
+          "p99": 182.9387899999997,
+          "peak": 393.445,
+          "over": 0
+        },
+        "elapsed": {
+          "n": 3500,
+          "p50": 110.5475,
+          "p95": 280.77165,
+          "p99": 413.05909999999926,
+          "peak": 946.156,
+          "over": 0
+        },
+        "cpu": {
+          "n": 3500,
+          "p50": 109.586,
+          "p95": 279.86584999999997,
+          "p99": 413.2893999999996,
+          "peak": 945.385,
+          "over": 0
+        },
+        "offcpu": {
+          "n": 3500,
+          "p50": 1.013,
+          "p95": 1.8511499999999992,
+          "p99": 2.528049999999999,
+          "peak": 107.286,
+          "over": 0
+        },
+        "reflex": {
+          "n": 3500,
+          "p50": 75.864,
+          "p95": 217.09324999999936,
+          "p99": 336.1936799999999,
+          "peak": 922.221,
+          "over": 0
+        },
+        "telemetry_rx_write": {
+          "n": 3500,
+          "p50": 9.807500000000001,
+          "p95": 15.72325,
+          "p99": 34.8255899999998,
+          "peak": 302.172,
+          "over": 0
+        },
+        "deadline": {
+          "n": 3500,
+          "p50": 198.52949999999998,
+          "p95": 388.0995,
+          "p99": 549.9519799999989,
+          "peak": 1073.649,
+          "over": 0
+        }
+      }
+    }
+  ],
+  "timing_us": {
+    "base": {
+      "start": {
+        "n": 8670,
+        "p50": 85.214,
+        "p95": 123.74409999999997,
+        "p99": 171.4298599999998,
+        "peak": 7173.374,
+        "over": 7
+      },
+      "elapsed": {
+        "n": 8670,
+        "p50": 166.477,
+        "p95": 312.3053999999995,
+        "p99": 485.2983499999999,
+        "peak": 2690.775,
+        "over": 1
+      },
+      "cpu": {
+        "n": 8670,
+        "p50": 165.4435,
+        "p95": 311.78984999999983,
+        "p99": 484.2982199999998,
+        "peak": 2691.088,
+        "over": 1
+      },
+      "offcpu": {
+        "n": 8670,
+        "p50": 1.024,
+        "p95": 1.987,
+        "p99": 2.665,
+        "peak": 85.836,
+        "over": 0
+      },
+      "reflex": {
+        "n": 8670,
+        "p50": 96.7225,
+        "p95": 195.48794999999978,
+        "p99": 326.2225099999992,
+        "peak": 2523.444,
+        "over": 1
+      },
+      "telemetry_rx_write": {
+        "n": 8670,
+        "p50": 52.325,
+        "p95": 89.3634,
+        "p99": 147.27771999999908,
+        "peak": 760.875,
+        "over": 0
+      },
+      "deadline": {
+        "n": 8670,
+        "p50": 250.73149999999998,
+        "p95": 425.6261499999997,
+        "p99": 623.9432099999995,
+        "peak": 8035.41,
+        "over": 7
+      }
+    },
+    "fast": {
+      "start": {
+        "n": 8038,
+        "p50": 88.736,
+        "p95": 131.03494999999998,
+        "p99": 186.3422100000002,
+        "peak": 8741.417,
+        "over": 4
+      },
+      "elapsed": {
+        "n": 8038,
+        "p50": 117.3215,
+        "p95": 286.57509999999996,
+        "p99": 427.56661000000037,
+        "peak": 1087.149,
+        "over": 0
+      },
+      "cpu": {
+        "n": 8038,
+        "p50": 116.37899999999999,
+        "p95": 284.8677999999999,
+        "p99": 423.3292500000001,
+        "peak": 1086.825,
+        "over": 0
+      },
+      "offcpu": {
+        "n": 8038,
+        "p50": 1.059,
+        "p95": 1.975,
+        "p99": 2.8112600000000003,
+        "peak": 764.878,
+        "over": 0
+      },
+      "reflex": {
+        "n": 8038,
+        "p50": 83.15199999999999,
+        "p95": 234.42234999999997,
+        "p99": 339.44301,
+        "peak": 1064.932,
+        "over": 0
+      },
+      "telemetry_rx_write": {
+        "n": 8038,
+        "p50": 9.999,
+        "p95": 16.308649999999997,
+        "p99": 35.34845000000005,
+        "peak": 325.631,
+        "over": 0
+      },
+      "deadline": {
+        "n": 8038,
+        "p50": 206.514,
+        "p95": 402.02964999999995,
+        "p99": 571.0193700000002,
+        "peak": 8824.792,
+        "over": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,393 @@
+{
+  "analysis": "9d299613d981dd464afbb3f0e0ddd3baa776d939d24f4ad1ba75e8376be8e1a2",
+  "batches": {
+    "old1": "bb4b2fe017bf6bc037cad643d2f6f7afc42a73090d3f19f72b772c078e937bf0",
+    "old2": "b956bb781c5eaf2bc64d0d02157df290153c2c711b847bc62566c171b7d0796d",
+    "old3": "182bb2105c0b32625862999ace9d2d5c9f9d642eafe675781aadeee9ce38201e",
+    "old4": "58e4bd6214ad6514265a5a54e9434e12a9934d335a35846bbc9a20f3c8e11df7",
+    "old5": "3dee64e53e808d74064f36218fb5e44e188362ea758494e0953f72a238e139c4",
+    "test1": "4f73c1bf94afba5062e116e69692a3cdc0289a3c50b6154dc8df5e7db46a63ac",
+    "test2": "06284962957365b15bdb654b1c9a1abd1649160bbdff01ed91dd5e42c101467b"
+  },
+  "runs": 32,
+  "cohorts": {
+    "retrospective": {
+      "scores": {
+        "hwatch": {
+          "passed": 7,
+          "clean_pass": 1,
+          "fall": 3,
+          "wall": 9,
+          "stop": 0,
+          "above950": 61,
+          "vs_watch": {
+            "n": 10,
+            "changed": 0,
+            "gained": [],
+            "lost": [],
+            "clean_lost": [],
+            "clean_gained": [],
+            "new_fall": [],
+            "avoided_fall": [],
+            "new_stop": [],
+            "paired": 10,
+            "rmse_delta_mrad": 0.0,
+            "improved": 0,
+            "jump_delta": 0,
+            "screen": true
+          },
+          "triggered_windows": 0,
+          "acted_ticks": 0,
+          "grant_target_counts": {},
+          "applied_after_horizon": 0,
+          "applied_low_forecast": 0,
+          "peak_delta_n": 0.0,
+          "peak_pairs": 10,
+          "solve": {
+            "n": 23,
+            "over": 0,
+            "median_us": 2496.89,
+            "p99_us": 7359.519,
+            "maximum_us": 7359.519
+          },
+          "predictor": {
+            "n": 1946,
+            "over": 0,
+            "median_us": 3.105,
+            "p99_us": 33.887,
+            "maximum_us": 105.414
+          },
+          "screen": false
+        },
+        "hpersist": {
+          "passed": 6,
+          "clean_pass": 0,
+          "fall": 4,
+          "wall": 10,
+          "stop": 0,
+          "above950": 60,
+          "vs_watch": {
+            "n": 10,
+            "changed": 10,
+            "gained": [],
+            "lost": [
+              "gap262_offset109_v80_jitter_r983211/s1"
+            ],
+            "clean_lost": [
+              "gap267_offset110_v80_jitter/s2"
+            ],
+            "clean_gained": [],
+            "new_fall": [
+              "gap262_offset109_v80_jitter_r983211/s1"
+            ],
+            "avoided_fall": [],
+            "new_stop": [],
+            "paired": 10,
+            "rmse_delta_mrad": 0.007898286784728726,
+            "improved": 1,
+            "jump_delta": -1,
+            "screen": false
+          },
+          "triggered_windows": 10,
+          "acted_ticks": 568,
+          "grant_target_counts": {
+            "True": 7,
+            "False": 3
+          },
+          "applied_after_horizon": 175,
+          "applied_low_forecast": 345,
+          "peak_delta_n": 0.009135379999997894,
+          "peak_pairs": 10,
+          "solve": {
+            "n": 26,
+            "over": 0,
+            "median_us": 2551.032,
+            "p99_us": 6120.778,
+            "maximum_us": 6120.778
+          },
+          "predictor": {
+            "n": 2183,
+            "over": 0,
+            "median_us": 3.016,
+            "p99_us": 18.828,
+            "maximum_us": 116.209
+          },
+          "screen": false
+        },
+        "hexpire": {
+          "passed": 8,
+          "clean_pass": 0,
+          "fall": 2,
+          "wall": 10,
+          "stop": 0,
+          "above950": 58,
+          "vs_watch": {
+            "n": 10,
+            "changed": 10,
+            "gained": [
+              "gap262_offset109_v80_jitter_r983211/s2"
+            ],
+            "lost": [],
+            "clean_lost": [
+              "gap267_offset110_v80_jitter/s2"
+            ],
+            "clean_gained": [],
+            "new_fall": [],
+            "avoided_fall": [
+              "gap262_offset109_v80_jitter_r983211/s2"
+            ],
+            "new_stop": [],
+            "paired": 10,
+            "rmse_delta_mrad": 0.004098265823324709,
+            "improved": 4,
+            "jump_delta": -3,
+            "screen": false
+          },
+          "triggered_windows": 10,
+          "acted_ticks": 84,
+          "grant_target_counts": {
+            "True": 7,
+            "False": 3
+          },
+          "applied_after_horizon": 0,
+          "applied_low_forecast": 36,
+          "peak_delta_n": 0.00821634000000131,
+          "peak_pairs": 10,
+          "solve": {
+            "n": 23,
+            "over": 0,
+            "median_us": 2639.925,
+            "p99_us": 4640.052,
+            "maximum_us": 4640.052
+          },
+          "predictor": {
+            "n": 1954,
+            "over": 0,
+            "median_us": 3.0374999999999996,
+            "p99_us": 19.8,
+            "maximum_us": 88.931
+          },
+          "screen": false
+        }
+      },
+      "vs_latched": {
+        "n": 10,
+        "changed": 10,
+        "gained": [
+          "gap262_offset109_v80_jitter_r983211/s1",
+          "gap262_offset109_v80_jitter_r983211/s2"
+        ],
+        "lost": [],
+        "clean_lost": [],
+        "clean_gained": [],
+        "new_fall": [],
+        "avoided_fall": [
+          "gap262_offset109_v80_jitter_r983211/s1",
+          "gap262_offset109_v80_jitter_r983211/s2"
+        ],
+        "new_stop": [],
+        "paired": 10,
+        "rmse_delta_mrad": -0.0038000209614040157,
+        "improved": 9,
+        "jump_delta": -2,
+        "screen": true
+      }
+    },
+    "prospective": {
+      "scores": {
+        "hwatch": {
+          "passed": 2,
+          "clean_pass": 0,
+          "fall": 1,
+          "wall": 4,
+          "stop": 0,
+          "above950": 21,
+          "vs_watch": {
+            "n": 4,
+            "changed": 0,
+            "gained": [],
+            "lost": [],
+            "clean_lost": [],
+            "clean_gained": [],
+            "new_fall": [],
+            "avoided_fall": [],
+            "new_stop": [],
+            "paired": 4,
+            "rmse_delta_mrad": 0.0,
+            "improved": 0,
+            "jump_delta": 0,
+            "screen": true
+          },
+          "triggered_windows": 0,
+          "acted_ticks": 0,
+          "grant_target_counts": {},
+          "applied_after_horizon": 0,
+          "applied_low_forecast": 0,
+          "peak_delta_n": 0.0,
+          "peak_pairs": 4,
+          "solve": {
+            "n": 10,
+            "over": 0,
+            "median_us": 2465.1684999999998,
+            "p99_us": 4664.22,
+            "maximum_us": 4664.22
+          },
+          "predictor": {
+            "n": 682,
+            "over": 0,
+            "median_us": 3.0575,
+            "p99_us": 50.708,
+            "maximum_us": 105.544
+          },
+          "screen": false
+        },
+        "hpersist": {
+          "passed": 1,
+          "clean_pass": 0,
+          "fall": 1,
+          "wall": 4,
+          "stop": 0,
+          "above950": 17,
+          "vs_watch": {
+            "n": 4,
+            "changed": 3,
+            "gained": [],
+            "lost": [
+              "gap258_offset111_v80_jitter_r983301/s1"
+            ],
+            "clean_lost": [],
+            "clean_gained": [],
+            "new_fall": [],
+            "avoided_fall": [],
+            "new_stop": [],
+            "paired": 4,
+            "rmse_delta_mrad": -0.0037946891240068226,
+            "improved": 1,
+            "jump_delta": -4,
+            "screen": false
+          },
+          "triggered_windows": 3,
+          "acted_ticks": 162,
+          "grant_target_counts": {
+            "False": 1,
+            "True": 2
+          },
+          "applied_after_horizon": 51,
+          "applied_low_forecast": 97,
+          "peak_delta_n": 0.05608437500001173,
+          "peak_pairs": 4,
+          "solve": {
+            "n": 10,
+            "over": 0,
+            "median_us": 2355.0405,
+            "p99_us": 4567.901,
+            "maximum_us": 4567.901
+          },
+          "predictor": {
+            "n": 684,
+            "over": 0,
+            "median_us": 3.043,
+            "p99_us": 20.856,
+            "maximum_us": 215.126
+          },
+          "screen": false
+        },
+        "hexpire": {
+          "passed": 2,
+          "clean_pass": 0,
+          "fall": 1,
+          "wall": 4,
+          "stop": 0,
+          "above950": 18,
+          "vs_watch": {
+            "n": 4,
+            "changed": 2,
+            "gained": [],
+            "lost": [],
+            "clean_lost": [],
+            "clean_gained": [],
+            "new_fall": [],
+            "avoided_fall": [],
+            "new_stop": [],
+            "paired": 4,
+            "rmse_delta_mrad": 0.004234143998502304,
+            "improved": 1,
+            "jump_delta": -3,
+            "screen": false
+          },
+          "triggered_windows": 3,
+          "acted_ticks": 25,
+          "grant_target_counts": {
+            "False": 1,
+            "True": 2
+          },
+          "applied_after_horizon": 0,
+          "applied_low_forecast": 11,
+          "peak_delta_n": -0.0027856499999927564,
+          "peak_pairs": 4,
+          "solve": {
+            "n": 10,
+            "over": 0,
+            "median_us": 2432.3644999999997,
+            "p99_us": 4569.219,
+            "maximum_us": 4569.219
+          },
+          "predictor": {
+            "n": 684,
+            "over": 0,
+            "median_us": 3.032,
+            "p99_us": 20.568,
+            "maximum_us": 92.947
+          },
+          "screen": false
+        }
+      },
+      "vs_latched": {
+        "n": 4,
+        "changed": 3,
+        "gained": [
+          "gap258_offset111_v80_jitter_r983301/s1"
+        ],
+        "lost": [],
+        "clean_lost": [],
+        "clean_gained": [],
+        "new_fall": [],
+        "avoided_fall": [],
+        "new_stop": [],
+        "paired": 4,
+        "rmse_delta_mrad": 0.008028833122509127,
+        "improved": 2,
+        "jump_delta": 1,
+        "screen": false
+      }
+    }
+  },
+  "timing": {
+    "runs": 32,
+    "no_post": 0,
+    "unresolved": 0,
+    "solver": {
+      "n": 79,
+      "over": 0,
+      "median_us": 2493.019,
+      "p99_us": 6120.778,
+      "maximum_us": 6120.778
+    },
+    "adopted": {
+      "n": 54,
+      "over": 0,
+      "median_us": 2942.94,
+      "p99_us": 6120.778,
+      "maximum_us": 6120.778
+    },
+    "predictor": {
+      "n": 6187,
+      "over": 0,
+      "median_us": 3.034,
+      "p99_us": 20.856,
+      "maximum_us": 215.126
+    },
+    "missed": []
+  },
+  "deployment": false
+}

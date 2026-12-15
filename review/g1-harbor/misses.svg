@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 330" role="img" aria-labelledby="title desc">
+<title id="title">新六路中跟踪误差增量超过经验上界的三个窗口</title>
+<desc id="desc">横轴为 160 毫秒安装目标跟踪误差增量，单位毫弧度。圆圈代表估计值，红点代表对照仿真测量值。</desc>
+<rect width="1024" height="330" rx="12" fill="#f4f6f3"/>
+<g font-family="system-ui, Microsoft YaHei, sans-serif" fill="#17393d" font-size="16">
+<text x="30" y="42" font-size="23" font-weight="700">误差增量超过经验上界的 3 个窗口</text>
+<text x="30" y="72" fill="#53696b">新六路 · 30 个可比窗口 · 首次提前量 0 ms 相对 6 ms</text>
+<circle cx="616" cy="38" r="6" fill="white" stroke="#126c68" stroke-width="3"/>
+<text x="632" y="44">模型上界</text>
+<circle cx="756" cy="38" r="6" fill="#ba4936"/><text x="772" y="44">仿真实测</text>
+<text x="992" y="44" text-anchor="end">mrad</text>
+<path d="M30 91H994" stroke="#c8d7d3"/>
+<path d="M258 114V278" stroke="#cfdbd7"/><text x="258" y="304" text-anchor="middle" fill="#53696b">0</text>
+<path d="M344 114V278" stroke="#cfdbd7"/><text x="344" y="304" text-anchor="middle" fill="#53696b">1</text>
+<path d="M430 114V278" stroke="#cfdbd7"/><text x="430" y="304" text-anchor="middle" fill="#53696b">2</text>
+<path d="M516 114V278" stroke="#cfdbd7"/><text x="516" y="304" text-anchor="middle" fill="#53696b">3</text>
+<path d="M602 114V278" stroke="#cfdbd7"/><text x="602" y="304" text-anchor="middle" fill="#53696b">4</text>
+<path d="M688 114V278" stroke="#cfdbd7"/><text x="688" y="304" text-anchor="middle" fill="#53696b">5</text>
+<path d="M774 114V278" stroke="#cfdbd7"/><text x="774" y="304" text-anchor="middle" fill="#53696b">6</text>
+<text x="30" y="149" font-weight="600">241 mm · 抖动 · s1</text>
+<path d="M492.83810640883075 143H609.7880205928916" stroke="#e09d89" stroke-width="5"/>
+<circle cx="492.83810640883075" cy="143" r="6" fill="white" stroke="#126c68" stroke-width="3"/>
+<circle cx="609.7880205928916" cy="143" r="6" fill="#ba4936"/>
+<text x="478.83810640883075" y="149" text-anchor="end" fill="#126c68">2.73</text>
+<text x="623.7880205928916" y="149" fill="#a53929">4.09</text>
+<text x="990" y="149" text-anchor="end" font-weight="600" fill="#53696b">保留原动作</text>
+<text x="30" y="206" font-weight="600">248 mm · 动态 · s1</text>
+<path d="M485.1423600807746 200H703.5136336052965" stroke="#e09d89" stroke-width="5"/>
+<circle cx="485.1423600807746" cy="200" r="6" fill="white" stroke="#126c68" stroke-width="3"/>
+<circle cx="703.5136336052965" cy="200" r="6" fill="#ba4936"/>
+<text x="471.1423600807746" y="206" text-anchor="end" fill="#126c68">2.64</text>
+<text x="717.5136336052965" y="206" fill="#a53929">5.18</text>
+<text x="990" y="206" text-anchor="end" font-weight="600" fill="#a53929">切换后丢失通过</text>
+<text x="30" y="263" font-weight="600">256 mm · 动态 · s2</text>
+<path d="M607.626275642068 257H694.519510032598" stroke="#e09d89" stroke-width="5"/>
+<circle cx="607.626275642068" cy="257" r="6" fill="white" stroke="#126c68" stroke-width="3"/>
+<circle cx="694.519510032598" cy="257" r="6" fill="#ba4936"/>
+<text x="593.626275642068" y="263" text-anchor="end" fill="#126c68">4.07</text>
+<text x="708.519510032598" y="263" fill="#a53929">5.08</text>
+<text x="990" y="263" text-anchor="end" font-weight="600" fill="#53696b">保留原动作</text>
+</g></svg>

@@ -1,0 +1,2713 @@
+{
+  "batch": "271",
+  "resources": {
+    "other_simulators": [],
+    "idle_fraction": 0.9149590163934426,
+    "shm_bytes": 8340348928,
+    "available_kib": 15022180,
+    "cpu_count": 16,
+    "load1": 0.93896484375
+  },
+  "assets": {
+    "relay_s2.onnx": "37b32172d048f513fefee387cda9b7c9f75e519b60cc883f131109b3dd1aadef",
+    "meta.txt": "0a54dd6b8ff6d3bdb2c5fa7ffad21873ee34f92c4972096df62f8f2a86f211ef"
+  },
+  "scene": {
+    "gaps_m": [
+      [
+        1.2080000000000002,
+        1.4790000000000003
+      ],
+      [
+        2.8790000000000004,
+        3.1900000000000004
+      ]
+    ],
+    "sha256": "3ea190f6fb29337c5284d15da328cb9f00f7fbb40c6f82c2ab9b0cfe1aa0393a"
+  },
+  "build": "25469a0137ddaf06f3a9d39cd4dc258acb3d90faf26cb59df6f36d571c6d2167",
+  "rows": {
+    "hexpire": {
+      "actor": "hexpire_s2",
+      "case": "gap271_offset108_v80_jitter",
+      "diag_sha256": "c29ee41bbeb2c18eea5d8a7036d6a9368b92aec366a84335b0cc6de8e03df831",
+      "events": [
+        {
+          "tick": 887,
+          "age": 6,
+          "reason": 0,
+          "solver_us": 2408.98
+        },
+        {
+          "tick": 2120,
+          "age": 6,
+          "reason": 3,
+          "solver_us": 1.745
+        }
+      ],
+      "ticks": 3500,
+      "passed": true,
+      "clean_pass": false,
+      "fall": false,
+      "stop": false,
+      "wall": true,
+      "pit": false,
+      "end_x_m": 5.342842141,
+      "window_rmse": 410.1209812134922,
+      "above950": 3,
+      "csv_sha256": "9307fd968ea52b456ee966ebd493d05a7edde4b3e3c838dedb0d31d92dd99919",
+      "servo_sha256": "4a29127938e62ce220c49871d518bfd456b13dae582716ec01cf6387d6db0786",
+      "drive_sha256": "4ce15f4b2a57278a7df37e1e0e11a8ff3abc34ac2710cd36b5509cec0991edc6",
+      "pose_sha256": "118fce3052200360400db03999a3c46173786ce998f95659a2953c52714f87aa",
+      "prefix": "be08aa0fc29852deeffdc0025bfb8ac83b9c8f30745782e3a64b038cf91652fe",
+      "admissions": [
+        887
+      ],
+      "posts": [
+        884,
+        2117
+      ],
+      "predict_us_max": 76.695,
+      "predict_over_2ms": 0,
+      "peak_n": 502.6694861,
+      "entry_phase": {
+        "tick": 944,
+        "ms": 1890,
+        "stage": 3,
+        "swing": "left",
+        "elapsed_ms": 114,
+        "loaded": [
+          "left",
+          "right"
+        ],
+        "fz_n": [
+          498.9431632,
+          102.4023908
+        ]
+      },
+      "envelope": [
+        [
+          944,
+          0.996064815
+        ],
+        [
+          945,
+          0.985185185
+        ],
+        [
+          946,
+          0.96875
+        ],
+        [
+          947,
+          0.948148148
+        ],
+        [
+          948,
+          0.924768518
+        ],
+        [
+          949,
+          0.9
+        ],
+        [
+          950,
+          0.924768518
+        ],
+        [
+          951,
+          0.948148148
+        ],
+        [
+          952,
+          0.96875
+        ],
+        [
+          953,
+          0.985185185
+        ],
+        [
+          954,
+          0.996064815
+        ]
+      ],
+      "release": 950,
+      "rx": [
+        [
+          950,
+          945
+        ],
+        [
+          951,
+          946
+        ],
+        [
+          952,
+          948
+        ],
+        [
+          953,
+          949
+        ],
+        [
+          954,
+          949
+        ],
+        [
+          955,
+          949
+        ],
+        [
+          956,
+          949
+        ],
+        [
+          957,
+          950
+        ],
+        [
+          958,
+          951
+        ],
+        [
+          959,
+          954
+        ],
+        [
+          960,
+          954
+        ],
+        [
+          961,
+          954
+        ]
+      ],
+      "applied": [
+        944,
+        945,
+        946,
+        947,
+        948,
+        949,
+        950,
+        951,
+        952,
+        953,
+        954
+      ],
+      "gains": [
+        [
+          944,
+          0.02148575336,
+          0.0114590684
+        ],
+        [
+          945,
+          0.02121726237,
+          0.01131587289
+        ],
+        [
+          946,
+          0.02081202343,
+          0.01109974552
+        ],
+        [
+          947,
+          0.02029861696,
+          0.01082592923
+        ],
+        [
+          948,
+          0.01970643923,
+          0.01051010098
+        ],
+        [
+          949,
+          0.01906541362,
+          0.01016822085
+        ],
+        [
+          950,
+          0.01944736764,
+          0.01037192997
+        ],
+        [
+          951,
+          0.01976421289,
+          0.01054091379
+        ],
+        [
+          952,
+          0.01998488419,
+          0.01065860409
+        ],
+        [
+          953,
+          0.0200801976,
+          0.0107094394
+        ],
+        [
+          954,
+          0.0200233385,
+          0.01067911368
+        ]
+      ],
+      "first": {
+        "tick": 2167,
+        "side": 0,
+        "deck": 2,
+        "sign": -1,
+        "candidates": [
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 3.1900000000000004,
+            "geom_id": 20,
+            "normal_x": -1.0,
+            "contact_mm": [
+              3190.7114194509522,
+              169.81933422493856,
+              -26.10491925989483
+            ],
+            "below_top_mm": 26.10491925989483,
+            "signed_distance_mm": -1.422838901903747,
+            "foot_station": 0.9922069855724609,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 3.1900000000000004,
+            "geom_id": 19,
+            "normal_x": -1.0,
+            "contact_mm": [
+              3190.3754983139984,
+              160.05403497809414,
+              -23.243528238281353
+            ],
+            "below_top_mm": 23.243528238281353,
+            "signed_distance_mm": -0.7509966279965943,
+            "foot_station": 0.983971994204888,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ]
+      },
+      "matched": {
+        "side": "left",
+        "deck": 2,
+        "sign": -1,
+        "ms": 4336,
+        "samples": [
+          {
+            "tick": 2162,
+            "ms": 4326,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              490.0555521
+            ],
+            "toe_mm": -50.788223468769885,
+            "sole_mm": -50.788223468769885,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2163,
+            "ms": 4328,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              485.2316925
+            ],
+            "toe_mm": -48.08290982978536,
+            "sole_mm": -48.08290982978536,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2164,
+            "ms": 4330,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              484.2266731
+            ],
+            "toe_mm": -45.389479947673216,
+            "sole_mm": -45.389479947673216,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2165,
+            "ms": 4332,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              462.0530885
+            ],
+            "toe_mm": -42.691375464711555,
+            "sole_mm": -42.691375464711555,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2166,
+            "ms": 4334,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              447.4621268
+            ],
+            "toe_mm": -39.980553171647145,
+            "sole_mm": -39.980553171647145,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2167,
+            "ms": 4336,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              434.3536246
+            ],
+            "toe_mm": -37.25554468505743,
+            "sole_mm": -37.25554468505743,
+            "edge_mm": -31.2461552491593,
+            "lowest_geom": 20,
+            "intersecting_capsules": 2,
+            "shortfall_mm": 31.2461552491593,
+            "wall": true
+          },
+          {
+            "tick": 2168,
+            "ms": 4338,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              427.202503
+            ],
+            "toe_mm": -35.020017277037965,
+            "sole_mm": -35.020017277037965,
+            "edge_mm": -32.7471596532918,
+            "lowest_geom": 20,
+            "intersecting_capsules": 3,
+            "shortfall_mm": 32.7471596532918,
+            "wall": true
+          },
+          {
+            "tick": 2169,
+            "ms": 4340,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              422.8791852
+            ],
+            "toe_mm": -33.145625569902975,
+            "sole_mm": -33.145625569902975,
+            "edge_mm": -32.110206184560546,
+            "lowest_geom": 21,
+            "intersecting_capsules": 4,
+            "shortfall_mm": 32.110206184560546,
+            "wall": true
+          },
+          {
+            "tick": 2170,
+            "ms": 4342,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              420.1089898
+            ],
+            "toe_mm": -31.56339387594045,
+            "sole_mm": -31.56339387594045,
+            "edge_mm": -31.341886449539462,
+            "lowest_geom": 21,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 31.341886449539462,
+            "wall": true
+          },
+          {
+            "tick": 2171,
+            "ms": 4344,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              418.1489662
+            ],
+            "toe_mm": -30.214585722416672,
+            "sole_mm": -30.214585722416672,
+            "edge_mm": -30.207203320852173,
+            "lowest_geom": 21,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 30.207203320852173,
+            "wall": true
+          },
+          {
+            "tick": 2172,
+            "ms": 4346,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              416.7336449
+            ],
+            "toe_mm": -29.0475808656926,
+            "sole_mm": -29.0475808656926,
+            "edge_mm": -29.015550155214147,
+            "lowest_geom": 21,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 29.015550155214147,
+            "wall": true
+          }
+        ]
+      },
+      "own": null,
+      "pose_change_ms": {
+        "hexpire": null,
+        "hwatch": 1902
+      }
+    },
+    "hwatch": {
+      "actor": "hwatch_s2",
+      "case": "gap271_offset108_v80_jitter",
+      "diag_sha256": "d55b7120254893ac82b4d653183e2f34cbb66015e579daab9795751ea96910b4",
+      "events": [
+        {
+          "tick": 887,
+          "age": 6,
+          "reason": 0,
+          "solver_us": 2459.704
+        },
+        {
+          "tick": 2134,
+          "age": 6,
+          "reason": 3,
+          "solver_us": 2.213
+        }
+      ],
+      "ticks": 3500,
+      "passed": true,
+      "clean_pass": false,
+      "fall": false,
+      "stop": false,
+      "wall": true,
+      "pit": false,
+      "end_x_m": 5.388303121,
+      "window_rmse": 410.0964175610074,
+      "above950": 3,
+      "csv_sha256": "4a303fdaf3284702663f3e59fe1e018fc81bffc082f586e43c7b72f1126eccc7",
+      "servo_sha256": "a58d2e9aa4b5a6e5ef75f480fea2458f0b0d8d5a0b6ac5d436363459c01286e5",
+      "drive_sha256": "8f518c6128ba1e3f5a39b4a8dfa051aefde477c03ae95d0fa2eb315f48e49ac8",
+      "pose_sha256": "a480195dc5146d6158931a9adcfabdf614f3d42b865808e9c160d832bc7fd1cf",
+      "prefix": "be08aa0fc29852deeffdc0025bfb8ac83b9c8f30745782e3a64b038cf91652fe",
+      "admissions": [
+        887
+      ],
+      "posts": [
+        884,
+        2131
+      ],
+      "predict_us_max": 82.498,
+      "predict_over_2ms": 0,
+      "peak_n": 502.6694861,
+      "entry_phase": {
+        "tick": 944,
+        "ms": 1890,
+        "stage": 3,
+        "swing": "left",
+        "elapsed_ms": 114,
+        "loaded": [
+          "left",
+          "right"
+        ],
+        "fz_n": [
+          498.9431632,
+          102.4023908
+        ]
+      },
+      "envelope": [],
+      "release": null,
+      "rx": [],
+      "applied": [],
+      "gains": [
+        [
+          944,
+          0.02157063782,
+          0.01150433999
+        ],
+        [
+          945,
+          0.02153631859,
+          0.0114860367
+        ],
+        [
+          946,
+          0.02148337848,
+          0.0114578018
+        ],
+        [
+          947,
+          0.02140869759,
+          0.01141797192
+        ],
+        [
+          948,
+          0.02130958997,
+          0.01136511471
+        ],
+        [
+          949,
+          0.02118379436,
+          0.01129802316
+        ],
+        [
+          950,
+          0.02102944441,
+          0.01121570356
+        ],
+        [
+          951,
+          0.02084506862,
+          0.01111736987
+        ],
+        [
+          952,
+          0.02062955685,
+          0.01100243069
+        ],
+        [
+          953,
+          0.0203821566,
+          0.0108704837
+        ],
+        [
+          954,
+          0.02010244504,
+          0.01072130445
+        ]
+      ],
+      "first": {
+        "tick": 2120,
+        "side": 1,
+        "deck": 2,
+        "sign": -1,
+        "candidates": [
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 3.1900000000000004,
+            "geom_id": 39,
+            "normal_x": -1.0,
+            "contact_mm": [
+              3195.0111240171377,
+              59.79628500503638,
+              -0.2766696117182388
+            ],
+            "below_top_mm": 0.2766696117182388,
+            "signed_distance_mm": -10.02224803427553,
+            "foot_station": 0.2959999009598017,
+            "capsule_station": 0.2453651472917292,
+            "region": "heel"
+          },
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 3.1900000000000004,
+            "geom_id": 38,
+            "normal_x": -1.0,
+            "contact_mm": [
+              3195.0022270341974,
+              51.03017900965952,
+              -0.05538940465588116
+            ],
+            "below_top_mm": 0.05538940465588116,
+            "signed_distance_mm": -10.004454068394333,
+            "foot_station": 0.3134702763577561,
+            "capsule_station": 0.28887295016317344,
+            "region": "heel"
+          }
+        ]
+      },
+      "matched": {
+        "side": "left",
+        "deck": 2,
+        "sign": -1,
+        "ms": 4336,
+        "samples": [
+          {
+            "tick": 2162,
+            "ms": 4326,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              471.8300479
+            ],
+            "toe_mm": -49.444611023994526,
+            "sole_mm": -49.444611023994526,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2163,
+            "ms": 4328,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              471.1542529
+            ],
+            "toe_mm": -47.45821083818521,
+            "sole_mm": -47.45821083818521,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2164,
+            "ms": 4330,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              470.2058134
+            ],
+            "toe_mm": -45.47236568086955,
+            "sole_mm": -45.47236568086955,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2165,
+            "ms": 4332,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              457.4076763
+            ],
+            "toe_mm": -43.445057910541344,
+            "sole_mm": -43.445057910541344,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2166,
+            "ms": 4334,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              449.7763838
+            ],
+            "toe_mm": -41.35678204090596,
+            "sole_mm": -41.35678204090596,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2167,
+            "ms": 4336,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              444.590776
+            ],
+            "toe_mm": -39.204800720929455,
+            "sole_mm": -39.204800720929455,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2168,
+            "ms": 4338,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              440.9704478
+            ],
+            "toe_mm": -36.997307406097114,
+            "sole_mm": -36.997307406097114,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2169,
+            "ms": 4340,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              438.0557418
+            ],
+            "toe_mm": -34.748327086382545,
+            "sole_mm": -34.748327086382545,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2170,
+            "ms": 4342,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              435.6386857
+            ],
+            "toe_mm": -32.47374980527622,
+            "sole_mm": -32.47374980527622,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2171,
+            "ms": 4344,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              433.5523849
+            ],
+            "toe_mm": -30.1885876730282,
+            "sole_mm": -30.1885876730282,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2172,
+            "ms": 4346,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              431.6328601
+            ],
+            "toe_mm": -27.905362954959074,
+            "sole_mm": -27.905362954959074,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          }
+        ]
+      },
+      "own": {
+        "side": "right",
+        "deck": 2,
+        "sign": -1,
+        "ms": 4242,
+        "samples": [
+          {
+            "tick": 2115,
+            "ms": 4232,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              712.5359292
+            ],
+            "toe_mm": 0.10399643601285459,
+            "sole_mm": -5.016989109048639,
+            "edge_mm": -2.4015832766471434,
+            "lowest_geom": 35,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 2.4015832766471434,
+            "wall": false
+          },
+          {
+            "tick": 2116,
+            "ms": 4234,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              625.9843626
+            ],
+            "toe_mm": -0.7866831593824966,
+            "sole_mm": -7.933021271448104,
+            "edge_mm": -4.705235436938218,
+            "lowest_geom": 39,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 4.705235436938218,
+            "wall": false
+          },
+          {
+            "tick": 2117,
+            "ms": 4236,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              611.0082285
+            ],
+            "toe_mm": -1.4663233798769322,
+            "sole_mm": -10.125484130690285,
+            "edge_mm": -6.71654534399263,
+            "lowest_geom": 39,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 6.71654534399263,
+            "wall": false
+          },
+          {
+            "tick": 2118,
+            "ms": 4238,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              620.5908861
+            ],
+            "toe_mm": -1.9807144526094704,
+            "sole_mm": -11.773919435819254,
+            "edge_mm": -8.283123000787072,
+            "lowest_geom": 39,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 8.283123000787072,
+            "wall": false
+          },
+          {
+            "tick": 2119,
+            "ms": 4240,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              634.5200681
+            ],
+            "toe_mm": -2.3633312380012685,
+            "sole_mm": -12.962664598888916,
+            "edge_mm": -9.462615248224411,
+            "lowest_geom": 39,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 9.462615248224411,
+            "wall": false
+          },
+          {
+            "tick": 2120,
+            "ms": 4242,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              1009.375386
+            ],
+            "toe_mm": -2.6387303928481964,
+            "sole_mm": -13.765300030056414,
+            "edge_mm": -10.310738396403865,
+            "lowest_geom": 39,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 10.310738396403865,
+            "wall": true
+          },
+          {
+            "tick": 2121,
+            "ms": 4244,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              991.1290667
+            ],
+            "toe_mm": -2.744550330463269,
+            "sole_mm": -14.243927555163644,
+            "edge_mm": -10.842744509830213,
+            "lowest_geom": 39,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 10.842744509830213,
+            "wall": true
+          },
+          {
+            "tick": 2122,
+            "ms": 4246,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              971.843603
+            ],
+            "toe_mm": -2.660833195696431,
+            "sole_mm": -14.504045908705708,
+            "edge_mm": -11.141634446575894,
+            "lowest_geom": 39,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 11.141634446575894,
+            "wall": true
+          },
+          {
+            "tick": 2123,
+            "ms": 4248,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              971.699436
+            ],
+            "toe_mm": -2.5131375840028127,
+            "sole_mm": -14.628999279558276,
+            "edge_mm": -11.2755270318809,
+            "lowest_geom": 39,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 11.2755270318809,
+            "wall": true
+          },
+          {
+            "tick": 2124,
+            "ms": 4250,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              970.5817296
+            ],
+            "toe_mm": -2.2761313350874723,
+            "sole_mm": -14.650193952646086,
+            "edge_mm": -11.279887604209165,
+            "lowest_geom": 39,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 11.279887604209165,
+            "wall": true
+          },
+          {
+            "tick": 2125,
+            "ms": 4252,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              1014.748062
+            ],
+            "toe_mm": -1.9450448011585197,
+            "sole_mm": -14.583490322061719,
+            "edge_mm": -11.177256466736115,
+            "lowest_geom": 39,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 11.177256466736115,
+            "wall": true
+          }
+        ]
+      },
+      "pose_change_ms": {
+        "hexpire": 1902,
+        "hwatch": null
+      }
+    },
+    "hlegoff": {
+      "actor": "hlegoff_s2",
+      "case": "gap271_offset108_v80_jitter",
+      "diag_sha256": "337c390f05b66c95a60a3d822976e9c5d5139ea7b6772c100dca9646526bb8ef",
+      "events": [
+        {
+          "tick": 887,
+          "age": 6,
+          "reason": 0,
+          "solver_us": 3594.467
+        },
+        {
+          "tick": 2131,
+          "age": 6,
+          "reason": 3,
+          "solver_us": 2.186
+        }
+      ],
+      "ticks": 3500,
+      "passed": true,
+      "clean_pass": false,
+      "fall": false,
+      "stop": false,
+      "wall": true,
+      "pit": false,
+      "end_x_m": 5.389695982,
+      "window_rmse": 410.0992389279313,
+      "above950": 3,
+      "csv_sha256": "adbf652d8fd03c1d4e6a13581cdbf52f7fa86a2e8224140a3b3aaea870d2351d",
+      "servo_sha256": "b91ed196a3e3406394ecb74160b23426abdcbac08c6b29eea695e013172dc078",
+      "drive_sha256": "cc906c42f41657074a7398ef245a904a0ab0d8d5f46315357b8b467e0e22463f",
+      "pose_sha256": "5da77a4fa6c78bf70d08c42e7aa3475e0e0378ba5d23208acdefe7e6abb0fd60",
+      "prefix": "be08aa0fc29852deeffdc0025bfb8ac83b9c8f30745782e3a64b038cf91652fe",
+      "admissions": [
+        887
+      ],
+      "posts": [
+        884,
+        2128
+      ],
+      "predict_us_max": 91.726,
+      "predict_over_2ms": 0,
+      "peak_n": 502.6694861,
+      "entry_phase": {
+        "tick": 944,
+        "ms": 1890,
+        "stage": 3,
+        "swing": "left",
+        "elapsed_ms": 114,
+        "loaded": [
+          "left",
+          "right"
+        ],
+        "fz_n": [
+          498.9431632,
+          102.4023908
+        ]
+      },
+      "envelope": [
+        [
+          944,
+          0.996064815
+        ],
+        [
+          945,
+          0.985185185
+        ],
+        [
+          946,
+          0.96875
+        ],
+        [
+          947,
+          0.948148148
+        ],
+        [
+          948,
+          0.924768518
+        ],
+        [
+          949,
+          0.9
+        ],
+        [
+          950,
+          0.924768518
+        ],
+        [
+          951,
+          0.948148148
+        ],
+        [
+          952,
+          0.96875
+        ],
+        [
+          953,
+          0.985185185
+        ],
+        [
+          954,
+          0.996064815
+        ]
+      ],
+      "release": 950,
+      "rx": [
+        [
+          950,
+          945
+        ],
+        [
+          951,
+          946
+        ],
+        [
+          952,
+          948
+        ],
+        [
+          953,
+          949
+        ],
+        [
+          954,
+          949
+        ],
+        [
+          955,
+          949
+        ],
+        [
+          956,
+          949
+        ],
+        [
+          957,
+          950
+        ],
+        [
+          958,
+          951
+        ],
+        [
+          959,
+          954
+        ],
+        [
+          960,
+          954
+        ],
+        [
+          961,
+          954
+        ]
+      ],
+      "applied": [
+        944,
+        945,
+        946,
+        947,
+        948,
+        949,
+        950,
+        951,
+        952,
+        953,
+        954
+      ],
+      "gains": [
+        [
+          944,
+          0.02157063782,
+          0.0114590684
+        ],
+        [
+          945,
+          0.02153631859,
+          0.01131587289
+        ],
+        [
+          946,
+          0.02148337848,
+          0.01109974552
+        ],
+        [
+          947,
+          0.02140869759,
+          0.01082592923
+        ],
+        [
+          948,
+          0.02130958997,
+          0.01051010098
+        ],
+        [
+          949,
+          0.02118379436,
+          0.01016822085
+        ],
+        [
+          950,
+          0.02102944441,
+          0.01037192997
+        ],
+        [
+          951,
+          0.02084506862,
+          0.01054091379
+        ],
+        [
+          952,
+          0.02062955685,
+          0.01065860409
+        ],
+        [
+          953,
+          0.0203821566,
+          0.0107094394
+        ],
+        [
+          954,
+          0.02010244504,
+          0.01067911368
+        ]
+      ],
+      "first": {
+        "tick": 2176,
+        "side": 0,
+        "deck": 2,
+        "sign": -1,
+        "candidates": [
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 3.1900000000000004,
+            "geom_id": 20,
+            "normal_x": -1.0,
+            "contact_mm": [
+              3192.0303097797496,
+              159.8984676219491,
+              -10.491149752322237
+            ],
+            "below_top_mm": 10.491149752322237,
+            "signed_distance_mm": -4.060619559499203,
+            "foot_station": 0.9862220850594058,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 3.1900000000000004,
+            "geom_id": 19,
+            "normal_x": -1.0,
+            "contact_mm": [
+              3191.9208360728444,
+              150.1234376240571,
+              -7.59272766948188
+            ],
+            "below_top_mm": 7.59272766948188,
+            "signed_distance_mm": -3.841672145688859,
+            "foot_station": 0.9769908987800947,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 3.1900000000000004,
+            "geom_id": 21,
+            "normal_x": -1.0,
+            "contact_mm": [
+              3190.3425368373337,
+              169.45177326466555,
+              -11.648751271080505
+            ],
+            "below_top_mm": 11.648751271080505,
+            "signed_distance_mm": -0.6850736746666277,
+            "foot_station": 0.9838758332768173,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ]
+      },
+      "matched": {
+        "side": "left",
+        "deck": 2,
+        "sign": -1,
+        "ms": 4336,
+        "samples": [
+          {
+            "tick": 2162,
+            "ms": 4326,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              477.5595948
+            ],
+            "toe_mm": -52.92093023496694,
+            "sole_mm": -52.92093023496694,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2163,
+            "ms": 4328,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              476.145487
+            ],
+            "toe_mm": -50.84652143923835,
+            "sole_mm": -50.84652143923835,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2164,
+            "ms": 4330,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              474.666514
+            ],
+            "toe_mm": -48.77700475580856,
+            "sole_mm": -48.77700475580856,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2165,
+            "ms": 4332,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              460.7334113
+            ],
+            "toe_mm": -46.67318165498133,
+            "sole_mm": -46.67318165498133,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2166,
+            "ms": 4334,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              452.9851884
+            ],
+            "toe_mm": -44.516551367558165,
+            "sole_mm": -44.516551367558165,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2167,
+            "ms": 4336,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              448.4839361
+            ],
+            "toe_mm": -42.30408478225847,
+            "sole_mm": -42.30408478225847,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2168,
+            "ms": 4338,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              444.9005742
+            ],
+            "toe_mm": -40.042902431741645,
+            "sole_mm": -40.042902431741645,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2169,
+            "ms": 4340,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              441.7861986
+            ],
+            "toe_mm": -37.745599867000976,
+            "sole_mm": -37.745599867000976,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2170,
+            "ms": 4342,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              438.9105916
+            ],
+            "toe_mm": -35.42659769556953,
+            "sole_mm": -35.42659769556953,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2171,
+            "ms": 4344,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              436.3022228
+            ],
+            "toe_mm": -33.09960916152251,
+            "sole_mm": -33.09960916152251,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2172,
+            "ms": 4346,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              433.9771141
+            ],
+            "toe_mm": -30.776137910075406,
+            "sole_mm": -30.776137910075406,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          }
+        ]
+      },
+      "own": {
+        "side": "left",
+        "deck": 2,
+        "sign": -1,
+        "ms": 4354,
+        "samples": [
+          {
+            "tick": 2171,
+            "ms": 4344,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              436.3022228
+            ],
+            "toe_mm": -33.09960916152251,
+            "sole_mm": -33.09960916152251,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2172,
+            "ms": 4346,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              433.9771141
+            ],
+            "toe_mm": -30.776137910075406,
+            "sole_mm": -30.776137910075406,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2173,
+            "ms": 4348,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              431.8443225
+            ],
+            "toe_mm": -28.464818827236652,
+            "sole_mm": -28.464818827236652,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2174,
+            "ms": 4350,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              429.8062451
+            ],
+            "toe_mm": -26.17137556303615,
+            "sole_mm": -26.17137556303615,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2175,
+            "ms": 4352,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              427.7834911
+            ],
+            "toe_mm": -23.898970245718438,
+            "sole_mm": -23.898970245718438,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2176,
+            "ms": 4354,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              422.6787726
+            ],
+            "toe_mm": -21.648751271080535,
+            "sole_mm": -21.648751271080535,
+            "edge_mm": -18.53625758149397,
+            "lowest_geom": 20,
+            "intersecting_capsules": 3,
+            "shortfall_mm": 18.53625758149397,
+            "wall": true
+          },
+          {
+            "tick": 2177,
+            "ms": 4356,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              403.5597496
+            ],
+            "toe_mm": -19.829596800357486,
+            "sole_mm": -19.829596800357486,
+            "edge_mm": -18.426475246852295,
+            "lowest_geom": 20,
+            "intersecting_capsules": 4,
+            "shortfall_mm": 18.426475246852295,
+            "wall": true
+          },
+          {
+            "tick": 2178,
+            "ms": 4358,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              390.3905552
+            ],
+            "toe_mm": -18.30433256217146,
+            "sole_mm": -18.30433256217146,
+            "edge_mm": -17.975668445382656,
+            "lowest_geom": 21,
+            "intersecting_capsules": 4,
+            "shortfall_mm": 17.975668445382656,
+            "wall": true
+          },
+          {
+            "tick": 2179,
+            "ms": 4360,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              246.941242,
+              381.8631375
+            ],
+            "toe_mm": -17.018869601040667,
+            "sole_mm": -17.018869601040667,
+            "edge_mm": -17.012741148186425,
+            "lowest_geom": 21,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 17.012741148186425,
+            "wall": true
+          },
+          {
+            "tick": 2180,
+            "ms": 4362,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              200.0916084,
+              375.699292
+            ],
+            "toe_mm": -15.744648906795057,
+            "sole_mm": -15.744648906795057,
+            "edge_mm": -15.68078229878005,
+            "lowest_geom": 21,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 15.68078229878005,
+            "wall": true
+          },
+          {
+            "tick": 2181,
+            "ms": 4364,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              179.3207885,
+              371.6429256
+            ],
+            "toe_mm": -14.467048576323698,
+            "sole_mm": -14.467048576323698,
+            "edge_mm": -14.26191286855132,
+            "lowest_geom": 21,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 14.26191286855132,
+            "wall": true
+          }
+        ]
+      },
+      "pose_change_ms": {
+        "hexpire": 1902,
+        "hwatch": 1902
+      }
+    },
+    "hwaistoff": {
+      "actor": "hwaistoff_s2",
+      "case": "gap271_offset108_v80_jitter",
+      "diag_sha256": "cfcc959085be2f521a3e264ea113cc07d0af850712ed25d3109d7cd38c625899",
+      "events": [
+        {
+          "tick": 887,
+          "age": 6,
+          "reason": 0,
+          "solver_us": 2880.836
+        },
+        {
+          "tick": 2131,
+          "age": 6,
+          "reason": 3,
+          "solver_us": 2.529
+        }
+      ],
+      "ticks": 3500,
+      "passed": true,
+      "clean_pass": false,
+      "fall": false,
+      "stop": false,
+      "wall": true,
+      "pit": false,
+      "end_x_m": 5.386745677,
+      "window_rmse": 410.11822605472486,
+      "above950": 3,
+      "csv_sha256": "3fd7b1b27a6e40dedb8f02523fdec1d8cbf0f734d9059a1023952f7cf2b7cce2",
+      "servo_sha256": "1c20ffac275bf087e58a7a9c072a9e815b67dcb65b49552d250a152a782ae40c",
+      "drive_sha256": "3752bd616ecd56ab25675c0b22ce265d5a65a14e42f2d99ab27e38408bbf86c8",
+      "pose_sha256": "ee7cfe840e1811856f4410e2a6094d9377deedfdfdf9b8e3c6eb61a1a06af294",
+      "prefix": "be08aa0fc29852deeffdc0025bfb8ac83b9c8f30745782e3a64b038cf91652fe",
+      "admissions": [
+        887
+      ],
+      "posts": [
+        884,
+        2128
+      ],
+      "predict_us_max": 76.661,
+      "predict_over_2ms": 0,
+      "peak_n": 502.6694861,
+      "entry_phase": {
+        "tick": 944,
+        "ms": 1890,
+        "stage": 3,
+        "swing": "left",
+        "elapsed_ms": 114,
+        "loaded": [
+          "left",
+          "right"
+        ],
+        "fz_n": [
+          498.9431632,
+          102.4023908
+        ]
+      },
+      "envelope": [
+        [
+          944,
+          0.996064815
+        ],
+        [
+          945,
+          0.985185185
+        ],
+        [
+          946,
+          0.96875
+        ],
+        [
+          947,
+          0.948148148
+        ],
+        [
+          948,
+          0.924768518
+        ],
+        [
+          949,
+          0.9
+        ],
+        [
+          950,
+          0.924768518
+        ],
+        [
+          951,
+          0.948148148
+        ],
+        [
+          952,
+          0.96875
+        ],
+        [
+          953,
+          0.985185185
+        ],
+        [
+          954,
+          0.996064815
+        ]
+      ],
+      "release": 950,
+      "rx": [
+        [
+          950,
+          945
+        ],
+        [
+          951,
+          946
+        ],
+        [
+          952,
+          948
+        ],
+        [
+          953,
+          949
+        ],
+        [
+          954,
+          949
+        ],
+        [
+          955,
+          949
+        ],
+        [
+          956,
+          949
+        ],
+        [
+          957,
+          950
+        ],
+        [
+          958,
+          951
+        ],
+        [
+          959,
+          954
+        ],
+        [
+          960,
+          954
+        ],
+        [
+          961,
+          954
+        ]
+      ],
+      "applied": [
+        944,
+        945,
+        946,
+        947,
+        948,
+        949,
+        950,
+        951,
+        952,
+        953,
+        954
+      ],
+      "gains": [
+        [
+          944,
+          0.02148575336,
+          0.01150433999
+        ],
+        [
+          945,
+          0.02121726237,
+          0.0114860367
+        ],
+        [
+          946,
+          0.02081202343,
+          0.0114578018
+        ],
+        [
+          947,
+          0.02029861696,
+          0.01141797192
+        ],
+        [
+          948,
+          0.01970643923,
+          0.01136511471
+        ],
+        [
+          949,
+          0.01906541362,
+          0.01129802316
+        ],
+        [
+          950,
+          0.01944736764,
+          0.01121570356
+        ],
+        [
+          951,
+          0.01976421289,
+          0.01111736987
+        ],
+        [
+          952,
+          0.01998488419,
+          0.01100243069
+        ],
+        [
+          953,
+          0.0200801976,
+          0.0108704837
+        ],
+        [
+          954,
+          0.0200233385,
+          0.01072130445
+        ]
+      ],
+      "first": {
+        "tick": 2172,
+        "side": 0,
+        "deck": 2,
+        "sign": -1,
+        "candidates": [
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 3.1900000000000004,
+            "geom_id": 20,
+            "normal_x": -1.0,
+            "contact_mm": [
+              3190.4407889186973,
+              165.64361731728604,
+              -27.322009178484265
+            ],
+            "below_top_mm": 27.322009178484265,
+            "signed_distance_mm": -0.8815778373945007,
+            "foot_station": 0.9931652677402714,
+            "capsule_station": 1.0,
+            "region": "toe"
+          },
+          {
+            "deck": 2,
+            "sign": -1,
+            "side": "entry",
+            "edge_x_m": 3.1900000000000004,
+            "geom_id": 19,
+            "normal_x": -1.0,
+            "contact_mm": [
+              3190.143179431566,
+              155.8460071737477,
+              -24.555684929971065
+            ],
+            "below_top_mm": 24.555684929971065,
+            "signed_distance_mm": -0.28635886313165515,
+            "foot_station": 0.9847550660434614,
+            "capsule_station": 1.0,
+            "region": "toe"
+          }
+        ]
+      },
+      "matched": {
+        "side": "left",
+        "deck": 2,
+        "sign": -1,
+        "ms": 4336,
+        "samples": [
+          {
+            "tick": 2162,
+            "ms": 4326,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              502.5223507
+            ],
+            "toe_mm": -63.57929454425359,
+            "sole_mm": -63.57929454425359,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2163,
+            "ms": 4328,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              501.2628061
+            ],
+            "toe_mm": -61.228220845354606,
+            "sole_mm": -61.228220845354606,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2164,
+            "ms": 4330,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              498.7089569
+            ],
+            "toe_mm": -58.882898269323775,
+            "sole_mm": -58.882898269323775,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2165,
+            "ms": 4332,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              480.4419238
+            ],
+            "toe_mm": -56.49607120887675,
+            "sole_mm": -56.49607120887675,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2166,
+            "ms": 4334,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              471.4793272
+            ],
+            "toe_mm": -54.045187332969,
+            "sole_mm": -54.045187332969,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2167,
+            "ms": 4336,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              465.2502593
+            ],
+            "toe_mm": -51.52614738749115,
+            "sole_mm": -51.52614738749115,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2168,
+            "ms": 4338,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              460.5998782
+            ],
+            "toe_mm": -48.94697658792716,
+            "sole_mm": -48.94697658792716,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2169,
+            "ms": 4340,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              452.8143901
+            ],
+            "toe_mm": -46.32229379647971,
+            "sole_mm": -46.32229379647971,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2170,
+            "ms": 4342,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              449.8234475
+            ],
+            "toe_mm": -43.668891333489846,
+            "sole_mm": -43.668891333489846,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2171,
+            "ms": 4344,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              448.1464166
+            ],
+            "toe_mm": -41.0029592165525,
+            "sole_mm": -41.0029592165525,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2172,
+            "ms": 4346,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              445.2384066
+            ],
+            "toe_mm": -38.33817640042217,
+            "sole_mm": -38.33817640042217,
+            "edge_mm": -31.427417472978295,
+            "lowest_geom": 20,
+            "intersecting_capsules": 2,
+            "shortfall_mm": 31.427417472978295,
+            "wall": true
+          }
+        ]
+      },
+      "own": {
+        "side": "left",
+        "deck": 2,
+        "sign": -1,
+        "ms": 4346,
+        "samples": [
+          {
+            "tick": 2167,
+            "ms": 4336,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              465.2502593
+            ],
+            "toe_mm": -51.52614738749115,
+            "sole_mm": -51.52614738749115,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2168,
+            "ms": 4338,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              460.5998782
+            ],
+            "toe_mm": -48.94697658792716,
+            "sole_mm": -48.94697658792716,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2169,
+            "ms": 4340,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              452.8143901
+            ],
+            "toe_mm": -46.32229379647971,
+            "sole_mm": -46.32229379647971,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2170,
+            "ms": 4342,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              449.8234475
+            ],
+            "toe_mm": -43.668891333489846,
+            "sole_mm": -43.668891333489846,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2171,
+            "ms": 4344,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              448.1464166
+            ],
+            "toe_mm": -41.0029592165525,
+            "sole_mm": -41.0029592165525,
+            "edge_mm": null,
+            "lowest_geom": null,
+            "intersecting_capsules": 0,
+            "shortfall_mm": null,
+            "wall": false
+          },
+          {
+            "tick": 2172,
+            "ms": 4346,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              445.2384066
+            ],
+            "toe_mm": -38.33817640042217,
+            "sole_mm": -38.33817640042217,
+            "edge_mm": -31.427417472978295,
+            "lowest_geom": 20,
+            "intersecting_capsules": 2,
+            "shortfall_mm": 31.427417472978295,
+            "wall": true
+          },
+          {
+            "tick": 2173,
+            "ms": 4348,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              444.3239198
+            ],
+            "toe_mm": -36.175779907462264,
+            "sole_mm": -36.175779907462264,
+            "edge_mm": -33.709042076966945,
+            "lowest_geom": 20,
+            "intersecting_capsules": 3,
+            "shortfall_mm": 33.709042076966945,
+            "wall": true
+          },
+          {
+            "tick": 2174,
+            "ms": 4350,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              442.8975436
+            ],
+            "toe_mm": -34.378185294910494,
+            "sole_mm": -34.378185294910494,
+            "edge_mm": -33.107130721261306,
+            "lowest_geom": 20,
+            "intersecting_capsules": 4,
+            "shortfall_mm": 33.107130721261306,
+            "wall": true
+          },
+          {
+            "tick": 2175,
+            "ms": 4352,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              441.3260186
+            ],
+            "toe_mm": -32.856959087593644,
+            "sole_mm": -32.856959087593644,
+            "edge_mm": -32.4545746727706,
+            "lowest_geom": 21,
+            "intersecting_capsules": 4,
+            "shortfall_mm": 32.4545746727706,
+            "wall": true
+          },
+          {
+            "tick": 2176,
+            "ms": 4354,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              439.7958989
+            ],
+            "toe_mm": -31.555424775017958,
+            "sole_mm": -31.555424775017958,
+            "edge_mm": -31.493365337101704,
+            "lowest_geom": 21,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 31.493365337101704,
+            "wall": true
+          },
+          {
+            "tick": 2177,
+            "ms": 4356,
+            "stage": 0,
+            "swing": null,
+            "elapsed_ms": null,
+            "loaded": [
+              "right"
+            ],
+            "fz_n": [
+              0.0,
+              413.8173948
+            ],
+            "toe_mm": -30.42352368739635,
+            "sole_mm": -30.42352368739635,
+            "edge_mm": -30.42328236914995,
+            "lowest_geom": 21,
+            "intersecting_capsules": 5,
+            "shortfall_mm": 30.42328236914995,
+            "wall": true
+          }
+        ]
+      },
+      "pose_change_ms": {
+        "hexpire": 1902,
+        "hwatch": 1902
+      }
+    }
+  }
+}

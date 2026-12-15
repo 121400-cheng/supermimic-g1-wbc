@@ -1,0 +1,11 @@
+{
+  "case": "262",
+  "arm": "fast",
+  "attempt": 1,
+  "command": "python -B -m tools.harbor_next.experiment 262 fast",
+  "resources": {"other_simulators": [], "idle_fraction": 0.9740932642487047, "shm_bytes": 8340357120, "available_kib": 15340520, "cpu_count": 16, "load1": 1.224609375},
+  "failure": "ValueError: Bad intervention order",
+  "stage": "experiment.certify after collection. Historical parent, split and clock gates passed before the ordering check.",
+  "retained": "Console diagnostic only. No scores saved by the failed checker. The temporary directory was not retained.",
+  "disposition": "Preserve as a failed audit. One diagnostic reproduction with unchanged binary and scenario, archive differences before evaluating temporal order. Do not substitute an unverified result."
+}

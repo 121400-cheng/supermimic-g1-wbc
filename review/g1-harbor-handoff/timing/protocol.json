@@ -1,0 +1,168 @@
+{
+  "parent": "f79bc03d46250cbdea48f3677959ff0cc70dda729cbcaa21244b80772a341a58",
+  "plan": "72d0182f7bbbc8c7fd43536cf0271069d4709cc7e28ee04438930aeb278bcf17",
+  "native": "ffb2563d777135facaf2c0fb79308d8c05f31c4e167bb364a45df7bc872aa0dc",
+  "groups": {
+    "267": {
+      "events": {
+        "hwatch": {
+          "width": "267",
+          "arm": "hwatch",
+          "rx_write_ms": null,
+          "first_used_source_ms": null,
+          "first_pose_change_ms": null,
+          "request2_ms": 4084,
+          "read2_reason": 0,
+          "post_for_admit2_ms": 4084,
+          "admit2_ms": 4090,
+          "wall_ms": null,
+          "side": null,
+          "passed": true,
+          "clean": true,
+          "fall": false
+        },
+        "hexpire": {
+          "width": "267",
+          "arm": "hexpire",
+          "rx_write_ms": 1886,
+          "first_used_source_ms": 1876,
+          "first_pose_change_ms": 1888,
+          "request2_ms": 4082,
+          "read2_reason": 0,
+          "post_for_admit2_ms": 4082,
+          "admit2_ms": 4088,
+          "wall_ms": 4414,
+          "side": "L",
+          "passed": true,
+          "clean": false,
+          "fall": false
+        },
+        "hlegoff": {
+          "width": "267",
+          "arm": "hlegoff",
+          "rx_write_ms": 1886,
+          "first_used_source_ms": 1876,
+          "first_pose_change_ms": 1888,
+          "request2_ms": 4084,
+          "read2_reason": 0,
+          "post_for_admit2_ms": 4084,
+          "admit2_ms": 4090,
+          "wall_ms": 4418,
+          "side": "L",
+          "passed": true,
+          "clean": false,
+          "fall": false
+        },
+        "hwaistoff": {
+          "width": "267",
+          "arm": "hwaistoff",
+          "rx_write_ms": 1886,
+          "first_used_source_ms": 1876,
+          "first_pose_change_ms": 1888,
+          "request2_ms": 4082,
+          "read2_reason": 0,
+          "post_for_admit2_ms": 4082,
+          "admit2_ms": 4088,
+          "wall_ms": 4182,
+          "side": "R",
+          "passed": true,
+          "clean": false,
+          "fall": false
+        }
+      },
+      "from_ms": 1866,
+      "to_ms": 4428,
+      "x_m": 3.184
+    },
+    "262": {
+      "events": {
+        "hwatch": {
+          "width": "262",
+          "arm": "hwatch",
+          "rx_write_ms": null,
+          "first_used_source_ms": null,
+          "first_pose_change_ms": null,
+          "request2_ms": 4128,
+          "read2_reason": 0,
+          "post_for_admit2_ms": 4128,
+          "admit2_ms": 4134,
+          "wall_ms": 4662,
+          "side": "L",
+          "passed": false,
+          "clean": false,
+          "fall": true
+        },
+        "hexpire": {
+          "width": "262",
+          "arm": "hexpire",
+          "rx_write_ms": 1900,
+          "first_used_source_ms": 1890,
+          "first_pose_change_ms": 1902,
+          "request2_ms": 4134,
+          "read2_reason": 0,
+          "post_for_admit2_ms": 4134,
+          "admit2_ms": 4140,
+          "wall_ms": 5058,
+          "side": "L",
+          "passed": true,
+          "clean": false,
+          "fall": false
+        },
+        "hlegoff": {
+          "width": "262",
+          "arm": "hlegoff",
+          "rx_write_ms": 1900,
+          "first_used_source_ms": 1890,
+          "first_pose_change_ms": 1902,
+          "request2_ms": 4130,
+          "read2_reason": 0,
+          "post_for_admit2_ms": 4130,
+          "admit2_ms": 4136,
+          "wall_ms": 4762,
+          "side": "L",
+          "passed": false,
+          "clean": false,
+          "fall": true
+        },
+        "hwaistoff": {
+          "width": "262",
+          "arm": "hwaistoff",
+          "rx_write_ms": 1900,
+          "first_used_source_ms": 1890,
+          "first_pose_change_ms": 1902,
+          "request2_ms": 4126,
+          "read2_reason": 0,
+          "post_for_admit2_ms": 4126,
+          "admit2_ms": 4132,
+          "wall_ms": 4230,
+          "side": "L",
+          "passed": false,
+          "clean": false,
+          "fall": true
+        }
+      },
+      "from_ms": 1880,
+      "to_ms": 5068,
+      "x_m": 3.173
+    }
+  },
+  "trace": "Sample every 2 ms at the same physical time for each arm vs hwatch. State T is pose[T/2], after the previous step. Write and admit events occur before the step. Wall is a post-step force label.",
+  "geometry": "Rear extent of all seven collision capsules minus far lip x in mm, positive beyond lip. Toe elevation in degrees, positive nose up. Report both feet. Retain foot heading for interpretation.",
+  "support": "L/R loaded if current >60 N and >=5 of trailing 7 samples >60 N. Compare joint mask and individual sides.",
+  "onset": "First absolute difference above numerical tolerance, and first 3 consecutive samples above threshold (4 ms span). Phase mismatch 1 and 3 samples. Report onset time, not detection time. Stop onset search before either first collision.",
+  "thresholds": {
+    "x": [
+      1e-07,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "pitch": [
+      1e-08,
+      0.05,
+      0.1,
+      0.2
+    ]
+  },
+  "scope": "Two historical paired panels only. 271 has no second accepted plan. No causal inference from ordering or threshold crossing. No controller change."
+}

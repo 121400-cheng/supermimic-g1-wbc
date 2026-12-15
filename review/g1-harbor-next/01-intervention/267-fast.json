@@ -1,0 +1,446 @@
+{
+  "identity": {
+    "sources": {
+      "tools/harbor_next/experiment.py": "95150fff794915798c5a236e9413413b16ed3fcb9f8ace3004c32e23b174785d",
+      "tools/harbor_next/protocol.py": "222061d0d814c0f1186554072ff813ed5b37c8083cbfc7a8082ed165f717e38b",
+      "tools/harbor_next/overlay.py": "4bf478a74aa135b2d99faf8b6700b22c6a7d08eb7c5859ef9c6c99bf611cc235",
+      "tools/harbor_next/build.sh": "8aa97de8b16087160218f106d41c20d1be524dcf967536aaa2b4bd477704c211",
+      "tools/harbor_next/CMakeLists.txt": "18c5de8b51991ddf26ed2f3873f2558f3272c6c277078c569db31d09fb3288cb",
+      "review/g1-harbor-next/01-intervention/protocol.json": "b7cacbff62bfae1d3147bd65f1c339fcd057b8c5d02c9ff97a24a43a999a7f99",
+      "tools/harbor_fork/compare.py": "e9cf5f71f0ed8075f5a43ec9eb8e469e5d31e0097f37e6a9d0c207da9bf722bc"
+    },
+    "binary": "5cf2ccbb5170677f07f9bb98090a1a015c41da281d671f4fe00b772554e0393d",
+    "mujoco": "4.0.1",
+    "seed": 966326,
+    "key": "267"
+  },
+  "resources": {
+    "other_simulators": [],
+    "idle_fraction": 0.9873949579831933,
+    "shm_bytes": 8340357120,
+    "available_kib": 15339700,
+    "cpu_count": 16,
+    "load1": 1.08154296875
+  },
+  "arm": "fast",
+  "gate": "bfac2c1401c1d894fabb1b48a6d29e0efb400e443ca4dcc21928e8ba9abc9db5",
+  "normal": {
+    "score": {
+      "ticks": 3500,
+      "passed": true,
+      "clean_pass": false,
+      "fall": false,
+      "stop": false,
+      "wall": true,
+      "pit": false,
+      "end_x_m": 5.311594702,
+      "window_rmse": 478.69751727909335,
+      "above950": 9,
+      "csv_sha256": "67cb3ea69768a85c72613a59e11fdec123db5142dabbf1a5bf33ece4a6b5c3a7",
+      "servo_sha256": "ccdef7a361fe3272f1d68b12fea9b015dd56829d45517ed332a15b0bb6f26403",
+      "drive_sha256": "8c2bb0584cb1f18b01383b1fc983ecc0a917b9ccb81a8808e35b289659239217",
+      "pose_sha256": "131a82dbb9e3e75b38fcb15ecceab7e7dd6876102b5e38f7ffe6748465ee8bfc"
+    },
+    "linked": 2595,
+    "audit": "13991c08d4ebd4cd085f58bd5d5c1b05bafa27175edd525a45f54092fbdac9df",
+    "diag": "1adf974af3a4df5664a48bbbc8a7f4bfb2325281fe4efec99161efc7d893624c",
+    "pre": "845d34baaf8c53f7a422a7edb4163db9fd33ad7148ff34d6a8183091222ab894",
+    "prefix_replies": 90,
+    "grant_probability": 0.9820923168,
+    "release": 945,
+    "envelope": [
+      [
+        938,
+        0.9960648148
+      ],
+      [
+        939,
+        0.9851851852
+      ],
+      [
+        940,
+        0.96875
+      ],
+      [
+        941,
+        0.9481481481
+      ],
+      [
+        942,
+        0.9247685185
+      ],
+      [
+        943,
+        0.9
+      ],
+      [
+        944,
+        0.8752314815
+      ],
+      [
+        945,
+        0.9
+      ],
+      [
+        946,
+        0.9247685185
+      ],
+      [
+        947,
+        0.9481481481
+      ],
+      [
+        948,
+        0.96875
+      ],
+      [
+        949,
+        0.9851851852
+      ],
+      [
+        950,
+        0.9960648148
+      ]
+    ],
+    "receipts": [
+      [
+        943,
+        938
+      ],
+      [
+        944,
+        938
+      ],
+      [
+        945,
+        938
+      ],
+      [
+        946,
+        939
+      ],
+      [
+        947,
+        943
+      ],
+      [
+        948,
+        943
+      ],
+      [
+        949,
+        944
+      ],
+      [
+        950,
+        946
+      ],
+      [
+        951,
+        946
+      ],
+      [
+        952,
+        946
+      ],
+      [
+        953,
+        948
+      ],
+      [
+        954,
+        948
+      ],
+      [
+        955,
+        950
+      ],
+      [
+        956,
+        950
+      ]
+    ],
+    "admissions": [
+      885,
+      2044
+    ],
+    "posts": [
+      882,
+      2041,
+      2163
+    ],
+    "events": [
+      {
+        "tick": 885,
+        "age": 6,
+        "reason": 0,
+        "solver_us": 2443.919
+      },
+      {
+        "tick": 2044,
+        "age": 6,
+        "reason": 0,
+        "solver_us": 2674.362
+      },
+      {
+        "tick": 2166,
+        "age": 6,
+        "reason": 3,
+        "solver_us": 0.16
+      }
+    ],
+    "jumps": [
+      916,
+      928,
+      942,
+      965,
+      993,
+      994,
+      2070,
+      2089,
+      2097
+    ],
+    "walls": [
+      2206,
+      2207,
+      2208
+    ],
+    "first_side": "left",
+    "peak_n": 677.4466626
+  },
+  "child": {
+    "score": {
+      "ticks": 3500,
+      "passed": true,
+      "clean_pass": false,
+      "fall": false,
+      "stop": false,
+      "wall": true,
+      "pit": false,
+      "end_x_m": 5.255961447,
+      "window_rmse": 478.70930196876446,
+      "above950": 9,
+      "csv_sha256": "3d00cd1c3641c23184bbbcffba39d31d0b0bc523e01edf6adc5a404865f4f3f6",
+      "servo_sha256": "17fb9bb1f0ff8f5dbabbcd99a22c1dc182275e8161f1878997ccdb18b79cbac4",
+      "drive_sha256": "230ff90cc94656459028ba7bbb2582e31fa32312aff7c52ecbf80c249ad0e772",
+      "pose_sha256": "685f064847a79bc4aa9aa9635afea974ef737fc0d068f86864f467e8c7101014"
+    },
+    "linked": 2595,
+    "audit": "331bd8bfa08db48bcff58391bbbf7556081cc6cf236340af78f04c9a209cfd20",
+    "diag": "709cf9b46a02d43b02b857f72c778f247717e38d9aea1257e252e3304da450d6",
+    "pre": "845d34baaf8c53f7a422a7edb4163db9fd33ad7148ff34d6a8183091222ab894",
+    "prefix_replies": 90,
+    "grant_probability": 0.9820923168,
+    "release": 945,
+    "envelope": [
+      [
+        938,
+        0.9960648148
+      ],
+      [
+        939,
+        0.9851851852
+      ],
+      [
+        940,
+        0.96875
+      ],
+      [
+        941,
+        0.9481481481
+      ],
+      [
+        942,
+        0.9247685185
+      ],
+      [
+        943,
+        0.9
+      ],
+      [
+        944,
+        0.8752314815
+      ],
+      [
+        945,
+        0.9247685185
+      ],
+      [
+        946,
+        0.96875
+      ],
+      [
+        947,
+        0.9960648148
+      ]
+    ],
+    "receipts": [
+      [
+        943,
+        938
+      ],
+      [
+        944,
+        938
+      ],
+      [
+        945,
+        938
+      ],
+      [
+        946,
+        939
+      ],
+      [
+        947,
+        943
+      ],
+      [
+        948,
+        943
+      ],
+      [
+        949,
+        944
+      ],
+      [
+        950,
+        946
+      ],
+      [
+        951,
+        946
+      ],
+      [
+        952,
+        946
+      ]
+    ],
+    "admissions": [
+      885,
+      2044
+    ],
+    "posts": [
+      882,
+      2041,
+      2162
+    ],
+    "events": [
+      {
+        "tick": 885,
+        "age": 6,
+        "reason": 0,
+        "solver_us": 2443.919
+      },
+      {
+        "tick": 2044,
+        "age": 6,
+        "reason": 0,
+        "solver_us": 3373.099
+      },
+      {
+        "tick": 2165,
+        "age": 6,
+        "reason": 3,
+        "solver_us": 0.266
+      }
+    ],
+    "jumps": [
+      916,
+      928,
+      942,
+      965,
+      993,
+      994,
+      2070,
+      2089,
+      2092
+    ],
+    "walls": [
+      2091,
+      2092,
+      2093,
+      2203,
+      2204,
+      2205,
+      2206,
+      2207,
+      2208,
+      2209,
+      2210,
+      2211,
+      2212,
+      2213,
+      2214,
+      2215,
+      2216,
+      2217,
+      2218,
+      2219,
+      2220,
+      2221,
+      2222,
+      2223,
+      2224,
+      2225,
+      2226,
+      2227,
+      2228,
+      2229,
+      2230,
+      2231,
+      2232,
+      2233,
+      2234,
+      2235,
+      2236,
+      2237,
+      2238,
+      2239,
+      2240,
+      2241,
+      2242,
+      2243,
+      2244,
+      2245,
+      2246,
+      2247,
+      2248,
+      2249,
+      2250,
+      2251,
+      2252,
+      2253,
+      2254,
+      2255,
+      2256,
+      2257,
+      2258
+    ],
+    "first_side": "right",
+    "peak_n": 677.4432349
+  },
+  "first_change": {
+    "tick": null,
+    "now": null,
+    "sensor": null,
+    "scan": null,
+    "source": null,
+    "packet": null,
+    "sent": null,
+    "rx_source": null,
+    "seq": null,
+    "applied_seq": null,
+    "pre": 951,
+    "input": 955,
+    "policy": 960,
+    "tx": 945,
+    "rx": 950,
+    "applied": 950,
+    "post": 950,
+    "changed": 945
+  },
+  "matched_ticks": 2600,
+  "trace": "267-fast.npz",
+  "sha256": "e254aef4398b79fe0222b912aedcbed2e4b376c3259edc9708edf6de41d2912b"
+}

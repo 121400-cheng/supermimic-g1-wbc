@@ -1,0 +1,128 @@
+{
+  "analysis": "7d78eedcfed4e12f66e1e749aa922a6226c00a8ffe32b5237be5ac0a0c854a5b",
+  "reports": {
+    "noop": "ec8c5ac84ec34fd7198a6c7cb6740ae97aebcf5a0f6fe7e383dc8e178a7f0b15",
+    "shadow": "09eee54efaddf4f38348d77bba4245a292627b8fca66e9c266d8f957f3dde418"
+  },
+  "frames": 1456,
+  "prefix_inferences": 205,
+  "linked_receipts": [
+    1450,
+    1450
+  ],
+  "earlier_queued": 6,
+  "solver_us": [
+    2621.3,
+    2631.732,
+    0.143,
+    0.253,
+    2432.181,
+    2563.86,
+    0.146,
+    3876.445
+  ],
+  "over_budget": 0,
+  "first_change_ms": {
+    "pre": 4102,
+    "input": 4110,
+    "policy": 4120,
+    "tx": 4090,
+    "rx": 4100,
+    "applied": 4100,
+    "post": 4102,
+    "csv": 4102,
+    "pose": 4102,
+    "diagnostic": 4088,
+    "support": 4132,
+    "wall": 4184
+  },
+  "events": {
+    "normal": {
+      "support": [
+        {
+          "label": "L",
+          "first_post_ms": 4090,
+          "ticks": 22
+        },
+        {
+          "label": "-",
+          "first_post_ms": 4134,
+          "ticks": 23
+        },
+        {
+          "label": "R",
+          "first_post_ms": 4180,
+          "ticks": 114
+        },
+        {
+          "label": "LR",
+          "first_post_ms": 4408,
+          "ticks": 5
+        },
+        {
+          "label": "L",
+          "first_post_ms": 4418,
+          "ticks": 12
+        },
+        {
+          "label": "LR",
+          "first_post_ms": 4442,
+          "ticks": 1
+        }
+      ],
+      "wall": [
+        {
+          "label": "L",
+          "first_post_ms": 4414,
+          "ticks": 3
+        }
+      ]
+    },
+    "shadow": {
+      "support": [
+        {
+          "label": "L",
+          "first_post_ms": 4090,
+          "ticks": 21
+        },
+        {
+          "label": "-",
+          "first_post_ms": 4132,
+          "ticks": 24
+        },
+        {
+          "label": "R",
+          "first_post_ms": 4180,
+          "ticks": 116
+        },
+        {
+          "label": "LR",
+          "first_post_ms": 4412,
+          "ticks": 6
+        },
+        {
+          "label": "L",
+          "first_post_ms": 4424,
+          "ticks": 9
+        },
+        {
+          "label": "LR",
+          "first_post_ms": 4442,
+          "ticks": 2
+        }
+      ],
+      "wall": [
+        {
+          "label": "R",
+          "first_post_ms": 4184,
+          "ticks": 4
+        },
+        {
+          "label": "L",
+          "first_post_ms": 4412,
+          "ticks": 11
+        }
+      ]
+    }
+  }
+}

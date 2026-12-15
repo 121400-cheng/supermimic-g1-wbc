@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(g1_harbor_wall LANGUAGES CXX)
+add_subdirectory(../harbor_expiry expiry)
+set(out "${CMAKE_CURRENT_BINARY_DIR}/expiry/bridge/guard/pulse/accord/pact/strata/tempo/landing/anchor/runner")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/overlay.py")
+execute_process(COMMAND "${PY}" -B "${CMAKE_CURRENT_SOURCE_DIR}/overlay.py" "${out}" COMMAND_ERROR_IS_FATAL ANY)
+set_target_properties(g1_reach_sim PROPERTIES OUTPUT_NAME g1_harbor_wall_sim)

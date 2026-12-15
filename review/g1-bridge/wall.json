@@ -1,0 +1,830 @@
+{
+  "native": "35e727ccdb3a6196da708791514878c7ba396712b45d81c5f9e663aa8892c573",
+  "parent": "7306cad08fb72861375e0602007ac64e5b15672c2e013b7204dde554b7189812",
+  "source": "f0f342bdb066028a889fc31e6cb48c5ba4d3891e8f281f40c1a1c3932bfeb9b0",
+  "resolution_s": 1e-09,
+  "kernel": "6.6.87.2-microsoft-standard-WSL2",
+  "cpus": 16,
+  "rows": [
+    {
+      "case": "gap219_offset-103_v81_stress",
+      "actor": "worker_s1",
+      "passed": false,
+      "fall": false,
+      "stop": false,
+      "clean_pass": false,
+      "requests": [
+        {
+          "tick": 786,
+          "lead": 6,
+          "history": [
+            8,
+            14,
+            9,
+            3,
+            12
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 4,
+          "wall_ms": 3.953493,
+          "solver_us": 3236.011
+        }
+      ],
+      "ticks": 3500,
+      "unread": 0,
+      "hashes": {
+        "csv": "fb7ed6563a945b52e5e724181531cc12b040082c409529e4a3bc310071c02c03",
+        "servo_file": "dff10def7a4433fa76d15f5316b99f6a9074a60bca2464db47927a68ede7134e",
+        "diag": "847db610ec5970361784a03b4ae00bc37e276d8393bc438679161efbd75df03b",
+        "pose": "8e8cc93d5d08f4a16fcd6c7df275526de5c677ce34c745cc691be3f9331e5bd1",
+        "drive_file": "635450207a257f247c36e56b542b1d2d49afe997b32a1ec4ef33bef24efd75b5"
+      },
+      "timing_us": {
+        "reflex": {
+          "n": 3500,
+          "p50": 84.5375,
+          "p99": 297.6984699999994,
+          "peak": 806.74,
+          "over": 0
+        },
+        "loop": {
+          "n": 3500,
+          "p50": 159.1085,
+          "p99": 437.01091999999915,
+          "peak": 1004.463,
+          "over": 0
+        },
+        "deadline": {
+          "n": 3500,
+          "p50": 248.1725,
+          "p99": 559.9717499999992,
+          "peak": 1870.087,
+          "over": 0
+        }
+      }
+    },
+    {
+      "case": "gap219_offset-103_v81_stress",
+      "actor": "brworker_s1",
+      "passed": true,
+      "fall": false,
+      "stop": false,
+      "clean_pass": false,
+      "requests": [
+        {
+          "tick": 785,
+          "lead": 0,
+          "history": [
+            8,
+            14,
+            9,
+            3,
+            10
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 4,
+          "wall_ms": 4.163224,
+          "solver_us": 3326.685
+        }
+      ],
+      "ticks": 3500,
+      "unread": 0,
+      "hashes": {
+        "csv": "e241942dd8339c789871b8359375ce293d8249ee75a8b9c9189a685b80853df4",
+        "servo_file": "25302dbb8968d38233089c95cc4c5c736938f2c9b0a7b15a8f3c03d6e3c0c1c4",
+        "diag": "12f995e0fecdd69e2d5c0fbab002004cf415ef9658eac17efa49bb51513e7c8b",
+        "pose": "5800d683075a8c2266ece834525589d4d705c0e1c1d839b383bf2b98b305da02",
+        "drive_file": "0819f1dd88bd0ebcb214c94b9b9f7231f27dbc93d80f579775829a2fb6dbe9c4"
+      },
+      "timing_us": {
+        "reflex": {
+          "n": 3500,
+          "p50": 91.334,
+          "p99": 353.4419299999997,
+          "peak": 892.835,
+          "over": 0
+        },
+        "loop": {
+          "n": 3500,
+          "p50": 156.9905,
+          "p99": 594.6111699999991,
+          "peak": 996.385,
+          "over": 0
+        },
+        "deadline": {
+          "n": 3500,
+          "p50": 246.2625,
+          "p99": 709.7199599999971,
+          "peak": 1112.455,
+          "over": 0
+        }
+      }
+    },
+    {
+      "case": "gap234_offset109_v80_stress",
+      "actor": "brworker_s2",
+      "passed": true,
+      "fall": false,
+      "stop": false,
+      "clean_pass": true,
+      "requests": [
+        {
+          "tick": 896,
+          "lead": 2,
+          "history": [
+            8,
+            12,
+            8,
+            3,
+            12
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 4,
+          "wall_ms": 4.020126,
+          "solver_us": 3073.942
+        },
+        {
+          "tick": 1944,
+          "lead": 2,
+          "history": [
+            10,
+            14,
+            7,
+            1,
+            12
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 6,
+          "wall_ms": 5.798364,
+          "solver_us": 4442.062
+        }
+      ],
+      "ticks": 3500,
+      "unread": 0,
+      "hashes": {
+        "csv": "b31678cd9da7698637949c537e9a3e3f47d4db4479baa6bb0c3218b5becdcc89",
+        "servo_file": "f7ba55c3b72d9dbe1d8477576f679d252b41049a9b4a6ee245bbaa2ba25c4ac0",
+        "diag": "8a7d8435fbd3005031371ece7e11b21d465f7c8792fe41e7a280e07c147c2dd7",
+        "pose": "5c3b9adabd72dda17d6476639b9986769b952b1e72d14290339d1a93df3bf1b9",
+        "drive_file": "abb97386f9d3f7b8be07db7ab221b6ef8236583166babec33ef0841dd7ff79f1"
+      },
+      "timing_us": {
+        "reflex": {
+          "n": 3500,
+          "p50": 72.53550000000001,
+          "p99": 289.78840999999954,
+          "peak": 877.22,
+          "over": 0
+        },
+        "loop": {
+          "n": 3500,
+          "p50": 141.637,
+          "p99": 420.3283299999998,
+          "peak": 965.94,
+          "over": 0
+        },
+        "deadline": {
+          "n": 3500,
+          "p50": 224.6735,
+          "p99": 562.2910599999996,
+          "peak": 4882.063,
+          "over": 3
+        }
+      }
+    },
+    {
+      "case": "gap234_offset109_v80_stress",
+      "actor": "worker_s2",
+      "passed": true,
+      "fall": false,
+      "stop": false,
+      "clean_pass": true,
+      "requests": [
+        {
+          "tick": 896,
+          "lead": 6,
+          "history": [
+            8,
+            12,
+            8,
+            3,
+            12
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 4,
+          "wall_ms": 3.97412,
+          "solver_us": 2812.726
+        },
+        {
+          "tick": 1938,
+          "lead": 6,
+          "history": [
+            8,
+            14,
+            7,
+            2,
+            10
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 4,
+          "wall_ms": 4.068281,
+          "solver_us": 3599.285
+        }
+      ],
+      "ticks": 3500,
+      "unread": 0,
+      "hashes": {
+        "csv": "5a1c81c4e33231a80ff022fde52bd0bab8f0a264b2eb69c4275ece87ea2808c9",
+        "servo_file": "4f753cebd0b74a5c69ba2e681cda8e59c7f884a98226eb7d7f10899d37a16cec",
+        "diag": "70d321c9184af5dbabf2c751aa52922c84cc6506787f6282293a4b3d14662b0f",
+        "pose": "da5e5c27cd2d3400db6f41b32b9a0310a4bafb6aa21d01344922c16597cf6036",
+        "drive_file": "c0e09277ed33c1fecddbd83cea87771fb217d144f76be4a4281e71e28e74ddff"
+      },
+      "timing_us": {
+        "reflex": {
+          "n": 3500,
+          "p50": 79.7825,
+          "p99": 295.26320999999996,
+          "peak": 947.158,
+          "over": 0
+        },
+        "loop": {
+          "n": 3500,
+          "p50": 152.8235,
+          "p99": 418.7774399999997,
+          "peak": 1161.047,
+          "over": 0
+        },
+        "deadline": {
+          "n": 3500,
+          "p50": 236.938,
+          "p99": 538.48732,
+          "peak": 1260.008,
+          "over": 0
+        }
+      }
+    },
+    {
+      "case": "gap247_offset-96_v82_stress",
+      "actor": "worker_s1",
+      "passed": false,
+      "fall": false,
+      "stop": false,
+      "clean_pass": false,
+      "requests": [
+        {
+          "tick": 775,
+          "lead": 6,
+          "history": [
+            8,
+            16,
+            8,
+            1,
+            10
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 4,
+          "wall_ms": 4.032678,
+          "solver_us": 2867.631
+        },
+        {
+          "tick": 1792,
+          "lead": 6,
+          "history": [
+            8,
+            16,
+            10,
+            4,
+            16
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 4,
+          "wall_ms": 3.981847,
+          "solver_us": 2901.418
+        }
+      ],
+      "ticks": 3500,
+      "unread": 0,
+      "hashes": {
+        "csv": "98b7e76857b94519d9c151ceb9e88b7fd1e6117313b384f9e9d57d3f22bfd368",
+        "servo_file": "7f7a43e3b86f2f2420512c4d06539d241dc08b84844f1538d4d91e9d3879dd24",
+        "diag": "cc050dba89cc5b84c9b95a8cc2e2433bdef810ea49ac4e6ba154c4d0ff6dd24a",
+        "pose": "a152fbf235b729df4ec0e7e858e26efc11b78736cb4d94dbc05e73a097457493",
+        "drive_file": "3d41950a52915788b29a6c93ffac348d31e97d74c5f9dc31ce821c70e61a8b51"
+      },
+      "timing_us": {
+        "reflex": {
+          "n": 3500,
+          "p50": 74.7655,
+          "p99": 315.17216999999994,
+          "peak": 1104.037,
+          "over": 0
+        },
+        "loop": {
+          "n": 3500,
+          "p50": 145.6995,
+          "p99": 444.2272599999994,
+          "peak": 1157.779,
+          "over": 0
+        },
+        "deadline": {
+          "n": 3500,
+          "p50": 231.195,
+          "p99": 557.8040999999993,
+          "peak": 1235.929,
+          "over": 0
+        }
+      }
+    },
+    {
+      "case": "gap247_offset-96_v82_stress",
+      "actor": "brworker_s1",
+      "passed": true,
+      "fall": false,
+      "stop": false,
+      "clean_pass": false,
+      "requests": [
+        {
+          "tick": 772,
+          "lead": 0,
+          "history": [
+            8,
+            16,
+            9,
+            2,
+            12
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 4,
+          "wall_ms": 3.991307,
+          "solver_us": 3326.465
+        },
+        {
+          "tick": 1807,
+          "lead": 0,
+          "history": [
+            8,
+            14,
+            7,
+            1,
+            14
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 4,
+          "wall_ms": 3.968094,
+          "solver_us": 3648.877
+        }
+      ],
+      "ticks": 3500,
+      "unread": 0,
+      "hashes": {
+        "csv": "f6f008532fb785b470d799de6b32580927211af2ad52e93effe3d2f28eaa967f",
+        "servo_file": "c3c98b6a40522c772f2bdc73b6e1cfa88edc27e51664af9bfdeeb66a8f15f6a4",
+        "diag": "b541e5c87bd61abdeaa44182dda86e09086e3c12bb49f745ea27f53304201ffd",
+        "pose": "a88feadc84c34bea0fe9338485a1e5ea1ea02bfce72667644b13d88f6a7536ed",
+        "drive_file": "98b78e379ec40dcbcb1efefac9c8facfdcee988ec932a4918821642244f79b6f"
+      },
+      "timing_us": {
+        "reflex": {
+          "n": 3500,
+          "p50": 75.42750000000001,
+          "p99": 328.85013999999916,
+          "peak": 799.68,
+          "over": 0
+        },
+        "loop": {
+          "n": 3500,
+          "p50": 146.815,
+          "p99": 470.58323999999885,
+          "peak": 901.869,
+          "over": 0
+        },
+        "deadline": {
+          "n": 3500,
+          "p50": 231.0485,
+          "p99": 579.3721099999976,
+          "peak": 990.257,
+          "over": 0
+        }
+      }
+    },
+    {
+      "case": "gap258_offset103_v79_stress",
+      "actor": "brworker_s2",
+      "passed": true,
+      "fall": false,
+      "stop": false,
+      "clean_pass": true,
+      "requests": [
+        {
+          "tick": 907,
+          "lead": 0,
+          "history": [
+            8,
+            14,
+            7,
+            1,
+            12
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 4,
+          "wall_ms": 4.028424,
+          "solver_us": 2767.838
+        },
+        {
+          "tick": 1983,
+          "lead": 0,
+          "history": [
+            8,
+            14,
+            10,
+            2,
+            12
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 4,
+          "wall_ms": 4.005648,
+          "solver_us": 3138.289
+        },
+        {
+          "tick": 2103,
+          "lead": 2,
+          "history": [
+            8,
+            12,
+            6,
+            2,
+            12
+          ],
+          "admit": false,
+          "drop": 3,
+          "age_ms": 2,
+          "wall_ms": 1.893551,
+          "solver_us": 0.725
+        }
+      ],
+      "ticks": 3500,
+      "unread": 0,
+      "hashes": {
+        "csv": "d3a8c9bafa1830566f3c625a930e671a20f13827542954ecc123cad1940d9da0",
+        "servo_file": "ed9f0942bbc5c161a6143ca4691bb4eb41831bb1bee00f75951f70b96df34e14",
+        "diag": "7dc8d0aeba14d0b87090f168c4929988e4b77ffb188b333a145d594653b8d129",
+        "pose": "c428cdf99cb421978589efeb1823ba454a9446e74bc5db9fd386b4f4ccd16fce",
+        "drive_file": "a9d1c5bdce0d0879c8cf8d7bdb4bdf72f42ac41ce878a29cf139a1e34a74839a"
+      },
+      "timing_us": {
+        "reflex": {
+          "n": 3500,
+          "p50": 103.0555,
+          "p99": 316.7556899999995,
+          "peak": 1024.633,
+          "over": 0
+        },
+        "loop": {
+          "n": 3500,
+          "p50": 169.591,
+          "p99": 469.92821999999904,
+          "peak": 1075.597,
+          "over": 0
+        },
+        "deadline": {
+          "n": 3500,
+          "p50": 257.0915,
+          "p99": 590.5326899999988,
+          "peak": 1187.218,
+          "over": 0
+        }
+      }
+    },
+    {
+      "case": "gap258_offset103_v79_stress",
+      "actor": "worker_s2",
+      "passed": true,
+      "fall": false,
+      "stop": false,
+      "clean_pass": false,
+      "requests": [
+        {
+          "tick": 910,
+          "lead": 6,
+          "history": [
+            8,
+            14,
+            7,
+            1,
+            10
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 4,
+          "wall_ms": 6.427328,
+          "solver_us": 5976.976
+        },
+        {
+          "tick": 1978,
+          "lead": 6,
+          "history": [
+            8,
+            14,
+            9,
+            2,
+            10
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 4,
+          "wall_ms": 3.933653,
+          "solver_us": 3402.555
+        },
+        {
+          "tick": 2097,
+          "lead": 6,
+          "history": [
+            10,
+            14,
+            8,
+            2,
+            12
+          ],
+          "admit": false,
+          "drop": 3,
+          "age_ms": 2,
+          "wall_ms": 2.330215,
+          "solver_us": 1.068
+        }
+      ],
+      "ticks": 3500,
+      "unread": 0,
+      "hashes": {
+        "csv": "41ce0ea5cb5c9f355dc9a6116a30af2a5fac3c91cac7a61f37b19afc7a0686a9",
+        "servo_file": "07a51df410a6c6b5847e1133f7368facc810400b08d1ce3b341f159d6167877e",
+        "diag": "d899fb18a6887b83c550820f97853ab81d67dfa35840102063114e5da55169ab",
+        "pose": "e94d47a5e65a47965292b03fd3ea0e8703a519df1329b8bb051cabc313524cef",
+        "drive_file": "316b70e5d2f4dff490329ec95d3f723655ddbc77764da5bb76f221ceac648746"
+      },
+      "timing_us": {
+        "reflex": {
+          "n": 3500,
+          "p50": 130.608,
+          "p99": 448.73418999999865,
+          "peak": 2953.067,
+          "over": 2
+        },
+        "loop": {
+          "n": 3500,
+          "p50": 206.3975,
+          "p99": 640.9264899999997,
+          "peak": 3035.998,
+          "over": 3
+        },
+        "deadline": {
+          "n": 3500,
+          "p50": 311.812,
+          "p99": 1943.830039999965,
+          "peak": 7291.979,
+          "over": 35
+        }
+      }
+    },
+    {
+      "case": "gap266_offset-111_v80_stress",
+      "actor": "worker_s1",
+      "passed": false,
+      "fall": false,
+      "stop": false,
+      "clean_pass": false,
+      "requests": [
+        {
+          "tick": 787,
+          "lead": 6,
+          "history": [
+            10,
+            14,
+            7,
+            2,
+            14
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 4,
+          "wall_ms": 3.972875,
+          "solver_us": 3305.986
+        },
+        {
+          "tick": 1822,
+          "lead": 6,
+          "history": [
+            8,
+            14,
+            8,
+            1,
+            12
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 4,
+          "wall_ms": 4.164845,
+          "solver_us": 3002.357
+        },
+        {
+          "tick": 1928,
+          "lead": 6,
+          "history": [
+            8,
+            12,
+            9,
+            2,
+            10
+          ],
+          "admit": false,
+          "drop": 3,
+          "age_ms": 2,
+          "wall_ms": 1.903412,
+          "solver_us": 0.829
+        }
+      ],
+      "ticks": 3500,
+      "unread": 0,
+      "hashes": {
+        "csv": "56349ddc80deb4a8596d8f54c1e9fb34aaeab13a4d9a5bd3f6d7a623669f0e7f",
+        "servo_file": "e14fae1f24d403b8f936acbc2b4dc32a374b6b1b58a33a186298de7c6417ba0d",
+        "diag": "845248da4a1249751f41e7dbb4c6b8b7ee522415202974f4d0c7d9141550b400",
+        "pose": "446381ee9e30a5372c5a82db9ef2a5f6d1d6d37ec973225123c4903ba8b2a7d8",
+        "drive_file": "a35241e136db99feeb7ba463a2f4112cc9f10b8f0227072a8849e01e75b09645"
+      },
+      "timing_us": {
+        "reflex": {
+          "n": 3500,
+          "p50": 116.06450000000001,
+          "p99": 423.2334499999995,
+          "peak": 1826.965,
+          "over": 0
+        },
+        "loop": {
+          "n": 3500,
+          "p50": 187.07549999999998,
+          "p99": 556.4760499999994,
+          "peak": 1913.559,
+          "over": 0
+        },
+        "deadline": {
+          "n": 3500,
+          "p50": 286.07550000000003,
+          "p99": 2223.630779999999,
+          "peak": 8747.887,
+          "over": 41
+        }
+      }
+    },
+    {
+      "case": "gap266_offset-111_v80_stress",
+      "actor": "brworker_s1",
+      "passed": false,
+      "fall": false,
+      "stop": false,
+      "clean_pass": false,
+      "requests": [
+        {
+          "tick": 783,
+          "lead": 0,
+          "history": [
+            8,
+            14,
+            8,
+            2,
+            10
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 8,
+          "wall_ms": 7.876652,
+          "solver_us": 6202.994
+        },
+        {
+          "tick": 1833,
+          "lead": 0,
+          "history": [
+            10,
+            16,
+            9,
+            2,
+            12
+          ],
+          "admit": true,
+          "drop": 0,
+          "age_ms": 4,
+          "wall_ms": 3.860329,
+          "solver_us": 3458.264
+        },
+        {
+          "tick": 1934,
+          "lead": 0,
+          "history": [
+            8,
+            14,
+            9,
+            3,
+            10
+          ],
+          "admit": false,
+          "drop": 3,
+          "age_ms": 2,
+          "wall_ms": 1.920422,
+          "solver_us": 0.739
+        }
+      ],
+      "ticks": 3500,
+      "unread": 0,
+      "hashes": {
+        "csv": "bac02df6330f211989dacd48612e6e9fefef35f94138bf707030d9c14e9df43d",
+        "servo_file": "841f17e40191d0cf7cd8e85047c8891c096300f1f88ae9832cb8f3a3be98f0e2",
+        "diag": "9c85abd45f85cc8e07fdf662e2717dedbef94defe24af2fbd2de7a77a1f0c7b7",
+        "pose": "890ba27a82da73d3390d15cc542262a36831af0f7fb962b14f2e810087fb841a",
+        "drive_file": "4d588af5b6c11dd831772e3c8f4b9c65a76c17531e77c8b093d240890ff445fa"
+      },
+      "timing_us": {
+        "reflex": {
+          "n": 3500,
+          "p50": 116.698,
+          "p99": 389.4448199999976,
+          "peak": 3272.445,
+          "over": 1
+        },
+        "loop": {
+          "n": 3500,
+          "p50": 185.4115,
+          "p99": 539.5379399999997,
+          "peak": 3431.921,
+          "over": 3
+        },
+        "deadline": {
+          "n": 3500,
+          "p50": 286.67499999999995,
+          "p99": 1835.826679999983,
+          "peak": 6242.125,
+          "over": 33
+        }
+      }
+    }
+  ],
+  "timing_us": {
+    "worker": {
+      "reflex": {
+        "n": 17500,
+        "p50": 103.504,
+        "p99": 371.9403299999998,
+        "peak": 2953.067,
+        "over": 2
+      },
+      "loop": {
+        "n": 17500,
+        "p50": 168.879,
+        "p99": 513.1092099999984,
+        "peak": 3035.998,
+        "over": 3
+      },
+      "deadline": {
+        "n": 17500,
+        "p50": 258.472,
+        "p99": 1094.2192699999982,
+        "peak": 8747.887,
+        "over": 76
+      }
+    },
+    "brworker": {
+      "reflex": {
+        "n": 17500,
+        "p50": 93.5435,
+        "p99": 346.8316099999999,
+        "peak": 3272.445,
+        "over": 1
+      },
+      "loop": {
+        "n": 17500,
+        "p50": 159.56799999999998,
+        "p99": 504.81350999999955,
+        "peak": 3431.921,
+        "over": 3
+      },
+      "deadline": {
+        "n": 17500,
+        "p50": 246.0995,
+        "p99": 728.152309999995,
+        "peak": 6242.125,
+        "over": 36
+      }
+    }
+  }
+}

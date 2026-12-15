@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G1 Harbor · 闭环干预复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#182e34;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main,header>div{width:min(1100px,94%);margin:auto}header{background:#112f36;color:white;padding:28px 0 30px;border-top:5px solid #77dec3}
+h1{font-size:clamp(24px,4vw,38px);letter-spacing:-1px;margin:12px 0}header p{color:#cee0df;max-width:820px;margin-bottom:0}small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.14em;color:#95e5d4}
+section{margin:22px 0;display:flex;align-items:end;gap:14px;flex-wrap:wrap}label{font-weight:600;display:grid;gap:6px}select{font:inherit;background:white;color:inherit;border:1px solid #b3c2c3;padding:8px 25px 8px 10px;border-radius:6px}
+#summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(134px,1fr));gap:1px;background:#d8e2df;border:1px solid #d8e2df;border-radius:8px;overflow:hidden}
+article{background:white;padding:14px 17px}strong{display:block;font-size:23px;line-height:1.5;font-variant-numeric:tabular-nums}#caption,#hint,footer{color:#486265;font-size:14px}#counter{background:#e5ecea;padding:12px 16px;border-left:4px solid #287c70}
+a{color:#006b61}h2{font-size:19px;margin:0}.scroll{background:white;max-height:53vh;overflow:auto;border:1px solid #c7d6d6;border-radius:6px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:10px;text-align:left;border-bottom:1px solid #dde6e1}th{position:sticky;top:0;background:#20454d;color:white}tr:hover{background:#eff6f6}.bad{color:#ab3431;font-weight:bold}.good{color:#00745b;font-weight:bold}
+td:first-child{font:13px ui-monospace,monospace}footer{padding:4px 0 32px}.check{display:block;margin-left:auto}input{accent-color:#006a5d}button{border:1px solid #347667;border-radius:5px;color:#00574e;background:white;font:inherit;padding:8px 12px}
+</style>
+<header><div><small>SUPERMIMIC &nbsp; / &nbsp; G1 HARBOR &nbsp; · &nbsp; MUJOCO SIL</small>
+<h1>改动一次控制，哪些结果翻转了？</h1>
+<p>按同一路线、扰动和策略逐场配对。两项试验各自从原控制器出发。新路线与新扰动共用 68 组起点，两项收益不能相加。</p></div></header>
+<main>
+<section><label>控制分支<select id="branch"><option>全身预测</option><option>双支撑预测</option></select></label>
+<label>评估集<select id="panel"></select></label><label>对照动作<select id="method"></select></label>
+<button id="example">查看历史新增跌倒</button></section>
+<div id="summary"></div><p id="counter" aria-live="polite"></p><p id="caption"></p>
+<section><h2 id="label"></h2><label class="check"><input type="checkbox" id="changes"> 仅看通过、净通过、跌倒或停机变化</label></section>
+<div class="scroll" tabindex="0"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+<p id="hint"></p>
+<footer>仅用于仿真分析，默认部署保持关闭。 <a href="plan-scores.csv">逐场 CSV</a>　<a href="plan-summary.json">全身预测汇总</a>　<a href="contact.json">双支撑原始记录</a>　<a href="../../cpp_deploy/HARBOR.md">四项试验报告</a></footer>
+</main>
+<script>
+const data=__HARBOR__, $=id=>document.getElementById(id);
+const labels={counter:'历史反例 · 56',routes:'历史六路 · 48',rest:'历史扩展 · 97',regression:'历史反例 · 8',novel:'新六路 · 48',repeat:'反例换扰动 · 20'};
+const names=[['固定 6 ms','触发后固定 0 ms','上一版弱支撑规则','加最差收益约束','完整风险控制'],['仅记录','近窗控制','长窗控制','融合控制']];
+const reasons={switch:'切换至 0 ms',prior:'原规则拒绝',support:'支撑时间不足',ambiguity:'最差收益不足',tracking:'跟踪风险过高',inactive:'无有效双解'};
+function options(id,pairs,v){$(id).replaceChildren(...pairs.map(([key,text])=>new Option(text,key)));$(id).value=v}
+const status=r=>r[2]?'跌倒':r[3]?'停机':r[1]?'净通过':r[0]?'通过':'未通过';
+const num=v=>v===''?'—':Number(v).toFixed(2);
+function init(tag='novel'){
+ const b=$('branch').selectedIndex;
+ options('panel',Object.keys(data[b]).map(k=>[k,labels[k]]),tag);
+ options('method',names[b].map((s,i)=>[i,s]).slice(1),names[b].length-1);render()
+}
+function render(){
+ const b=$('branch').selectedIndex,m=+$('method').value,tag=$('panel').value,all=data[b][tag];
+ const base=row=>row[1],act=row=>row[m+1],info=row=>row.at(-1);
+ const total=(f,i)=>all.reduce((s,r)=>s+f(r)[i],0),count=(i,v)=>all.filter(r=>base(r)[i]!==v&&act(r)[i]===v).length;
+ $('summary').innerHTML=['通过','净通过','跌倒','停机','跳变 > 0.95 N·m'].map((k,i)=>'<article>'+k+'<strong>'+total(base,i)+' → '+total(act,i)+'</strong></article>').join('');
+ $('counter').innerHTML='与「'+names[b][0]+'」逐场对照　<span class="bad">新增跌倒 '+count(2,1)+'　丢失通过 '+count(0,0)+'　丢失净通过 '+count(1,0)+'</span>　　 <span class="good">避免跌倒 '+count(2,0)+'　新增通过 '+count(0,1)+'</span>';
+ $('caption').textContent=(['novel','repeat'].includes(tag)?'新评估，模型已冻结。':'开发或历史回归，不计作新验证。')+(b?'每个分支均重新运行闭环。右栏为控制实际介入周期数。':(m===2||m===3?'此列按两条实跑轨迹重选，属于离线消融。':'所选分支已运行闭环。')+' 右栏始终解释完整风险控制对 0 ms 动作的判断。');
+ let view=all.filter(r=>!$('changes').checked||base(r).slice(0,4).some((x,i)=>x!==act(r)[i]));
+ const rank=r=>act(r)[2]-base(r)[2] || base(r)[0]-act(r)[0] || base(r)[1]-act(r)[1];
+ view.sort((a,b)=>rank(b)-rank(a));
+ $('label').textContent='逐场结果 · '+view.length+' / '+all.length;
+ $('head').innerHTML='<tr>'+['路线 / 策略',names[b][0],names[b][m], '跳变次数',...(b?['介入周期']:['完整风险控制','最差收益','误差上界¹','实测差¹'])].map(v=>'<th>'+v+'</th>').join('')+'</tr>';
+ $('rows').innerHTML=view.map(r=>{const a=base(r),t=act(r),x=info(r);return '<tr><td>'+r[0]+'</td><td>'+status(a)+'</td><td class="'+(rank(r)>0?'bad':rank(r)<0?'good':'')+'">'+status(t)+'</td><td>'+a[4]+' → '+t[4]+'</td>'+ (b?'<td>'+x[m]+'</td>':'<td>'+reasons[x[0]]+'</td>'+x.slice(1).map(v=>'<td>'+num(v)+'</td>').join(''))+'</tr>'}).join('')||'<tr><td colspan="8">没有满足条件的结果变化。</td></tr>';
+ $('hint').textContent=b?'每周期 2 ms。零次介入也保留在分母。':'¹ 单位 mrad。对比首次规划 0 与 6 ms 两种提前量下的 160 ms 跟踪误差。上界由分路线残差估计，可能被超过。最差收益为代价差，正值表示各情景都支持切换。';
+}
+$('branch').onchange=()=>init();for(const k of ['panel','method','changes'])$(k).onchange=render;
+$('example').onclick=()=>{$('branch').selectedIndex=0;$('changes').checked=true;init('rest');$('method').value=2;render()};
+init();
+</script></html>

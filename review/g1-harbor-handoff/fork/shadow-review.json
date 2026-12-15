@@ -1,0 +1,99 @@
+{
+  "mode": "shadow",
+  "receipt": "ff673911e8b9c3e83bcc4ea665f2ee750987f802a4833e4be2cfc8e8603f3813",
+  "analysis": "3521b3b661f84ac3ab21a5ba6934f5d3b180a9db02476652b4a3cf03f3502701",
+  "gate_passed": true,
+  "matched_clock_ticks": 1456,
+  "state_values": 363,
+  "first_change_tick": {
+    "tick": null,
+    "now": null,
+    "sensor": null,
+    "scan": null,
+    "source": null,
+    "packet": null,
+    "sent": null,
+    "rx_source": null,
+    "seq": null,
+    "applied_seq": null,
+    "pre": 2051,
+    "input": 2055,
+    "policy": 2060,
+    "tx": 2045,
+    "rx": 2050,
+    "applied": 2050,
+    "post": 2050,
+    "csv": 2050,
+    "pose": 2050,
+    "diagnostic": 2044,
+    "support": 2065,
+    "wall": 2091
+  },
+  "normal": {
+    "ticks": 3500,
+    "passed": true,
+    "clean": false,
+    "fall": false,
+    "stop": false,
+    "pit": false,
+    "wall": true,
+    "end_x_m": 5.311594702,
+    "jumps": 9,
+    "rmse": 478.69751727909335,
+    "wall_first_ms": 4414,
+    "wall_side": "L",
+    "wall_ticks": 3,
+    "posts": [
+      2163
+    ],
+    "reads": [
+      [
+        2044,
+        0,
+        6
+      ],
+      [
+        2166,
+        3,
+        6
+      ]
+    ],
+    "admits": [
+      2044
+    ]
+  },
+  "child": {
+    "ticks": 3500,
+    "passed": true,
+    "clean": false,
+    "fall": false,
+    "stop": false,
+    "pit": false,
+    "wall": true,
+    "end_x_m": 5.320711581,
+    "jumps": 8,
+    "rmse": 478.69751727909335,
+    "wall_first_ms": 4184,
+    "wall_side": "R",
+    "wall_ticks": 15,
+    "posts": [
+      2163
+    ],
+    "reads": [
+      [
+        2044,
+        5,
+        6
+      ],
+      [
+        2166,
+        0,
+        6
+      ]
+    ],
+    "admits": [
+      2166
+    ]
+  },
+  "scope": "single fixed-clock process image only"
+}

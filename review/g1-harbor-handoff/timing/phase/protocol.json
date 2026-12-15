@@ -1,0 +1,16 @@
+{
+  "parent": "c102737c46ccaf853a63dbefad2c3627cdd84641101b07c24c6783d7e6c17b49",
+  "events": "cab5a267b202d6da6012023e8cdb83c7abea2ecd4b6e50452028645b9316e41e",
+  "scope": "No simulator. Observed accepted plans only, same condition vs hwatch. All six matched pairs. No same-state checkpoint, no claim of amplification by admission.",
+  "anchor": "Unloaded foot at accepted plan 2, same side in both. Last loss of loaded flag around admission, with >=3 prior loaded samples, and first return confirmed by >=3 consecutive samples before earlier wall. No wall-to-wall matching. No crossing different support flags.",
+  "support": "Existing >60 N and 5/7 mask. Both interpolation endpoints must match trial support. Missing return leaves only the prior-anchor shift, not a normalized phase.",
+  "timing": "First translate by watch off minus trial off. Then linearly map unloaded duration to watch duration. Interpolate watch kinematics only. Residual is descriptive and uses future load information.",
+  "offsets_ms": [
+    20,
+    30,
+    40
+  ],
+  "primary_ms": 40,
+  "windows": "Paired equal 2 ms offsets before second posting and after second admission. All clocks must remain before posting or after admission respectively and before both first contacts. Keep both offsets or neither. Report per-side RMS of raw, shift-corrected, phase-corrected differences in mm or degrees and signed values at admission. No sum of RMS components.",
+  "intervention": "None. Scores, arms, state and default unchanged. A withheld plan could change support and score. Neither is observed."
+}

@@ -1,0 +1,205 @@
+{
+  "sources": {
+    "review/g1-harbor/time_fixed.json": "95160e84f1c18f98e1fcae4d0e29813c7232bec80b65a4e571b5ed55d0c37670",
+    "review/g1-harbor/time_live.json": "92b185886d7f3d0c52d6b0ac82a1e7d4802168825bb284dd352e48c79c8ad552",
+    "review/g1-harbor/time_busy.json": "285b2aff20ab913938e9c8c66f946da508c4bb50a934358f0145fbee299cde6e",
+    "review/g1-harbor/time_spot.json": "db9943cf4d7ef9a732156c4323163e519186f8db2f720d57cf3ba35294e32dcf",
+    "review/g1-harbor/time_summary.json": "37bf18996b45c60433b3f3f1a8eaabe709bcea502805c5bdea14af7cfbf4675b",
+    "review/g1-harbor-handoff/fork/262/verification.json": "d1c64dc62012451c5ba5e2c86ada0727b1f2fd027f26416fa55dc189137020ad",
+    "review/g1-harbor-handoff/fork/alignment.json": "0a4298d43cfc29237395dc320a9e72104e5651798cf6b086e9f6f0d0135fb6df"
+  },
+  "async_windows": [
+    {
+      "window": "busy",
+      "mode": "base",
+      "episodes": 6,
+      "ticks": 646,
+      "misses": 248,
+      "stop": 6,
+      "posts": 0,
+      "crossings": {},
+      "solver_under_but_wall_over": 0
+    },
+    {
+      "window": "busy",
+      "mode": "fast",
+      "episodes": 6,
+      "ticks": 626,
+      "misses": 192,
+      "stop": 6,
+      "posts": 0,
+      "crossings": {},
+      "solver_under_but_wall_over": 0
+    },
+    {
+      "window": "live",
+      "mode": "base",
+      "episodes": 12,
+      "ticks": 18156,
+      "misses": 207,
+      "stop": 8,
+      "posts": 10,
+      "crossings": {
+        "read": 1,
+        "within": 7,
+        "solve": 2
+      },
+      "solver_under_but_wall_over": 1
+    },
+    {
+      "window": "live",
+      "mode": "fast",
+      "episodes": 12,
+      "ticks": 24759,
+      "misses": 170,
+      "stop": 5,
+      "posts": 14,
+      "crossings": {
+        "within": 13,
+        "read": 1
+      },
+      "solver_under_but_wall_over": 1
+    },
+    {
+      "window": "spot",
+      "mode": "base",
+      "episodes": 3,
+      "ticks": 8670,
+      "misses": 7,
+      "stop": 0,
+      "posts": 7,
+      "crossings": {
+        "within": 7
+      },
+      "solver_under_but_wall_over": 0
+    },
+    {
+      "window": "spot",
+      "mode": "fast",
+      "episodes": 3,
+      "ticks": 8038,
+      "misses": 4,
+      "stop": 0,
+      "posts": 8,
+      "crossings": {
+        "within": 8
+      },
+      "solver_under_but_wall_over": 0
+    }
+  ],
+  "fixed_clock_forks": {
+    "267": {
+      "common_ticks": 1456,
+      "unpaired_ticks": [
+        0,
+        0
+      ],
+      "skipped_sends": 749,
+      "censored_sends": 6,
+      "observed_sends": 1450,
+      "policy_age_us": [
+        16000,
+        28000,
+        42000
+      ],
+      "packet_age_us": [
+        8000,
+        10000,
+        16000
+      ],
+      "rx_differs_from_applied_ticks": [
+        109,
+        75
+      ],
+      "crossing_histogram_us": {
+        "8000": 307,
+        "10000": 468,
+        "12000": 399,
+        "14000": 217,
+        "16000": 59
+      },
+      "first_difference": {
+        "fork_tick": 2044,
+        "first_tx_tick": 2045,
+        "selected_tx_tick": 2046,
+        "first_rx_tick": 2050,
+        "first_applied_tick": 2050,
+        "planning_read_to_applied_us": 12000,
+        "tx_change_to_rx_us": 10000,
+        "selected_tx_to_rx_us": 8000,
+        "policy_age_us": 28000
+      },
+      "nominal": {
+        "lead_us": 12000,
+        "mae_us": 1954.483,
+        "late": 276,
+        "over_one_tick_late": 59,
+        "worst_late_us": 4000
+      },
+      "other_case_median": {
+        "lead_us": 10000,
+        "mae_us": 1816.552,
+        "late": 675,
+        "over_one_tick_late": 276,
+        "worst_late_us": 6000
+      }
+    },
+    "262": {
+      "common_ticks": 854,
+      "unpaired_ticks": [
+        576,
+        0
+      ],
+      "skipped_sends": 428,
+      "censored_sends": 5,
+      "observed_sends": 849,
+      "policy_age_us": [
+        16000,
+        28000,
+        42000
+      ],
+      "packet_age_us": [
+        8000,
+        10000,
+        16000
+      ],
+      "rx_differs_from_applied_ticks": [
+        112,
+        0
+      ],
+      "crossing_histogram_us": {
+        "8000": 164,
+        "10000": 266,
+        "12000": 241,
+        "14000": 143,
+        "16000": 35
+      },
+      "first_difference": {
+        "fork_tick": 2070,
+        "first_tx_tick": 2071,
+        "selected_tx_tick": 2074,
+        "first_rx_tick": 2078,
+        "first_applied_tick": 2078,
+        "planning_read_to_applied_us": 16000,
+        "tx_change_to_rx_us": 14000,
+        "selected_tx_to_rx_us": 8000,
+        "policy_age_us": 24000
+      },
+      "nominal": {
+        "lead_us": 12000,
+        "mae_us": 1901.06,
+        "late": 178,
+        "over_one_tick_late": 35,
+        "worst_late_us": 4000
+      },
+      "other_case_median": {
+        "lead_us": 10000,
+        "mae_us": 1875.147,
+        "late": 419,
+        "over_one_tick_late": 178,
+        "worst_late_us": 6000
+      }
+    }
+  },
+  "scope": "Separate experiments. Physical actuator delay and end-to-end wall time unavailable."
+}

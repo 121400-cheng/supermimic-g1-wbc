@@ -1,0 +1,27 @@
+{
+  "scope": "Single offline deterministic Linux SIL. Parent and one sequential child. No hardware or async threads. No persistent checkpoint.",
+  "case": "gap262_offset109_v80_jitter_r983211",
+  "actor": "hexpire_s2",
+  "ticks": 3500,
+  "source": {
+    "wall/262.json": "69e1cae544d3706be5af9353f1c271498e2eb12c50a93db3a8120f78d154a38b",
+    "wall/protocol.json": "4212b7664f77c2286b74aaf7b3aa460834bdb0dae4d88d5cdb81265b38b603cc",
+    "wall/build.json": "25469a0137ddaf06f3a9d39cd4dc258acb3d90faf26cb59df6f36d571c6d2167",
+    "fork/alignment.json": "0a4298d43cfc29237395dc320a9e72104e5651798cf6b086e9f6f0d0135fb6df",
+    "fork/noop-review.json": "ec8c5ac84ec34fd7198a6c7cb6740ae97aebcf5a0f6fe7e383dc8e178a7f0b15",
+    "fork/shadow-review.json": "09eee54efaddf4f38348d77bba4245a292627b8fca66e9c266d8f957f3dde418"
+  },
+  "split_tick": 2070,
+  "post_tick": 2067,
+  "age_ms": 6,
+  "tick_us": 2000,
+  "budget_us": 10000,
+  "max_bytes": 10485760,
+  "method": "Same single-task branch before tick 2070. Verified packet clocks and same shadow rule. Retain failed and truncated trials. Report end-of-episode metrics and matched duration separately.",
+  "noop": "No differences in parent vs archived physical hashes and scores, no differences child vs parent at any step in MuJoCo integration state, observed inputs, demand, output, delivered and applied commands, packet identities and fixed times, scores and CSV. Compare full diagnostic rows except solveUs and hCost. Stop on any mismatch.",
+  "shadow": "Only after matched no-op on 262. Suppress adoption once at tick 2070 of job 2067. Record sign of wall/fall/completion and >0.95 Nm jump differences vs normal. Do not suppress subsequent plans or alter the frozen default.",
+  "metrics": "Compare grant, transition, first positive wall, stable phase, score and earliest difference, with sender and receiver clocks. 10 ms single-call timing only.",
+  "first_post_tick": 886,
+  "seed": 983211,
+  "first_wall_ms": 5058
+}

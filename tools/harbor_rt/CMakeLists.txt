@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(g1_harbor_time LANGUAGES CXX)
+add_subdirectory(../bridge_rt bridge)
+set(here "${CMAKE_CURRENT_SOURCE_DIR}")
+set(out "${CMAKE_CURRENT_BINARY_DIR}/bridge/guard/pulse/accord/pact/strata/tempo/landing/anchor/runner")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${here}/overlay.py" "${here}/../confluence_rt/project.inc" "${here}/../confluence_rt/overlay.py" "${here}/../confluence_parallel/overlay.py")
+execute_process(COMMAND "${PY}" -B "${here}/overlay.py" "${out}" drive COMMAND_ERROR_IS_FATAL ANY)
+set_target_properties(g1_reach_sim PROPERTIES OUTPUT_NAME g1_harbor_time_sim)

@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1224 1040" role="img" aria-labelledby="title desc">
+<title id="title">支撑交接的进入和退出时机</title>
+<desc id="desc">按原控制器首次规划采纳后的时钟，对照预测、10 毫秒后的承重和首次卸载许可。右侧为各分支完整仿真结果。</desc>
+<rect width="1224" height="1040" rx="12" fill="#f6f8f7"/>
+<g font-family="system-ui,Microsoft YaHei,sans-serif" font-size="15" fill="#18353b">
+<text x="28" y="39" font-size="23" font-weight="700">支撑交接 · 什么时候允许卸载？</text>
+<text x="1194" y="38" text-anchor="end" fill="#587473">G1 HARBOR    /    MuJoCo SIL</text>
+<rect x="29" y="61" width="24" height="9" fill="#2468a1"/><text x="61" y="71">预测 ≥ 0.50</text>
+<rect x="196" y="61" width="24" height="9" fill="#108373"/><text x="228" y="71">目标时刻实际双支撑</text>
+<circle cx="441" cy="66" r="5" fill="#c44836"/><text x="454" y="71">旧版首次许可</text>
+<path d="M625 60l6 6 -6 6 -6 -6Z" fill="#5a3898"/><text x="638" y="71">连续 13 拍首次许可</text>
+<text x="1194" y="70" text-anchor="end" fill="#587473">首窗决策时刻 / ms</text>
+<text x="28" y="116">路线与策略</text>
+<path d="M195 128V968" stroke="#cddbd9"/>
+<text x="195" y="116" text-anchor="middle" fill="#18353b">0</text>
+<path d="M275 128V968" stroke="#cddbd9"/>
+<text x="275" y="116" text-anchor="middle" fill="#18353b">32</text>
+<path d="M355 128V968" stroke="#cddbd9"/>
+<text x="355" y="116" text-anchor="middle" fill="#18353b">64</text>
+<path d="M435 128V968" stroke="#cddbd9"/>
+<text x="435" y="116" text-anchor="middle" fill="#18353b">96</text>
+<path d="M515 128V968" stroke="#cddbd9"/>
+<text x="515" y="116" text-anchor="middle" fill="#18353b">128</text>
+<path d="M595 128V968" stroke="#cddbd9"/>
+<text x="595" y="116" text-anchor="middle" fill="#18353b">160</text>
+<path d="M675 128V968" stroke="#cddbd9"/>
+<text x="675" y="116" text-anchor="middle" fill="#18353b">192</text>
+<text x="756" y="116" text-anchor="middle" fill="#18353b">仅记录</text>
+<text x="850" y="116" text-anchor="middle" fill="#18353b">旧版</text>
+<text x="944" y="116" text-anchor="middle" fill="#18353b">仅延时</text>
+<text x="1038" y="116" text-anchor="middle" fill="#18353b">持续复核</text>
+<text x="1132" y="116" text-anchor="middle" fill="#18353b">到期恢复</text>
+<path d="M24 129H1200" stroke="#cddbd9"/><text x="28" y="169">245 mm · s1 · 回归</text>
+<rect x="455" y="153" width="50" height="9" fill="#2468a1"/>
+<rect x="475" y="168" width="15" height="9" fill="#108373"/>
+<text x="756" y="169" text-anchor="middle" fill="#18353b">未通过</text>
+<text x="850" y="169" text-anchor="middle" fill="#b13525">跌倒</text>
+<circle cx="465" cy="147" r="5" fill="#c44836"/>
+<text x="944" y="169" text-anchor="middle" fill="#b13525">跌倒</text>
+<text x="1038" y="169" text-anchor="middle" fill="#18353b">未通过</text>
+<text x="1132" y="169" text-anchor="middle" fill="#18353b">—</text>
+<path d="M24 199H1200" stroke="#cddbd9"/><text x="28" y="239">250 mm · s1 · 回归</text>
+<rect x="470" y="223" width="40" height="9" fill="#2468a1"/>
+<text x="756" y="239" text-anchor="middle" fill="#18353b">通过</text>
+<text x="850" y="239" text-anchor="middle" fill="#b13525">跌倒</text>
+<circle cx="480" cy="217" r="5" fill="#c44836"/>
+<text x="944" y="239" text-anchor="middle" fill="#b13525">跌倒</text>
+<text x="1038" y="239" text-anchor="middle" fill="#18353b">通过</text>
+<text x="1132" y="239" text-anchor="middle" fill="#18353b">—</text>
+<path d="M24 269H1200" stroke="#cddbd9"/><text x="28" y="309">267 mm · s2 · 回归</text>
+<rect x="400" y="293" width="95" height="9" fill="#2468a1"/>
+<rect x="405" y="308" width="110" height="9" fill="#108373"/>
+<rect x="520" y="308" width="10" height="9" fill="#108373"/>
+<text x="756" y="309" text-anchor="middle" fill="#067260">净通过</text>
+<text x="850" y="309" text-anchor="middle" fill="#18353b">通过</text>
+<circle cx="410" cy="287" r="5" fill="#c44836"/>
+<text x="944" y="309" text-anchor="middle" fill="#18353b">通过</text>
+<text x="1038" y="309" text-anchor="middle" fill="#18353b">通过</text>
+<path d="M460 281l6 6 -6 6 -6 -6Z" fill="#5a3898"/>
+<text x="1132" y="309" text-anchor="middle" fill="#18353b">通过</text>
+<path d="M24 339H1200" stroke="#cddbd9"/><text x="28" y="379">220 mm · s1 · 回归</text>
+<rect x="450" y="363" width="40" height="9" fill="#2468a1"/>
+<text x="756" y="379" text-anchor="middle" fill="#18353b">通过</text>
+<text x="850" y="379" text-anchor="middle" fill="#18353b">未通过</text>
+<circle cx="460" cy="357" r="5" fill="#c44836"/>
+<text x="944" y="379" text-anchor="middle" fill="#18353b">未通过</text>
+<text x="1038" y="379" text-anchor="middle" fill="#18353b">通过</text>
+<text x="1132" y="379" text-anchor="middle" fill="#18353b">—</text>
+<path d="M24 409H1200" stroke="#cddbd9"/><text x="28" y="449">266 mm · s1 · 回归</text>
+<rect x="470" y="433" width="45" height="9" fill="#2468a1"/>
+<rect x="470" y="448" width="50" height="9" fill="#108373"/>
+<text x="756" y="449" text-anchor="middle" fill="#18353b">通过</text>
+<text x="850" y="449" text-anchor="middle" fill="#18353b">未通过</text>
+<circle cx="480" cy="427" r="5" fill="#c44836"/>
+<text x="944" y="449" text-anchor="middle" fill="#18353b">通过</text>
+<text x="1038" y="449" text-anchor="middle" fill="#18353b">通过</text>
+<text x="1132" y="449" text-anchor="middle" fill="#18353b">—</text>
+<path d="M24 479H1200" stroke="#cddbd9"/><text x="28" y="519">223 mm · s1 · 留出</text>
+<rect x="455" y="503" width="45" height="9" fill="#2468a1"/>
+<text x="756" y="519" text-anchor="middle" fill="#18353b">未通过</text>
+<text x="850" y="519" text-anchor="middle" fill="#18353b">通过</text>
+<circle cx="465" cy="497" r="5" fill="#c44836"/>
+<text x="944" y="519" text-anchor="middle" fill="#18353b">—</text>
+<text x="1038" y="519" text-anchor="middle" fill="#18353b">未通过</text>
+<text x="1132" y="519" text-anchor="middle" fill="#18353b">—</text>
+<path d="M24 549H1200" stroke="#cddbd9"/><text x="28" y="589">262 mm · s1 · 补测</text>
+<rect x="445" y="573" width="70" height="9" fill="#2468a1"/>
+<rect x="430" y="588" width="80" height="9" fill="#108373"/>
+<rect x="515" y="588" width="5" height="9" fill="#108373"/>
+<text x="756" y="589" text-anchor="middle" fill="#18353b">通过</text>
+<text x="850" y="589" text-anchor="middle" fill="#b13525">跌倒</text>
+<circle cx="455" cy="567" r="5" fill="#c44836"/>
+<text x="944" y="589" text-anchor="middle" fill="#18353b">—</text>
+<text x="1038" y="589" text-anchor="middle" fill="#b13525">跌倒</text>
+<path d="M505 561l6 6 -6 6 -6 -6Z" fill="#5a3898"/>
+<text x="1132" y="589" text-anchor="middle" fill="#18353b">通过</text>
+<path d="M24 619H1200" stroke="#cddbd9"/><text x="28" y="659">262 mm · s2 · 补测</text>
+<rect x="410" y="643" width="100" height="9" fill="#2468a1"/>
+<rect x="410" y="658" width="15" height="9" fill="#108373"/>
+<rect x="430" y="658" width="80" height="9" fill="#108373"/>
+<text x="756" y="659" text-anchor="middle" fill="#b13525">跌倒</text>
+<text x="850" y="659" text-anchor="middle" fill="#18353b">通过</text>
+<circle cx="420" cy="637" r="5" fill="#c44836"/>
+<text x="944" y="659" text-anchor="middle" fill="#18353b">—</text>
+<text x="1038" y="659" text-anchor="middle" fill="#b13525">跌倒</text>
+<path d="M470 631l6 6 -6 6 -6 -6Z" fill="#5a3898"/>
+<text x="1132" y="659" text-anchor="middle" fill="#18353b">通过</text>
+<path d="M24 689H1200" stroke="#cddbd9"/><text x="28" y="729">258 mm · s1 · 验证</text>
+<rect x="460" y="713" width="65" height="9" fill="#2468a1"/>
+<rect x="465" y="728" width="40" height="9" fill="#108373"/>
+<rect x="515" y="728" width="5" height="9" fill="#108373"/>
+<text x="756" y="729" text-anchor="middle" fill="#18353b">通过</text>
+<text x="850" y="729" text-anchor="middle" fill="#18353b">—</text>
+<text x="944" y="729" text-anchor="middle" fill="#18353b">—</text>
+<text x="1038" y="729" text-anchor="middle" fill="#18353b">未通过</text>
+<path d="M520 701l6 6 -6 6 -6 -6Z" fill="#5a3898"/>
+<text x="1132" y="729" text-anchor="middle" fill="#18353b">通过</text>
+<path d="M24 759H1200" stroke="#cddbd9"/><text x="28" y="799">258 mm · s2 · 验证</text>
+<rect x="415" y="783" width="105" height="9" fill="#2468a1"/>
+<rect x="415" y="798" width="85" height="9" fill="#108373"/>
+<rect x="505" y="798" width="20" height="9" fill="#108373"/>
+<text x="756" y="799" text-anchor="middle" fill="#18353b">通过</text>
+<text x="850" y="799" text-anchor="middle" fill="#18353b">—</text>
+<text x="944" y="799" text-anchor="middle" fill="#18353b">—</text>
+<text x="1038" y="799" text-anchor="middle" fill="#18353b">通过</text>
+<path d="M475 771l6 6 -6 6 -6 -6Z" fill="#5a3898"/>
+<text x="1132" y="799" text-anchor="middle" fill="#18353b">通过</text>
+<path d="M24 829H1200" stroke="#cddbd9"/><text x="28" y="869">264 mm · s1 · 验证</text>
+<rect x="360" y="868" width="10" height="9" fill="#108373"/>
+<rect x="380" y="868" width="10" height="9" fill="#108373"/>
+<rect x="395" y="868" width="10" height="9" fill="#108373"/>
+<rect x="410" y="868" width="10" height="9" fill="#108373"/>
+<rect x="425" y="868" width="30" height="9" fill="#108373"/>
+<rect x="460" y="868" width="25" height="9" fill="#108373"/>
+<rect x="490" y="868" width="25" height="9" fill="#108373"/>
+<rect x="520" y="868" width="20" height="9" fill="#108373"/>
+<rect x="550" y="868" width="15" height="9" fill="#108373"/>
+<text x="756" y="869" text-anchor="middle" fill="#18353b">未通过</text>
+<text x="850" y="869" text-anchor="middle" fill="#18353b">—</text>
+<text x="944" y="869" text-anchor="middle" fill="#18353b">—</text>
+<text x="1038" y="869" text-anchor="middle" fill="#18353b">未通过</text>
+<text x="1132" y="869" text-anchor="middle" fill="#18353b">未通过</text>
+<path d="M24 899H1200" stroke="#cddbd9"/><text x="28" y="939">264 mm · s2 · 验证</text>
+<rect x="415" y="923" width="80" height="9" fill="#2468a1"/>
+<rect x="390" y="938" width="35" height="9" fill="#108373"/>
+<rect x="430" y="938" width="75" height="9" fill="#108373"/>
+<text x="756" y="939" text-anchor="middle" fill="#b13525">跌倒</text>
+<text x="850" y="939" text-anchor="middle" fill="#18353b">—</text>
+<text x="944" y="939" text-anchor="middle" fill="#18353b">—</text>
+<text x="1038" y="939" text-anchor="middle" fill="#b13525">跌倒</text>
+<path d="M475 911l6 6 -6 6 -6 -6Z" fill="#5a3898"/>
+<text x="1132" y="939" text-anchor="middle" fill="#b13525">跌倒</text>
+<path d="M24 969H1200" stroke="#cddbd9"/>
+<text x="28" y="998">时序来自仅记录分支。每列为 2 ms，绿条按预测目标对齐，即该列时刻往后 10 ms 的实际承重。</text>
+<text x="28" y="1022">右侧是整场结果。仅延时将旧版许可推迟 20 ms。破折号表示该分支未跑，无紫色标记表示首窗未授权。</text>
+</g></svg>

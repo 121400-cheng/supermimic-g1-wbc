@@ -1,0 +1,36 @@
+{
+  "key": "262",
+  "source": "caefb2e46584576df0214a734388588e9f9ba7da4d57391580c862b5a1c88822",
+  "inputs": {
+    "noop": "b0ab2cda9d8ab4f4328656f137fb8bc856142c33b7514412a038ccba4cc869e0",
+    "half": "885f9043d596fb83d5ba35f453ae9a67c7bf2223ec301da0b15f8e8605ff32e9",
+    "fast": "ae9b39978284be50f7d9663f052f9039f780c682c627aab9a1513ac08648781b"
+  },
+  "mujoco": "4.0.1",
+  "start_ms": 1800,
+  "edge_x_m": 3.173,
+  "sha256": "eea3f38f134f5aa7fbff6d1bdd2ab7d1ab679d03462cab9a4460d70759399bb4",
+  "fields": [
+    "cx",
+    "cy",
+    "cz",
+    "vx",
+    "vy",
+    "vz",
+    "hx",
+    "hy",
+    "hz",
+    "pelvis_z",
+    "L_rear",
+    "L_pitch",
+    "L_sole",
+    "L_slice",
+    "R_rear",
+    "R_pitch",
+    "R_sole",
+    "R_slice",
+    "mid_L_slice",
+    "mid_R_slice"
+  ],
+  "units": "SI centroidal states, angular momentum kg m^2/s, foot lengths mm and pitch deg. NaN slice = no intersection or no sample."
+}

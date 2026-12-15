@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G1 Confluence · 首次规划对照实验</title>
+<style>
+:root{--ink:#113644;--muted:#4d6c75;--teal:#006f65;--line:#d8e5e5;--navy:#0a303e}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f1f6f5;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,.hero{width:min(1160px,94%);margin:auto}
+header{border-top:5px solid #4dd2b0;color:white;background:var(--navy)}
+.hero{padding:21px 0 24px}
+.hero div,.title,.row,.links{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.hero div{color:#93e1d0;letter-spacing:.11em;font-weight:650;font-size:12px}
+h1{font-size:clamp(26px,3.3vw,40px);margin:12px 0 8px;line-height:1.3}
+.hero p{color:#d0e3e7;margin:0;max-width:900px}
+.links{justify-content:flex-start;gap:5px 20px;margin:16px 0;font-size:14px}
+a{color:var(--teal);text-underline-offset:4px;font-weight:650}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+section,aside{padding:clamp(12px,1.8vw,23px);border-radius:14px;background:white;border:1px solid var(--line)}
+aside{position:sticky;top:12px;min-width:0}
+h2,h3{margin:0;font-size:20px;line-height:1.45}
+h2 span{font:650 15px ui-monospace,monospace;color:var(--teal);margin-right:10px}
+h3{font-size:16px}
+p{color:var(--muted);margin:8px 0 12px}
+small,.note,summary{font-size:13px;color:var(--muted)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0;font-size:13px}
+.legend b{padding:3px 7px;border-radius:5px}
+.pass{background:#d3f0e7;color:#006153}
+.fall{background:#ffe3d8;color:#a03d19}
+.other{background:#e7ecef;color:#405968}
+button{cursor:pointer;font:inherit;border:none;color:inherit;min-width:0}
+button:hover{filter:brightness(.95)}
+:focus-visible{outline:3px solid #298de5;outline-offset:2px}
+.scenario{padding:9px 0 10px;border-top:1px solid var(--line)}
+.scenario[data-on]{background:#f1f8f6;margin:0 -9px;padding-left:9px;padding-right:9px;box-shadow:inset 3px 0 var(--teal)}
+.scenario .row{margin-bottom:5px;font-size:14px}
+.cells{display:grid;grid-template-columns:68px repeat(7,minmax(0,1fr));align-items:center;gap:5px;text-align:center;font-size:13px}
+.cells b{font-size:13px;text-align:left;color:var(--muted)}
+.cells button{border-radius:6px;font-weight:700;min-height:33px;padding:4px 0}
+.cells button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.axis{padding:7px 0;color:var(--muted);font-weight:650;background:white;position:sticky;top:0;z-index:1}
+#case{font-size:18px;font-weight:700;margin:12px 0 5px}
+#scene{display:block}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+.chips div{background:#f1f6f5;border-radius:9px;padding:9px 12px}
+.chips strong{display:block;font-size:22px;font-weight:670}
+#selected,#reference{font-size:14px;padding:7px 9px;border-radius:6px;font-weight:700}
+.chips small{display:block}
+.bar{border-top:1px solid var(--line);padding-top:13px;margin:14px 0 10px}
+.toggle{display:flex;gap:2px;border:1px solid #bfd5d1;border-radius:7px;padding:2px}
+.toggle button{font-size:13px;padding:4px 9px;border-radius:5px;background:white}
+.toggle [aria-pressed=true]{background:var(--teal);color:#fff}
+table{width:100%;font-size:14px;border-collapse:collapse;text-align:right}
+td,th{padding:6px 5px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:13px;background:#f3f8f7}
+td:first-child,th:first-child{text-align:left}
+td:nth-child(2){color:var(--teal);font-weight:650}
+.note{background:#fdf5e9;color:#744b1f;padding:10px 12px;border-left:3px solid #d88a38;margin:12px 0 0}
+footer{padding:6px 0 30px}
+summary{cursor:pointer}
+code{overflow-wrap:anywhere}
+.jump{display:none}
+@media(max-width:910px){.layout{grid-template-columns:1fr}aside{position:static;scroll-margin-top:15px}.jump{display:block;position:sticky;bottom:0;background:#fff;padding:9px 0 2px;font-size:14px}.axis{top:0}.cells button{min-height:38px}}
+@media(max-width:530px){.cells{gap:3px;font-size:12px;grid-template-columns:52px repeat(7,minmax(0,1fr))}.cells b{font-size:12px}.scenario .row{gap:1px;font-size:13px}.scenario .row small{font-size:12px}.scenario[data-on]{padding-left:7px;padding-right:7px;margin:0 -7px}.chips strong{font-size:18px}td,th{font-size:12px;padding:7px 3px}.hero{padding:16px 0}.links{gap:6px 12px}.legend{gap:7px}.hero div{font-size:11px}.layout{gap:10px}.chips div{padding:8px}.title{gap:4px}#case{font-size:16px}}
+</style>
+<header><div class="hero"><div><span>SUPERMIMIC　/　G1 CONFLUENCE</span><span>MUJOCO　·　软件在环</span></div>
+<h1>首次规划相差 1 ms，跨沟结果会改变吗？</h1>
+<p>五个曾在 Bridge 中改变结果的案例，每组分别测试两种接收器和七档提前量。所有方案都等待 6 ms 再采纳规划，只有首次请求的提前量参与扫描。</p></div></header>
+<main>
+<nav class="links"><a href="../../cpp_deploy/CONFLUENCE.md">工程报告</a><a href="scores.csv">逐场评分</a><a href="sweep.json">扫描记录</a><a href="../g1-bridge/index.html">Bridge 轨迹复盘</a></nav>
+<div class="layout">
+<section id="compare">
+<h2><span>01</span>首次提前量与跨沟结果</h2>
+<p>点选任一格，查看支撑预测和姿态响应。每组的“原版”为 Pulse，“新版”为 Confluence 接收器。</p>
+<div class="legend"><b class="pass">通过</b><b class="fall">跌倒</b><b class="other">未过且未跌倒</b></div>
+<div class="cells axis"><b>提前 ms</b><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+<div id="matrix"></div>
+<div class="note" id="coverage"></div>
+<div class="jump"><a href="#details" id="link">查看所选试验</a></div>
+</section>
+<aside id="details">
+<div class="title"><h2><span>02</span>同场对照</h2><a class="jump" href="#compare">返回矩阵</a></div>
+<div aria-live="polite"><div id="case"></div><small id="scene"></small>
+<div class="chips"><div id="selected"></div><div id="reference"></div></div></div>
+<small id="ack"></small>
+<div class="chips"><div><small>预计对侧承重概率</small><strong id="support"></strong></div><div><small>标称延迟下的最小净空</small><strong id="clearance"></strong></div></div>
+<small id="forecast"></small>
+<div class="title bar"><h3>提交后的物理响应</h3><div class="toggle"><button id="early" aria-pressed="true">200 ms</button><button id="late" aria-pressed="false">800 ms</button></div></div>
+<table><thead><tr><th>窗口内指标</th><th>所选</th><th>原版 6 ms</th></tr></thead><tbody id="outcomes"></tbody></table>
+<p id="duration" class="note"></p>
+<small>窗口从首次提交请求的控制拍起算。双脚各自竖直力同时超过 60 N 的拍数乘 2 ms 得到同时承重时长。该指标未经稳定承重滤波。缺失或截断窗口以“—”表示。</small>
+</aside>
+</div>
+<footer>
+<div class="links"><a href="contact.json">双支撑融合</a><a href="drive.json">接收器台架</a><a href="../../tools/CONFLUENCE.md">复现步骤</a></div>
+<details><summary>数据校验</summary><small>本页嵌入 sweep.json 的对照数据，不需要网络连接。源文件 SHA-256</small><code id="digest"></code></details>
+</footer></main>
+<script type="application/json" id="records">__SWEEP__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('records').textContent), groups=data.groups;
+const num=(x,d=1)=>x==null?'—':x.toFixed(d);
+const cls=r=>r.passed?'pass':r.fall?'fall':'other';
+const outcome=r=>r.clean_pass?'无碰通过':r.passed?'通过':r.fall?'跌倒':'未过';
+const receiver=arm=>arm[2]==='L'?'原版':'新版';
+const label=g=>'沟宽 '+g.width+' mm · 偏移 '+(g.offset>0?'+':'')+g.offset+' mm';
+const ident=g=>g.policy+' · 种子 '+g.seed;
+const buttons=[], cards=[];
+let index=0,key='cfL0',duration=200;
+for(const [i,g] of groups.entries()){
+  const card=document.createElement('div');card.className='scenario';
+  card.innerHTML='<div class="row"><strong>'+label(g)+'</strong><small>'+ident(g)+'</small></div>';
+  const grid=document.createElement('div');grid.className='cells';
+  for(const side of ['L','R']){
+    const legend=document.createElement('b');legend.textContent=receiver('cf'+side);grid.append(legend);
+    for(let n=0;n<=6;n++){
+      const arm='cf'+side+n,r=g.items[arm],btn=document.createElement('button');
+      btn.className=cls(r);btn.textContent=outcome(r);
+      btn.title=label(g)+' · '+ident(g)+' · '+receiver(arm)+' '+r.lead+' ms · '+outcome(r);
+      btn.setAttribute('aria-label',btn.title);btn.onclick=()=>{index=i;key=arm;render()};
+      buttons.push({i,arm,btn});grid.append(btn);
+    }
+  }
+  card.append(grid);cards.push(card);$('matrix').append(card);
+}
+function render(){
+  const g=groups[index],r=g.items[key],b=g.items.cfL6;
+  for(const e of buttons)e.btn.setAttribute('aria-pressed',String(e.i===index&&e.arm===key));
+  cards.forEach((c,i)=>c.toggleAttribute('data-on',i===index));
+  $('early').setAttribute('aria-pressed',String(duration===200));
+  $('late').setAttribute('aria-pressed',String(duration===800));
+  $('case').textContent=label(g);
+  $('scene').textContent=ident(g)+' · 目标速度 '+num(g.speed/100,2)+' m/s';
+  $('link').textContent='查看 '+g.width+' mm · '+receiver(key)+' '+r.lead+' ms 的响应 ↓';
+  for(const [id,run,arm] of [['selected',r,key],['reference',b,'cfL6']]){
+    $(id).textContent=receiver(arm)+' '+run.lead+' ms · '+outcome(run);
+    $(id).className=cls(run);
+  }
+  const [lo,hi,holds,recent,last]=g.ack;
+  $('ack').textContent='首次提交 '+g.tick*2+' ms，'+(r.admitted?'采纳':'拒绝')+'于 '+(g.tick*2+6)+' ms。包龄范围 '+lo+'–'+hi+' ms，末次 '+last+' ms。过去 16 个间隔持包 '+holds+' 次，最近 4 个间隔持包 '+recent+' 次。';
+  $('support').textContent=r.support==null?'—':num(100*r.support,2)+'%';
+  $('clearance').textContent=r.clearance==null?'—':num(r.clearance,2)+' mm';
+  $('forecast').textContent='在'+(g.side===0?'左':'右')+'脚报警时预测约 '+num(g.eta)+' ms 后的对侧支撑。净空来自沟沿附近的全足扫掠模型，负值代表预计存在干涉风险。';
+  const metrics=[['左脚冲量 N·s',s=>num(s.impulse[0],2)],['右脚冲量 N·s',s=>num(s.impulse[1],2)],['同时承重 ms',s=>s.pair_ms],['骨盆最大倾角 °',s=>num(s.tilt,2)],['前进位移 mm',s=>num(1000*s.dx)],['横向位移 mm',s=>num(1000*s.dy)],['期间碰壁',s=>s.wall?'有':'无']];
+  $('outcomes').innerHTML=metrics.map(([name,fn])=>'<tr><td>'+name+'</td>'+[r,b].map(x=>'<td>'+(x.post[duration]?fn(x.post[duration]):'—')+'</td>').join('')+'</tr>').join('');
+  $('duration').textContent='全场前馈大跳变共 '+r.above950+' 个关节拍，对照 '+b.above950+' 个。所选试验记录时长 '+num(r.ticks*.002,3)+' s，终点 x 坐标 '+num(r.end_x_m,2)+' m。';
+}
+$('early').onclick=()=>{duration=200;render()};
+$('late').onclick=()=>{duration=800;render()};
+const all=groups.flatMap(g=>Object.values(g.items));
+$('coverage').textContent=all.length+' 场中有 '+all.filter(r=>r.passed).length+' 场通过，'+all.filter(r=>r.clean_pass).length+' 场无碰通过。这五组按历史结果筛选，仅用于定位时机敏感性，不能据此推算新地形的通过率。';
+$('digest').textContent=data.sha256;
+render();
+</script>
+</html>

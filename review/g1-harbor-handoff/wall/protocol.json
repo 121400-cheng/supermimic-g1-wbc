@@ -1,0 +1,471 @@
+{
+  "plan_sha": "9a4c12410c63a24cdd518678775ed8fbb75876f897b73b4b8e2a01d2db5219b6",
+  "parent": "07202699345add30bc955e2b198ca9af274f86ca8d7a9d737b61c0d35ec8170c",
+  "pack": "fb2ab99fc9a7e8a5359366df0bdd982743c0c131d83cc53aad7d39ea3c0dea20",
+  "arms": [
+    "hexpire",
+    "hwatch",
+    "hlegoff",
+    "hwaistoff"
+  ],
+  "groups": {
+    "267": {
+      "key": "gap267_offset110_v80_jitter/s2",
+      "case": {
+        "case": "gap267_offset110_v80_jitter",
+        "scene": "gap",
+        "course": "gap267_offset110",
+        "speed_cm_s": 80,
+        "duration_s": 7,
+        "profile": "combined",
+        "seed": 966326,
+        "flags": [
+          "--seed",
+          "966326",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "12",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "4",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "holdout",
+        "width_mm": 267,
+        "offset_mm": 110,
+        "timing_case": "gap207_offset-67_v81_combined",
+        "group": "jitter",
+        "dynamic": false,
+        "timed": false,
+        "budget_ms": 8
+      },
+      "scene": {
+        "gaps_m": [
+          [
+            1.21,
+            1.4770000000000003
+          ],
+          [
+            2.877,
+            3.184
+          ]
+        ],
+        "sha256": "13d6c2177ade634f87a68d457ec015a682291b29af43be5b8adc3bb63c7192bc"
+      },
+      "entry": 938,
+      "release": 945,
+      "prefix": "400cbbbafd5587034d06ae919095e1320d55ddf7a74cc2214bf94ff27082c40a",
+      "envelope": [
+        [
+          938,
+          0.996064815
+        ],
+        [
+          939,
+          0.985185185
+        ],
+        [
+          940,
+          0.96875
+        ],
+        [
+          941,
+          0.948148148
+        ],
+        [
+          942,
+          0.924768518
+        ],
+        [
+          943,
+          0.9
+        ],
+        [
+          944,
+          0.875231481
+        ],
+        [
+          945,
+          0.9
+        ],
+        [
+          946,
+          0.924768518
+        ],
+        [
+          947,
+          0.948148148
+        ],
+        [
+          948,
+          0.96875
+        ],
+        [
+          949,
+          0.985185185
+        ],
+        [
+          950,
+          0.996064815
+        ]
+      ],
+      "references": {
+        "hexpire": {
+          "ticks": 3500,
+          "passed": true,
+          "clean_pass": false,
+          "fall": false,
+          "stop": false,
+          "wall": true,
+          "pit": false,
+          "end_x_m": 5.311594702,
+          "window_rmse": 478.69751727909335,
+          "above950": 9,
+          "csv_sha256": "67cb3ea69768a85c72613a59e11fdec123db5142dabbf1a5bf33ece4a6b5c3a7",
+          "servo_sha256": "ccdef7a361fe3272f1d68b12fea9b015dd56829d45517ed332a15b0bb6f26403",
+          "drive_sha256": "8c2bb0584cb1f18b01383b1fc983ecc0a917b9ccb81a8808e35b289659239217",
+          "pose_sha256": "131a82dbb9e3e75b38fcb15ecceab7e7dd6876102b5e38f7ffe6748465ee8bfc"
+        },
+        "hwatch": {
+          "ticks": 3500,
+          "passed": true,
+          "clean_pass": true,
+          "fall": false,
+          "stop": false,
+          "wall": false,
+          "pit": false,
+          "end_x_m": 5.3134846,
+          "window_rmse": 478.70714690301253,
+          "above950": 7,
+          "csv_sha256": "f23d8e89157da9ecc018a4faad51a7472b4ce4d194464560d42043c97c98e08b",
+          "servo_sha256": "550dd3ae62f28f5b7bab0b3dc4374aa20440cbf300d482583ed28aab3ff0b2a0",
+          "drive_sha256": "7b926dcde8319c3a5d78de39eab8b1edeee0f3d468b99ce9ed565b9129a98bf5",
+          "pose_sha256": "b44f07186a9c6b5910200d46b8b366ad64c83faa930ca00e2329de8168d76a4d"
+        }
+      }
+    },
+    "262": {
+      "key": "gap262_offset109_v80_jitter_r983211/s2",
+      "case": {
+        "case": "gap262_offset109_v80_jitter_r983211",
+        "scene": "gap",
+        "course": "gap262_offset109",
+        "speed_cm_s": 80,
+        "duration_s": 7,
+        "profile": "combined",
+        "seed": 983211,
+        "flags": [
+          "--seed",
+          "983211",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "12",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "4",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "holdout",
+        "width_mm": 262,
+        "offset_mm": 109,
+        "timing_case": "gap207_offset-67_v81_combined",
+        "group": "jitter",
+        "dynamic": false,
+        "timed": false,
+        "budget_ms": 8
+      },
+      "scene": {
+        "gaps_m": [
+          [
+            1.209,
+            1.4710000000000003
+          ],
+          [
+            2.8710000000000004,
+            3.173
+          ]
+        ],
+        "sha256": "55659e427dde2e7f404900411cacd29748549de0890777fdd04d7e7cedc12e69"
+      },
+      "entry": 944,
+      "release": 952,
+      "prefix": "759a0c94c994c5aa119a35141472584d4735541a8be352c217e829b2ccf13e6e",
+      "envelope": [
+        [
+          944,
+          0.996064815
+        ],
+        [
+          945,
+          0.985185185
+        ],
+        [
+          946,
+          0.96875
+        ],
+        [
+          947,
+          0.948148148
+        ],
+        [
+          948,
+          0.924768518
+        ],
+        [
+          949,
+          0.9
+        ],
+        [
+          950,
+          0.875231481
+        ],
+        [
+          951,
+          0.851851852
+        ],
+        [
+          952,
+          0.875231481
+        ],
+        [
+          953,
+          0.9
+        ],
+        [
+          954,
+          0.924768518
+        ],
+        [
+          955,
+          0.948148148
+        ],
+        [
+          956,
+          0.96875
+        ],
+        [
+          957,
+          0.985185185
+        ],
+        [
+          958,
+          0.996064815
+        ]
+      ],
+      "references": {
+        "hexpire": {
+          "ticks": 3500,
+          "passed": true,
+          "clean_pass": false,
+          "fall": false,
+          "stop": false,
+          "wall": true,
+          "pit": false,
+          "end_x_m": 4.559909585,
+          "window_rmse": 425.1154816552688,
+          "above950": 4,
+          "csv_sha256": "90776d37fb6fb31ad0e834a3d5f39a1b163ea07506a35c2b46ec82cf9ecc7e83",
+          "servo_sha256": "63641c4445cf516926c8c7496a8a885523b63390b5b6a7f7e6fc3edf38b057f2",
+          "drive_sha256": "785d4ac18f41a9fa43c0f4ea9d9e814179b644404277c64e5873975244794f21",
+          "pose_sha256": "61ea6e2b71b1e126ba0259ef03545268660110bbaa0724ad7cc2a3d13c8f53b9"
+        },
+        "hwatch": {
+          "ticks": 2616,
+          "passed": false,
+          "clean_pass": false,
+          "fall": true,
+          "stop": false,
+          "wall": true,
+          "pit": false,
+          "end_x_m": 2.788411703,
+          "window_rmse": 425.09332612777496,
+          "above950": 6,
+          "csv_sha256": "ceb62fcfa2da6ef6a6d0204e42668ca22a941fc952d2d1b945905fb19f9808dc",
+          "servo_sha256": "f2e98cc0409abb5fc601dae4f47f7e8e129bd04d47aef8ae8e0d139ab2621fec",
+          "drive_sha256": "e36481365ae167716f245f0f03f5aac731be235bc9092872926b3f307dcfb98f",
+          "pose_sha256": "76a1cdde42b2e920f664938de73f688811c3d7931af60a943f4329bbcfb35560"
+        }
+      }
+    },
+    "271": {
+      "key": "gap271_offset108_v80_jitter/s2",
+      "case": {
+        "case": "gap271_offset108_v80_jitter",
+        "scene": "gap",
+        "course": "gap271_offset108",
+        "speed_cm_s": 80,
+        "duration_s": 7,
+        "profile": "combined",
+        "seed": 367425,
+        "flags": [
+          "--seed",
+          "367425",
+          "--sensor-ms",
+          "8",
+          "--actuator-ms",
+          "12",
+          "--scan-ms",
+          "0",
+          "--scan-period-ms",
+          "20",
+          "--imu-heading",
+          "--motor-tau-ms",
+          "4",
+          "--jitter-ms",
+          "4",
+          "--source-timeout-ms",
+          "120",
+          "--send-timeout-ms",
+          "60",
+          "--play-mrad",
+          "2",
+          "--passive-friction-fraction",
+          "0.0025",
+          "--feedback",
+          "--masked-scan"
+        ],
+        "split": "regression",
+        "width_mm": 271,
+        "offset_mm": 108,
+        "timing_case": "gap273_offset-19_v82_combined",
+        "group": "regression",
+        "dynamic": false,
+        "timed": false,
+        "budget_ms": 8
+      },
+      "scene": {
+        "gaps_m": [
+          [
+            1.2080000000000002,
+            1.4790000000000003
+          ],
+          [
+            2.8790000000000004,
+            3.1900000000000004
+          ]
+        ],
+        "sha256": "3ea190f6fb29337c5284d15da328cb9f00f7fbb40c6f82c2ab9b0cfe1aa0393a"
+      },
+      "entry": 944,
+      "release": 950,
+      "prefix": "be08aa0fc29852deeffdc0025bfb8ac83b9c8f30745782e3a64b038cf91652fe",
+      "envelope": [
+        [
+          944,
+          0.996064815
+        ],
+        [
+          945,
+          0.985185185
+        ],
+        [
+          946,
+          0.96875
+        ],
+        [
+          947,
+          0.948148148
+        ],
+        [
+          948,
+          0.924768518
+        ],
+        [
+          949,
+          0.9
+        ],
+        [
+          950,
+          0.924768518
+        ],
+        [
+          951,
+          0.948148148
+        ],
+        [
+          952,
+          0.96875
+        ],
+        [
+          953,
+          0.985185185
+        ],
+        [
+          954,
+          0.996064815
+        ]
+      ],
+      "references": {
+        "hexpire": {
+          "ticks": 3500,
+          "passed": true,
+          "clean_pass": false,
+          "fall": false,
+          "stop": false,
+          "wall": true,
+          "pit": false,
+          "end_x_m": 5.342842141,
+          "window_rmse": 410.1209812134922,
+          "above950": 3,
+          "csv_sha256": "9307fd968ea52b456ee966ebd493d05a7edde4b3e3c838dedb0d31d92dd99919",
+          "servo_sha256": "4a29127938e62ce220c49871d518bfd456b13dae582716ec01cf6387d6db0786",
+          "drive_sha256": "4ce15f4b2a57278a7df37e1e0e11a8ff3abc34ac2710cd36b5509cec0991edc6",
+          "pose_sha256": "118fce3052200360400db03999a3c46173786ce998f95659a2953c52714f87aa"
+        },
+        "hwatch": {
+          "ticks": 3500,
+          "passed": true,
+          "clean_pass": false,
+          "fall": false,
+          "stop": false,
+          "wall": true,
+          "pit": false,
+          "end_x_m": 5.388303121,
+          "window_rmse": 410.0964175610074,
+          "above950": 3,
+          "csv_sha256": "4a303fdaf3284702663f3e59fe1e018fc81bffc082f586e43c7b72f1126eccc7",
+          "servo_sha256": "a58d2e9aa4b5a6e5ef75f480fea2458f0b0d8d5a0b6ac5d436363459c01286e5",
+          "drive_sha256": "8f518c6128ba1e3f5a39b4a8dfa051aefde477c03ae95d0fa2eb315f48e49ac8",
+          "pose_sha256": "a480195dc5146d6158931a9adcfabdf614f3d42b865808e9c160d832bc7fd1cf"
+        }
+      }
+    }
+  },
+  "design": "Historical paired SIL. 267 primary. 262 and 271 already had walls without taper; negative controls for a new wall, not independent generalization.",
+  "ablation": "Keep original support. Restore the untapered gain on either stance or waist only during expiry. Check equal first vote, release and full taper train. No force or future labels fed back.",
+  "measurement": "First positive-force wall in original post-step CSV at 2*(tick+1) ms. Match all arms to same hexpire foot, deck face and time, including previous frame. Seven-capsule lowest sole vs deck and plane intersection separately. Log stage and loaded feet, first relevant received packet.",
+  "decision": "Require exactly one ablation to restore 267 clean pass with higher preceding matched sole and a reproduced wall in the other. No earlier wall, new failure or lower preceding sole in either informative post-reception control. Require at least one informative neighbor, equal taper clocks, no aggregate increase in jumps, RMSE or first transfer peak vs hexpire. Otherwise no candidate. Missing comparisons are inconclusive.",
+  "scope": "Fixed-clock walking only. No hardware or seat. 10000 us solver budget, 2000 us control tick, 6 ms logical adoption. Prior 9.393 ms is solver-only, not an asynchronous deadline guarantee."
+}

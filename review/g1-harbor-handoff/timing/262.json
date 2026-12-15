@@ -1,0 +1,40 @@
+{
+  "batch": "262",
+  "resources": {
+    "other_simulators": [],
+    "idle_fraction": 0.9853556485355649,
+    "shm_bytes": 8340348928,
+    "available_kib": 15351492,
+    "cpu_count": 16,
+    "load1": 0.283203125
+  },
+  "sources": {
+    "tools/harbor_timing/run.py": "9b42249dd6c94bb04a2923e115d8af7bd89199dd19eed6382a7eb908d526c966",
+    "tools/harbor_timing/plan.py": "72d0182f7bbbc8c7fd43536cf0271069d4709cc7e28ee04438930aeb278bcf17",
+    "review/g1-harbor-handoff/timing/protocol.json": "a435f37d54dfef61cd20c7711b96c0a827504e495c3a9df0e43fae67a8b3a3b0",
+    "review/g1-harbor-handoff/timing/events.csv": "cab5a267b202d6da6012023e8cdb83c7abea2ecd4b6e50452028645b9316e41e"
+  },
+  "solver_us": {
+    "hwatch": [
+      2864.991,
+      2803.015
+    ],
+    "hexpire": [
+      2505.334,
+      3072.802
+    ],
+    "hlegoff": [
+      3060.664,
+      2764.258,
+      1.839
+    ],
+    "hwaistoff": [
+      2548.642,
+      3184.427
+    ]
+  },
+  "parent": "69e1cae544d3706be5af9353f1c271498e2eb12c50a93db3a8120f78d154a38b",
+  "native": "ffb2563d777135facaf2c0fb79308d8c05f31c4e167bb364a45df7bc872aa0dc",
+  "frames": 6380,
+  "trace": "f327de78473b6ffc838451d7930591e2db5eecb8dc578e0edad9092a627c03a0"
+}
