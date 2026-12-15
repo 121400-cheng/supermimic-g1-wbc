@@ -15,7 +15,11 @@ from tools import archive_strata as ar
 
 def campaign():
     ev = ar.ev
-    cases = ev.matrix()
+    # The public summary includes the complete protocol. With the original
+    # campaign on disk, also check it against the independently rebuilt matrix.
+    cases = ev.read(ev.REVIEW / "summary.json")["protocol"]["cases"]
+    if (ev.prior_stage.ROOT / "summary.json").is_file():
+        assert cases == ev.matrix()
     plan = dict(
         cases=cases,
         arms=list(ev.ARMS),
