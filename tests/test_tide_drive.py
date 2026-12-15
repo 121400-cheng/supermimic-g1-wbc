@@ -1,5 +1,7 @@
 """Tide calibration boundaries, fresh two-knot verification and post hoc control."""
 
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 from pathlib import Path
 import hashlib
 import json
@@ -147,7 +149,11 @@ def test_post_hoc_labels_and_match():
 )
 def test_train_and_closed_fixture_reproduction():
     doc = document()
-    assert fit.search() == doc["gains"]
+    # GCC can resolve the tuning copy of tide::gains to the read-only symbol
+    # in a previously loaded replay library. A spawned interpreter loads only
+    # the mutable calibration build. Keep the frozen replay in this process.
+    with ProcessPoolExecutor(max_workers=1, mp_context=get_context("spawn")) as pool:
+        assert pool.submit(fit.search).result() == doc["gains"]
     rows = t.native(t.previous(), doc["geometry"])
     for a, b in zip(rows, doc["rows"], strict=True):
         for mode in t.MODES:
